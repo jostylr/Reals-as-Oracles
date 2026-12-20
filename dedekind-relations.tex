@@ -43,7 +43,7 @@ The approach of using closed intervals to represent real numbers is done so that
 Much of this paper will be written for a more generic betweenness space rather than limited to just the rationals. This allows, for example, to restrict to finite decimal spaces and use the same betweenness completion process to lead into the reals, as shown in later sections. It is perfectly fine to simply have the rationals in mind. 
 
 Throughout this paper and generally without further explicit comment, the letters $a, b, c, d$ will always be elements of the original space and often take the role of endpoints of intervals. The letters $m, n, p, q, r, s$ will also be in the original space and often take the role of elements in an interval. The symbols $\varepsilon$ and $\delta$ will be in the context of the original space having arithmetic and being positive elements of that space. The letters $x, y, z, \alpha, \beta$ will notionally represent elements of the completion space. 
-The paper is organized as follows. Section~\ref{sec:betweenness} sets up linear betweenness spaces, first with betweenness alone and then with Density and the absence of endpoints. Section~\ref{sec:relations} defines the betweenness relations, gives examples, and shows that the five defining properties are independent. Section~\ref{sec:basic} develops their basic structure, and Section~\ref{sec:bracketing} shows that every bracketing family, such as the family of tail intervals of a Cauchy sequence, generates exactly one relation. Section~\ref{sec:completion} shows that the relations complete the base space, Sections~\ref{sec:order} through~\ref{sec:arithmetic} add the order and arithmetic in the case of the rationals, and Section~\ref{sec:dedekind} gives the canonical bijection with Dedekind cuts. The paper ends with a comparison to related constructions.
+The paper is organized as follows. Section~\ref{sec:betweenness} sets up linear betweenness spaces, first with betweenness alone and then with Density and the absence of endpoints. Section~\ref{sec:relations} defines the betweenness relations, gives examples, and shows that the five defining properties are independent. Section~\ref{sec:basic} develops their basic structure, and Section~\ref{sec:bracketing} shows that every bracketing family, such as the family of tail intervals of a Cauchy sequence, generates exactly one relation. Section~\ref{sec:completion} shows that the relations complete the base space, and Section~\ref{sec:cuts} uses that completeness to give a canonical bijection with symmetric Dedekind cuts, without any order. Sections~\ref{sec:order} through~\ref{sec:arithmetic} add the order and arithmetic in the case of the rationals, and Section~\ref{sec:dedekind} connects these with the ordered cuts of Rudin. The paper ends with a comparison to related constructions.
 
 \section{Betweenness}\label{sec:betweenness}
 
@@ -190,7 +190,7 @@ Density can be applied repeatedly. Given $a \neq b$, let $c_1$ be strictly betwe
 
 An \textbf{endpoint} of $Q$ is an extreme point of $Q$ itself, that is, an element of $Q$ that is not strictly between two other elements. In the language of blocks, an endpoint is a block of $Q$, since $Q \cup \{a\} = Q$. The space is \textbf{unblocked} if it has no endpoints: every element is strictly between two others. In ordered terms, this says there is no least and no greatest element. In an unblocked space, the extreme points of a finite set can always be passed. If $a$ and $z$ are the extreme points of a finite set $E$ with $a \neq z$, then $a$ is strictly between some $p$ and $r$, and the end of the strict chain of $\{p, a, r, z\}$ that lies on the other side of $a$ from $z$ is an element $b$ with $b \betneq a \betneq z$. Such a $b$ is a block of $E$ outside $E$.
 
-Density and unblocked are independent of each other. The rationals satisfy both, with $a \rint b \rint c$ meaning $a \leq b \leq c$ or $c \leq b \leq a$. The set $\mathbb{Q} \cap [0,1]$ is dense but has the endpoints $0$ and $1$, while the integers are unblocked but not dense. The betweenness relations do not need the base space to be unblocked; it is used in Section~\ref{sec:dedekind}, where it makes both sides of a cut nonempty. A subset $S \subseteq Q$ becomes a \textbf{subspace} by restricting $\rint$ to it, and $S$ is \textbf{dense in} $Q$ if for all distinct $a, b \in Q$ there is $s \in S$ with $a \betneq s \betneq b$. The finite decimals form a subspace of the rationals that is itself an unblocked linear dense betweenness space and is dense in the rationals.
+Density and unblocked are independent of each other. The rationals satisfy both, with $a \rint b \rint c$ meaning $a \leq b \leq c$ or $c \leq b \leq a$. The set $\mathbb{Q} \cap [0,1]$ is dense but has the endpoints $0$ and $1$, while the integers are unblocked but not dense. The betweenness relations do not need the base space to be unblocked; it is used in Section~\ref{sec:cuts}, where it makes both sides of a cut nonempty. A subset $S \subseteq Q$ becomes a \textbf{subspace} by restricting $\rint$ to it, and $S$ is \textbf{dense in} $Q$ if for all distinct $a, b \in Q$ there is $s \in S$ with $a \betneq s \betneq b$. The finite decimals form a subspace of the rationals that is itself an unblocked linear dense betweenness space and is dense in the rationals.
 
 \section{$\mathcal{Q}$-Betweenness Relations}\label{sec:relations}
 
@@ -364,9 +364,9 @@ A \textbf{bracketing family} is a nonempty set $\mathcal{F}$ of intervals of $Q$
     \item any two members of $\mathcal{F}$ intersect, and
     \item for any two distinct $c, d \in Q$, some member of $\mathcal{F}$ does not contain both $c$ and $d$.
 \end{enumerate}
-The second condition is the betweenness version of containing arbitrarily short intervals: no two distinct points survive in every member. In the rationals, a nonempty family of pairwise intersecting intervals that contains arbitrarily short intervals is a bracketing family, since a member shorter than $|c-d|$ cannot contain both $c$ and $d$. Such a family will be called a \textbf{Family of Overlapping, Notionally Shrinking Intervals} (fonsi). The converse fails: the intervals $-1 \rint \frac{1}{n}$ and $-\frac{1}{n} \rint 1$ for $n \geq 1$ form a bracketing family with no member shorter than $1$, though it generates the same relation as the fonsi of intervals $-\frac{1}{n} \rint \frac{1}{n}$.
+The second condition is the betweenness version of containing arbitrarily short intervals: no two distinct points survive in every member. In the rationals, a nonempty family of pairwise intersecting intervals that contains arbitrarily short intervals is a bracketing family, since a member shorter than $|c-d|$ cannot contain both $c$ and $d$. Following the constructivists \cite{bridger}, such a family is called a \textbf{fine family}. A bracketing family that is not fine, so that its members have lengths bounded away from $0$, is called a \textbf{coarse family}. Coarse families exist: the intervals $-1 \rint \frac{1}{n}$ and $-\frac{1}{n} \rint 1$ for $n \geq 1$ form a bracketing family with no member shorter than $1$. It generates the same relation as the fine family of intervals $-\frac{1}{n} \rint \frac{1}{n}$. Fineness needs a notion of length, while being bracketing needs only betweenness, which is why the general results below are stated for bracketing families.
 
-As will be established, each $\mathcal{Q}$-betweenness relation is a maximal bracketing family, and every maximal bracketing family is a $\mathcal{Q}$-betweenness relation. The smallest bracketing family is one consisting of just a singleton. Fonsis are close to the fine families of the constructivists \cite{bridger}, who use their equivalence classes as the definition of a real number. They naturally represent ideal measurements, and Cauchy sequences can be easily converted to them. Every bracketing family gives rise to a unique maximal one, and bracketing families are the natural foundation for the arithmetic of the relations.
+As will be established, each $\mathcal{Q}$-betweenness relation is a maximal bracketing family, and every maximal bracketing family is a $\mathcal{Q}$-betweenness relation. The smallest bracketing family is one consisting of just a singleton. The constructivists use equivalence classes of fine families as the definition of a real number \cite{bridger}. Fine families naturally represent ideal measurements, and Cauchy sequences can be easily converted to them. Every bracketing family gives rise to a unique maximal one, and bracketing families are the natural foundation for the arithmetic of the relations.
 
 \begin{proposition}\label{br--rel-bracketing}
     Every $\mathcal{Q}$-betweenness relation is a bracketing family.
@@ -392,7 +392,7 @@ This is the bisection algorithm as used, for example, in some proofs of the Inte
     Since there exists an $N$ such that $2^{-N} |a_1-b_1| < \varepsilon$, this process will finish in at most $N$ steps. 
 \end{proof}
 
-Intersection and Bisection establish that each $\mathbb{Q}$-betweenness relation is a fonsi.
+Intersection and Bisection establish that each $\mathbb{Q}$-betweenness relation is a fine family.
 
 
 
@@ -440,9 +440,9 @@ This has some useful corollaries:
 
 Singleton families, namely a bracketing family consisting of a single interval $q \rint q$, may be used to conveniently handle representing the elements of $Q$. The only way to have a finite bracketing family is to have a singleton as member. 
 
-In the rationals, Cauchy sequences are easily viewed as fonsis. Let $\mathcal{F}$ be the set of (finite rational) intervals that contain a tail of the Cauchy sequence. As Cauchy sequences are bounded, this is nonempty. They clearly intersect. The Cauchy Criterion implies that there are arbitrarily small intervals that contain tails of the sequence. Being a fonsi, this generates a $\mathbb{Q}$-betweenness relation, and that is the limit. Unlike the description in Section~\ref{sec:relations}, this needs no assumption that the limit is irrational. 
+In the rationals, Cauchy sequences are easily viewed as fine families. Let $\mathcal{F}$ be the set of (finite rational) intervals that contain a tail of the Cauchy sequence. As Cauchy sequences are bounded, this is nonempty. They clearly intersect. The Cauchy Criterion implies that there are arbitrarily small intervals that contain tails of the sequence. Being a fine family, this generates a $\mathbb{Q}$-betweenness relation, and that is the limit. Unlike the description in Section~\ref{sec:relations}, this needs no assumption that the limit is irrational. 
 
-For the earlier example involving monotonic functions, fonsis allow for the removal of the continuity requirement. Indeed, let $f: \mathbb{Q} \to \mathbb{Q}$ be strictly monotonic on $a \rint b$ with $f(a) \rint u \rint f(b)$ for some rational $u$. Then define the fonsi to be the intervals $c \rint d$ such that $a  \rint c \rint d \rint b$ and $f(c) \rint u \rint f(d)$. The usual Intermediate Value Theorem bisection algorithm leads to this set of intervals having arbitrarily small intervals. Monotonicity gives the intersection by considering $c \rint d \betneq m \rint n$ then $f(c) \rint u \rint f(d) \rint f(m) \rint f(n)$ implies $m \rint n$ is not in the fonsi. Thus, all intervals in the fonsi must intersect.  The generated relation then marks the spot that $u$ fits in the range. At jumps, one relation will mark the spot for multiple values in the range. 
+For the earlier example involving monotonic functions, fine families allow for the removal of the continuity requirement. Indeed, let $f: \mathbb{Q} \to \mathbb{Q}$ be strictly monotonic on $a \rint b$ with $f(a) \rint u \rint f(b)$ for some rational $u$. Then define the fine family to be the intervals $c \rint d$ such that $a  \rint c \rint d \rint b$ and $f(c) \rint u \rint f(d)$. The usual Intermediate Value Theorem bisection algorithm leads to this set of intervals having arbitrarily small intervals. Monotonicity gives the intersection by considering $c \rint d \betneq m \rint n$ then $f(c) \rint u \rint f(d) \rint f(m) \rint f(n)$ implies $m \rint n$ is not in the family. Thus, all intervals in the family must intersect.  The generated relation then marks the spot that $u$ fits in the range. At jumps, one relation will mark the spot for multiple values in the range. 
 
 \section{Completion}\label{sec:completion}
 
@@ -487,6 +487,85 @@ The only thing left to show is that $x$ is a tight block of $S$. Suppose it is n
     
 \end{proof}
 
+\section{Symmetric Dedekind Cuts}\label{sec:cuts}
+
+With the relations shown to be complete, they can be compared with the other classical way of filling the gaps of a space, Dedekind cuts. Usually a cut is a lower set, which favors one direction. The cut used here is symmetric: it splits the base space into two sides and, when the cut point is already in the space, that point itself. Nothing in this section uses an order, and the correspondence with the relations is established before any order is introduced. In this section, the base space $\mathcal{Q}$ is also assumed to be unblocked.
+
+A \textbf{symmetric Dedekind cut} of $\mathcal{Q}$ is a triple $(A, B, C)$ of subsets of $Q$ such that:
+\begin{enumerate}
+    \item Nonempty. Both $A$ and $C$ are nonempty.
+    \item Separated. $A \betneq C$, and if $b \in B$, then $a \betneq b \betneq c$ for all $a \in A$ and $c \in C$.
+    \item Comprehensive. $A \cup B \cup C = Q$.
+    \item Singular. There is at most one element in $B$.
+    \item Open. For every $a \in A$ and $c \in C$, there exist $a' \in A$ and $c' \in C$ with $a \betneq a' \betneq c$ and $a \betneq c' \betneq c$.
+\end{enumerate}
+The triples $(A, B, C)$ and $(C, B, A)$ are regarded as the same cut; the definition does not distinguish the two sides. The set $B$ plays the part of the root of a relation: the three-set form is what lets a cut of $Q$ that marks an element $q$ of $Q$ record $q$ itself, just as the relation rooted at $q$ contains the singleton $q \rint q$. Open says that neither side has an extreme point facing the other side.
+
+\begin{lemma}\label{lem:cut-convex}
+    Let $(A, B, C)$ be a symmetric Dedekind cut. No element of $A$ lies strictly between two elements of $B \cup C$, and no element of $B$ lies strictly between two elements of $A$. The same holds with $A$ and $C$ exchanged.
+\end{lemma}
+
+\begin{proof}
+    An element of $A$ is not strictly between two elements of $C$ since $A \betneq C$. It is not strictly between $b \in B$ and $c \in C$, since $b$ is strictly between it and $c$ and a triple has only one middle. Since $B$ has at most one element, this covers $B \cup C$. Next suppose $b \in B$ is strictly between $a, a' \in A$, and take $c \in C$. In the strict chain of $\{a, a', b, c\}$, the element $c$ lies on the same side of $b$ as one of $a$ and $a'$, say $a'$, and then $b$ is not strictly between $a'$ and $c$, contradicting Separated.
+\end{proof}
+
+By Lemma~\ref{lem:interval-convex} and Lemma~\ref{lem:cut-convex}, an interval with both ends in $A$ lies in $A$, and an interval with both ends in $A \cup B$ lies in $A \cup B$. Thus each side is an interval-like piece of $Q$, and $B$, if not empty, sits between them.
+
+\begin{proposition}\label{prop:cut-to-rel}
+    Let $(A, B, C)$ be a symmetric Dedekind cut and define $a \xrel b$ to mean that the interval $a \rint b$ meets both $A \cup B$ and $C \cup B$. Then $x$ is a $\mathcal{Q}$-betweenness relation whose roots are exactly the elements of $B$.
+\end{proposition}
+
+\begin{proof}
+    The relation is symmetric. The properties hold as follows:
+    \begin{enumerate}
+        \item Existence. For $a \in A$ and $c \in C$, $a \xrel c$.
+        \item Consistency. A larger interval meets everything the smaller one meets.
+        \item Singular. A singleton $c \rint c$ is an $x$-interval exactly when $c$ is in $(A \cup B) \cap (C \cup B)$, which is $B$ since $A$ and $C$ are disjoint. Thus the roots are the elements of $B$, and there is at most one.
+        \item Separation. Let $a \xrel b$ and $a \betneq m \betneq b$. If $m \in B$, then $m$ is a root, and both $a \rint m$ and $m \rint b$ contain $m$, so neither of the other two options holds. Otherwise, by symmetry of the definition, let $m \in A$. The interval $a \rint b$ contains a point $s \in C \cup B$, and $s \neq m$, so $s$ lies in $a \rint m$ or in $m \rint b$; say $a \rint m$. Then $a \xrel m$, since $a \rint m$ contains $m \in A$ and $s$. If $m \rint b$ also contained a point $s'$ of $C \cup B$, then $m$ would lie strictly between $s$ and $s'$, which Lemma~\ref{lem:cut-convex} forbids. So \sout{$m \xrel b$}, and \sout{$m \xrel m$} as $m \notin B$.
+        \item Inward. By Lemma~\ref{lem:closed-inward}, it suffices to show Closed. Let $c \notin B$, say $c \in A$, and take any $d \in C$. Open gives $a' \in A$ with $c \betneq a' \betneq d$. Then $a' \xrel d$, and $c$ is not in $a' \rint d$.
+    \end{enumerate}
+\end{proof}
+
+For the other direction, a relation has to be split into two sides without reference to an order. Let $x$ be a $\mathcal{Q}$-betweenness relation. Two elements $p$ and $q$ that are not roots of $x$ are \textbf{on the same side of $x$} if some $x$-interval is disjoint from $p \rint q$.
+
+\begin{lemma}\label{lem:sides}
+    Being on the same side of $x$ is an equivalence relation on the non-roots of $x$ with exactly two classes.
+\end{lemma}
+
+\begin{proof}
+    A preliminary remark: if an interval $K$ misses $p$ and $q$ but meets $p \rint q$, then $K \subseteq p \rint q$. Otherwise $K$ would contain a point of $p \rint q$ and a point outside it, and by Proposition~\ref{prop:finite-chains} the interval between those two points, which lies in $K$, would contain $p$ or $q$.
+
+    For a non-root $p$, Proposition~\ref{br--closed} gives an $x$-interval missing $p \rint p$, so the relation is reflexive. It is clearly symmetric. For transitivity, let $I$ be an $x$-interval disjoint from $p \rint q$ and $J$ one disjoint from $q \rint r$. By Proposition~\ref{br--intersect}, $I$ and $J$ intersect in an $x$-interval $K$, which misses both $p \rint q$ and $q \rint r$. By Proposition~\ref{prop:finite-chains}, every point of $p \rint r$ lies in $p \rint q$ or in $q \rint r$, so $K$ is disjoint from $p \rint r$.
+
+    Suppose $p$, $q$, $r$ were pairwise on different sides. Intersecting $x$-intervals that miss each of them gives an $x$-interval $K$ that misses all three. As $K$ meets each of $p \rint q$, $q \rint r$, and $p \rint r$, the preliminary remark puts any $k \in K$ strictly between each pair. But in the strict chain of $\{p, q, r, k\}$, two of $p$, $q$, $r$ lie on the same side of $k$, and $k$ is not between those two. So there are at most two classes.
+
+    For two classes, take an $x$-interval $u \rint v$. Since $\mathcal{Q}$ is unblocked, there are $p$ and $q$ with $p \betneq u \rint v \betneq q$, using Section~\ref{subsec:density} when $u \neq v$ and the definition of unblocked when $u = v$. Neither is a root, since a root lies in every $x$-interval (Corollary~\ref{br--cor--rooted}). Every $x$-interval meets $u \rint v$ (Proposition~\ref{br--intersect}), which lies in $p \rint q$, so $p$ and $q$ are on different sides.
+\end{proof}
+
+\begin{proposition}\label{prop:rel-to-cut}
+    Let $x$ be a $\mathcal{Q}$-betweenness relation, let $A$ and $C$ be the two sides of $x$, and let $B$ be the set of roots. Then $(A, B, C)$ is a symmetric Dedekind cut.
+\end{proposition}
+
+\begin{proof}
+    Nonempty and Comprehensive come from Lemma~\ref{lem:sides}, and Singular is the Singular property of $x$. For the rest, let $a \in A$ and $c \in C$. Intersecting $x$-intervals that miss $a$ and $c$ gives an $x$-interval $K$ missing both, and $K$ meets $a \rint c$ as $a$ and $c$ are on different sides. By the remark in the proof of Lemma~\ref{lem:sides}, $K \subseteq a \rint c$.
+    \begin{enumerate}
+        \item Separated. A root $b$ lies in $K$, so $a \betneq b \betneq c$. The sides are disjoint. If $c$ were strictly between $a, a' \in A$, an $x$-interval disjoint from $a \rint a'$ would also be disjoint from $a \rint c$ by Lemma~\ref{lem:interval-convex}, putting $a$ and $c$ on the same side. The same argument applies with $A$ and $C$ exchanged, so $A \betneq C$.
+        \item Open. Write $K = k \rint k'$ with $a \betneq k \rint k' \betneq c$. By Density, choose $a'$ with $a \betneq a' \betneq k$. Then $a'$ is not in $K$, so it is not a root, and $K$ is disjoint from $a \rint a'$, so $a'$ is on the side of $a$. Lemma~\ref{lem:transitive} gives $a \betneq a' \betneq c$. The element $c'$ is found in the same way from $k'$.
+    \end{enumerate}
+\end{proof}
+
+\begin{theorem}\label{thm:cuts}
+    The maps of Propositions~\ref{prop:cut-to-rel} and~\ref{prop:rel-to-cut} are inverse to each other. Thus the $\mathcal{Q}$-betweenness relations are in canonical bijection with the symmetric Dedekind cuts of $\mathcal{Q}$, and the relation rooted at $q$ corresponds to the cut with $B = \{q\}$.
+\end{theorem}
+
+\begin{proof}
+    Start with a relation $x$, form its cut $(A, B, C)$, and let $y$ be the relation of that cut. If $I$ is an $x$-interval that contains a root, it meets $B$ and so is a $y$-interval. If $I = p \rint q$ contains no root, then $p$ and $q$ are on different sides of $x$, since every $x$-interval meets $I$; so $I$ meets $A$ and $C$ and is a $y$-interval. Conversely, let $I$ be a $y$-interval. If it contains a root $b$, it contains the $x$-interval $b \rint b$. Otherwise it contains $a \in A$ and $c \in C$, every $x$-interval meets $a \rint c \subseteq I$, and $I$ is an $x$-interval by Proposition~\ref{br--something-outside}. So $y = x$.
+
+    Now start with a cut $(A, B, C)$, let $x$ be its relation, and form the cut of $x$. Its roots are $B$ by Proposition~\ref{prop:cut-to-rel}. Let $p, q \in A$ and take $c \in C$. By Lemma~\ref{lem:cut-convex}, $c$ is not between $p$ and $q$, so one of them, say $q$, lies in $p \rint c$. Open gives $a' \in A$ with $q \betneq a' \betneq c$, and then $a' \rint c$ is an $x$-interval disjoint from $p \rint q$. So $p$ and $q$ are on the same side of $x$, and likewise for two elements of $C$. Finally let $p \in A$ and $q \in C$, and let $J$ be an $x$-interval. If $J$ contains an element of $B$, that element lies in $p \rint q$ by Separated. Otherwise $J$ contains some $s \in A$ and $t \in C$. By $A \betneq C$, the strict chain of $\{p, s, q, t\}$ lists the elements of $A$ before those of $C$, and the last element of $A$ and the first element of $C$ in it lie in both $p \rint q$ and $s \rint t \subseteq J$. So every $x$-interval meets $p \rint q$, and $p$ and $q$ are on different sides. The cut of $x$ is therefore $(A, B, C)$.
+\end{proof}
+
+The cut sets recover the tight blocks of Section~\ref{sec:completion}. For a cut $(A, B, C)$, let $\underline{A}$ be the set of relations $\qrel{a}$ with $a \in A$, and similarly for $\underline{B}$ and $\underline{C}$. Restricted to rooted relations, the blocks of $\underline{A}$ on the side of $\underline{C}$ are $\underline{B} \cup \underline{C}$, and the blocks of that set on the side of $\underline{A}$ are $\underline{A} \cup \underline{B}$; this uses Open and Lemma~\ref{lem:cut-convex}. The relation built in the proof of Proposition~\ref{prop:tight-block} for $S = \underline{A}$ then relates two elements exactly when one is in $A \cup B$ and the other in $C \cup B$, which is the relation of Proposition~\ref{prop:cut-to-rel}. So the relation of a cut is the tight block of either side, and the cut is rooted, with $B$ nonempty, exactly when that tight block is a rooted relation. The three sets of a symmetric cut are thus the rooted relations strictly on one side of the tight block, the tight block itself if it is rooted, and those strictly on the other side.
+
 \section{Order}\label{sec:order}
 
 % Author's plan: betweenness comes first, and order is defined later from betweenness with 0 and 1.
@@ -506,7 +585,7 @@ For relations $x$, $y$, and $z$, if $x < y$ and $y < z$, then $x < z$.
     By assumption there exist intervals $a \xrel b$, $c \yrel d$, $m \yrel n$, and $u \xrel[z] v$ such that $a \leq b < c \leq d$, $m \leq n < u \leq v$. Since $c\rint d$ and $m \rint n$ are intervals in the same relation, they must intersect in a point $p$. By the known inequalities, $b < p < u$ and thus $a \rint b < u \rint v$ establishing the relation inequality. 
 \end{proof}
 
-In practical work, a real number is often computed using means equivalent to generating fonsis (Section~\ref{sec:bracketing}). Two fonsis can be ordered if there are intervals found that are disjoint. Equality, however, cannot generally be established through finite computational means. A proof is often required to establish that the elements of both fonsis always overlap. 
+In practical work, a real number is often computed using means equivalent to generating fine families (Section~\ref{sec:bracketing}). Two fine families can be ordered if there are intervals found that are disjoint. Equality, however, cannot generally be established through finite computational means. A proof is often required to establish that the members of both families always overlap. 
 
 The rationals are dense in the relations. Given $\xrel < \yrel$, the task is to show that there is a rational between those two. The inequality implies there exists $a,b,c,d$ such that $a \xrel b$, $c \xrel[y] d$, and $a \rint b \betneq c\rint d$ with $b < c$. Let $m = \frac{b+c}{2}$ be the average of $b$ and $c$. This is a rational number and the relation $\xrel[m]$ satisfies $\xrel  \:<\: \xrel[m]  \:<\: \xrel[y]$ because $a \rint b < m\rint m < c\rint d$ due to $b < m < c$. Thus, the rooted relations are dense in the ordered set of relations. 
 
@@ -520,7 +599,7 @@ The rationals are dense in the relations. Given $\xrel < \yrel$, the task is to 
 
 \section{Arithmetic}\label{sec:arithmetic}
 
-The final aspect is to establish the arithmetic and its properties. Fonsis make this easy as the constructivists have done before. Interval arithmetic is well established \cite{moore}. The arithmetic of two relations is the relation generated, through Theorem~\ref{thm:generation}, by the fonsi of interval sums or products of their intervals.
+The final aspect is to establish the arithmetic and its properties. Fine families make this easy as the constructivists have done before. Interval arithmetic is well established \cite{moore}. The arithmetic of two relations is the relation generated, through Theorem~\ref{thm:generation}, by the fine family of interval sums or products of their intervals.
 
 % TODO (plan from the critique): with Corollary~\ref{cor:equality}, the field axioms become short native arguments.
 %  - Distributivity: I(J + K) is contained in IJ + IK, so the two generating families intersect.
@@ -529,13 +608,9 @@ The final aspect is to establish the arithmetic and its properties. Fonsis make 
 % The Dedekind bijection is then needed only for identifying this field with the standard one.
 
 
-\section{Dedekind cuts}\label{sec:dedekind}
+\section{Ordered Dedekind Cuts}\label{sec:dedekind}
 
-% Author's plan: every rational betweenness relation is a tight block for two maximal sets of relations whose overlap is exactly the tight block. When the sets are restricted to rooted relations, these are the Dedekind cut sets, with the overlap present if and only if the tight block is rooted. Mention properties of the sets, show that it is the Dedekind cuts, and that arithmetic and order are exactly what one expects.
-
-A Dedekind cut models real numbers as a dividing point between rationals. There are multiple definitions. The one used here is a symmetric definition. 
-
-A Dedekind cut is defined as a triplet of sets of rationals, $(A, B, C)$, such that: 
+A Dedekind cut models real numbers as a dividing point between rationals. Section~\ref{sec:cuts} introduced the symmetric version and its canonical bijection with the relations. In the rationals, the order tells the two sides of a symmetric cut apart: by Separated and Lemma~\ref{lem:cut-convex}, either every element of $A$ is less than every element of $C$ or every element is greater. Labeling the cut so that $A$ is below $C$, a Dedekind cut is a triplet of sets of rationals, $(A, B, C)$, such that: 
 \begin{enumerate}
     \item Nonempty. Both $A$ and $C$ are non-empty.
     \item Ordered. If $a \in A$ and $c \in C$ then $a < c$. If $b \in B$, then also $a < b < c$. 
@@ -599,53 +674,9 @@ An overline will be used to indicate the completion of the lower cut to a full c
 \end{proof}
 
 
-\subsection{From Relation to Cut and Back Again}
+\subsection{The Bijection in Ordered Form}
 
-This subsection establishes a canonical bijection between the rational betweenness relations and Dedekind cuts. The term canonical refers to the fact that the natural bijection described below does not require any arbitrary choices. It maps the representative of rationals to each other, e.g., the zero cut is mapped to the zero relation. 
-
-Given the betweenness relation $\xrel$, the associated Dedekind cut is defined by \begin{enumerate}
-    \item $\qlt = \{ a | \exists\, b, c \, (a < c \leq b) \wedge (c \xrel b) \} $
-    \item $\qgt = \{ b | \exists\, a, c \, (a \leq c < b) \wedge (a \xrel c) \} $
-    \item $\qeq = \{ q | q \xrel q \} $
-\end{enumerate}
-In words, $\qlt$ is the set of non-root lower endpoints of $x$-intervals, $\mathbb{Q}_{>x}$ is the set of non-root upper endpoints of $x$-intervals, and $\qeq$ is the set of endpoints that form singletons in the $x$-between relation. The use of $c$ is present to ensure that if a singleton is present in the relation, then its endpoint does not appear in either of the inequality sets. The set $\qeq$ consists exactly of the roots of the relation; the Singular property asserts that there is at most one root. 
-
-Is this a cut? Yes: 
-\begin{enumerate}
-    \item Nonempty. Existence yields an $x$-interval $a \rint b$. Without loss of generality, assume $a \leq b$. Then $a-1< a$, $b+1 > b$. By definition of the cut, $a-1 \in \qlt$ and $b+1 \in \qgt$.
-    \item Ordered. Let $a \in \qlt$ and $b \in \qgt$.  Then there exists $c, m$ such that $a < c \leq m$ and $c \xrel m$. There is also a $d, n$ such that $d \leq n < b$  and $d \xrel n$. By Proposition \ref{br--intersect}, $c \xrel m$ and $d \xrel n$ intersect. Let $p$ be an element of that intersection. Then $a < c \leq p \leq n < b$ implying $a < b$.  If $\qeq$ is not empty, then let $q$ be the element of $\qeq$. By Corollary \ref{br--cor--rooted}, $c \xrel m$ and $d \xrel n$ implies that both $a\rint c\rint q\rint m$ and $d\rint q\rint n\rint b$ hold true. Thus, $a < q$ and $q < b$.  
-    \item Comprehensive. Let any rational $a$ be given. If $a \xrel a$, then $a \in \qeq$. If not, then Lemma \ref{br--existence} yields the existence of $b$ such that $a \xrel b$. By Inward, there exists a $c$ such that $a\betneq c\rint b$ with $c \xrel b$. Thus, $a \in \qlt$ if $a < c$ while $a  \in \qgt$ if $a > c$. 
-    \item Singular. By the Singular property of the relation, there is at most one $q$ such that $q \xrel q$. Thus $\qeq$ is either empty or consists of one element. 
-    \item Open. Let $a\in \qlt$ and $b \in \qgt$. The task is to establish that there exists $m \in \qlt, n \in \qgt$ such that $a < m$ and $n < b$. By assumption, there exists an $x$-interval that excludes $a$ from above and an $x$-interval that excludes $b$ from below. By Proposition \ref{br--intersect}, those intervals intersect in an $x$-interval which can be taken to be $c\rint d$ with $c \leq d$. This implies $a\rint c\rint d\rint b$ with $c$ distinct from $a$ and $d$ distinct from $b$. Since $c$ or $d$ could be roots of the relation, it is necessary to look at other elements. Let $m = \frac{a+c}{2}$ and $n = \frac{d+b}{2}$. Then $m \in \qlt$ and $n \in \qgt$ as $c$ and $d$, respectively, still fill the same role as required in the definition. Thus $\qlt$ has no greatest element and $\qgt$ has no least element. 
-\end{enumerate}
-
-In the other direction, given the Dedekind $x$-cut, the associated $x$-betweenness relation is defined by, for $a \leq b$, $a \xrel b$ exactly when $a \in \qleq$ and $b \in \qgeq$. 
-
-Is this a betweenness relation? Yes: 
-\begin{enumerate}
-    \item Existence. By the Nonempty property, we have the existence of $a \in \qlt$ and $b \in \qgt$ which implies $a \xrel b$. 
-    \item Separation. Let $a \xrel b$ with $a \leq b$.  Then $a \in \qleq$ and $b \in \qgeq$. Let $c$ be given such that $a\rint c\rint b$. By the Comprehensive property, there are three possible cases: $c \in \qlt$, $c \in \qgt$, or $c \in \qeq$. If $c \in \qlt$, then  $c \xrel b$. It is also the case that \sout{$a \xrel c$} as both $a$ and $c$ are in $\qlt$ implying neither of them are in $\qgeq$. Similarly, if $c \in \qgt$, then \sout{$c \xrel b$} and $a \xrel c$. If $c \in \qeq$, then $c \in \qleq$ and $c \in \qgeq$ which implies $c \xrel c$. 
-    \item Consistency. Let $c\rint a \rint b\rint d$ with $ a \xrel b$. The claim is that $c \xrel d$. Without loss of generality, assume $a \leq b$ which implies $a \in \qleq$ and $b \in \qgeq$.  The betweenness leads to $c \leq a$ and $ b \leq d$. By Lemma~\ref{lem:cuts},  $c \in \qleq$ and $ d \in \qgeq$. Thus, $c \xrel d$.
-    \item Singular. The three pieces of the cut are disjoint. The only way to get an $x$-singleton $q\rint q$ is if $q \in \qeq$. That set has at most one element. 
-    \item Inward. By Lemma~\ref{lem:closed-inward}, given the other four properties it suffices to show Closed. Assume that $c$ is such that, for any $a$, $b$, if $a \xrel b$, then $a\rint c\rint b$. Since the three cut sets disjointly span the rationals by the Comprehensive property, $c$ is in exactly one of those sets. If $c \in \qlt$, then, by the Open property, there exists $a \in \qlt$ such that $c < a$. Take any $b \in \qgt$ which can be done by the Nonempty property. Then $a \xrel b$ by definition while \sout{$a\rint c\rint b$} contradicting the assumption about $c$. Similarly, if $c \in \qgt$, then there would exist $b \in \qgt$ with $b < c$ and any $a \in \qlt$ would lead to \sout{$a\rint c\rint b$} with $a \xrel b$. With neither of these options available, it must be the case that $c \in \qeq$ implying $c \xrel c$.    
-\end{enumerate}
-
-The final task is to establish that these two are bijections and, in particular, they are the inverses of one another. 
-
-To show the mapping from relations to cuts is one-to-one, let $\xrel$ and $\yrel$ represent two distinct rational betweenness relations. By Proposition \ref{br--different}, there exists $x$-interval $a \rint b$ and $y$-interval $c\rint d$ such that they are disjoint. Without loss of generality, assume that $a \leq b < c \leq d$. Then $c \in \qleq[y]$, $d \in \qgeq[y]$ while $c, d \in \qgt[x]$. Thus, different relations are mapped to different cuts. 
-
-To show the mapping from the relations to the cuts is onto, the path will be to show that the cut-to-relation mapping is undone by the relation-to-cut mapping. Let a cut $\cut$ be given. Let $\yrel$ represent the relation that the cut is mapped to. Let $\cut[z]$ represent the cut that $\yrel$ is mapped to. The goal is to show that $\cut = \cut[z]$.  
-
-Let $a \in \qlt[z]$ and $b \in \qgt[z]$. The main task is to show $a \in \qlt$ and $b \in \qgt$. By the definition of the relation-to-cut mapping, there exists $m_a < n_a, m_b < n_b$ such that $m_a \xrel[y] n_a$, $a < m_a$, and $m_b \xrel[y] n_b$ with $n_b < b$. The two $x$-intervals intersect in an $x$-interval $c\rint d$ by  Proposition \ref{br--intersect}. Without loss of generality, assume $c \leq d$. By transitivity, it is then the case that $a < c \leq d < b$ and $c \yrel d$. By the definition of the cut-to-relation mapping, $c \in \qleq$ and $d \in \qgeq$. Because $a < c$ and $ d < b$, $a \in \qlt$ and $b \in \qgt$ by Lemma~\ref{lem:cuts}. Thus, $\qlt[z] \subseteq \qlt$ and $\qgt[z] \subseteq \qgt$. By Lemma~\ref{lem:cuts-equal}, $\cut[z] = \cut$.
-
-% The only set left to explore is $\qeq[z]$. This is two parts. If $\qeq[z]$ is empty, then that implies that $c\rint c$ is not a $y$-interval for all rationals $c$. Since singletons $c\rint c$ are a $y$-interval exactly when $c$ is in both $\qleq$ and $\qgeq$, that intersection is empty. Since the elements of $\qeq$ are common to both unions, this implies $\qeq$ is empty. The other part is if $c \in \qeq[z]$. This means $c \yrel c$. But that means that $c$ was an element of the intersection of $\qleq$ and $\qgeq$. Since $\qlt$, $\qeq$, and $\qgt$ are disjoint, this implies $c \in \qeq$ as was needed to be shown. This also shows that, for any given rational $q$, the $q$-cut is mapped to the $q$-relation. 
-
-Thus, given a cut, it maps to a relation that maps to the given cut. The two mappings are inverses to each other.
-
-The above proves 
-\begin{theorem}
-    The set of rational Dedekind cuts is in canonical bijective correspondence with the set of rational betweenness relations. The representative of the rational $q$ in the relations does correspond to the cut associated with $q$.
-\end{theorem}
+Theorem~\ref{thm:cuts} gives a canonical bijection between the rational betweenness relations and the Dedekind cuts, with $\qlt$ the side of $x$ below its intervals, $\qgt$ the side above, and $\qeq$ the set of roots. It maps the representatives of rationals to each other; for example, the zero cut is mapped to the zero relation. In ordered form, for $a \leq b$, the relation of a cut is given by $a \xrel b$ exactly when $a \in \qleq$ and $b \in \qgeq$. Indeed, $a \rint b$ meets $\qleq$ exactly when $a$ is in it, since $\qleq$ is closed downward by Lemma~\ref{lem:cuts}, and it meets $\qgeq$ exactly when $b$ is in it.
 
 From this point on, using $x$ in the relation notation $\xrel$ and the cut notation $\cut$, or in the sets of the cut $(\qlt, \qeq, \qgt)$, implies that they are related by this canonical bijection. 
 
@@ -754,7 +785,7 @@ In this approach, the operation of powering to a natural number is taken to be r
 
 \section{Related Constructions}\label{sec:related}
 
-Using intervals to define real numbers is not new.  A nested sequence of intervals being a real number was proposed by Bachmann not too long after the use of Cauchy sequences and Dedekind cuts. The constructivists, as conveyed by Mark Bridger \cite{bridger}, generalize that approach and use fine families of intervals, which are families of intersecting, arbitrarily small intervals, to represent real numbers. Both of those approaches lack uniqueness of representatives; in the language of this paper, they work with bracketing families, and Theorem~\ref{thm:generation} picks out the unique maximal one. The oracles of \cite{taylor24oraclerbr} are equivalent to the fine families.
+Using intervals to define real numbers is not new.  A nested sequence of intervals being a real number was proposed by Bachmann not too long after the use of Cauchy sequences and Dedekind cuts. The constructivists, as conveyed by Mark Bridger \cite{bridger}, generalize that approach and use fine families of intervals, which are families of intersecting, arbitrarily small intervals, to represent real numbers. Both of those approaches lack uniqueness of representatives; in the language of this paper, they work with fine families, which are bracketing families, and Theorem~\ref{thm:generation} picks out the unique maximal one. The oracles of \cite{taylor24oraclerbr} are equivalent to the fine families.
 
 There are many definitions of real numbers as surveyed in the excellent overview by Ittay Weiss \cite{ittay-2015}. They have various strengths and weaknesses such as multiple representatives for a given real number or difficulty in handling approximations. Many, such as Dedekind cuts, rely on some particulars of rational numbers that prevent generalization to other spaces. Relations can be generalized to other spaces using containers; the Separation Property is changed to say that given two points in a container, then there exists a subcontainer excluding at least one of the points. Other real number definitions, such as Cauchy sequences, have almost a misleading quality about them, such as having the initial segment of it being completely arbitrary while the infinite tail is not something that one can generally write down. An attempt to tighten that down using tighter bounds on the epsilon condition then leads more to an interval outlook and also tends to complicate arithmetic. 
 
@@ -792,9 +823,62 @@ Rational betweenness relations are a new way of perceiving the real numbers. The
 \end{document}
 
 % Material below \end{document} is not typeset. It is kept from earlier drafts.
+
+% Earlier order-based proof of the relation-cut bijection, superseded by Section sec:cuts:
+\subsection{From Relation to Cut and Back Again}
+
+This subsection establishes a canonical bijection between the rational betweenness relations and Dedekind cuts. The term canonical refers to the fact that the natural bijection described below does not require any arbitrary choices. It maps the representative of rationals to each other, e.g., the zero cut is mapped to the zero relation. 
+
+Given the betweenness relation $\xrel$, the associated Dedekind cut is defined by \begin{enumerate}
+    \item $\qlt = \{ a | \exists\, b, c \, (a < c \leq b) \wedge (c \xrel b) \} $
+    \item $\qgt = \{ b | \exists\, a, c \, (a \leq c < b) \wedge (a \xrel c) \} $
+    \item $\qeq = \{ q | q \xrel q \} $
+\end{enumerate}
+In words, $\qlt$ is the set of non-root lower endpoints of $x$-intervals, $\mathbb{Q}_{>x}$ is the set of non-root upper endpoints of $x$-intervals, and $\qeq$ is the set of endpoints that form singletons in the $x$-between relation. The use of $c$ is present to ensure that if a singleton is present in the relation, then its endpoint does not appear in either of the inequality sets. The set $\qeq$ consists exactly of the roots of the relation; the Singular property asserts that there is at most one root. 
+
+Is this a cut? Yes: 
+\begin{enumerate}
+    \item Nonempty. Existence yields an $x$-interval $a \rint b$. Without loss of generality, assume $a \leq b$. Then $a-1< a$, $b+1 > b$. By definition of the cut, $a-1 \in \qlt$ and $b+1 \in \qgt$.
+    \item Ordered. Let $a \in \qlt$ and $b \in \qgt$.  Then there exists $c, m$ such that $a < c \leq m$ and $c \xrel m$. There is also a $d, n$ such that $d \leq n < b$  and $d \xrel n$. By Proposition \ref{br--intersect}, $c \xrel m$ and $d \xrel n$ intersect. Let $p$ be an element of that intersection. Then $a < c \leq p \leq n < b$ implying $a < b$.  If $\qeq$ is not empty, then let $q$ be the element of $\qeq$. By Corollary \ref{br--cor--rooted}, $c \xrel m$ and $d \xrel n$ implies that both $a\rint c\rint q\rint m$ and $d\rint q\rint n\rint b$ hold true. Thus, $a < q$ and $q < b$.  
+    \item Comprehensive. Let any rational $a$ be given. If $a \xrel a$, then $a \in \qeq$. If not, then Lemma \ref{br--existence} yields the existence of $b$ such that $a \xrel b$. By Inward, there exists a $c$ such that $a\betneq c\rint b$ with $c \xrel b$. Thus, $a \in \qlt$ if $a < c$ while $a  \in \qgt$ if $a > c$. 
+    \item Singular. By the Singular property of the relation, there is at most one $q$ such that $q \xrel q$. Thus $\qeq$ is either empty or consists of one element. 
+    \item Open. Let $a\in \qlt$ and $b \in \qgt$. The task is to establish that there exists $m \in \qlt, n \in \qgt$ such that $a < m$ and $n < b$. By assumption, there exists an $x$-interval that excludes $a$ from above and an $x$-interval that excludes $b$ from below. By Proposition \ref{br--intersect}, those intervals intersect in an $x$-interval which can be taken to be $c\rint d$ with $c \leq d$. This implies $a\rint c\rint d\rint b$ with $c$ distinct from $a$ and $d$ distinct from $b$. Since $c$ or $d$ could be roots of the relation, it is necessary to look at other elements. Let $m = \frac{a+c}{2}$ and $n = \frac{d+b}{2}$. Then $m \in \qlt$ and $n \in \qgt$ as $c$ and $d$, respectively, still fill the same role as required in the definition. Thus $\qlt$ has no greatest element and $\qgt$ has no least element. 
+\end{enumerate}
+
+In the other direction, given the Dedekind $x$-cut, the associated $x$-betweenness relation is defined by, for $a \leq b$, $a \xrel b$ exactly when $a \in \qleq$ and $b \in \qgeq$. 
+
+Is this a betweenness relation? Yes: 
+\begin{enumerate}
+    \item Existence. By the Nonempty property, we have the existence of $a \in \qlt$ and $b \in \qgt$ which implies $a \xrel b$. 
+    \item Separation. Let $a \xrel b$ with $a \leq b$.  Then $a \in \qleq$ and $b \in \qgeq$. Let $c$ be given such that $a\rint c\rint b$. By the Comprehensive property, there are three possible cases: $c \in \qlt$, $c \in \qgt$, or $c \in \qeq$. If $c \in \qlt$, then  $c \xrel b$. It is also the case that \sout{$a \xrel c$} as both $a$ and $c$ are in $\qlt$ implying neither of them are in $\qgeq$. Similarly, if $c \in \qgt$, then \sout{$c \xrel b$} and $a \xrel c$. If $c \in \qeq$, then $c \in \qleq$ and $c \in \qgeq$ which implies $c \xrel c$. 
+    \item Consistency. Let $c\rint a \rint b\rint d$ with $ a \xrel b$. The claim is that $c \xrel d$. Without loss of generality, assume $a \leq b$ which implies $a \in \qleq$ and $b \in \qgeq$.  The betweenness leads to $c \leq a$ and $ b \leq d$. By Lemma~\ref{lem:cuts},  $c \in \qleq$ and $ d \in \qgeq$. Thus, $c \xrel d$.
+    \item Singular. The three pieces of the cut are disjoint. The only way to get an $x$-singleton $q\rint q$ is if $q \in \qeq$. That set has at most one element. 
+    \item Inward. By Lemma~\ref{lem:closed-inward}, given the other four properties it suffices to show Closed. Assume that $c$ is such that, for any $a$, $b$, if $a \xrel b$, then $a\rint c\rint b$. Since the three cut sets disjointly span the rationals by the Comprehensive property, $c$ is in exactly one of those sets. If $c \in \qlt$, then, by the Open property, there exists $a \in \qlt$ such that $c < a$. Take any $b \in \qgt$ which can be done by the Nonempty property. Then $a \xrel b$ by definition while \sout{$a\rint c\rint b$} contradicting the assumption about $c$. Similarly, if $c \in \qgt$, then there would exist $b \in \qgt$ with $b < c$ and any $a \in \qlt$ would lead to \sout{$a\rint c\rint b$} with $a \xrel b$. With neither of these options available, it must be the case that $c \in \qeq$ implying $c \xrel c$.    
+\end{enumerate}
+
+The final task is to establish that these two are bijections and, in particular, they are the inverses of one another. 
+
+To show the mapping from relations to cuts is one-to-one, let $\xrel$ and $\yrel$ represent two distinct rational betweenness relations. By Proposition \ref{br--different}, there exists $x$-interval $a \rint b$ and $y$-interval $c\rint d$ such that they are disjoint. Without loss of generality, assume that $a \leq b < c \leq d$. Then $c \in \qleq[y]$, $d \in \qgeq[y]$ while $c, d \in \qgt[x]$. Thus, different relations are mapped to different cuts. 
+
+To show the mapping from the relations to the cuts is onto, the path will be to show that the cut-to-relation mapping is undone by the relation-to-cut mapping. Let a cut $\cut$ be given. Let $\yrel$ represent the relation that the cut is mapped to. Let $\cut[z]$ represent the cut that $\yrel$ is mapped to. The goal is to show that $\cut = \cut[z]$.  
+
+Let $a \in \qlt[z]$ and $b \in \qgt[z]$. The main task is to show $a \in \qlt$ and $b \in \qgt$. By the definition of the relation-to-cut mapping, there exists $m_a < n_a, m_b < n_b$ such that $m_a \xrel[y] n_a$, $a < m_a$, and $m_b \xrel[y] n_b$ with $n_b < b$. The two $x$-intervals intersect in an $x$-interval $c\rint d$ by  Proposition \ref{br--intersect}. Without loss of generality, assume $c \leq d$. By transitivity, it is then the case that $a < c \leq d < b$ and $c \yrel d$. By the definition of the cut-to-relation mapping, $c \in \qleq$ and $d \in \qgeq$. Because $a < c$ and $ d < b$, $a \in \qlt$ and $b \in \qgt$ by Lemma~\ref{lem:cuts}. Thus, $\qlt[z] \subseteq \qlt$ and $\qgt[z] \subseteq \qgt$. By Lemma~\ref{lem:cuts-equal}, $\cut[z] = \cut$.
+
+% The only set left to explore is $\qeq[z]$. This is two parts. If $\qeq[z]$ is empty, then that implies that $c\rint c$ is not a $y$-interval for all rationals $c$. Since singletons $c\rint c$ are a $y$-interval exactly when $c$ is in both $\qleq$ and $\qgeq$, that intersection is empty. Since the elements of $\qeq$ are common to both unions, this implies $\qeq$ is empty. The other part is if $c \in \qeq[z]$. This means $c \yrel c$. But that means that $c$ was an element of the intersection of $\qleq$ and $\qgeq$. Since $\qlt$, $\qeq$, and $\qgt$ are disjoint, this implies $c \in \qeq$ as was needed to be shown. This also shows that, for any given rational $q$, the $q$-cut is mapped to the $q$-relation. 
+
+Thus, given a cut, it maps to a relation that maps to the given cut. The two mappings are inverses to each other.
+
+The above proves 
+\begin{theorem}
+    The set of rational Dedekind cuts is in canonical bijective correspondence with the set of rational betweenness relations. The representative of the rational $q$ in the relations does correspond to the cut associated with $q$.
+\end{theorem}
+
+From this point on, using $x$ in the relation notation $\xrel$ and the cut notation $\cut$, or in the sets of the cut $(\qlt, \qeq, \qgt)$, implies that they are related by this canonical bijection. 
+
+
 % Superseded by the bracketing-family proof of the generation theorem:
 \begin{lemma}\label{br-lem-same-side}
-    If a fonsi $\mathcal{F}$ contains an interval $a \rint b$ and $a \rint b \betneq c \rint d$, then for every interval $m  \rint n$ of the fonsi that satisfies $|m-n| < |b-c|$, it is the case that $\{a, b, m, n\} \betneq c \rint d$.
+    If a fine family $\mathcal{F}$ contains an interval $a \rint b$ and $a \rint b \betneq c \rint d$, then for every interval $m  \rint n$ of the fine family that satisfies $|m-n| < |b-c|$, it is the case that $\{a, b, m, n\} \betneq c \rint d$.
 \end{lemma}
 
 \begin{proof}
@@ -843,11 +927,11 @@ For the formulation of betweenness axioms, see Huntington \& Kline~\cite{Hunting
 
 
 \begin{corollary}
-    Every rational betweenness relation is a maximal fonsi.
+    Every rational betweenness relation is a maximal fine family.
 \end{corollary}
 
 \begin{proof}
-    Bisection and Intersection establishes that each relation is a fonsi. Since every interval that intersects every $x$-interval is already in the relation, it is not possible to expand it as a fonsi.
+    Bisection and Intersection establishes that each relation is a fine family. Since every interval that intersects every $x$-interval is already in the relation, it is not possible to expand it as a fine family.
 \end{proof}
 
 
@@ -863,45 +947,45 @@ Disjointness is a useful condition to use in separating $x$-intervals from non-$
 
 
 
-Having established that the rational betweenness relations form a maximal fonsi, the next task is to establish that every fonsi uniquely generates a maximal fonsi that is a rational betweenness relation. 
+Having established that the rational betweenness relations form a maximal fine family, the next task is to establish that every fine family uniquely generates a maximal fine family that is a rational betweenness relation. 
 
 \begin{lemma}
-    A fonsi is contained in at most one maximal fonsi. 
+    A fine family is contained in at most one maximal fine family. 
 \end{lemma}
 
 \begin{proof}
-    Let $\mathcal{F}$ and $\mathcal{G}$ be two maximal fonsis such that $\mathcal{H}$ is a fonsi contained in each of them. Let $a \rint b$ be any interval in $\mathcal{F}$ which implies it intersects every interval in $\mathcal{H}$. Let $c \rint d$ be any interval in $\mathcal{G}$ which implies it intersects every interval in $\mathcal{H}$. If $c \rint d$ is disjoint from $a \rint b$, then without loss of generality, $a \rint b \betneq c \rint d$. Let $\varepsilon = |b-c|/2$. Since $\mathcal{H}$ is a fonsi, there exists an interval $e \rint f$ whose length is less than $\varepsilon$ and is contained in $\mathcal{H}$. It must therefore intersect both $a \rint b$ and $c \rint d$, but the length prevents that. Thus, $a \rint b$ must intersect $c \rint d$. Since both were arbitrary intervals in there fonsis, every interval of $\mathcal{F}$ must intersect every interval of $\mathcal{G}$. Since these are maximal fonsis, they must contain the same intervals and are therefore the same fonsi. 
+    Let $\mathcal{F}$ and $\mathcal{G}$ be two maximal fine families such that $\mathcal{H}$ is a fine family contained in each of them. Let $a \rint b$ be any interval in $\mathcal{F}$ which implies it intersects every interval in $\mathcal{H}$. Let $c \rint d$ be any interval in $\mathcal{G}$ which implies it intersects every interval in $\mathcal{H}$. If $c \rint d$ is disjoint from $a \rint b$, then without loss of generality, $a \rint b \betneq c \rint d$. Let $\varepsilon = |b-c|/2$. Since $\mathcal{H}$ is a fine family, there exists an interval $e \rint f$ whose length is less than $\varepsilon$ and is contained in $\mathcal{H}$. It must therefore intersect both $a \rint b$ and $c \rint d$, but the length prevents that. Thus, $a \rint b$ must intersect $c \rint d$. Since both were arbitrary intervals in there fine families, every interval of $\mathcal{F}$ must intersect every interval of $\mathcal{G}$. Since these are maximal fine families, they must contain the same intervals and are therefore the same fine family. 
 \end{proof}
 
 
 
 \begin{proposition}
-    Every fonsi generates a unique maximal fonsi that is a rational betweenness relation.
+    Every fine family generates a unique maximal fine family that is a rational betweenness relation.
 \end{proposition}
 
-Conceptually, the relation is the set of all intervals that contain an element of the fonsi in addition to the closure of including any singleton whose single number is contained in all elements of the fonsi. The approach below is a little bit more refined than that, but this is the goal of the construction. 
+Conceptually, the relation is the set of all intervals that contain an element of the fine family in addition to the closure of including any singleton whose single number is contained in all elements of the fine family. The approach below is a little bit more refined than that, but this is the goal of the construction. 
 
 The closed $\delta$-halo of $a \rint b$ is defined to be the interval $c \rint a \rint b \rint d$ such that $|c-a|=|b-d|=\delta$; it is denoted by $\clhalo{a \rint b}$.
 
 \begin{proof}
-    The above lemma establishes uniqueness and it was already established that every rational betweenness relation is a a maximal fonsi. 
+    The above lemma establishes uniqueness and it was already established that every rational betweenness relation is a a maximal fine family. 
 
-    Let $\mathcal{F}$ be a given fonsi. Define $\xrel$ by $a \xrel b$ if for each $\delta > 0$, the closed $\delta$ halo of $a \rint b$ intersects an element of the fonsi whose size is less than $\delta$. Since every element of the fonsi intersects every other element of the fonsi and there are arbitrarily small elements of the fonsi, every element of the fonsi is an $x$ interval. The properties of the relation are established as follows: 
+    Let $\mathcal{F}$ be a given fine family. Define $\xrel$ by $a \xrel b$ if for each $\delta > 0$, the closed $\delta$ halo of $a \rint b$ intersects an element of the fine family whose size is less than $\delta$. Since every element of the fine family intersects every other element of the fine family and there are arbitrarily small elements of the fine family, every element of the fine family is an $x$ interval. The properties of the relation are established as follows: 
 
     \begin{enumerate}
-        \item Existence. By definition, fonsis are not empty and every element of the fonsi is in the relation. 
+        \item Existence. By definition, fine families are not empty and every element of the fine family is in the relation. 
 
         
-        \item Separation. Let $a \xrel b$ and $a \rint c \rint b$ be given. If $c \xrel c$, then Separation is satisfied. If not, then there there exists $\delta > 0$ and a fonsi element $m \rint n$ such that $\clhalo{c \rint c}$ does not intersect $m \rint n$. Without loss of generality, assume $m \rint n \rint c$ and $\{a, m, n\} \rint c$. Let $\varepsilon$ be the distance from $n$ to the closest endpoint of $\clhalo{c \rint c}$. The lemma implies that any fonsi element whose size is less than $\varepsilon$ are all on the same side of $\clhalo{c \rint c}$ and does not intersect $\clhalo{c \rint c}$. 
+        \item Separation. Let $a \xrel b$ and $a \rint c \rint b$ be given. If $c \xrel c$, then Separation is satisfied. If not, then there there exists $\delta > 0$ and a fine family element $m \rint n$ such that $\clhalo{c \rint c}$ does not intersect $m \rint n$. Without loss of generality, assume $m \rint n \rint c$ and $\{a, m, n\} \rint c$. Let $\varepsilon$ be the distance from $n$ to the closest endpoint of $\clhalo{c \rint c}$. The lemma implies that any fine family element whose size is less than $\varepsilon$ are all on the same side of $\clhalo{c \rint c}$ and does not intersect $\clhalo{c \rint c}$. 
         Thus, they are also disjoint from all $\clhalo{c \rint b}$ which implies \sout{$c \xrel b$}. 
         
-        For every $\delta' > 0$, the fact that $a \xrel b$ implies the existence of an element of the fonsi that intersects $\clhalo[\delta']{a \rint b}$. If $\delta' < \varepsilon$, then the intersection must be in $\clhalo[\delta']{a \rint b} \setminus \clhalo[\delta']{c \rint b}$ which is a subset of $\clhalo[\delta']{a \rint c}$. Thus, the same small fonsi elements provide witness for $a \xrel c$. 
+        For every $\delta' > 0$, the fact that $a \xrel b$ implies the existence of an element of the fine family that intersects $\clhalo[\delta']{a \rint b}$. If $\delta' < \varepsilon$, then the intersection must be in $\clhalo[\delta']{a \rint b} \setminus \clhalo[\delta']{c \rint b}$ which is a subset of $\clhalo[\delta']{a \rint c}$. Thus, the same small fine family elements provide witness for $a \xrel c$. 
         
         \item Consistency. If $a \xrel b$ and $c \rint a \rint b \rint d$, then, as $\clhalo{c \rint d}$ contains $\clhalo{a \rint b}$ for all $\delta$, it has the same qualifying intersections to be in the relation.
-        \item Singular. Let $a \xrel a$ and $b \neq a$ be given. Let $\delta=|a-b|/4$. Let $c \rint d$ be an element of the fonsi whose length is than $\delta$ and intersects $\clhalo{a \rint a}$; this exists by definition of $a \xrel a$. Then $c \rint d$ cannot intersect any interval whose length is less than $\delta$ and intersects $\clhalo{b \rint b}$. This implies no element of the fonsi whose length is less than $\delta$ can intersect $\clhalo{b \rint b}$ and thus \sout{$b \xrel b$}.
-        \item Inward. If \sout{$a \xrel a$}, then there exists $\delta' >0$ such that any element of the fonsi whose size is less than $\delta'$ will not intersect $\clhalo[\delta']{a \rint a}$. By the lemma, all elements of the fonsi that are small enough not to intersect that interval will be on the same side of $a$. Define $c$ to be the endpoint of $\clhalo{a \rint a}$ on that side of $a$. 
+        \item Singular. Let $a \xrel a$ and $b \neq a$ be given. Let $\delta=|a-b|/4$. Let $c \rint d$ be an element of the fine family whose length is than $\delta$ and intersects $\clhalo{a \rint a}$; this exists by definition of $a \xrel a$. Then $c \rint d$ cannot intersect any interval whose length is less than $\delta$ and intersects $\clhalo{b \rint b}$. This implies no element of the fine family whose length is less than $\delta$ can intersect $\clhalo{b \rint b}$ and thus \sout{$b \xrel b$}.
+        \item Inward. If \sout{$a \xrel a$}, then there exists $\delta' >0$ such that any element of the fine family whose size is less than $\delta'$ will not intersect $\clhalo[\delta']{a \rint a}$. By the lemma, all elements of the fine family that are small enough not to intersect that interval will be on the same side of $a$. Define $c$ to be the endpoint of $\clhalo{a \rint a}$ on that side of $a$. 
         
-        Let $a \xrel b$ which implies for any $\delta > 0$, there exists a fonsi element whose size is less than $\delta$ and intersects $\clhalo{a \rint b}$.  But for $\delta < \delta'$, as no fonsi whose size is less than $\delta'$ will intersect $\clhalo[\delta']{a \rint a}$, it must be the case that $a \betneq c \rint b$ and that those elements are intersecting $\clhalo{c \rint b}$. Thus, $c \xrel b$. 
+        Let $a \xrel b$ which implies for any $\delta > 0$, there exists a fine family element whose size is less than $\delta$ and intersects $\clhalo{a \rint b}$.  But for $\delta < \delta'$, as no fine family whose size is less than $\delta'$ will intersect $\clhalo[\delta']{a \rint a}$, it must be the case that $a \betneq c \rint b$ and that those elements are intersecting $\clhalo{c \rint b}$. Thus, $c \xrel b$. 
     \end{enumerate}
 
     
