@@ -777,6 +777,33 @@ The completion does not depend on which dense part of the base space is used. Le
 
 A relation of $Q$ rooted at $q \in D$ corresponds to the relation of $D$ rooted at $q$, while one rooted at $q \notin D$ corresponds to an unrooted relation of $D$. For example, the finite decimals are dense in the rationals, and every rational lies between two of them, so the decimal relations are in canonical correspondence with the rational ones. The rational $\frac{1}{3}$ appears among the decimal relations as the unrooted relation of decimal intervals containing $\frac{1}{3}$. One can compute entirely with decimal endpoints and still describe every real number exactly.
 
+\subsection{Dependence on the base}
+
+The completion does not depend on the dense part chosen, but the functions that can be extended do. Choosing a base is choosing which points can be known exactly: a singleton $q \rint q$ is finite information about a relation only if $q$ is in the base. So a function extended from $D$ may jump only at points of $D$, and a smaller base permits fewer jumps.
+
+In what follows, $D \subseteq Q$ satisfies the hypotheses of Theorem~\ref{thm:change-base}, and $\overline{D}$ is identified with $\overline{Q}$ through $\rho$, so that an interval with ends in $D$ is an $x$-interval for $x \in \overline{Q}$ exactly when it is a $\rho(x)$-interval. A function $g \colon \overline{Q} \to \overline{P}$ is \textbf{knowable from $D$} if $g = \overline{f}$ for some $f \colon D \to P$ that is compatible at every relation of $D$. Say that $g$ is \textbf{continuous at $x$} if for every $g(x)$-interval $J$ with non-root ends there is an $x$-interval $I$ such that $J$ is a $g(y)$-interval for every relation $y$ having $I$ as an interval.
+
+\begin{proposition}\label{prop:base-dependence}
+    Let $\mathcal{P}$ be unblocked and $g \colon \overline{Q} \to \overline{P}$.
+    \begin{enumerate}[label=\alph*., ref=\theproposition(\alph*)]
+        \item\label{prop:bd-cont} If $g$ is knowable from $D$, then $g$ is continuous at every relation that is not rooted at an element of $D$.
+        \item\label{prop:bd-converse} If $g$ is continuous at every relation that is not rooted at an element of $D$, and $g(\qrel{d})$ is rooted, say at $f(d)$, for every $d \in D$, then $f$ is compatible and $g$ is knowable from $D$.
+        \item\label{prop:bd-free} Let $\mathcal{Q}$ be unblocked. If $g$ is knowable from $Q \setminus \{q\}$ for every $q \in Q$, then $g$ is continuous at every relation.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    (a) A relation not rooted at an element of $D$ corresponds to an unrooted relation of $D$, and Theorem~\ref{thm:ext-local} applies there; its $x$-box has ends in $D$.
+
+    (b) Let $x$ be a relation and $J$ a $g(x)$-interval with non-root ends. If $x$ is rooted at $d \in D$, then $J$ contains $f(d)$, and the singleton $d \rint d$ is an $x$-interval with $f(d \rint d) \subseteq J$. Otherwise continuity gives an $x$-interval $I$, which may be taken with ends in $D$ by the first step of the proof of Theorem~\ref{thm:change-base}. Each $d \in D \cap I$ has $I$ as a $\qrel{d}$-interval, so $J$ is a $g(\qrel{d})$-interval, that is, $f(d) \in J$. Either way $J \in E_f[x]$. As in the proof of Proposition~\ref{prop:ext-unique}, the $g(x)$-intervals with non-root ends form a bracketing family, so Theorem~\ref{thm:ext-sub} shows that $f$ is compatible at $x$ and $\overline{f}(x) = g(x)$.
+
+    (c) Since $\mathcal{Q}$ is dense and unblocked, $Q \setminus \{q\}$ satisfies the hypotheses of Theorem~\ref{thm:change-base}: between two distinct points there are infinitely many others, and an element lies strictly between two points, which can be moved off $q$ by Density. By (a), $g$ is continuous at every relation not rooted at an element of $Q \setminus \{q\}$, in particular at $\qrel{q}$. Unrooted relations are covered by any choice of $q$.
+\end{proof}
+
+By (b) and (c), the functions knowable from every base of this kind are exactly the functions that are continuous at every relation and send rooted relations to rooted relations. The functions that do not depend on the choice of base are, in this sense, the continuous ones. This matters in practice. Whether a computation uses decimal, binary, or rational endpoints is an arbitrary human choice, and a function that ought to describe something independent of that choice cannot jump. A jump is an artifact of declaring certain points exactly knowable.
+
+For example, $\mathbb{Q} \setminus \mathbb{Z}$ is dense in $\mathbb{Q}$, and every rational lies between two non-integers, so it is a base for the same completion. The floor function is compatible over $\mathbb{Q}$, since it jumps only at integers, which are base points there, and every unrooted relation has an interval on which the floor is constant. Over $\mathbb{Q} \setminus \mathbb{Z}$, the integers are no longer base points: every interval with non-integer ends around the integer $n$ contains points with floor $n - 1$ and points with floor $n$, so the image family at $\qrel{n}$ is coarse and the floor is not knowable from that base. The base $\mathbb{Q} \setminus \mathbb{Z}$ is not closed under multiplication and does not contain $1$, so arithmetic with it as base takes values in $\mathbb{Q}$, or goes through Theorem~\ref{thm:change-base}.
+
 \section{Arithmetic}\label{sec:arithmetic}
 
 In this section $Q$ is an Archimedean ordered field, such as the rationals. Interval arithmetic is well established \cite{moore}, and fine families make the arithmetic of the relations direct, as the constructivists have shown \cite{bridger}. The question raised at the start of Section~\ref{sec:functions} is whether to verify each operation and each field axiom separately or to use a general result. The answer here is to do both: the operations are given explicitly by interval formulas, but a single theorem proves all of the field identities at once.
@@ -818,6 +845,18 @@ An \textbf{expression} is built from variables $v_1, \ldots, v_n$ and elements o
 \end{proof}
 
 The theorem is the general result that shortens the work: the field axioms need no separate verification, because one shared point of the input intervals makes both sides of an identity meet. For distributivity, for example, $I(J + K)$ and $IJ + IK$ need not be equal, but both contain $p(q + r) = pq + pr$, and that is all that is needed.
+
+Reciprocals can also be obtained from multiplication alone, which matters when the base does not contain the reciprocals of its elements, as with the finite decimals.
+
+\begin{proposition}\label{prop:recip-mult}
+    Let $x \neq \qrel{0}$. An interval $J$ is a $\frac{1}{x}$-interval exactly when $1 \in I \cdot J$ for every $x$-interval $I$. If $D \subseteq Q$ is dense, closed under multiplication, contains $1$, and every element of $Q$ lies between two elements of $D$, then the same holds with $J$ and $I$ restricted to intervals with ends in $D$.
+\end{proposition}
+
+\begin{proof}
+    If $J$ is a $\frac{1}{x}$-interval and $I$ an $x$-interval, then $I \cdot J$ belongs to the family generating $x \cdot \frac{1}{x} = \qrel{1}$, so it is a $\qrel{1}$-interval and contains $1$. If $J = c \rint d$ is not a $\frac{1}{x}$-interval, Lemma~\ref{br-lem-witness} gives a $\frac{1}{x}$-interval disjoint from $J$, so $\qrel{c}$ and $\qrel{d}$ lie strictly on one side of $\frac{1}{x}$. Multiplying by $x$ is strictly monotonic on $\overline{Q}$, as $x \neq \qrel{0}$, so $\qrel{c} x$ and $\qrel{d} x$ lie strictly on one side of $\qrel{1}$. The relation $\qrel{c} x$ is generated by the intervals $c \cdot I$, and $1$ is not its root, so some $c \cdot I$ excludes $1$, and it lies on that side of $1$; likewise some $d \cdot I'$. With $I'' = I \cap I'$, both $c \cdot I''$ and $d \cdot I''$ lie on that side of $1$, and so does their hull $I'' \cdot J$, which therefore excludes $1$. For the base $D$, the same argument applies to intervals with ends in $D$: they suffice by Theorem~\ref{thm:change-base}, and their products have ends in $D$.
+\end{proof}
+
+Thus over the finite decimals, $\frac{1}{3}$ is the relation of decimal intervals $J$ such that $I \cdot J$ contains $1$ for every decimal interval $I$ containing $3$, and no division of decimals is needed. The same pattern defines any function given implicitly by an equation built from compatible operations.
 
 \begin{proposition}\label{prop:ordered-field}
     The field $\overline{Q}$ with the order of Section~\ref{sec:order} is a complete ordered field containing $Q$ as a dense ordered subfield. It is Archimedean.
