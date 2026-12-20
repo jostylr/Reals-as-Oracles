@@ -46,68 +46,115 @@ Throughout this paper and generally without further explicit comment, the letter
 
 \section{Betweenness}
 
-The spaces of interest for this paper are those with a linear dense betweenness ternary relation, that is, an object which, given any three points in the space, can give consistent information about which one of the points is between the other two. 
-
-The symbol $\rint$ will be used for betweenness such as $a \rint b \rint c$ which says $b$ is between $a$ and $c$. The precise meaning is spelled out below. The notation $a \rint b$ then also serves as a notation for intervals, namely the elements that are between $a$ and $b$, inclusively.  A \textbf{singleton} $a \rint a$ is a set consisting of just $a$ and it is an interval. 
-
-Another symbol is $\betneq$ which prevents equality. So $a \betneq c \betneq b$ would say that $c$ is \textbf{strictly between} $a$ and $b$ and that $c$ is not equal to $a$ or $b$. Use of the symbol $a \betneq b$ means that $a$ and $b$ are distinct, but it is still used here to indicate the inclusive interval. One could use a double symbol, such as $a \betneq \rint b$ to indicate the interval which excludes $a$ but includes $b$. 
-
-A space $\mathcal{Q} = (Q, \rint)$ is a linear dense betweenness space if the following conditions are met: 
-\begin{enumerate}
-    \item $Q$ is a set of elements with at least 2 elements, $\rint$ is a function from $Q \times Q \times Q$ into $\{0,1\}$ written as $a \rint b \rint c$ if those three elements in that order yields $1$ and written as \sout{$a \rint b \rint c$} if it yields $0$. If it yields $1$, then $b$ is said to be between $a$ and $c$. 
-    \item Reflexive. For $a, b \in Q$, $a \rint a \rint b$, $a \rint a \rint a$, and, if $a \neq b$, then \sout{$a \rint b \rint a$}.
-    \item Symmetric. If $a \rint b \rint c$, then $c \rint b \rint a$. 
-    \item Trichotomy. Given distinct $a, b, c \in Q$, then exactly one of the following holds: $a \rint b \rint c$, $a \rint c \rint b$, or $b \rint a \rint c$. 
-    \item Transitive. 1) If $a \rint b \betneq c$, $b \betneq c \rint d$, then $a \rint b \betneq d$ and $a \betneq c \rint d$. 2) If $a \rint b \betneq c$, $a \betneq c \rint d$, then $b \betneq c \rint d$  and $a \rint b \betneq d$.  The conclusions can all be summarized as $a \rint b \betneq c \rint d$. 
-    \item Density. Given distinct $a, b \in Q$, there exists $c \in Q$ such that $a \betneq c \betneq b$. 
-\end{enumerate}
-For references to the formulation of betweenness axioms, see Huntington \& Kline \cite{HuntingtonKline1917} and   Huntington \cite{Huntington1924}. Pitcher \& Smiley \cite{PitcherSmiley1942} analyze exactly which transitivity laws are needed. The strictness markers in the conclusions follow from the other axioms and are included for readability. The rationals do form a linear dense betweenness space using the usual ordering on them as giving betweenness. The finite decimals are a linear dense subspace of the rationals. 
-
-A \textbf{chain} is a finite list $a_1 \rint a_2 \rint \cdots \rint a_n$ such that any three entries, taken in list order, satisfy betweenness. A chain written with $\betneq$ throughout, $a_1 \betneq a_2 \betneq \cdots \betneq a_n$, is \textbf{strict}. Its consecutive entries differ, and since $a \rint b \rint a$ forces $b = a$ by Reflexive, all of its entries are distinct.
-
-The \textbf{ends} of a strict chain are $a_1$ and $a_n$; the other entries are its \textbf{interior points}. Each interior point lies strictly between the ends, since $a_1 \betneq a_i \betneq a_n$ is one of the chain's triples. An end is never strictly between two other entries. If $b$ comes before $c$ and both come after $a_1$, then $a_1 \betneq b \betneq c$, so by Trichotomy $a_1$ is not the middle of $\{a_1, b, c\}$. Reading the chain backwards gives the same for $a_n$. Thus the ends are exactly the entries that are not strictly between two others.
-
-By Symmetric, the reverse of a chain is again a chain. Betweenness cannot tell a chain from its reverse, so we regard the two as the same chain.
-
-\emph{Uniqueness.} Let $A = a_1 \betneq \cdots \betneq a_n$ and $B = b_1 \betneq \cdots \betneq b_n$ be strict chains with the same entries. By the previous paragraph they have the same ends, so after reversing $B$ if necessary, $a_1 = b_1$. If $A \neq B$, let $i$ be the first index with $a_i \neq b_i$; then $i > 1$. Write $b_i = a_j$ and $a_i = b_k$. Since the first $i - 1$ entries agree, $j > i$ and $k > i$. Then $A$ gives $a_1 \betneq a_i \betneq a_j$, while $B$ gives $b_1 \betneq b_i \betneq b_k$, that is, $a_1 \betneq a_j \betneq a_i$. Two middles contradict Trichotomy, so $A = B$.
-
-\emph{Attaching.} Suppose $a_1 \betneq \cdots \betneq a_n$ is a strict chain, $n \geq 2$, and $b \betneq a_1 \betneq a_n$. Then $b \betneq a_1 \betneq \cdots \betneq a_n$ is a chain. Only the triples $b, a_i, a_j$ with $i < j$ are new. For $i = 1$, apply Transitive 2 with $a_n$ in the role of $a$ to $a_1 \betneq a_j \rint a_n$ and $b \betneq a_1 \betneq a_n$; this gives $b \betneq a_1 \betneq a_j$. (For $j = n$, the first input holds by Reflexive.) For $1 < i < j$, apply Transitive 1 to $b \betneq a_1 \betneq a_i$, which is the case just shown, and $a_1 \betneq a_i \betneq a_j$; this gives $b \betneq a_i \betneq a_j$. Attaching at the other end follows by reversal.
-
-\emph{Existence.} Every finite $S \subseteq Q$ is the set of entries of a strict chain. For $|S| \leq 2$ there is nothing to prove, and $|S| = 3$ is Trichotomy. Let $|S| = n + 1 \geq 4$ and assume the result for sets of size $n$. Pick $q \in S$ and let $A = a_1 \betneq \cdots \betneq a_n$ be the chain of $S \setminus \{q\}$. If $q$ is not strictly between $a_1$ and $a_n$, Trichotomy gives $q \betneq a_1 \betneq a_n$ or $a_1 \betneq a_n \betneq q$, and $q$ attaches at that end.
-
-Otherwise $a_1 \betneq q \betneq a_n$. Let $B = b_1 \betneq \cdots \betneq b_n$ be the chain of $S \setminus \{a_1\}$. It suffices to show that $a_1$ is not strictly between $b_1$ and $b_n$. Trichotomy then places $a_1$ beyond one end of $B$, and it attaches there. If neither $b_1$ nor $b_n$ is $q$, both are entries of $A$, and $a_1$, an end of $A$, is not strictly between them. Otherwise the pair is $q$ and some $a_j$ with $j > 1$. If $q \betneq a_1 \betneq a_j$ held, then Transitive 1 applied with $a_1 \betneq a_j \rint a_n$ would give $q \betneq a_1 \betneq a_n$ which Trichotomy forbids as $a_1 \betneq q \betneq a_n$.
-
-Given a set $E$, an extreme point $e$ of $E$ is one in which there are no elements $b, c \in E$ such that $b \betneq e \betneq c$. This is equivalent to the property that every finite chain in $E$ that contains $e$ has $e$ as an end. An element $a \in Q$ is on one side of $E$ if $E \cup \{a\}$ has $a$ as an extreme point; this is denoted by $E \rint a$. Such an $a$ is a \textbf{block} of $E$. If $b$ is not between $a$ and $c$, this could be indicated with $b\betneq \{a,c\}$ in addition to \sout{$a \rint b\rint c$}.
-
-$E \rint F$ means that no element of one set lies strictly between two elements of the other and that there is at most one element in common between them. For finite sets, $E \rint F$ means that the strict chain consisting exactly of the elements of $E \cup F$ lists all the elements of $E$ and then lists all the elements of $F$, with at most one overlapping element. 
-
-A chain of sets is a finite list $E_1 \rint E_2 \rint \cdots \rint E_n$ such that $e_1 \rint e_2 \rint \cdots \rint e_n$ holds for all $e_i \in E_i$. The symbol $\betneq$ in the chain of sets would translate to that symbol in all of the element chain conditions and would impose disjointness between the sets. 
-
-An inclusive interval $a \rint b$ is a set that contains all elements $c \in Q$ such that $a\rint c \rint b$ holds true. The ends of an interval, here $a$ and $b$, are also the extremes of the set. By Transitivity, if $c \rint a \rint b \rint d$ and $a \rint m \rint b$, then $c \rint m \rint b$. Thus, $c \rint d$ contains the interval $a \rint b$. An exclusive interval $a \betneq \betneq b$ is the set of elements that strictly lie between $a$ and $b$.
-
-Given a set $E$, the hull, if it exists, is the interval that contains $E$ and is minimal in the sense that any interval that contains $E$ must contain the hull of $E$. Even if $E$ is contained in an interval, the hull need not exist in $Q$ though the completion in this paper will provide a space in which all sets contained in an interval will have a hull. Finite sets, however, do have a hull. A finite set always has extreme elements and, if $a$ and $z$, are the extreme points of $E$, then $a \rint z$ is the hull of $E$. By definition of the extreme elements, the interval $a \rint z$ contains all of the elements of $E$. If an interval $c \rint d$ contains $E$, then it contains $a$ and $z$. Let $x \in a \rint z$. 
-
-The gap between two nonempty sets $E \betneq F$ is the set of elements strictly between all of the elements of $E$ and $F$, namely, if $c$ is in the gap, then for every $e \in E$ and $f \in F$, it is the case that $e \betneq c \betneq f$. If $E$ and $F$ have extreme elements $a$ and $b$ such that any chains of $E \cup F$ containing $a$ and $b$ has the property that $a$ and $b$ are adjacent, then $a \betneq \betneq b$ is the gap between them and $a$ and $b$ are called the closest neighbors of $E$ and $F$. Density implies that if $E$ and $F$ are disjoint and have closest neighbors, then the gap is non-empty. 
-
-A \textbf{tight block} $t$ is a block such that for every block $m$ on the same side of $E$ as $t$ and $a \in E$, that $a \rint t \rint m$. A space has the Tight Block property if for every non-empty set $E$ and block $m$ on $E$, then there exists a tight block on the same side of $E$ as $m$.  The construction of this paper generates spaces that satisfy the Tight Block property. This is the unordered version of the least upper bound property. It is also the case that in such space, if two sets $E \rint F$ are disjoint, then they have a non-empty gap between them, namely, the interval formed by the tight blocks between them, which in the interesting case is a singleton. 
-
-Assume $\mathcal{Q}$ and $\mathcal{P}$ are two betweenness spaces and $f$ is a function from $Q$ to $P$. The function is \textbf{monotonic} if $a \rint b \rint c$ always implies $f(a) \rint f(b) \rint f(c)$. It is strictly monotonic if  $a \betneq b \betneq c$ always implies $f(a) \betneq f(b) \betneq f(c)$. If $f$ is strictly monotonic, then $f(c) \rint f(m) \rint f(d)$ does imply $c \rint m \rint d$ as follows by using Trichotomy to consider the other two possible betweenness chains of $c, m, d$; the chain is strict where the original is strict. 
-
----
-
-% Revised betweenness section.
-% Uses the paper's macros \rint (betweenness and intervals) and \betneq (with distinctness).
-% Assumes proposition, lemma and proof environments are defined.
-
 The spaces of interest for this paper carry a linear dense betweenness relation: a ternary relation that says, for any three distinct points, which one lies between the other two.
 
 The symbol $\rint$ is used for betweenness: $a \rint b \rint c$ says that $b$ is between $a$ and $c$. The precise meaning is spelled out below. The notation $a \rint b$ also denotes an interval, namely the set of elements between $a$ and $b$, inclusively. A \textbf{singleton} $a \rint a$ is the set consisting of just $a$; it is an interval.
 
 The symbol $\betneq$ adds distinctness. Thus $a \betneq c \betneq b$ says that $c$ is \textbf{strictly between} $a$ and $b$: it is between them and equal to neither. Writing $a \betneq b$ for an interval records that $a$ and $b$ are distinct; the interval is still inclusive.
 
+
+A \textbf{linear dense betweenness space} is a set $Q$ with at least two
+elements together with a \textbf{middle} assignment: to each three-element
+subset $T \subseteq Q$ there is designated an element $\mathrm{mid}(T) \in T$.
+For distinct $a, b, c$, we write $a \betneq b \betneq c$, and say that $b$ is
+\textbf{strictly between} $a$ and $c$, when $\mathrm{mid}\{a, b, c\} = b$.
+More generally, $a \rint b \rint c$ means that $b \in \{a, c\}$ or
+$a \betneq b \betneq c$; in that case $b$ is \textbf{between} $a$ and $c$.
+When $a \rint b \rint c$ does not hold, we say that it \emph{fails} and write
+\sout{$a \rint b \rint c$}. As before, writing $\betneq$ in place of $\rint$
+records that the two adjacent entries are distinct. The middle assignment
+must satisfy two conditions:
+\begin{enumerate}
+    \item Four-point. In every four-element subset of $Q$, the middles of its
+    four three-element subsets consist of two elements, each occurring twice.
+    \item Density. Given distinct $a, b \in Q$, there exists $c \in Q$ such
+    that $a \betneq c \betneq b$.
+\end{enumerate}
+
+Several familiar properties are built into the definition.
+\begin{itemize}
+    \item Reflexive. For $a, b \in Q$, $a \rint a \rint b$; and if $a \neq b$,
+    then $a \rint b \rint a$ fails.
+    \item Symmetric. If $a \rint b \rint c$, then $c \rint b \rint a$.
+    \item Trichotomy. Given distinct $a, b, c \in Q$, exactly one of the
+    following holds: $a \rint b \rint c$, $a \rint c \rint b$, or
+    $b \rint a \rint c$.
+\end{itemize}
+Reflexive holds because $a \in \{a, b\}$, while $a \rint b \rint a$ with
+$b \neq a$ has neither $b \in \{a\}$ nor three distinct entries. Symmetric
+holds because the definition treats $a$ and $c$ alike. Trichotomy holds
+because $\{a, b, c\}$ has exactly one middle.
+
+\begin{lemma}[Transitive]\label{lem:transitive}
+\begin{enumerate}
+    \item[1)] If $a \rint b \betneq c$ and $b \betneq c \rint d$, then
+    $a \rint b \betneq d$ and $a \betneq c \rint d$.
+    \item[2)] If $a \rint b \betneq c$ and $a \betneq c \rint d$, then
+    $b \betneq c \rint d$ and $a \rint b \betneq d$.
+\end{enumerate}
+In the chain notation introduced below, the conclusions can all be
+summarized as $a \rint b \betneq c \rint d$.
+\end{lemma}
+
+\begin{proof}
+First we check which of $a, b, c, d$ can coincide. In both parts,
+$a \neq c$, since otherwise $c \rint b \rint c$ would force $b = c$ by
+Reflexive. Also $b \neq d$. In part 1 this is because $b \betneq c \rint b$
+would force $c = b$. In part 2, $b = d$ would make $b$ and $c$ both middles of
+$\{a, b, c\}$ when $a \neq b$, and would give $a \betneq c \rint a$ when
+$a = b$. Finally $a \neq d$. In part 2, $a \betneq c \rint a$ would force
+$c = a$. In part 1, $a = d$ would make $b$ and $c$ both middles of
+$\{a, b, c\}$ when $a \neq b$, and would give $b \betneq c \rint b$ when
+$a = b$. So only $a = b$ or $c = d$ can occur. In those cases each conclusion
+either repeats a hypothesis or is an instance of Reflexive.
+
+Now let $a, b, c, d$ be distinct. In both parts $\mathrm{mid}\{a, b, c\} = b$,
+and $c$ is the middle of a second triple: $\{b, c, d\}$ in part 1 and
+$\{a, c, d\}$ in part 2. Since $b$ and $c$ each occur as a middle, Four-point
+says they are the only middles in $\{a, b, c, d\}$, each occurring twice.
+The triple $\{a, b, d\}$ does not contain $c$, so its middle is $b$, which
+gives $a \betneq b \betneq d$. The one remaining triple then has middle $c$.
+That triple is $\{a, c, d\}$ in part 1 and $\{b, c, d\}$ in part 2, which
+gives $a \betneq c \betneq d$ and $b \betneq c \betneq d$ respectively.
+\end{proof}
+
+This formulation is equivalent to the classical axioms for linear
+betweenness; see Huntington \& Kline~\cite{HuntingtonKline1917} and
+Huntington~\cite{Huntington1924}. Pitcher \& Smiley~\cite{PitcherSmiley1942}
+analyze exactly which transitivity laws are needed and observe that, for
+linear betweenness, properties of four points suffice. On a four-element
+set, Four-point allows exactly the twelve middle assignments that come from
+arranging the four points on a line; the two repeated middles are the
+interior points. Requiring only that exactly two elements occur as middles
+would not be enough, since it allows one point to be the middle of every
+pair among the other three. Setting $\mathrm{mid}\{a, a, b\} = a$ turns the
+middle assignment into the median operation of the underlying linear order;
+for median operations and their relation to betweenness, see Birkhoff \&
+Kiss~\cite{BirkhoffKiss1947} and Sholander~\cite{Sholander1954}. The axioms
+allow endpoints; for example, $\mathbb{Q} \cap [0,1]$ is a linear dense
+betweenness space.
+
+ALTERNATE: 
+
+This is a reformulation of the classical axioms for linear betweenness.
+Huntington \& Kline~\cite{HuntingtonKline1917} take betweenness to be strict,
+and their postulates B and C say that each three-element set has exactly one
+middle; they also observe that postulates about at most four points suffice,
+as do Pitcher \& Smiley~\cite{PitcherSmiley1942}. Biró, Lehel \& Tóth~\cite{BiroLehelToth}
+describe betweenness structures in the same way, by marking the two ends of
+each three-element set, and prove that a structure comes from a linear order
+when every four-element substructure does. The condition Four-point is a
+counting form of that hypothesis. Extending the middle assignment by
+$\mathrm{mid}\{a, a, b\} = a$ gives a median operation whose value is always
+one of its arguments; Couceiro, Marichal \& Teheux~\cite{CouceiroMarichalTeheux2016}
+show that, on five or more points, such median algebras are exactly those of
+linear orders, following Sholander~\cite{Sholander1952}, who noted the
+four-element exception.
+
+
 A space $\mathcal{Q} = (Q, \rint)$ is a \textbf{linear dense betweenness space} if the following conditions are met:
 \begin{enumerate}
-    \item $Q$ is a set with at least two elements, and $\rint$ is a function from $Q \times Q \times Q$ to $\{0,1\}$. We write $a \rint b \rint c$ when the triple $(a, b, c)$ yields $1$, and say that $a \rint b \rint c$ \emph{fails} when it yields $0$, writing \sout{$a \rint b \rint c\}$. If $a \rint b \rint c$, then $b$ is said to be between $a$ and $c$.
+    \item $Q$ is a set with at least two elements, and $\rint$ is a function from $Q \times Q \times Q$ to $\{0,1\}$. We write $a \rint b \rint c$ when the triple $(a, b, c)$ yields $1$, and say that $a \rint b \rint c$ \emph{fails} when it yields $0$, writing \sout{$a \rint b \rint c$}. If $a \rint b \rint c$, then $b$ is said to be between $a$ and $c$.
     \item Reflexive. For $a, b \in Q$, $a \rint a \rint b$; and if $a \neq b$, then $a \rint b \rint a$ fails.
     \item Symmetric. If $a \rint b \rint c$, then $c \rint b \rint a$.
     \item Trichotomy. Given distinct $a, b, c \in Q$, exactly one of the following holds: $a \rint b \rint c$, $a \rint c \rint b$, or $b \rint a \rint c$.
@@ -159,11 +206,11 @@ Let $m \in a \rint b$. If $m$ equals $a$ or $b$ there is nothing to prove, and i
 
 Given a set $E$, its \textbf{hull}, if it exists, is an interval that contains $E$ and is contained in every interval that contains $E$. Even if $E$ is contained in some interval, its hull need not exist in $Q$; the completion constructed in this paper provides a space in which every set contained in an interval has a hull. Nonempty finite sets, however, do have hulls. Let $E$ be finite and nonempty, and let $a$ and $z$ be its extreme points, with $a = z$ when $E$ is a singleton. Then $a$ and $z$ are the ends of the strict chain of $E$, and every other element of $E$ is an interior point of that chain, so $a \rint z$ contains $E$. If an interval $c \rint d$ contains $E$, it contains $a$ and $z$, and hence contains $a \rint z$ by Lemma~\ref{lem:interval-convex}. Thus $a \rint z$ is the hull of $E$.
 
-Let $E$ and $F$ be nonempty with $E \betneq F$. The \textbf{gap} between them is the set of elements $c$ that lie strictly between every element of $E$ and every element of $F$, that is, $e \betneq c \betneq f$ for all $e \in E$ and $f \in F$. Suppose $a \in E$ and $b \in F$ are adjacent in every strict chain of a finite subset of $E \cup F$ that contains both; they are then called the \textbf{closest neighbors} of $E$ and $F$. In that case the gap is the exclusive interval $a \betneq\betneq b$. Indeed, for $e \in E$ and $f \in F$, the strict chain of $\{e, a, b, f\}$ lists the elements of $E$ before those of $F$ and has $a$ and $b$ adjacent, so $a, b \in e \rint f$. Any $c$ with $a \betneq c \betneq b$ then lies in $e \rint f$ by Lemma~\ref{lem:interval-convex}, and $c \notin E \cup F$, since otherwise $a$ and $b$ would not be adjacent in the strict chain of $\{a, c, b\}$; hence $e \betneq c \betneq f$. Conversely, taking $e = a$ and $f = b$ shows that every element of the gap lies in $a \betneq\betneq b$. By Density, the gap is nonempty in this case.
+
 
 Let $E$ be nonempty. A block $t$ of $E$ is a \textbf{tight block} if $a \rint t \rint m$ for every $a \in E$ and every block $m$ of $E$ on the same side of $E$ as $t$. A tight block is unique on its side: if $t$ and $t'$ are both tight blocks on the same side and $a \in E$, then $a \rint t \rint t'$ and $a \rint t' \rint t$, which forces $t = t'$ by Trichotomy and Reflexive. A space has the \textbf{Tight Block property} if for every nonempty $E$ and every block $m$ of $E$, there is a tight block of $E$ on the same side as $m$. This is the unordered version of the least upper bound property. The construction of this paper generates spaces that satisfy the Tight Block property.
 
-In a space with the Tight Block property, let $E \betneq F$ be nonempty, let $t_E$ be the tight block of $E$ on the side of $F$, and let $t_F$ be the tight block of $F$ on the side of $E$. Then the gap between $E$ and $F$ consists of the elements of $t_E \rint t_F$ that are not in $E \cup F$. To see this, note that every element of $F$, every element of the gap, and $t_F$ itself are blocks of $E$ on the side of $F$, so tightness puts $t_E$ between each element of $E$ and each of these; the same holds with the roles of $E$ and $F$ exchanged. It follows that $e \rint t_E \rint t_F \rint f$ for all $e \in E$ and $f \in F$, that every element of the gap lies in $t_E \rint t_F$, and that every element of $t_E \rint t_F$ outside $E \cup F$ is in the gap. If $t_E \neq t_F$, Density makes the gap nonempty. If $t_E = t_F$ lies outside $E \cup F$, the gap is the singleton $\{t_E\}$, which is the interesting case. The gap can be empty: with $E = \{q \leq 0\}$ and $F = \{q > 0\}$, both tight blocks equal $0 \in E$, and nothing lies strictly between $0$ and every positive element.
+
 
 Assume $\mathcal{Q}$ and $\mathcal{P}$ are betweenness spaces and $f \colon Q \to P$. The function $f$ is \textbf{monotonic} if $a \rint b \rint c$ always implies $f(a) \rint f(b) \rint f(c)$, and \textbf{strictly monotonic} if $a \betneq b \betneq c$ always implies $f(a) \betneq f(b) \betneq f(c)$. A strictly monotonic $f$ is injective: given $a \neq b$, Density supplies a point strictly between them, and strict monotonicity makes the three images distinct. If $f$ is strictly monotonic, then $f(c) \rint f(m) \rint f(d)$ implies $c \rint m \rint d$. If $m$ equals $c$ or $d$, this is Reflexive and Symmetric. If $c = d \neq m$, then $f(c) \rint f(m) \rint f(c)$ forces $f(m) = f(c)$, contradicting injectivity. If $c$, $m$, $d$ are distinct and $c \rint m \rint d$ failed, Trichotomy would give $m \betneq c \betneq d$ or $c \betneq d \betneq m$, and strict monotonicity would put $f(c)$ or $f(d)$ strictly between the other two images, contradicting Trichotomy in $P$. The conclusion is strict where the hypothesis is strict.
 
@@ -221,6 +268,29 @@ All of the properties are independent as established by these examples:
     \item Inward. Let $q, v \in Q$ be distinct point. Define $a \xrel b$ to hold exactly when $a \rint q \rint b$ and $q \betneq \{v, b\}$. Then \sout{$q \xrel q$}. Consistency is clear as is Existence such as $q\xrel v$. There are no roots so Singular applies vacuously. For Separation holding, if $a \rint c \rint q \betneq b$, then $c\xrel b$ and \sout{$a \xrel c$}. If $q \betneq c \rint b$, then $a \xrel c$ and \sout{$c \xrel b$}. Inward fails for all intervals of the form $q \betneq b$ as $q \xrel b$, \sout{$q \xrel q$}, but there is no $c$ such that $q \betneq c \rint b$ and $c \xrel b$.
 \end{enumerate}
 
+\section{Basic Structure}
+
+
+\section{Bracketing Families and Generation}
+
+
+Add in comparison
+
+\section{Completion}
+
+Let $E$ and $F$ be nonempty with $E \betneq F$. The \textbf{gap} between them is the set of elements $c$ that lie strictly between every element of $E$ and every element of $F$, that is, $e \betneq c \betneq f$ for all $e \in E$ and $f \in F$. Suppose $a \in E$ and $b \in F$ are adjacent in every strict chain of a finite subset of $E \cup F$ that contains both; they are then called the \textbf{closest neighbors} of $E$ and $F$. In that case the gap is the exclusive interval $a \betneq\betneq b$. Indeed, for $e \in E$ and $f \in F$, the strict chain of $\{e, a, b, f\}$ lists the elements of $E$ before those of $F$ and has $a$ and $b$ adjacent, so $a, b \in e \rint f$. Any $c$ with $a \betneq c \betneq b$ then lies in $e \rint f$ by Lemma~\ref{lem:interval-convex}, and $c \notin E \cup F$, since otherwise $a$ and $b$ would not be adjacent in the strict chain of $\{a, c, b\}$; hence $e \betneq c \betneq f$. Conversely, taking $e = a$ and $f = b$ shows that every element of the gap lies in $a \betneq\betneq b$. By Density, the gap is nonempty in this case.
+
+In a space with the Tight Block property, let $E \betneq F$ be nonempty, let $t_E$ be the tight block of $E$ on the side of $F$, and let $t_F$ be the tight block of $F$ on the side of $E$. Then the gap between $E$ and $F$ consists of the elements of $t_E \rint t_F$ that are not in $E \cup F$. To see this, note that every element of $F$, every element of the gap, and $t_F$ itself are blocks of $E$ on the side of $F$, so tightness puts $t_E$ between each element of $E$ and each of these; the same holds with the roles of $E$ and $F$ exchanged. It follows that $e \rint t_E \rint t_F \rint f$ for all $e \in E$ and $f \in F$, that every element of the gap lies in $t_E \rint t_F$, and that every element of $t_E \rint t_F$ outside $E \cup F$ is in the gap. If $t_E \neq t_F$, Density makes the gap nonempty. If $t_E = t_F$ lies outside $E \cup F$, the gap is the singleton $\{t_E\}$, which is the interesting case. The gap can be empty: with $E = \{q \leq 0\}$ and $F = \{q > 0\}$, both tight blocks equal $0 \in E$, and nothing lies strictly between $0$ and every positive element.
+
+\section{Order}
+
+\section{Archimedean Property}
+
+\section{Arithmetic}
+
+\section{Related Constructions}
+
+\section{Conclusion}
 
 \section{Families of Overlapping, Notionally Shrinking Intervals}
 
