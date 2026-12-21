@@ -185,13 +185,14 @@ theorem est_inv {t r m δ : F} (hm : 0 < m) (ht : m ≤ |t|) (hr : m / 2 ≤ |r|
 /-- The box used for reciprocals: an `z`-interval near `r` that stays away from `0`. -/
 theorem inv_box {z : Relation F} {r m δ : F} (hm : 0 < m)
     (hz : Relation.ofPoint m ≤ z ∨ z ≤ Relation.ofPoint (-m)) (hδm : δ ≤ m / 2)
-    (h : Near z r δ) : r ≠ 0 ∧ ∃ I : F × F, z.rel I.1 I.2 ∧
+    (h : Near z r δ) : r ≠ 0 ∧ ∃ I : F × F, I.1 ≤ I.2 ∧ z.rel I.1 I.2 ∧
       ∀ t, Bet I.1 t I.2 → t ≠ 0 ∧ |t⁻¹ - r⁻¹| ≤ 2 * δ / m ^ 2 := by
   have hδ := h.nonneg
   rcases hz with hz | hz
   · have h1 : m ≤ r + δ := Relation.ofPoint_le_ofPoint.1 (le_trans hz h.2)
     have hr : m / 2 ≤ r := by linarith
-    refine ⟨by intro h0; rw [h0] at hr; linarith, (max (r - δ) m, r + δ), ?_, ?_⟩
+    refine ⟨by intro h0; rw [h0] at hr; linarith, (max (r - δ) m, r + δ),
+      max_le (by linarith) h1, ?_, ?_⟩
     · refine (Relation.rel_iff_le_of_le (max_le (by linarith) h1)).2 ⟨?_, h.2⟩
       rcases max_cases (r - δ) m with ⟨e, -⟩ | ⟨e, -⟩ <;> rw [e]
       · exact h.1
@@ -211,7 +212,8 @@ theorem inv_box {z : Relation F} {r m δ : F} (hm : 0 < m)
       · rw [abs_le]; constructor <;> linarith [ht1.2]
   · have h1 : r - δ ≤ -m := Relation.ofPoint_le_ofPoint.1 (le_trans h.1 hz)
     have hr : r ≤ -(m / 2) := by linarith
-    refine ⟨by intro h0; rw [h0] at hr; linarith, (r - δ, min (r + δ) (-m)), ?_, ?_⟩
+    refine ⟨by intro h0; rw [h0] at hr; linarith, (r - δ, min (r + δ) (-m)),
+      le_min (by linarith) h1, ?_, ?_⟩
     · refine (Relation.rel_iff_le_of_le (le_min (by linarith) h1)).2 ⟨h.1, ?_⟩
       rcases min_cases (r + δ) (-m) with ⟨e, -⟩ | ⟨e, -⟩ <;> rw [e]
       · exact h.2
@@ -310,7 +312,7 @@ theorem compatible_inv (x : Relation F) :
     have : δ ≤ ε * m ^ 2 / 2 := min_le_right _ _
     rw [div_le_iff₀ (by positivity)]; linarith
   obtain ⟨r, hr⟩ := exists_near x hδ
-  obtain ⟨-, I, hI, hest⟩ := inv_box hm hz (min_le_left _ _) hr
+  obtain ⟨-, I, -, hI, hest⟩ := inv_box hm hz (min_le_left _ _) hr
   refine ⟨fun _ => I, isBox_const.2 hI, r⁻¹, fun p hp => ?_⟩
   exact le_trans (hest _ (mem_boxSet_const.1 hp)).2 hδ2
 
@@ -413,7 +415,7 @@ theorem Near.inv {z : Relation F} {r m δ : F} (hm : 0 < m)
     (hz : Relation.ofPoint m ≤ z ∨ z ≤ Relation.ofPoint (-m)) (hδm : δ ≤ m / 2)
     (h : Near z r δ) : r ≠ 0 ∧ Near z⁻¹ r⁻¹ (2 * δ / m ^ 2) := by
   have hδ := h.nonneg
-  obtain ⟨hr, I, hI, hest⟩ := inv_box hm hz hδm h
+  obtain ⟨hr, I, -, hI, hest⟩ := inv_box hm hz hδm h
   refine ⟨hr, (near_iff_rel (by positivity)).2 ?_⟩
   exact Relation.inv_rel hI fun p hp => bet_of_abs_le (hest p hp).2
 
