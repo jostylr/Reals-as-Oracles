@@ -1,3 +1,123 @@
 \chapter{The Oracle}
 
-\emph{This chapter is planned; see the outline.}
+Three chapters, three methods, one outcome. Bisection, mediants and Newton's method all end by handing us an interval and a certificate that the root is inside. Underneath each of them is the same thing: a way of answering the question ``is the number in $\ival{a}{b}$?''. This chapter takes that question-answering ability and makes it the definition of a real number.
+
+\section{The idea}
+
+An \emph{oracle} is a rule that, given any interval $\ival{a}{b}$ with fraction endpoints, answers \Yes\ or \No. For the square root of $2$ the rule is the direct test of Chapter~4. For the fraction $\tfrac{3}{4}$ the rule is simply ``\Yes\ when $\tfrac34$ is between $a$ and $b$''. For the length of the table in Chapter~1 the rule is ``\Yes\ when a good enough measurement puts the length in $\ival{a}{b}$'', and that one is an idealization.
+
+The definition we are about to give says: \emph{a real number is an oracle that answers consistently}. It does not say a real number is a decimal, a point, or a limit. It says a real number is what answers questions, provided the answers fit together the way answers about a single quantity must.
+
+Which ``fitting together'' rules do we need? Let us collect them from what we already know about trapping a single number, then check that nothing is missing by looking at rules that break them.
+
+\section{The five rules}
+
+Throughout, $\ival{a}{b}$ is an interval with fraction endpoints in either order, and $\ival{c}{c}$ is the singleton containing just $c$. We say ``$\ival{a}{b}$ is a \Yes\ interval'' when the oracle answers \Yes.
+
+\begin{definition}[Real number]
+A \emph{real number} is an oracle $x$ that answers \Yes\ or \No\ for every interval $\ival{a}{b}$ with fraction endpoints, following five rules.
+\begin{enumerate}
+  \item \textbf{Existence.} At least one interval is a \Yes\ interval.
+  \item \textbf{Consistency.} If $\ival{a}{b}$ is \Yes, then every interval containing $\ival{a}{b}$ is \Yes.
+  \item \textbf{Separation.} If $\ival{a}{b}$ is \Yes\ and $c$ is strictly between $a$ and $b$, then exactly one of these happens:
+    \begin{itemize}
+      \item $\ival{c}{c}$ is \Yes;
+      \item $\ival{a}{c}$ is \Yes\ and $\ival{c}{b}$ is \No;
+      \item $\ival{c}{b}$ is \Yes\ and $\ival{a}{c}$ is \No.
+    \end{itemize}
+  \item \textbf{Singular.} At most one singleton $\ival{c}{c}$ is \Yes.
+  \item \textbf{Inward.} If $\ival{a}{b}$ is \Yes\ but $\ival{a}{a}$ is \No, then there is a $c \ne a$ strictly between $a$ and $b$ with $\ival{c}{b}$ still \Yes.
+\end{enumerate}
+If some singleton $\ival{q}{q}$ is \Yes, the real number is \emph{rational} and we identify it with the fraction $q$. Otherwise it is \emph{irrational}.
+\end{definition}
+
+Each rule says something we already believe about a single quantity.
+\begin{itemize}
+  \item \emph{Existence}: the number is somewhere. We can start the search.
+  \item \emph{Consistency}: a wider net still catches it. This is what lets us stop worrying about large intervals: once we know a small one, we know all the big ones.
+  \item \emph{Separation}: cutting a \Yes\ interval at a point tells us which side the number is on, unless the number is the cut point itself. This is the step that every method in Part~II used.
+  \item \emph{Singular}: the number is not two fractions at once.
+  \item \emph{Inward}: if the number is not the endpoint $a$, then it is genuinely away from $a$; some fraction fits between them. This rules out ``a number infinitely close to $a$ but not equal to it''.
+\end{itemize}
+
+\begin{keyidea}
+A real number is a consistent way of answering \Yes\ or \No\ to every question ``is it in $\ival{a}{b}$?''. We never need to list the answers, only to be able to give any one of them on request.
+\end{keyidea}
+
+\section{Checking the rules for the square root of 2}
+
+The rule for $\sqrt2$ is: for $0 < a < b$, answer \Yes\ exactly when $a^2 \le 2 \le b^2$. For intervals that are not inside the positive numbers, Problem~\ref{p:sqrt2-full-test} gave the full test: \No\ if both ends are $\le 0$; otherwise \Yes\ exactly when the larger end squared is at least $2$ and the smaller end is $\le 0$ or has square at most $2$.
+
+\begin{itemize}
+  \item \emph{Existence}: $\ival{1}{2}$ is \Yes.
+  \item \emph{Consistency}: making $a$ smaller makes $a^2 \le 2$ easier, and making $b$ bigger makes $2 \le b^2$ easier.
+  \item \emph{Separation}: for $a < c < b$, $c^2$ is either below $2$ (then $\ival{c}{b}$ passes and $\ival{a}{c}$ fails) or above (the reverse). It is never equal, since $\sqrt2$ is not a fraction.
+  \item \emph{Singular}: no singleton is \Yes, since $c^2 \ne 2$.
+  \item \emph{Inward}: if $0 < a$ and $a^2 < 2 \le b^2$, we need a fraction $c$ with $a^2 < c^2 < 2$. The convergents $\tfrac75, \tfrac{41}{29}, \tfrac{239}{169}, \ldots$ of Chapter~5 have squares below $2$ by exactly $\tfrac{1}{q^2}$ (Problem~\ref{p:convergent-pm}), which eventually beats the gap $2 - a^2$. (If $a \le 0$, any small positive $c$ works.)
+\end{itemize}
+The same checks work for every $n$-th root; the solutions manual has the details.
+
+\section{Fractions are real numbers}
+
+For a fraction $q$, the oracle ``\Yes\ exactly when $q$ is in $\ival{a}{b}$'' satisfies all five rules (Problem~\ref{p:rational-oracle}). Its \Yes\ singleton is $\ival{q}{q}$, so it is rational, and it is the only oracle with that \Yes\ singleton. So every fraction has its own real number, and the fractions sit inside the real numbers exactly as we would hope. We will write $q$ for both.
+
+\section{Fake oracles}
+
+To see that every rule is needed, here are rules that break exactly one of them.
+
+\begin{description}
+  \item[No Existence.] ``Always \No.'' Every other rule holds because there is nothing to check. It describes no number at all.
+  \item[No Consistency.] Take the $\sqrt2$ rule but answer \No\ for every interval that sticks out of $\ival{1}{2}$. It still trapped $\sqrt2$ correctly inside $\ival{1}{2}$, but now $\ival{1.4}{1.5}$ is \Yes\ and the larger $\ival{0}{3}$ is \No. Consistency is what makes the answers to big intervals automatic.
+  \item[No Separation.] ``\Yes\ when the interval contains $\sqrt2$ or $\sqrt3$.'' The interval $\ival{1}{2}$ is \Yes, and cutting at $\tfrac32$ makes \emph{both} halves \Yes. This rule describes two numbers at once.
+  \item[No Singular.] ``\Yes\ when the interval overlaps $\ival{0}{1}$.'' Every singleton $\ival{c}{c}$ with $0 \le c \le 1$ is \Yes. This rule describes a whole segment, not a number.
+  \item[No Inward.] ``\Yes\ when $a \le 0 < b$'' (with $a < b$). So $\ival{-1}{1}$ is \Yes, $\ival{0}{1}$ is \Yes, but $\ival{0}{0}$ is \No, and no $\ival{c}{1}$ with $c > 0$ is \Yes. This rule describes a number that is bigger than $0$ but smaller than every positive fraction, an ``infinitesimal''. Inward is the rule that keeps such things out.
+\end{description}
+
+The solutions manual checks that each fake rule satisfies the other four rules.
+
+\section{What the rules give us}
+
+Several useful facts follow from the five rules. Each is a short argument, sketched here.
+
+\begin{fact}
+Any two \Yes\ intervals of a real number overlap. Their overlap is again a \Yes\ interval.
+\end{fact}
+\noindent\emph{Sketch.} If $\ival{a}{b}$ and $\ival{c}{d}$ were \Yes\ and disjoint, say $b < c$, then the interval from $a$ to $d$ is \Yes\ by Consistency. Cut it at any point $m$ strictly between $b$ and $c$: both pieces contain a \Yes\ interval, so both are \Yes, against Separation. The overlap is handled the same way, by cutting at its ends. \qed
+
+\begin{fact}
+A real number has \Yes\ intervals as narrow as we like.
+\end{fact}
+\noindent\emph{Sketch.} Start from any \Yes\ interval and cut at the midpoint repeatedly. Separation keeps a \Yes\ half each time (or produces a \Yes\ singleton, which has width zero). After $k$ cuts the width has shrunk by $2^k$. \qed
+
+\begin{fact}
+Two real numbers that agree on every interval are the same real number. Two real numbers that differ give disjoint \Yes\ intervals.
+\end{fact}
+The first statement is the definition of ``same''. For the second, if $x$ and $y$ disagree on some interval, narrow \Yes\ intervals of each eventually stop overlapping; Chapter~9 uses this to put real numbers in order.
+
+\section{From methods to oracles}
+
+Part~II produced \emph{sequences} of shrinking intervals: bisection's halves, the mediant intervals, Newton's guess--partner pairs. Each sequence has every interval overlapping every other, with widths going to zero. Any such sequence defines an oracle:
+\begin{center}
+  \emph{Answer \Yes\ for $\ival{a}{b}$ exactly when $\ival{a}{b}$ overlaps every interval in the sequence.}
+\end{center}
+If the sequence closes in on $\sqrt2$, this oracle is the $\sqrt2$ oracle. So the three methods are three strategies for one and the same number, and the oracle does not care which strategy we use. A sequence is a way to \emph{find} \Yes\ intervals; the oracle is the number.
+
+The rule ``overlaps every interval'' cannot be checked in finitely many steps in general: there are infinitely many intervals in the sequence. For the methods of Part~II it does not need to be, because each comes with a direct test that answers in one step. Chapter~9 returns to what happens when a finite check is not available.
+
+\teachingit
+
+Introduce the five rules by asking the class: ``if someone claimed to be an oracle for a number, how could you catch them lying?'' Students usually propose Consistency and something like Separation quickly, and the fake oracles then show why Singular and Inward are needed. The infinitesimal fake (No Inward) is especially good for discussion: students who have heard of infinitesimals can see exactly which rule excludes them.
+
+Stress that the definition is not circular. To check the rules for the $\sqrt2$ oracle, we only ever square fractions.
+
+\inratmath
+
+RatMath's built-in roots are oracles in the sense of this chapter: \texttt{sqrt(2)} produces narrower certified intervals on request (\textsf{More digits}). You can also run the direct test by hand: define $f(x) = x^2 - 2$ and check the signs at the two ends.
+\begin{rix}
+f(x) = x\^{}2 - 2 & defined\\
+f(1.41) & -119/10000\\
+f(1.42) & 41/2500
+\end{rix}
+Opposite signs mean \Yes. Asking a real number directly, as in \texttt{sqrt(2) in 1.41:1.42}, is on the RatMath wish list.
+
+\input{ch07-problems}

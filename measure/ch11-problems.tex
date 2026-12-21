@@ -1,0 +1,250 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+For a circle of diameter $1$, the inside square has side $\tfrac{1}{\sqrt2}$ and the outside square has side $1$. Find both perimeters and the resulting interval for $\pi$.
+\end{problem}
+\begin{solution}
+Inside $4 \cdot \tfrac{1}{\sqrt2} = 2\sqrt2 \approx 2.828$; outside $4$. So $\pi$ is in $\ival{2\sqrt2}{4}$.
+\end{solution}
+
+\begin{problem}
+Apply one doubling step to the squares of the previous problem to get octagon bounds.
+\end{problem}
+\begin{solution}
+$a_8 = \tfrac{2 \cdot 4 \cdot 2\sqrt2}{4 + 2\sqrt2} \approx 3.3137$, $b_8 = \sqrt{a_8 \cdot 2\sqrt2} \approx 3.0615$. So $\pi$ is in about $\ival{3.0614}{3.3138}$.
+\end{solution}
+
+\begin{problem}
+Check that $\tfrac{22}{7}$ and $\tfrac{223}{71}$ lie on opposite sides of $3.1416$.
+\end{problem}
+\begin{solution}
+$\tfrac{22}{7} \approx 3.142857 > 3.1416$ and $\tfrac{223}{71} \approx 3.140845 < 3.1416$.
+\end{solution}
+
+\begin{problem}
+Is $\pi$ in $\ival{3.14}{3.15}$? Use the $96$-gon bounds.
+\end{problem}
+\begin{solution}
+$\ival{3.1410}{3.1428}$ is inside $\ival{3.14}{3.15}$. \Yes.
+\end{solution}
+
+\begin{problem}
+Use the octagon oracle of the chapter to decide whether $\sqrt{2 - \sqrt2}$ is in $\ival{0.765}{0.766}$.
+\end{problem}
+\begin{solution}
+$2 - 0.766^2 = 1.413244$ and $2 - 0.765^2 = 1.414775$. Is $\sqrt2$ in $\ival{1.413244}{1.414775}$? $1.413244^2 \approx 1.99726 < 2$ and $1.414775^2 \approx 2.00159 > 2$. \Yes.
+\end{solution}
+
+\begin{problem}
+Show that the golden ratio $\varphi = \tfrac{1 + \sqrt5}{2}$ satisfies $\varphi^2 = \varphi + 1$.
+\end{problem}
+\begin{solution}
+$\varphi^2 = \tfrac{1 + 2\sqrt5 + 5}{4} = \tfrac{3 + \sqrt5}{2} = \tfrac{1 + \sqrt5}{2} + 1$.
+\end{solution}
+
+\begin{problem}
+Decide whether $\varphi$ is in $\ival{1.61}{1.62}$ with the oracle in the chapter.
+\end{problem}
+\begin{solution}
+$1.61^2 - 1.61 - 1 = -0.0179 \le 0$ and $1.62^2 - 1.62 - 1 = 0.0044 \ge 0$. \Yes.
+\end{solution}
+
+\begin{problem}
+The area of a circle of radius $3$~cm is $9\pi$. Using $\pi$ in $\ival{3.141}{3.143}$, trap it.
+\end{problem}
+\begin{solution}
+$\ival{28.269}{28.287}$~cm$^2$.
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}
+Build an oracle for $\sqrt{2 + \sqrt2}$ and decide whether it is in $\ival{1.84}{1.85}$.
+\end{problem}
+\begin{solution}
+For $0 < p < q$: \Yes\ when $p^2 - 2 \le \sqrt2 \le q^2 - 2$, a question about $\sqrt2$. $1.84^2 - 2 = 1.3856$ and $1.85^2 - 2 = 1.4225$; $\sqrt2$ is in $\ival{1.3856}{1.4225}$. \Yes.
+\end{solution}
+
+\begin{problem}
+Build an oracle for $\sqrt{3 - \sqrt3}$ and trap it to two decimals.
+\end{problem}
+\begin{solution}
+\Yes\ for $\ival{p}{q}$ when $3 - q^2 \le \sqrt3 \le 3 - p^2$. Try $\ival{1.12}{1.13}$: $3 - 1.13^2 = 1.7231$, $3 - 1.12^2 = 1.7456$, and $1.7231^2 \approx 2.969 < 3 < 3.047 \approx 1.7456^2$. \Yes.
+\end{solution}
+
+\begin{problem}
+Show that the harmonic mean $\tfrac{2ab}{a + b}$ of two positive numbers lies between them, and is at most the geometric mean $\sqrt{ab}$.
+\end{problem}
+\begin{solution}
+It is the reciprocal of the average of $\tfrac1a$ and $\tfrac1b$. That average lies between $\tfrac1a$ and $\tfrac1b$, so its reciprocal lies between $a$ and $b$. And $\tfrac{2ab}{a+b} \le \sqrt{ab}$ is $2\sqrt{ab} \le a + b$, the AM--GM inequality.
+\end{solution}
+
+\begin{problem}
+Explain why Archimedes' doubling steps keep $b_{2n} \le a_{2n}$, using the previous problem.
+\end{problem}
+\begin{solution}
+$b_{2n} = \sqrt{a_{2n} b_n}$ lies between $b_n$ and $a_{2n}$ provided $b_n \le a_{2n}$, and $a_{2n}$, a harmonic mean of $a_n$ and $b_n$, is at least $b_n$. So $b_n \le b_{2n} \le a_{2n} \le a_n$.
+\end{solution}
+
+\begin{problem}
+The widths in the chapter's table shrink by about $4$ per doubling. How many more doublings past $96$ sides would give $\pi$ to $6$ decimal places?
+\end{problem}
+\begin{solution}
+Width $0.0017$ at $96$; need about $10^{-6}$. $0.0017 / 4^k < 10^{-6}$ needs $4^k > 1700$, $k = 6$ ($4^6 = 4096$): $6144$ sides.
+\end{solution}
+
+\begin{problem}
+Using $\pi$ in $\ival{3.1410}{3.1428}$, trap $\sqrt\pi$ to two decimals.
+\end{problem}
+\begin{solution}
+$1.77^2 = 3.1329 < 3.1410$ and $1.78^2 = 3.1684 > 3.1428$. So $\sqrt\pi$ is in $\ival{1.77}{1.78}$.
+\end{solution}
+
+\begin{problem}
+In a regular pentagon with side $1$, the diagonal is $\varphi$. Using $\varphi$ in $\ival{1.61}{1.62}$, trap the perimeter of the pentagram (the five-pointed star made by the diagonals).
+\end{problem}
+\begin{solution}
+Five diagonals: $\ival{8.05}{8.10}$.
+\end{solution}
+
+\begin{problem}
+A regular hexagon with side $1$ has area $\tfrac{3\sqrt3}{2}$. Trap it to three decimals.
+\end{problem}
+\begin{solution}
+$\sqrt3$ in $\ival{1.7320}{1.7321}$, area in $\ival{2.5980}{2.59815}$, about $2.598$.
+\end{solution}
+
+\begin{problem}
+Show that $\tfrac{1}{\varphi} = \varphi - 1$, and trap $\tfrac{1}{\varphi}$.
+\end{problem}
+\begin{solution}
+From $\varphi^2 = \varphi + 1$, divide by $\varphi$: $\varphi = 1 + \tfrac1\varphi$. So $\tfrac1\varphi = \varphi - 1$, in $\ival{0.61}{0.62}$.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+Derive the doubling formula $a_{2n} = \tfrac{2a_nb_n}{a_n + b_n}$ from the tangent and sine of half-angles: for a circle of diameter $1$, $a_n = n \tan\tfrac{\pi}{n}$ and $b_n = n \sin\tfrac{\pi}{n}$. (Use $\tan\tfrac{\theta}{2} = \tfrac{\sin\theta\,\tan\theta}{\sin\theta + \tan\theta}$.)
+\end{problem}
+\begin{solution}
+$a_{2n} = 2n\tan\tfrac{\pi}{2n} = 2n \cdot \tfrac{\sin\frac\pi n \tan\frac\pi n}{\sin\frac\pi n + \tan\frac\pi n} = \tfrac{2 \cdot n\sin\frac\pi n \cdot n\tan\frac\pi n}{n\sin\frac\pi n + n\tan\frac\pi n} = \tfrac{2a_nb_n}{a_n + b_n}$. The full derivation with similar triangles, and the second formula, are in the box.
+\end{solution}
+\begin{fullproof}{Archimedes' doubling formulas}
+Let $s = \sin\tfrac{\pi}{n}$, $t = \tan\tfrac{\pi}{n}$, $\theta = \tfrac{\pi}{n}$. The half-angle identity $\tfrac{1}{\tan(\theta/2)} = \tfrac{1 + \cos\theta}{\sin\theta}$ and $\cos\theta = \tfrac{s}{t}$ give $\tfrac{1}{\tan(\theta/2)} = \tfrac1s + \tfrac1t$. So $\tan\tfrac\theta2 = \tfrac{st}{s + t}$ and $a_{2n} = 2n\tan\tfrac\theta2 = \tfrac{2 (ns)(nt)}{ns + nt} = \tfrac{2a_nb_n}{a_n + b_n}$. For the second, $\sin\tfrac\theta2 = \sqrt{\tfrac{\sin\theta \tan\frac\theta2}{2}}$ because $\sin\theta = 2\sin\tfrac\theta2\cos\tfrac\theta2$ and $\tan\tfrac\theta2 = \tfrac{\sin(\theta/2)}{\cos(\theta/2)}$, so $\sin\theta\tan\tfrac\theta2 = 2\sin^2\tfrac\theta2$. Then $b_{2n} = 2n\sin\tfrac\theta2 = \sqrt{(2n\tan\tfrac\theta2)(n\sin\theta)} = \sqrt{a_{2n}b_n}$.
+\end{fullproof}
+
+\begin{problem}
+Explain why the interval $\ival{b_n}{a_n}$ shrinks by about a factor $4$ each doubling. (Use $\tan x - \sin x \approx \tfrac{x^3}{2}$ for small $x$.)
+\end{problem}
+\begin{solution}
+$a_n - b_n = n(\tan\tfrac\pi n - \sin\tfrac\pi n) \approx n \cdot \tfrac{\pi^3}{2n^3} = \tfrac{\pi^3}{2n^2}$. Doubling $n$ divides this by $4$.
+\end{solution}
+
+\begin{problem}
+Richardson's trick: since $a_n \approx \pi + \tfrac{c}{n^2}$ and $b_n \approx \pi - \tfrac{c}{2n^2}$ for the same $c$, the combination $\tfrac{a_n + 2b_n}{3}$ is much closer to $\pi$. Compute it for $n = 96$.
+\end{problem}
+\begin{solution}
+$\tfrac{3.1427146 + 2 \cdot 3.1410320}{3} \approx 3.1415929$, correct to about $7$ digits. This is an estimate, not a certified interval: the bounds remain $\ival{b_n}{a_n}$.
+\end{solution}
+
+\begin{problem}
+Show that the side of a regular $12$-gon inscribed in a unit circle is $\sqrt{2 - \sqrt3}$, and that this equals $\tfrac{\sqrt6 - \sqrt2}{2}$.
+\end{problem}
+\begin{solution}
+The side is $2\sin 15^\circ$ and $4\sin^2 15^\circ = 2(1 - \cos 30^\circ) = 2 - \sqrt3$. And $\bigl(\tfrac{\sqrt6 - \sqrt2}{2}\bigr)^2 = \tfrac{8 - 2\sqrt{12}}{4} = 2 - \sqrt3$, both positive.
+\end{solution}
+
+\begin{problem}
+Show that the diagonal of a pentagon with side $1$ satisfies $\varphi = 1 + \tfrac{1}{\varphi}$ by similar triangles. (Draw two diagonals from one vertex.)
+\end{problem}
+\begin{solution}
+Two diagonals from a vertex cut the pentagon into an isosceles triangle with sides $\varphi, \varphi, 1$ and two others. The diagonals cross, and the crossing divides a diagonal into pieces $1$ and $\varphi - 1$. The triangle with sides $\varphi, \varphi, 1$ is similar to the triangle with sides $1, 1, \varphi - 1$ (angles $72^\circ, 72^\circ, 36^\circ$), so $\tfrac{\varphi}{1} = \tfrac{1}{\varphi - 1}$, giving $\varphi^2 - \varphi = 1$.
+\end{solution}
+
+\begin{problem}
+The cube root of $2$ is not constructible. Explain why it is nonetheless a real number in the sense of this book, and give its oracle.
+\end{problem}
+\begin{solution}
+The oracle of Chapter~4: \Yes\ for $\ival{p}{q}$ exactly when $p^3 \le 2 \le q^3$ (cubing keeps order for all numbers). It obeys all five rules. Constructibility is about one toolkit; the oracle needs only arithmetic.
+\end{solution}
+
+\begin{problem}
+Explain why ``$\pi$ is never an endpoint'' is needed for every question to the polygon oracle to be settled, and what would go wrong for the oracle of a number that might equal an endpoint.
+\end{problem}
+\begin{solution}
+If $\pi = c$ for a question $\ival{c}{d}$, then every polygon interval would contain $c$ strictly inside, never lying inside or outside $\ival{c}{d}$; the procedure would run forever. Since $\pi$ is irrational, $\pi \ne c$, and eventually a polygon interval misses $c$. This is the decidability issue of Chapter~9.
+\end{solution}
+
+\problemgroup{Applications}
+
+\begin{problem}
+A wheel of diameter $0.7$~m rolls $1000$ turns. Using $\pi$ in $\ival{3.1415}{3.1416}$ and the diameter in $\ival{0.699}{0.701}$, trap the distance.
+\end{problem}
+\begin{solution}
+$1000 \pi d$ in $\ival{1000 \cdot 3.1415 \cdot 0.699}{1000 \cdot 3.1416 \cdot 0.701} \approx \ival{2195.9}{2202.3}$~m. The diameter dominates the uncertainty.
+\end{solution}
+
+\begin{problem}
+A pizza of diameter $30$~cm costs \$$12$ and one of $40$~cm costs \$$20$. Which is cheaper per square centimetre? Does the value of $\pi$ matter?
+\end{problem}
+\begin{solution}
+Areas $225\pi$ and $400\pi$. Prices per area: $\tfrac{12}{225\pi}$ and $\tfrac{20}{400\pi}$. Compare $\tfrac{12}{225} \approx 0.0533$ with $\tfrac{20}{400} = 0.05$: the large one is cheaper. $\pi$ cancels.
+\end{solution}
+
+\begin{problem}
+A running track's inside lane is two straights of $84.39$~m and two semicircles of radius $36.5$~m. Trap its length with $\pi$ in $\ival{3.14159}{3.14160}$.
+\end{problem}
+\begin{solution}
+$2 \cdot 84.39 + 2\pi \cdot 36.5 = 168.78 + 73\pi$, in $\ival{168.78 + 229.336}{168.78 + 229.337} \approx \ival{398.116}{398.117}$~m. (The official $400$~m is measured $30$~cm out from the kerb.)
+\end{solution}
+
+\begin{problem}
+A stop sign is a regular octagon $75$~cm across its flats. Its side is $75 \tan 22.5^\circ = 75(\sqrt2 - 1)$. Trap the side.
+\end{problem}
+\begin{solution}
+$\sqrt2 - 1$ in $\ival{0.4142}{0.4143}$; side in $\ival{31.065}{31.073}$~cm.
+\end{solution}
+
+\begin{problem}
+A tiled floor uses regular hexagons with side $10$~cm. How many tiles cover $1$~m$^2$, using the hexagon area $\tfrac{3\sqrt3}{2}s^2$?
+\end{problem}
+\begin{solution}
+Each tile has area $150\sqrt3 \approx 259.8$~cm$^2$, so about $\tfrac{10000}{259.8} \approx 38.5$, so $39$ tiles (ignoring cuts at edges).
+\end{solution}
+
+\begin{problem}
+A cylindrical can of radius $3.3$~cm and height $12.2$~cm holds $\pi r^2 h$. Trap the volume with radius $\pm 0.05$, height $\pm 0.05$, and $\pi$ in $\ival{3.141}{3.142}$.
+\end{problem}
+\begin{solution}
+$r^2$ in $\ival{10.5625}{11.2225}$, $h$ in $\ival{12.15}{12.25}$; volume in $\ival{3.141 \cdot 10.5625 \cdot 12.15}{3.142 \cdot 11.2225 \cdot 12.25} \approx \ival{403.1}{431.9}$~cm$^3$. (A standard can holds about $355$~mL of liquid with headspace and a narrower top.)
+\end{solution}
+
+\begin{problem}
+A satellite orbits $400$~km above the Earth (radius $6371$~km). Trap the orbit's length with the radius known to $\pm 1$~km.
+\end{problem}
+\begin{solution}
+Orbit radius $\ival{6770}{6772}$~km; length $2\pi r$ in about $\ival{42537}{42550}$~km.
+\end{solution}
+
+\begin{problem}
+A designer uses the golden ratio for a $100$~cm wide poster: height $= \tfrac{100}{\varphi}$. Trap the height to the millimetre.
+\end{problem}
+\begin{solution}
+$\tfrac1\varphi = \varphi - 1$ in $\ival{0.6180}{0.6181}$, so $\ival{61.80}{61.81}$~cm.
+\end{solution}
+
+\begin{problem}
+A carpenter cuts a circular tabletop of diameter $1.2$~m and wants edge banding with $5$~cm extra. How long a strip, to the centimetre?
+\end{problem}
+\begin{solution}
+$1.2\pi$ in $\ival{3.7698}{3.7700}$, plus $0.05$: about $3.82$~m.
+\end{solution}
+
+\begin{problem}
+An archaeologist finds that a monument's perimeter divided by twice its height is $3.1416$. Is this evidence its builders knew $\pi$? Discuss using intervals for the measurements ($\pm 0.5\%$).
+\end{problem}
+\begin{solution}
+With $\pm 0.5\%$ on each measurement, the ratio is known to about $\pm 1\%$: $\ival{3.11}{3.17}$. Many simple constructions (such as rolling a drum) give ratios near $\pi$, so the coincidence is weak evidence on its own.
+\end{solution}

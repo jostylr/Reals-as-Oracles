@@ -1,0 +1,233 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+Decide which is larger using the given \Yes\ intervals: (a) $x$ in $\ival{1.2}{1.3}$, $y$ in $\ival{1.35}{1.4}$; (b) $x$ in $\ival{2}{2.5}$, $y$ in $\ival{2.4}{3}$.
+\end{problem}
+\begin{solution}
+(a) $x < y$. (b) Undecided: the intervals overlap. Narrow further.
+\end{solution}
+
+\begin{problem}
+Order $\sqrt2$, $\tfrac{17}{12}$ and $\tfrac{41}{29}$ using what you know from Chapter~5.
+\end{problem}
+\begin{solution}
+$\tfrac{41}{29} < \sqrt2 < \tfrac{17}{12}$: their squares are $\tfrac{1681}{841} < 2 < \tfrac{289}{144}$.
+\end{solution}
+
+\begin{problem}
+List the first four \Yes\ intervals recorded by the decimal $0.4999\ldots$ and identify the number.
+\end{problem}
+\begin{solution}
+$\ival{0.4}{0.5}$, $\ival{0.49}{0.5}$, $\ival{0.499}{0.5}$, $\ival{0.4999}{0.5}$. All contain $0.5$, and the number is $\tfrac12$.
+\end{solution}
+
+\begin{problem}
+Which is larger, $\sqrt3$ or $\tfrac{7}{4}$? Decide with a single comparison of whole numbers.
+\end{problem}
+\begin{solution}
+$7^2 = 49 > 48 = 3 \cdot 16$, so $\tfrac74 > \sqrt3$.
+\end{solution}
+
+\begin{problem}
+Is $\sqrt5 + \sqrt2$ larger or smaller than $\sqrt{13}$? (Use one-decimal intervals first; narrow if needed.)
+\end{problem}
+\begin{solution}
+$\sqrt5 + \sqrt2$ in $\ival{2.2 + 1.4}{2.3 + 1.5} = \ival{3.6}{3.8}$; $\sqrt{13}$ in $\ival{3.6}{3.7}$. Overlap. Two decimals: $\ival{2.23 + 1.41}{2.24 + 1.42} = \ival{3.64}{3.66}$ and $\ival{3.60}{3.61}$. So $\sqrt5 + \sqrt2 > \sqrt{13}$.
+\end{solution}
+
+\begin{problem}
+For the Goldbach number $g$, decide whether $g$ is in $\ival{-1}{\tfrac{1}{100}}$ by a finite check.
+\end{problem}
+\begin{solution}
+$g \le \tfrac1{100}$ unless a counterexample $n$ has $2^{-n} > \tfrac{1}{100}$, i.e.\ $n \le 6$. Check $4 = 2 + 2$, $6 = 3 + 3$. So \Yes.
+\end{solution}
+
+\begin{problem}
+Explain the difference between the questions ``is $x = 3$?'' and ``is $x$ within $10^{-12}$ of $3$?'' for a number $x$ given by an oracle.
+\end{problem}
+\begin{solution}
+The first may never be settled by narrowing. The second is always settled: get a \Yes\ interval of width below $10^{-12}/2$, and see whether it overlaps $\ival{3 - 10^{-12}/2}{3 + 10^{-12}/2}$ or not; either outcome answers a version of the question with margin.
+\end{solution}
+
+\begin{problem}
+A calculator shows $\sqrt{2}^2 - 2 = 0$. A second calculator shows $4.4 \times 10^{-16}$. Explain both answers.
+\end{problem}
+\begin{solution}
+The second rounded $\sqrt2$ to about $16$ digits and squared the rounded value. The first either simplified algebraically or rounded the final result to its display precision. Neither, by its arithmetic alone, proves the result is exactly $0$.
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}
+Show that the order of the chapter agrees with the usual order on fractions: for fractions $p < q$, the oracle of $p$ is less than the oracle of $q$.
+\end{problem}
+\begin{solution}
+$\ival{p}{p}$ is a \Yes\ interval of $p$ and $\ival{q}{q}$ of $q$, and every number of the first is less than every number of the second.
+\end{solution}
+
+\begin{problem}
+Show that if $x < y$ and $y < z$ then $x < z$.
+\end{problem}
+\begin{solution}
+Take $I$ (for $x$) left of $J$ (for $y$), and $J'$ (for $y$) left of $K$ (for $z$). The intervals $J$ and $J'$ overlap at some point $m$. Every number of $I$ is below every number of $J$, so below $m$; every number of $K$ is above every number of $J'$, so above $m$. So $I$ is left of $K$.
+\end{solution}
+
+\begin{problem}
+Show that between any two real numbers $x < y$ there is a fraction.
+\end{problem}
+\begin{solution}
+Take $I$ left of $J$, with right end $b$ of $I$ and left end $c$ of $J$, $b < c$. Any fraction strictly between $b$ and $c$, such as $\tfrac{b+c}{2}$, is above $x$ and below $y$.
+\end{solution}
+
+\begin{problem}
+Decide $\sqrt{2} + \sqrt{6}$ versus $\sqrt{15}$ by algebra rather than intervals. (Square both.)
+\end{problem}
+\begin{solution}
+$(\sqrt2 + \sqrt6)^2 = 8 + 2\sqrt{12} = 8 + 4\sqrt3$, and $15 - 8 = 7$. Compare $4\sqrt3$ with $7$: $48 < 49$, so $4\sqrt3 < 7$ and $\sqrt2 + \sqrt6 < \sqrt{15}$.
+\end{solution}
+
+\begin{problem}
+Find two \Yes\ intervals that settle the comparison in the previous problem.
+\end{problem}
+\begin{solution}
+$\sqrt2 + \sqrt6$ in $\ival{1.414 + 2.449}{1.415 + 2.45} = \ival{3.863}{3.865}$; $\sqrt{15}$ in $\ival{3.872}{3.873}$. Disjoint, confirming.
+\end{solution}
+
+\begin{problem}
+Using the margin fact, with $\varepsilon = 0.01$, what can be established about $x = \tfrac{577}{408}$ and $y = \sqrt2$? About $x = \tfrac{7}{5}$ and $y = \sqrt2$?
+\end{problem}
+\begin{solution}
+$\tfrac{577}{408}$ is within $10^{-5}$ of $\sqrt2$: we can establish $|x - y| < 0.01$. For $\tfrac75$, $\sqrt2 - 1.4 \approx 0.0142$: intervals of width $0.005$ separate them, establishing $x < y$ (and in fact $|x - y| < 0.01$ fails).
+\end{solution}
+
+\begin{problem}
+A number $h$ is defined as $0$ if every even number up to $10^{30}$ is a sum of two primes, and $10^{-40}$ otherwise. Is $h$'s comparison with $0$ decidable in principle? In practice?
+\end{problem}
+\begin{solution}
+In principle yes: it is a finite check. In practice the check is far beyond any computer (up to $10^{30}$ even numbers). Decidable is not the same as feasible.
+\end{solution}
+
+\begin{problem}
+Explain why the rounding of $\sqrt2$ to two decimals is easy, but rounding $\tfrac{1415}{1000}$ exactly can be hard if you only have \Yes\ intervals that contain $1.415$ in their interior.
+\end{problem}
+\begin{solution}
+$\sqrt2 \approx 1.41421$ is far from the half-way points $1.405$ and $1.415$, so a short interval decides it: $1.41$. If all you know about a number are intervals around $1.415$, you never learn which side of $1.415$ it is on, so you cannot decide between $1.41$ and $1.42$.
+\end{solution}
+
+\begin{problem}
+The whole part of $x$, written $\lfloor x \rfloor$, is the largest whole number at most $x$. Find $\lfloor \sqrt{50} \rfloor$ and $\lfloor \sqrt2 \times \sqrt2 \rfloor$, and say which can be found from intervals alone.
+\end{problem}
+\begin{solution}
+$\sqrt{50}$ is in $\ival{7.07}{7.08}$, so $\lfloor\sqrt{50}\rfloor = 7$, from intervals. $\sqrt2 \times \sqrt2 = 2$ so the whole part is $2$, but every interval straddles $2$, so intervals alone leave $1$ or $2$.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+Prove the trichotomy fact of the chapter in detail, using the facts about overlapping and separating \Yes\ intervals from Chapter~7.
+\end{problem}
+\begin{solution}
+If $x = y$, they have the same \Yes\ intervals, and any two of those overlap, so neither $x < y$ nor $y < x$. If $x \ne y$, they disagree on some interval, so they have disjoint \Yes\ intervals $I$ and $J$, and one is to the left of the other. If both $x < y$ and $y < x$ held, some \Yes\ interval of $y$ would lie left of a \Yes\ interval $I_1$ of $x$ and another right of a \Yes\ interval $I_2$ of $x$; since $I_1$ and $I_2$ overlap, those two \Yes\ intervals of $y$ would be separated by their common point and would be disjoint, impossible.
+\end{solution}
+
+\begin{problem}
+A procedure is given, one at a time, intervals that contain $x$ strictly inside, narrower and narrower, and must eventually stop and say ``$x = 0$'' or ``$x \ne 0$''. Show that no such procedure is correct for every $x$.
+\end{problem}
+\begin{solution}
+Feed it the intervals $\ival{-10^{-k}}{10^{-k}}$, $k = 1, 2, \ldots$, which all contain $0$ strictly inside. If it never stops, it fails for $x = 0$. If it stops after seeing $k$ of them and says ``$x = 0$'', then it would have seen exactly the same intervals for $x = 10^{-k-1}$, so it says the same thing there, wrongly. If it says ``$x \ne 0$'', it is wrong for $x = 0$.
+\end{solution}
+
+\begin{problem}
+Explain why the Goldbach number's oracle satisfies Inward.
+\end{problem}
+\begin{solution}
+If $g = 0$, then $\ival{0}{0}$ is \Yes\ and Inward is only needed for \Yes\ intervals $\ival{a}{b}$ with $a \ne 0$; such an interval contains $0$ strictly or has $0$ as its other end, and a fraction $c$ between $a$ and $0$ works. If $g = 2^{-n}$, the same reasoning applies with $2^{-n}$ in place of $0$. Inward holds for the oracle of any fraction.
+\end{solution}
+
+\begin{problem}
+Suppose an oracle answers \Yes\ to $\ival{a}{b}$ for all $a < 0 < b$, and we are told the number is either $0$ or a positive power of $\tfrac12$. Explain why ``is the number positive?'' is equivalent to ``is $\ival{-1}{0}$ a \No\ interval?''.
+\end{problem}
+\begin{solution}
+If the number is $0$, $\ival{-1}{0}$ is \Yes. If it is $2^{-n} > 0$, it is not in $\ival{-1}{0}$, so \No.
+\end{solution}
+
+\begin{problem}
+A computable irrational number is one with an oracle that a program can run. Show that every interval question about it is answered by the program in finite time.
+\end{problem}
+\begin{solution}
+The program answers each question directly; it is the oracle. The point of the problem is that comparisons \emph{between} such a number and a fraction $q$ are also settled: $x \ne q$ since $x$ is irrational, so narrowing $x$ eventually gives a \Yes\ interval not containing $q$.
+\end{solution}
+
+\begin{problem}
+Two computable irrationals $x$ and $y$ are given. Can their equality be undecidable? Give a reason or example.
+\end{problem}
+\begin{solution}
+Yes. Let $y = \sqrt2 + g$ with $g$ the Goldbach number. $y$ is computable (sums of computable numbers are computable), and irrational unless $g$ makes it rational, which it does not since $g$ is rational. Deciding $y = \sqrt2$ is deciding $g = 0$.
+\end{solution}
+
+\begin{problem}
+The table-maker's dilemma: to round $e^{x}$ to $k$ digits, one may need many more digits. Explain why for most inputs $x$ a few extra digits suffice, but no fixed number of extra digits works for all inputs unless one knows something more.
+\end{problem}
+\begin{solution}
+A computed interval decides the rounding unless it contains a half-way point. A random value lies within $10^{-k-m}$ of a half-way point with probability about $10^{-m}$, so $m$ extra digits usually suffice. But some inputs land very near half-way points, and without a theorem bounding how near, no fixed $m$ works for all.
+\end{solution}
+
+\problemgroup{Applications}
+
+\begin{problem}
+A bank compares two interest offers: $\ival{4.98}{5.02}\%$ and $\ival{5.01}{5.05}\%$. Can it say which is better? What would settle it?
+\end{problem}
+\begin{solution}
+No; the intervals overlap. Narrower rate information (for instance, exact quoted rates) would settle it, or the bank could report that they are within $0.07\%$.
+\end{solution}
+
+\begin{problem}
+A sprinter's time is $\ival{9.981}{9.983}$~s and another's is $\ival{9.982}{9.984}$~s. Timing rules round to hundredths. Explain why both are recorded as $9.98$ and whether a tie is declared.
+\end{problem}
+\begin{solution}
+Both intervals lie within $\ival{9.975}{9.985}$, so both round to $9.98$. The intervals overlap, so the race cannot separate them; a tie at the official precision is declared (some rules use thousandths to break ties).
+\end{solution}
+
+\begin{problem}
+A computer program tests \texttt{if x == 0.3} after computing \texttt{x = 0.1 + 0.2} in floating point and gets ``false''. Explain why, and suggest a better test.
+\end{problem}
+\begin{solution}
+In binary floating point $0.1$ and $0.2$ are rounded, and their sum is $0.30000000000000004$. Test with a margin: $|x - 0.3| < 10^{-12}$. Or use exact fractions.
+\end{solution}
+
+\begin{problem}
+A scale shows $\ival{499.8}{500.2}$~g for a package that must weigh at least $500$~g. Can the shipper certify compliance? What margin would make it decidable?
+\end{problem}
+\begin{solution}
+No; the interval straddles $500$. A rule ``at least $499.5$~g'' (a margin) is certified, since the whole interval is above it.
+\end{solution}
+
+\begin{problem}
+An election is decided by a margin of $0.01\%$ with a measurement error (miscounts) of about $0.02\%$. Why do many jurisdictions require recounts in such cases?
+\end{problem}
+\begin{solution}
+The interval for the true margin includes $0$, so the outcome is undecided at the current precision; a recount narrows the interval.
+\end{solution}
+
+\begin{problem}
+A physicist measures two masses as $\ival{1.00002}{1.00006}$ and $\ival{1.00004}{1.00008}$~kg. Can she say they are different? Equal? What can she say?
+\end{problem}
+\begin{solution}
+Neither: the intervals overlap. She can say they agree to within $0.00006$~kg.
+\end{solution}
+
+\begin{problem}
+A thermostat turns the heat on when the temperature is below $20^\circ$C. Its sensor reads with $\pm 0.1^\circ$ accuracy. Explain why real thermostats use two thresholds (say $19.8^\circ$ on, $20.2^\circ$ off).
+\end{problem}
+\begin{solution}
+Near $20^\circ$, the sensor cannot decide which side, and the heater would flicker. Two thresholds give a margin, so each decision is made only when the reading clearly settles it.
+\end{solution}
+
+\begin{problem}
+A machine-learning model outputs a probability, and the decision rule is ``approve if above $0.5$''. Explain why outputs like $0.50001$ deserve a human review when the model's uncertainty is about $\pm 0.01$.
+\end{problem}
+\begin{solution}
+The output's interval $\ival{0.49}{0.51}$ straddles the threshold, so the comparison is undecided; a margin rule sends such cases to review.
+\end{solution}
