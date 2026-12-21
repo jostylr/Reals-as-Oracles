@@ -5,3 +5,4 @@ import DedekindRelations.Relations
 import DedekindRelations.Generation
 import DedekindRelations.Completion
 import DedekindRelations.TightBlock
+import DedekindRelations.Cuts
