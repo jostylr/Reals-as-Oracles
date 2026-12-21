@@ -123,7 +123,7 @@ structure LocatingFamily (E : Type*) [MetricSpace E] where
   consistency : ∀ A B : Ball E, B ∈ balls → A.Encloses B → A ∈ balls
   /-- Meeting. -/
   meeting : ∀ A ∈ balls, ∀ B ∈ balls, A.Meets B
-  /-- Fine. -/
+  /-- Fine: Existence and Shrinking together (`fine_iff_existence_shrinking`). -/
   fine : ∀ ε > 0, ∃ A ∈ balls, A.2 < ε
   /-- Closed. -/
   closed : ∀ (c : E) (r : ℝ), (∀ r' > r, (c, r') ∈ balls) → (c, r) ∈ balls
@@ -216,7 +216,7 @@ theorem exists_radius (x : LocatingFamily E) (c : E) : ∃ r, (c, r) ∈ x := by
 theorem mono {x : LocatingFamily E} {c : E} {r r' : ℝ} (h : (c, r) ∈ x) (hr : r ≤ r') :
     (c, r') ∈ x := x.consistency _ _ h (encloses_same_center.2 hr)
 
-/-- Lemma 3.1, first statement: `c[r]` is an `x`-ball exactly when `r ≥ ρ_x(c)`. -/
+/-- Lemma 3.2, first statement: `c[r]` is an `x`-ball exactly when `r ≥ ρ_x(c)`. -/
 theorem mem_iff_rad {x : LocatingFamily E} {c : E} {r : ℝ} : (c, r) ∈ x ↔ x.rad c ≤ r := by
   have hne : {r | (c, r) ∈ x}.Nonempty := x.exists_radius c
   have hbdd : BddBelow {r | (c, r) ∈ x} := ⟨0, fun r hr => x.nonneg _ hr⟩
@@ -235,26 +235,26 @@ theorem rad_mem (x : LocatingFamily E) (c : E) : (c, x.rad c) ∈ x := mem_iff_r
 
 theorem rad_nonneg (x : LocatingFamily E) (c : E) : 0 ≤ x.rad c := x.nonneg _ (x.rad_mem c)
 
-/-- Lemma 3.1 (a). -/
+/-- Lemma 3.2 (a). -/
 theorem rad_le_dist_add (x : LocatingFamily E) (c c' : E) : x.rad c ≤ dist c c' + x.rad c' :=
   mem_iff_rad.1 (x.consistency _ _ (x.rad_mem c') (by simp [Encloses]))
 
-/-- Lemma 3.1 (b). -/
+/-- Lemma 3.2 (b). -/
 theorem dist_le_rad_add (x : LocatingFamily E) (c c' : E) : dist c c' ≤ x.rad c + x.rad c' :=
   x.meeting _ (x.rad_mem c) _ (x.rad_mem c')
 
-/-- Lemma 3.1 (c). -/
+/-- Lemma 3.2 (c). -/
 theorem exists_rad_lt (x : LocatingFamily E) {ε : ℝ} (hε : 0 < ε) : ∃ c, x.rad c < ε := by
   obtain ⟨A, hA, hlt⟩ := x.fine ε hε
   exact ⟨A.1, lt_of_le_of_lt (mem_iff_rad.1 hA) hlt⟩
 
-/-- Lemma 3.1: rooted at `p` exactly when `ρ_x(p) = 0`. -/
+/-- Lemma 3.2: rooted at `p` exactly when `ρ_x(p) = 0`. -/
 theorem rootedAt_iff_rad {x : LocatingFamily E} {p : E} : x.RootedAt p ↔ x.rad p = 0 := by
   unfold RootedAt
   rw [mem_iff_rad]
   exact ⟨fun h => le_antisymm h (x.rad_nonneg p), fun h => h.le⟩
 
-/-- Lemma 3.1: if `x` is rooted at `p`, then `ρ_x(c) = d(c, p)`. -/
+/-- Lemma 3.2: if `x` is rooted at `p`, then `ρ_x(c) = d(c, p)`. -/
 theorem rad_eq_dist {x : LocatingFamily E} {p : E} (h : x.RootedAt p) (c : E) :
     x.rad c = dist c p := by
   have h0 := rootedAt_iff_rad.1 h

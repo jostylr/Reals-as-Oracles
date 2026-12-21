@@ -25,7 +25,7 @@
 
 \begin{document}\maketitle
 \begin{abstract}
-In Maudlin's Theory of Linear Structures, the geometry of a space is carried by its lines, each of which is a linearly ordered set of points, and lines may be discrete, dense, or continuous. The rational betweenness relations of \Dref{} complete a dense line. This paper asks how far that completion extends to a space of lines. Three things are established. On a single line, of any kind, the objects that the Separation property locates are the prime filters of intervals: on a discrete line these are the points and the pairs of adjacent points, and on a dense line they are the relations together with the two sides of each point. Discrete lines are complete, and inserting the adjacent pairs as new points, repeatedly, turns a discrete line into a dense one. For a space in which every line is dense, there is a canonical completion along lines: the new points are the gaps of lines, two lines have a gap in common exactly when they share a segment around it, and the result is a space of the same kind in which every line is complete and which is unchanged by completing again. Finally, examples show what lines alone cannot do. Gaps of lines that cross without sharing a segment are not identified, open ends of lines are not filled, and a definition of dimension by separation gives the wrong answer both for straight lines and for a lattice. Identifying crossing gaps is additional structure, of the kind supplied by convex sets or by a distance.
+In Maudlin's Theory of Linear Structures, the geometry of a space is carried by its lines, each of which is a linearly ordered set of points, and lines may be discrete, dense, or continuous. The rational betweenness relations of \Dref{} complete a dense line. This paper asks how far that completion extends to a space of lines. Three things are established. On a single line, of any kind, the objects that the Separation property locates are the prime filters of intervals: on a discrete line these are the points and the pairs of adjacent points, and on a dense line they are the relations together with the two sides of each point. Discrete lines are complete, and inserting the adjacent pairs as new points, repeatedly, turns a discrete line into a dense one. For a space in which every line is dense, there is a canonical completion along lines: the new points are the gaps of lines, two lines have a gap in common exactly when they share a segment around it, and the result is a space of the same kind in which every line is complete and which is unchanged by completing again. Finally, examples show what lines alone cannot do. Gaps of lines that cross without sharing a segment are not identified, open ends of lines are not filled, and a definition of dimension by separation gives the wrong answer both for straight lines and for a lattice. The convex hulls that the lines generate are then examined as a second way to complete. They recover the completion of a single line and all of $\mathbb{R}^n$ from the straight lines of $\mathbb{Q}^n$, and they identify gaps of lines that share a side, but they do not identify crossing gaps, because hulls about a missing crossing point have no point in common. Identifying crossing gaps needs a notion of meeting that does not depend on common points, as a distance supplies.
 \end{abstract}
 
 \section{Introduction}
@@ -40,7 +40,7 @@ The question of this paper is how far this goes for a space of lines. It has thr
 
 \emph{A space of dense lines} (Section~\ref{sec:completion}). Completing each line separately produces new points line by line, and the question is when new points of different lines are the same. The answer that the lines themselves provide is: when the two lines share a segment around the gap. With that identification, the completed space is again a space of lines, each completed line is complete, the original space is dense in each line, and a second completion changes nothing (Theorem~\ref{thm:completion}).
 
-\emph{Limits} (Sections~\ref{sec:limits} and~\ref{sec:between}). If two lines cross at a missing point without sharing a segment, the completion produces two points where one is wanted. If lines approach a missing point without passing through it, the completion produces none. Examples show that these are not defects of the construction but of the data: the lines do not determine whether two gaps coincide. In the rational plane with straight lines, the completion consists of exactly the real points that lie on a rational line. Extra structure decides the matter. With convex sets the completion is treated in \Cref{}, and with a distance in \Mref{}. The last section considers betweenness for sets, where a set is between two points if every line joining them meets it, and shows that the dimension this suggests is not reliable without further conditions.
+\emph{Limits} (Sections~\ref{sec:limits}, \ref{sec:hulls}, and~\ref{sec:between}). If two lines cross at a missing point without sharing a segment, the completion produces two points where one is wanted. If lines approach a missing point without passing through it, the completion produces none. Examples show that these are not defects of the construction but of the data: the lines do not determine whether two gaps coincide. In the rational plane with straight lines, the completion consists of exactly the real points that lie on a rational line. Extra structure decides the matter. With convex sets the completion is treated in \Cref{}, and with a distance in \Mref{}. Section~\ref{sec:hulls} takes the convex sets generated by the lines themselves and completes with maximal centered families of hulls of finite sets. This agrees with the completion of a single line, gives all of $\mathbb{R}^n$ for the straight lines of $\mathbb{Q}^n$, and identifies gaps that share a side (Theorem~\ref{thm:hull-cases} and Proposition~\ref{prop:share-side}). It does not identify crossing gaps, and the plane with the origin removed shows why. The last section considers betweenness for sets, where a set is between two points if every line joining them meets it, and shows that the dimension this suggests is not reliable without further conditions.
 
 The account of Maudlin's theory given here is a paraphrase in the language of betweenness, with some changes that are noted, and \cite{maudlin} should be consulted for his formulations.
 
@@ -314,7 +314,118 @@ So the points supplied by Theorem~\ref{thm:completion} are the joined pairs of e
 
 An end need not be joined to anything. In Example~\ref{ex:cut}, the rationals below $\sqrt{2}$ and the rationals above $\sqrt{2}$ are rays whose ends are not joined. In the line system of all arcs in the plane with the origin removed, a ray that runs into the origin and a ray that runs off to infinity both have ends that are joined to nothing. The inversion $v \mapsto v / |v|^2$ maps arcs to arcs and exchanges the two kinds of ray. So nothing in the line system distinguishes a hole from infinity, and any construction from the lines alone that supplied a point at the origin would supply one at infinity as well. Filling ends is compactification, not completion. A completion has to know which ends are near something, and for that it needs a distance or a uniform structure, as in \Mref{}.
 
-To summarize: a line system determines its completion along lines, and nothing more. Identifying crossing gaps, and filling holes that no line passes through, need a notion of when lines are near each other away from their common points. Containers supply it. For convex polytopes in $\mathbb{Q}^n$, which are determined by the straight lines, the bracketing families of \Cref{} produce every point of $\mathbb{R}^n$ exactly once, including those on no rational line. For balls in a metric space, the fine families of \Mref{} do the same.
+To summarize: a line system determines its completion along lines, and nothing more. Identifying crossing gaps, and filling holes that no line passes through, need a notion of when lines are near each other away from their common points. Containers can supply it, and the next section examines the containers that a line system has of its own. For convex polytopes in $\mathbb{Q}^n$, which are determined by the straight lines, the bracketing families of \Cref{} produce every point of $\mathbb{R}^n$ exactly once, including those on no rational line. For balls in a metric space, the fine families of \Mref{} do the same.
+
+\section{Hulls}\label{sec:hulls}
+
+The summary of the last section says that containers supply what lines lack. A line system has containers of its own, the convex sets that its lines generate, and this section examines how far they go. The answer has three parts. On a single line the hulls are the intervals and nothing changes. In $\mathbb{Q}^n$ with straight lines the hulls are the polytopes of \Cref{} and the points on no rational line are supplied. For crossing gaps the hulls do not help, and the reason is instructive: two lines that cross at a missing point have small segments around it with no point in common, so no condition phrased in terms of common points can see that they belong together.
+
+\subsection{Convex sets and hulls}
+
+Let $(S, \Lambda)$ be a line system. A subset $C$ of $S$ is \textbf{convex} if every closed line whose two endpoints are in $C$ is contained in $C$. The set $S$ is convex, a set with one point is convex, and an intersection of convex sets is convex. So every subset $A$ of $S$ is contained in a smallest convex set, written $h(A)$. A \textbf{hull} is a set $h(A)$ with $A$ finite and not empty. Each point is a hull.
+
+The line system is \textbf{straight} if two points are the endpoints of at most one closed line.
+
+\begin{lemma}\label{lem:straight}
+    In a straight line system, every closed line is convex and is the hull of its two endpoints. If two lines $\lambda$ and $\mu$ have distinct points $p$ and $q$ in common, then the interval $p \rint q$ of $\lambda$ and the interval $p \rint q$ of $\mu$ are the same set.
+\end{lemma}
+
+\begin{proof}
+    Let $\rho$ be a closed line and $\sigma$ a closed line with endpoints $c, d \in \rho$. The interval $c \rint d$ of $\rho$ is a closed line with the same endpoints, so $\sigma$ is that interval and is contained in $\rho$. Thus $\rho$ is convex. A convex set that contains the endpoints of $\rho$ contains $\rho$, so $\rho$ is the hull of its endpoints. The two intervals in the second statement are closed lines with endpoints $p$ and $q$.
+\end{proof}
+
+A single line (Example~\ref{ex:line}) is straight; its convex sets are the convex sets of the linear betweenness, and its hulls are its intervals. The space $\mathbb{Q}^n$ with straight lines (Example~\ref{ex:straight}) is straight; its closed lines are the segments, its convex sets are the convex sets in the usual sense, and its hulls are the rational polytopes of \Cref{}. Example~\ref{ex:parabola} is straight. No closed line has one endpoint on the axis and the other on the parabola, so a set is convex when it meets each of the two lines in a convex set, and a hull is an interval of the axis, an interval of the parabola, or the union of one of each. The hulls there know no more than the lines do. At the other extreme, in a plane with all arcs as lines, any two points are joined by arcs that together fill the plane, the only convex sets are the points and the whole plane, and the hulls carry no information. The continua among Maudlin's Linear Structures are of this second sort, which is why straightness has to be an additional structure there. Hulls are useful when lines are scarce enough for the hulls to be small and plentiful enough for them to be solid.
+
+\subsection{Hull relations}
+
+A set of hulls is \textbf{centered} if every finite subset of it has a common point. A \textbf{hull relation} is a centered set of hulls that is not contained in a larger centered set of hulls. For $p \in S$, let $\qrel{p}$ now also denote the set of hulls that contain $p$.
+
+\begin{proposition}\label{prop:hull-relations}
+    Let $x$ be a hull relation of a line system.
+    \begin{enumerate}[label=(\alph*)]
+        \item A hull is a member of $x$ if and only if it has a point in common with every intersection of finitely many members of $x$. A hull that contains a member of $x$ is a member of $x$.
+        \item For $p \in S$, the set $\qrel{p}$ is a hull relation, and $x = \qrel{p}$ if and only if the hull $\{p\}$ is a member of $x$. Distinct points give distinct hull relations.
+        \item No two distinct points of $S$ lie in every member of $x$.
+        \item Every centered set of hulls is contained in a hull relation.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    (a) A member has such a common point because $x$ is centered. If a hull $H$ has a point in common with every finite intersection of members, then $x \cup \{H\}$ is centered, so $H \in x$ by maximality. A hull containing a member satisfies the condition.
+
+    (b) The set $\qrel{p}$ is centered, and a hull that does not contain $p$ has no point in common with the member $\{p\}$, so $\qrel{p}$ is maximal. If $\{p\} \in x$, every member of $x$ has a point in common with $\{p\}$, so $x \subseteq \qrel{p}$, and they are equal by maximality. For $p \neq q$, the hull $\{p\}$ is in $\qrel{p}$ and not in $\qrel{q}$.
+
+    (c) If $u$ is in every member of $x$, then $\{u\}$ is a member by (a), and $x = \qrel{u}$ by (b). So $u$ is determined by $x$.
+
+    (d) The union of a chain of centered sets of hulls is centered, and Zorn's Lemma applies.
+\end{proof}
+
+A hull relation $\qrel{p}$ is \textbf{rooted}. The others are the new points that hulls supply. The use of Zorn's Lemma in (d) is a sign that a centered set of hulls need not single out one hull relation, and examples below show that it need not. In the two cases where hulls work well, it does.
+
+\begin{theorem}\label{thm:hull-cases}
+    \begin{enumerate}[label=(\alph*)]
+        \item For a single line $Q$ (Example~\ref{ex:line}), discrete or dense, the hull relations are the relations of Section~\ref{sec:one-line}.
+        \item For $\mathbb{Q}^n$ with the rational straight lines (Example~\ref{ex:straight}), the hull relations are the relations of \Cref{}, which correspond to the points of $\mathbb{R}^n$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    (a) The hulls are the intervals. Finitely many intervals that pairwise intersect have a common point: three do, the intersection of two intersecting intervals is an interval, and induction on the number of intervals finishes the argument. So a set of intervals is centered exactly when its members pairwise intersect, and a hull relation is a maximal set of pairwise intersecting intervals. A relation is such a set, as noted in Section~\ref{sec:one-line}. Conversely, let $x$ be a maximal set of pairwise intersecting intervals. An interval that intersects every member can be added, so it is a member; this is Closed, and Consistency follows. The intersection of two members intersects every third member, since three pairwise intersecting intervals have a common point, so it is a member. Thus $x$ is a closed interval filter.
+
+    (b) The hulls are the polytopes, and centered has the same meaning here and in \Cref{}. A relation of \Cref{} is a maximal bracketing family of polytopes, where a bracketing family is a centered family such that no two disjoint hyperplanes both meet every member. By the Generation Theorem of \Cref{}, a relation contains every centered family that contains it, so it is a hull relation. Conversely, let $x$ be a hull relation. By Proposition~\ref{prop:hull-relations}(a) and the fact that an intersection of two polytopes with a common point is a polytope, $x$ is closed under intersection. Suppose the disjoint hyperplanes $\{\ell = s\}$ and $\{\ell = t\}$, with $s < t$, both met every member, and let $s < m < m' < t$. For each member $G$, the sets $G \cap \{\ell \leq m\}$ and $G \cap \{\ell \geq m'\}$ are polytopes. The first has a point in common with every member $G'$, namely a point of $G \cap G'$ on $\{\ell = s\}$, which exists because $G \cap G'$ is a member. So it is a member, by (a) of the proposition, and so is the second. They have no common point, which contradicts centered. So $x$ is a bracketing family, and it is maximal among bracketing families because these are centered. The correspondence with $\mathbb{R}^n$ is the theorem of \Cref{}.
+\end{proof}
+
+Part (b) is the positive result. Completion along lines supplies the points of $\mathbb{R}^n$ that lie on a rational line (Proposition~\ref{prop:straight}); completion by hulls supplies every point of $\mathbb{R}^n$, once each, from the same line system. A point such as $(\sqrt{2}, \sqrt{3})$, through which no line of the system passes, is located by the triangles and boxes around it.
+
+\subsection{Gaps of lines as hull relations}
+
+Let $(S, \Lambda)$ be straight and dense. For a gap $x$ of a line $\lambda$, the $x$-intervals are closed lines, hence hulls by Lemma~\ref{lem:straight}. For $p \in \lambda$, let $\lambda(p, x)$ be the set of points of $\lambda$ that are between $p$ and $x$ in $\overline{\lambda}$; it contains $p$. Say that gaps $x$ of $\lambda$ and $y$ of $\mu$ \textbf{share a side} if there is a point $p$ of both lines with $\lambda(p, x) = \mu(p, y)$. Gaps that are the same point of $\cS$ share a side, indeed both sides, since the lines have a common closed segment around them.
+
+\begin{proposition}\label{prop:share-side}
+    Let $(S, \Lambda)$ be a straight dense line system, and let $x$ and $y$ be gaps of lines $\lambda$ and $\mu$.
+    \begin{enumerate}[label=(\alph*)]
+        \item The set of $x$-intervals is a centered set of hulls. Every hull relation that contains it is not rooted.
+        \item There is a hull relation that contains every $x$-interval and every $y$-interval if and only if $x$ and $y$ share a side.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    (a) Finitely many $x$-intervals intersect in an $x$-interval. If $\qrel{p}$ contained every $x$-interval, then $p$ would be a point of $\lambda$ in every $x$-interval and $x$ would be rooted at $p$.
+
+    (b) By Proposition~\ref{prop:hull-relations}(d), such a hull relation exists exactly when the set of all $x$-intervals and $y$-intervals is centered, and since each kind is closed under finite intersection, this means that every $x$-interval has a point in common with every $y$-interval.
+
+    Suppose $x$ and $y$ share a side, with $R = \lambda(p, x) = \mu(p, y)$. For $q \in R$, a point $r$ is in $\lambda(q, x)$ exactly when $r \in R$ and $q$ is in the interval $p \rint r$ of $\lambda$; this follows from the strict chain of $p, q, r, x$ in $\overline{\lambda}$. By Lemma~\ref{lem:straight} the interval $p \rint r$ is the same in $\mu$, so $\lambda(q, x) = \mu(q, y)$. Call these sets, for $q \in R$, the tails of $R$. Of two tails one contains the other, and each tail has a point. Let $a \rint b$ be an $x$-interval, where $x$ is between $p$ and $b$. If $a$ is between $p$ and $x$, then $a \in R$ and the tail $\lambda(a, x)$ is contained in $a \rint b$. Otherwise $p$ is between $a$ and $x$, and $R$ itself is contained in $a \rint b$. So every $x$-interval contains a tail, and likewise every $y$-interval. The smaller of the two tails is in both.
+
+    Conversely, suppose every $x$-interval has a point in common with every $y$-interval. Fix an $x$-interval $a \rint b$ and a $y$-interval $c \rint d$. A point of $a \rint b$ is on the side of $a$ if it is between $a$ and $x$, and on the side of $b$ otherwise; similarly for $c \rint d$ and $y$. So a common point of an $x$-interval inside $a \rint b$ and a $y$-interval inside $c \rint d$ is of one of four types. One of the types occurs for all such pairs of intervals: otherwise there would be, for each type, a pair of intervals with no common point of that type, and the intersection of the four $x$-intervals and the intersection of the four $y$-intervals would have no common point at all. Name the ends so that this type is the side of $a$ and the side of $c$, and let $p$ be a common point of $a \rint b$ and $c \rint d$ of this type.
+
+    Let $q \in \lambda(p, x)$. Then $q \rint b$ is an $x$-interval inside $a \rint b$, and $p \rint d$ is a $y$-interval inside $c \rint d$. Let $t$ be a common point of them on the side of $a$ and the side of $c$. Then $t \in \lambda(q, x)$ and $t \in \mu(p, y)$. If $t = p$, then $q = p$. Otherwise the interval $p \rint t$ of $\lambda$, which contains $q$, is the interval $p \rint t$ of $\mu$, which is contained in $\mu(p, y)$. So $q \in \mu(p, y)$. This shows $\lambda(p, x) \subseteq \mu(p, y)$, and the reverse inclusion is the same argument with the lines exchanged.
+\end{proof}
+
+So completion by hulls refines completion along lines in one respect. Gaps that share one side, and not both, are different points of $\cS$, and they lie in a common hull relation. Let $S$ consist of the rationals less than $\sqrt{2}$ together with two copies of the rationals greater than $\sqrt{2}$, and let the lines be the convex subsets, with at least two points, of the lower part with the first copy and of the lower part with the second copy. This is a straight dense line system with the shape of the letter Y, and the junction is missing. Completion along lines supplies two points there, one for each of the two lines. A hull that has a point in common with every interval about the first gap must contain all points of the lower part that are near the junction, and so does every hull that does the same for the second gap. So there is exactly one hull relation at the junction.
+
+The same example shows the limit. If the union of the two upper copies is made a third line, with a gap between them, then there are three gaps at the junction, each two of which share a side, and no point is common to an interval about each of the three. Three hull relations contain the intervals of a gap at the junction, one for each branch, consisting of the hulls that contain all points of that branch near the junction. A hull relation here is an end of the kind considered in Section~\ref{sec:limits}, not a point, and the intervals of each gap lie in two of them.
+
+\subsection{Crossings again}
+
+By Proposition~\ref{prop:share-side}, gaps that do not share a side are in no common hull relation. Crossing gaps are of this kind. Here is an example in which the crossing is beyond dispute. Let $S = \mathbb{Q}^2 \setminus \{0\}$, the rational plane with the origin removed, and let the lines be the sets $C \setminus \{0\}$ with at least two points, where $C$ is a convex subset of a rational straight line. A line through the origin survives as a line with the origin missing, and the origin is a gap of it. This is a straight dense line system: two points lie on only one rational straight line, and a line contained in another is a convex subset of it. Two distinct lines through the origin have no point in common, so their gaps at the origin do not share a side. Completion along lines supplies a different point at the origin for each rational direction, and completion by hulls does not bring any two of them together: a short piece of the horizontal axis about the origin and a short piece of the vertical axis about the origin are hulls with no common point.
+
+What these two hulls do have is that they cannot be pulled apart. Call a convex set whose complement is convex a \textbf{half-space}.
+
+\begin{proposition}\label{prop:inseparable}
+    In $\mathbb{Q}^2 \setminus \{0\}$ with the lines above, let $\varepsilon > 0$ be rational. No half-space contains the points $(\varepsilon, 0)$ and $(-\varepsilon, 0)$ and omits the points $(0, \varepsilon)$ and $(0, -\varepsilon)$.
+\end{proposition}
+
+\begin{proof}
+    Let $C$ be convex with convex complement $C'$, with $(\pm\varepsilon, 0) \in C$ and $(0, \pm\varepsilon) \in C'$. The closed line with endpoints $(\varepsilon, 0)$ and $(-\varepsilon, 0)$ is the segment between them without the origin, so $(\varepsilon/2, 0) \in C$, and in the same way $(0, \varepsilon/2) \in C'$. Consider the point $(\varepsilon, \varepsilon)$. If it is in $C$, then the segment from it to $(-\varepsilon, 0)$ is in $C$; that segment does not pass through the origin, and it contains $(0, \varepsilon/2)$. If it is in $C'$, then the segment from it to $(0, -\varepsilon)$ is in $C'$, and it contains $(\varepsilon/2, 0)$. Both are contradictions.
+\end{proof}
+
+In the two cases of Theorem~\ref{thm:hull-cases}, two hulls with no common point are separated by a half-space: two disjoint intervals of a line lie in complementary convex sets, and two disjoint polytopes are separated by a rational half-space, which is fact (P3) of \Cref{}. So in those cases having a common point is the same as not being separated, and the two notions come apart exactly when points are missing where hulls ought to intersect. The situation is that of balls in \Mref{}. Two balls of an incomplete metric space can have no common point while the distance between their centers is at most the sum of their radii, and the theory there is built on the second condition, called meeting, which is decided from the data of the balls and not from the points they happen to contain. The analog here is to say that two hulls meet when no half-space contains one and is disjoint from the other.
+
+A theory of the completion on this basis would need a version of meeting for finitely many hulls at once, since already in the plane three polytopes can pairwise intersect without a common point, and it would need the half-spaces to be plentiful, as they are in the convex structures studied by van de Vel \cite{vandevel1993}. Convergence defined by neighborhoods runs into the same requirement from another direction. A neighborhood of a point contains an initial segment of every line out of it, so a family of sets shrinking to a missing point along one line would be shared by every line through that point; what is lacking is a way to say that a family of sets shrinks to a single missing point, and not to an end or to a missing segment, when there is no point to be a neighborhood of. Hulls of finitely many points are bounded by actual points, and this is what rules out ends. Whether they can be made to meet at crossings is left as a question.
+
+\begin{question}
+    For a straight dense line system, define a finite set of hulls to meet by a condition on half-spaces that reduces to having a common point in $\mathbb{Q}^n$. Under what conditions on the line system do the maximal families of hulls, any finitely many of which meet, form a completion in which the gaps of all lines through a missing point are one point, as at the origin of $\mathbb{Q}^2 \setminus \{0\}$?
+\end{question}
 
 \section{Sets between points}\label{sec:between}
 
