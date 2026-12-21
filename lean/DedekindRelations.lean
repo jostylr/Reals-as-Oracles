@@ -8,3 +8,6 @@ import DedekindRelations.TightBlock
 import DedekindRelations.Cuts
 import DedekindRelations.Order
 import DedekindRelations.Archimedean
+import DedekindRelations.Compatible
+import DedekindRelations.Arithmetic
+import DedekindRelations.RelationField
