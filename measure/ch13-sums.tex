@@ -1,3 +1,174 @@
 \chapter{Numbers from Sums and Sequences}
 
-\emph{This chapter is planned; see the outline.}
+Chapter~12 trapped $e$ with a sum whose leftover part had a bound. This chapter makes that a general recipe. We meet geometric sums, sums with tail bounds, a famous sum that names no number at all, sums whose partial totals jump back and forth, and the golden ratio as the end of several different processes.
+
+\section{Geometric sums}
+
+A \emph{geometric sum} adds powers of one ratio $r$:
+\[
+  G_n = 1 + r + r^2 + \cdots + r^{n-1} .
+\]
+Multiply by $r$ and subtract: $G_n - rG_n = 1 - r^n$, since everything else cancels. So when $r \ne 1$,
+\[
+  G_n = \frac{1 - r^n}{1 - r} = \frac{1}{1 - r} - \frac{r^n}{1 - r} .
+\]
+When $0 < r < 1$, the powers $r^n$ shrink toward zero, and every $G_n$ is just below $\tfrac{1}{1-r}$, short by exactly $\tfrac{r^n}{1-r}$.
+
+\begin{fact}
+For $0 < r < 1$, the intervals $\ival{G_n}{\tfrac{1}{1-r}}$ all contain $\tfrac{1}{1-r}$, and their widths $\tfrac{r^n}{1-r}$ shrink to zero. The infinite sum $1 + r + r^2 + \cdots$ names the fraction $\tfrac{1}{1-r}$.
+\end{fact}
+
+With $r = \tfrac12$: $1 + \tfrac12 + \tfrac14 + \cdots = 2$, and after $n$ terms we are short by $\tfrac{1}{2^{n-1}}$. This is the oldest infinite sum: Zeno's runner who covers half the remaining distance, then half again.
+
+\subsection*{Repeating decimals}
+
+A repeating decimal is a geometric sum in disguise:
+\[
+  0.\overline{3} = \frac{3}{10}\Bigl(1 + \frac1{10} + \frac1{100} + \cdots\Bigr) = \frac{3}{10} \cdot \frac{1}{1 - \frac1{10}} = \frac13 ,
+  \qquad
+  0.\overline{142857} = \frac{142857}{10^6} \cdot \frac{1}{1 - 10^{-6}} = \frac{142857}{999999} = \frac17 .
+\]
+The same calculation with $0.\overline{9}$ gives $\tfrac{9}{10} \cdot \tfrac{10}{9} = 1$, which is Chapter~9's $0.999\ldots = 1$ again: the intervals $\ival{0.9\ldots9}{1}$ all contain $1$.
+
+\section{The recipe: partial sums and tail bounds}
+
+Suppose all the terms $t_1, t_2, \dots$ are positive, and after $n$ terms we can bound what is left:
+\[
+  t_{n+1} + t_{n+2} + \cdots + t_{m} \le T_n \quad\text{for every } m > n .
+\]
+Write $S_n = t_1 + \cdots + t_n$. Then every later partial sum lies in $\ival{S_n}{S_n + T_n}$. If the bounds $T_n$ shrink to zero, the intervals all overlap (each contains all the later partial sums) and get as narrow as we like, so by Chapter~7 they define a real number: the value of the sum.
+
+\begin{keyidea}
+A sum names a real number when you can say how much is left. The partial sum is the lower end; the partial sum plus the tail bound is the upper end.
+\end{keyidea}
+
+\subsection*{The sum of the reciprocal squares}
+
+Consider $1 + \tfrac14 + \tfrac19 + \tfrac1{16} + \cdots$, the sum of $\tfrac1{k^2}$. The tail can be squeezed between two sums that collapse. Since $k(k-1) < k^2 < k(k+1)$,
+\[
+  \frac{1}{k} - \frac{1}{k+1} = \frac{1}{k(k+1)} < \frac{1}{k^2} < \frac{1}{k(k-1)} = \frac{1}{k-1} - \frac{1}{k} .
+\]
+Add these from $k = n+1$ to $k = m$; most terms cancel (the sum \emph{telescopes}):
+\[
+  \frac{1}{n+1} - \frac{1}{m+1} < \sum_{k=n+1}^{m} \frac{1}{k^2} < \frac{1}{n} - \frac1m .
+\]
+So the whole tail is at most $\tfrac1n$, and it is at least $\tfrac{1}{n+1}$ once $m$ is large. Using both ends,
+\[
+  \text{the sum is in } \ival{S_n + \tfrac{1}{n+1}}{S_n + \tfrac{1}{n}}, \quad\text{width } \tfrac{1}{n(n+1)} .
+\]
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+$n$ & $S_n$ & $S_n + \tfrac{1}{n+1}$ & $S_n + \tfrac1n$ \\
+\midrule
+$5$ & $1.463611$ & $1.630278$ & $1.663611$ \\
+$10$ & $1.549768$ & $1.640677$ & $1.649768$ \\
+$100$ & $1.634984$ & $1.644885$ & $1.644984$ \\
+$1000$ & $1.6439346$ & $1.6449336$ & $1.6449346$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The plain partial sums creep up slowly (a thousand terms give only two digits), but with the tail bounds the same thousand terms give six. In 1734 Euler found that the sum is exactly $\tfrac{\pi^2}{6} \approx 1.6449341$. His argument is beyond this book, but we can check it against our intervals: with $\pi$ in $\ival{3.14159}{3.14160}$, $\tfrac{\pi^2}{6}$ is in $\ival{1.644931}{1.644942}$, which overlaps $\ival{1.6449336}{1.6449346}$.
+
+\section{A sum that names nothing}
+
+The \emph{harmonic sum} $1 + \tfrac12 + \tfrac13 + \tfrac14 + \cdots$ has terms that shrink to zero, so it is tempting to think it settles down. Group the terms:
+\[
+  1 + \tfrac12 + \Bigl(\tfrac13 + \tfrac14\Bigr) + \Bigl(\tfrac15 + \cdots + \tfrac18\Bigr) + \Bigl(\tfrac19 + \cdots + \tfrac1{16}\Bigr) + \cdots
+\]
+Each bracket has at least half: $\tfrac13 + \tfrac14 > \tfrac14 + \tfrac14 = \tfrac12$, the next four terms are each at least $\tfrac18$, and so on. So after $2^m$ terms the total is at least $1 + \tfrac{m}{2}$. The partial sums pass every bound, slowly: a hundred terms give only about $5.19$, and to pass $100$ takes more than $10^{43}$ terms.
+
+There is no tail bound, no upper end to any interval, and no real number. Shrinking terms are not enough; the tail must shrink too.
+
+\section{Sums that jump back and forth}
+
+The alternating sum
+\[
+  1 - \tfrac12 + \tfrac13 - \tfrac14 + \tfrac15 - \cdots
+\]
+behaves differently. Its partial sums go up, down, up, down, each step smaller than the one before. So each partial sum after a plus step is above everything that follows, and each after a minus step is below:
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+$n$ & $S_n$ (after a minus) & $S_{n+1}$ (after a plus) \\
+\midrule
+$4$ & $0.583333$ & $0.783333$ \\
+$10$ & $0.645635$ & $0.736544$ \\
+$20$ & $0.668771$ & $0.716390$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{fact}[Alternating sums]
+If the terms alternate in sign, shrink in size at every step, and shrink to zero, then any two consecutive partial sums trap the sum, and the intervals $\ival{S_n}{S_{n+1}}$ define a real number.
+\end{fact}
+
+This sum is $\ln 2$: the intervals overlap Chapter~12's $\ival{0.693}{0.694}$, and that check is a problem. But the intervals are slow: three digits take about a thousand terms. The series of Chapter~12 is far better for computing $\ln 2$; this one is better for surprising people.
+
+\begin{sidebar}
+\textbf{Order matters.} Rearranging the terms of an alternating sum can change its value. Take two positive terms for each negative one: $1 + \tfrac13 - \tfrac12 + \tfrac15 + \tfrac17 - \tfrac14 + \cdots$. This uses the same numbers, yet it adds up to $\tfrac32 \ln 2$. Riemann showed a rearrangement can reach any value at all. The intervals depend on the order you add, so the order is part of the definition.
+\end{sidebar}
+
+\section{The golden ratio, four ways}
+
+The golden ratio $\varphi = \tfrac{1 + \sqrt5}{2}$ is the positive number with $\varphi^2 = \varphi + 1$. Chapter~11 met it in the pentagon. Here it appears as the end of several processes.
+
+\subsection*{Fibonacci ratios}
+
+The Fibonacci numbers $1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, \dots$ each add the two before. Their ratios $\tfrac{F_{n+1}}{F_n}$ are
+\[
+  \tfrac21,\ \tfrac32,\ \tfrac53,\ \tfrac85,\ \tfrac{13}{8},\ \tfrac{21}{13},\ \tfrac{34}{21},\ \tfrac{55}{34},\ \tfrac{89}{55},\ \tfrac{144}{89},\ \dots
+\]
+which alternate above and below $\varphi$: $2 > 1.5 < 1.667 > 1.6 < 1.625 > \cdots$. Consecutive ratios are Farey neighbours: Cassini's identity $F_{n+1}F_{n-1} - F_n^2 = \pm 1$ says exactly that cross-multiplying gives a difference of one. By Chapter~2 the interval between them has width $\tfrac{1}{F_n F_{n-1}}$. So $\varphi$ is in $\ival{\tfrac{144}{89}}{\tfrac{89}{55}} \approx \ival{1.61797}{1.61819}$, of width $\tfrac{1}{4895}$.
+
+These are the mediant intervals of Chapter~5. The Stern--Brocot path to $\varphi$ turns right, left, right, left, \dots, one step each time, so its continued fraction is all ones,
+\[
+  \varphi = 1 + \cfrac{1}{1 + \cfrac{1}{1 + \cfrac{1}{1 + \cdots}}}
+\]
+and that makes $\varphi$ the slowest number to trap with mediants (Problem~\ref{p:golden-slow}).
+
+\subsection*{Repeating a function}
+
+Divide $\varphi^2 = \varphi + 1$ by $\varphi$: $\varphi = 1 + \tfrac{1}{\varphi}$. So $\varphi$ is a \emph{fixed point} of $f(x) = 1 + \tfrac1x$. Start anywhere positive and apply $f$ again and again: from $1$ we get $2, \tfrac32, \tfrac53, \tfrac85, \dots$, the Fibonacci ratios again.
+
+Take square roots of $\varphi^2 = 1 + \varphi$ instead: $\varphi = \sqrt{1 + \varphi}$. Now apply $g(x) = \sqrt{1 + x}$ starting from $1$:
+\[
+  1,\ \ \sqrt2 \approx 1.41421,\ \ \sqrt{1 + \sqrt2} \approx 1.55377,\ \ 1.59805,\ \ 1.61185,\ \ 1.61612,\ \ 1.61744,\ \dots
+\]
+These increase toward $\varphi$ from below, never passing it: if $x < \varphi$ then $g(x) < g(\varphi) = \varphi$. Starting from $2$ instead gives numbers that decrease toward $\varphi$ from above. Running both together gives intervals. This is the general shape of a fixed-point method: an increasing function that pulls points together, started on both sides.
+
+\subsection*{The number it is}
+
+All four routes (the quadratic test $x^2 - x - 1$, the Fibonacci ratios, $1 + \tfrac1x$, and $\sqrt{1+x}$) produce overlapping intervals, so they name the same real number. The test from Chapter~11 is still the simplest oracle: $\varphi$ is in $\ival{a}{b}$ (with $1 \le a \le b$) exactly when $a^2 - a - 1 \le 0 \le b^2 - b - 1$.
+
+\section{Sequences and their limits}
+
+A sequence of numbers is a list $x_1, x_2, x_3, \dots$. Saying ``the sequence approaches $x$'' is the subject of the next chapter. Here is the practical point.
+
+\begin{keyidea}
+A sequence on its own is not a number. Knowing $x_{1000} = 1.6449$ tells you nothing about where the sequence ends up. To name a number, a sequence must come with a guarantee: a tail bound, a partner sequence on the other side, or an alternating pattern that traps it.
+\end{keyidea}
+
+Standard textbooks state that every increasing sequence with an upper bound has a limit. That is true, and it is one of the axioms of the usual real numbers. But it does not tell you how to find a narrow interval: an increasing sequence might sit at $0.9$ for a billion steps and then jump to $0.99$. In this book we always ask for the second side. Every example in this chapter came with one.
+
+\teachingit
+
+Students often believe that an infinite sum of positive numbers must be infinite. The geometric sum with $r = \tfrac12$, drawn as a square cut in halves, quarters and eighths, settles that. Then the harmonic sum unsettles it again: shrinking terms are not enough. Having both examples side by side is what makes the tail bound feel necessary.
+
+The golden ratio is a good place to let students discover patterns. Give them a calculator and the Fibonacci numbers, and ask them to compute ratios and cross products. Cassini's identity is easier to find than to prove.
+
+\inratmath
+
+RatMath adds partial sums exactly and recognizes repeating decimals.
+\begin{rix}
+sum(1/2\^{}k, k, 0, 10) & 2047/1024\\
+0.\#142857 & 1/7\\
+sum(1/k\^{}2, k, 1, 10) & 1968329/1270080\\
+sum((-1)\^{}(k+1)/k, k, 1, 10) & 1627/2520\\
+f(x) = 1 + 1/x & defined\\
+f(f(f(f(1)))) & 8/5\\
+pi\^{}2/6 & 1.64493406684822\ldots
+\end{rix}
+To get an interval, add the tail bound yourself: \texttt{sum(1/k\^{}2, k, 1, 10) + 1/10} is the upper end for the reciprocal squares.
+
+\input{ch13-problems}

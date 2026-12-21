@@ -1,0 +1,272 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+Compute $L_3$ and $U_3$ as fractions and decimals.
+\end{problem}
+\begin{solution}
+$L_3 = (\tfrac43)^3 = \tfrac{64}{27} \approx 2.370$ and $U_3 = (\tfrac43)^4 = \tfrac{256}{81} \approx 3.160$.
+\end{solution}
+
+\begin{problem}
+Show that $U_n - L_n = \tfrac{L_n}{n}$.
+\end{problem}
+\begin{solution}
+$U_n = L_n\bigl(1 + \tfrac1n\bigr) = L_n + \tfrac{L_n}{n}$.
+\end{solution}
+
+\begin{problem}
+Compute $S_5$ and the interval $\ival{S_5}{S_5 + \tfrac{1}{5!\cdot 5}}$ for $e$.
+\end{problem}
+\begin{solution}
+$S_5 = 2 + \tfrac12 + \tfrac16 + \tfrac1{24} + \tfrac1{120} = \tfrac{163}{60} \approx 2.716667$. The tail bound is $\tfrac1{600} \approx 0.001667$, so $e$ is in $\ival{\tfrac{163}{60}}{\tfrac{1631}{600}} \approx \ival{2.716667}{2.718334}$.
+\end{solution}
+
+\begin{problem}
+Is $e$ in $\ival{2.718}{2.719}$? Which row of the series table settles it?
+\end{problem}
+\begin{solution}
+The row $k = 8$ gives $\ival{2.71827877}{2.71828187}$, inside $\ival{2.718}{2.719}$. \Yes. (The row $k = 6$ also works: $\ival{2.718056}{2.718287}$.)
+\end{solution}
+
+\begin{problem}
+Use the rule of 70 to estimate doubling times at $2\%$, $7\%$ and $10\%$.
+\end{problem}
+\begin{solution}
+About $35$, $10$ and $7$ years.
+\end{solution}
+
+\begin{problem}
+Compute $e^{0.1}$ to seven decimal places using the series, with a tail bound.
+\end{problem}
+\begin{solution}
+$1 + 0.1 + 0.005 + 0.000166667 + 0.0000041667 = 1.1051708$ (rounded down). The tail after $\tfrac{x^4}{4!}$ is less than $\tfrac{0.1^5}{120} \cdot \tfrac{1}{1 - 0.1/6} \approx 8.5 \times 10^{-8}$. So $e^{0.1}$ is in $\ival{1.1051708}{1.1051710}$.
+\end{solution}
+
+\begin{problem}
+Compute $L_{100}$ and $U_{100}$ to four decimals. How many digits of $e$ do they fix?
+\end{problem}
+\begin{solution}
+$L_{100} \approx 2.7048$ and $U_{100} \approx 2.7319$. Only $e \approx 2.7$: the interval is too wide to fix the next digit.
+\end{solution}
+
+\begin{problem}
+A substance decays with $k = 0.1$ per year. Trap its half-life $\tfrac{\ln 2}{k}$ using $\ln 2$ in $\ival{0.693}{0.694}$.
+\end{problem}
+\begin{solution}
+$\ival{6.93}{6.94}$ years.
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}\label{p:U-decreases}
+Show that $U_{n+1} \le U_n$. \emph{Hint:} $\tfrac{1}{U_n} = \bigl(1 - \tfrac{1}{n+1}\bigr)^{n+1}$. Apply AM--GM to $n + 2$ numbers: $1 - \tfrac{1}{n+1}$ taken $n+1$ times, and $1$.
+\end{problem}
+\begin{solution}
+$\tfrac{1}{U_n} = \bigl(\tfrac{n}{n+1}\bigr)^{n+1} = \bigl(1 - \tfrac{1}{n+1}\bigr)^{n+1}$. The $n+2$ numbers have sum $(n+1) - 1 + 1 = n + 1$, so average $\tfrac{n+1}{n+2} = 1 - \tfrac1{n+2}$, and product $\tfrac{1}{U_n}$. AM--GM gives $\tfrac{1}{U_n} \le \bigl(1 - \tfrac1{n+2}\bigr)^{n+2} = \tfrac{1}{U_{n+1}}$, so $U_{n+1} \le U_n$.
+\end{solution}
+
+\begin{problem}
+Show that $L_n < 3$ for every $n$, using $U_5$.
+\end{problem}
+\begin{solution}
+$U_5 = (1.2)^6 = 2.985984 < 3$, and the fact says $L_n < U_5$.
+\end{solution}
+
+\begin{problem}
+How large must $n$ be so that $\ival{L_n}{U_n}$ has width less than $0.001$? Compare with the series.
+\end{problem}
+\begin{solution}
+Width $\tfrac{L_n}{n} < \tfrac3n$, so $n = 3000$ is enough (since $L_n > 2$, $n$ must be at least $2000$). The series reaches width $0.001$ at $k = 6$: $\tfrac{1}{720 \cdot 6} \approx 0.00023$.
+\end{solution}
+
+\begin{problem}
+How many terms of the series guarantee $e$ to within $10^{-15}$?
+\end{problem}
+\begin{solution}
+Need $\tfrac{1}{k!\,k} < 10^{-15}$. $16! \cdot 16 \approx 3.3 \times 10^{14}$ is too small; $17! \cdot 17 \approx 6.0 \times 10^{15}$ works. So $k = 17$: eighteen terms counting the first $1$.
+\end{solution}
+
+\begin{problem}
+Show that $\ln 3$ is in $\ival{1.098}{1.099}$, given $e^{1.098} \approx 2.99816$ and $e^{1.099} \approx 3.00116$. What does the oracle for $\ln 3$ say?
+\end{problem}
+\begin{solution}
+The oracle: $\ln 3$ is in $\ival{a}{b}$ exactly when $e^a \le 3 \le e^b$. Here $2.99816 \le 3 \le 3.00116$, so \Yes.
+\end{solution}
+
+\begin{problem}
+From $e$ in $\ival{2.71828}{2.71829}$, trap $\tfrac1e$.
+\end{problem}
+\begin{solution}
+Reciprocals reverse order: $\ival{\tfrac{1}{2.71829}}{\tfrac{1}{2.71828}} \approx \ival{0.3678783}{0.3678797}$.
+\end{solution}
+
+\begin{problem}
+Trap $e^{0.5}$ using the series through $\tfrac{x^5}{5!}$ and the tail bound.
+\end{problem}
+\begin{solution}
+The partial sum is $1.6486979$. The tail is less than $\tfrac{0.5^6}{720} \cdot \tfrac{1}{1 - 0.5/7} \approx 0.0000234$. So $e^{0.5}$ is in $\ival{1.648697}{1.648722}$.
+\end{solution}
+
+\begin{problem}
+At $5\%$ compounded yearly, $1.05^{14} \approx 1.97993$ and $1.05^{15} \approx 2.07893$. Between which whole years does the money double? Compare with continuous compounding.
+\end{problem}
+\begin{solution}
+Between $14$ and $15$ years (the exact time is $\tfrac{\ln 2}{\ln 1.05} \approx 14.21$). Continuous: $\tfrac{\ln 2}{0.05}$ in $\ival{13.86}{13.88}$, a little faster.
+\end{solution}
+
+\begin{problem}
+Compare $5\%$ compounded monthly, $\bigl(1 + \tfrac{0.05}{12}\bigr)^{12}$, with continuous $e^{0.05}$.
+\end{problem}
+\begin{solution}
+Monthly gives about $1.0511619$; continuous is in $\ival{1.0512708}{1.0512711}$. The difference is about $0.011$ cents per dollar.
+\end{solution}
+
+\begin{problem}
+The \emph{rule of 72} is used for yearly compounding. At $8\%$, compare $\tfrac{72}{8}$ with the true doubling time, given $1.08^9 \approx 1.99900$ and $1.08^{9.01} \approx 2.00054$.
+\end{problem}
+\begin{solution}
+$\tfrac{72}{8} = 9$. The true time is in $\ival{9}{9.01}$ (about $9.006$), so the rule of 72 is excellent at $8\%$. Yearly compounding is slower than continuous, which is why $72$ beats $70$ here.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+Show that for any fraction $x > 0$, $\bigl(1 + \tfrac{x}{n}\bigr)^n$ increases with $n$.
+\end{problem}
+\begin{solution}
+AM--GM on $1 + \tfrac xn$ taken $n$ times and $1$: average $1 + \tfrac{x}{n+1}$, product $\bigl(1 + \tfrac xn\bigr)^n$. So $\bigl(1 + \tfrac xn\bigr)^n \le \bigl(1 + \tfrac{x}{n+1}\bigr)^{n+1}$.
+\end{solution}
+
+\begin{problem}
+Show that $(1 + x)^n \ge 1 + nx$ for $x \ge 0$ (Bernoulli's inequality), and deduce $L_n \ge 2$.
+\end{problem}
+\begin{solution}
+Expand: $(1+x)^n = 1 + nx + (\text{terms} \ge 0)$. With $x = \tfrac1n$, $L_n \ge 2$.
+\end{solution}
+
+\begin{problem}
+Show that $L_n \le S_n$. \emph{Hint:} expand $L_n$ by the binomial theorem and compare term by term.
+\end{problem}
+\begin{solution}
+The $j$-th term is $\binom nj \tfrac{1}{n^j} = \tfrac{1}{j!} \cdot \tfrac nn \cdot \tfrac{n-1}{n} \cdots \tfrac{n-j+1}{n} \le \tfrac{1}{j!}$. Summing over $j = 0, \dots, n$ gives $L_n \le S_n$.
+\end{solution}
+
+\begin{problem}
+Show that $e$ is irrational. \emph{Hint:} if $e = \tfrac pq$, look at $q!\,(e - S_q)$.
+\end{problem}
+\begin{solution}
+If $e = \tfrac pq$, then $N = q!\,(e - S_q)$ is a whole number, since $q!\,e = (q-1)!\,p$ and $q!\,S_q$ are whole. But $e$ is strictly inside $\ival{S_q}{S_q + \tfrac{1}{q!\,q}}$ (the tail is positive and the bound is strict), so $0 < N < \tfrac1q \le 1$. No whole number lies strictly between $0$ and $1$.
+\end{solution}
+
+\begin{problem}
+Show that the tail of $e^x$ after the term $\tfrac{x^k}{k!}$ is less than $\tfrac{x^{k+1}}{(k+1)!} \cdot \tfrac{1}{1 - x/(k+2)}$ when $0 < x \le 1$.
+\end{problem}
+\begin{solution}
+The tail is $\tfrac{x^{k+1}}{(k+1)!}\bigl(1 + \tfrac{x}{k+2} + \tfrac{x^2}{(k+2)(k+3)} + \cdots\bigr)$, and each ratio of successive terms is at most $\tfrac{x}{k+2}$, so the bracket is less than the geometric sum $\tfrac{1}{1 - x/(k+2)}$.
+\end{solution}
+
+\begin{problem}
+Using only the oracles, show that $\ln 4$ is in $\ival{2a}{2b}$ exactly when $\ln 2$ is in $\ival{a}{b}$.
+\end{problem}
+\begin{solution}
+$\ln 4$ is in $\ival{2a}{2b}$ exactly when $e^{2a} \le 4 \le e^{2b}$. Taking square roots (which keeps order for positive numbers), that is $e^a \le 2 \le e^b$, the test for $\ln 2$ in $\ival{a}{b}$. So the two oracles have matching answers, and $\ln 4 = 2 \ln 2$.
+\end{solution}
+
+\begin{problem}
+Show that the intervals $\ival{(1 - \tfrac1n)^n}{(1 - \tfrac1n)^{n-1}}$ trap $\tfrac1e$, and compute them for $n = 100$.
+\end{problem}
+\begin{solution}
+$(1 - \tfrac1n)^{n-1} = \bigl(\tfrac{n-1}{n}\bigr)^{n-1} = \tfrac{1}{L_{n-1}}$ and $(1 - \tfrac1n)^n = \bigl(\tfrac{n-1}{n}\bigr)^{n} = \tfrac{1}{U_{n-1}}$. So the interval is the reciprocal of $\ival{L_{n-1}}{U_{n-1}}$, which traps $e$. For $n = 100$: $\ival{0.36603}{0.36973}$.
+\end{solution}
+
+\begin{problem}
+Every interval $\ival{S_k}{S_k + \tfrac{1}{k!\,k}}$ overlaps every $\ival{L_n}{U_n}$. Sketch why, so the two definitions of $e$ agree.
+\end{problem}
+\begin{solution}
+See the full proof below.
+\end{solution}
+\begin{fullproof}{The series and compound interest give the same $e$}
+Write $T_k = S_k + \tfrac{1}{k!\,k}$. We need $L_n \le T_k$ and $S_k \le U_n$ for all $n, k$.
+
+\emph{$L_n \le T_k$.} By the previous problems, $L_n \le S_n$. If $n \le k$, then $S_n \le S_k \le T_k$. If $n > k$, then $S_n - S_k$ is part of the tail after $\tfrac{1}{k!}$, which is less than $\tfrac{1}{k!\,k}$; so $S_n < T_k$.
+
+\emph{$S_k \le U_n$.} Take any $m \ge k$. Keeping only the terms $j \le k$ of the binomial expansion,
+\[
+  L_m \ge \sum_{j=0}^{k} \frac{1}{j!}\Bigl(1 - \frac1m\Bigr)\cdots\Bigl(1 - \frac{j-1}{m}\Bigr) \ge \sum_{j=0}^{k} \frac{1}{j!}\Bigl(1 - \frac{j(j-1)}{2m}\Bigr),
+\]
+using $(1 - a_1)\cdots(1 - a_r) \ge 1 - (a_1 + \cdots + a_r)$ for $0 \le a_i \le 1$. The subtracted part is $\tfrac{1}{2m}\sum_{j=2}^{k} \tfrac{1}{(j-2)!} \le \tfrac{3}{2m}$, since that sum is $S_{k-2} < 3$. So $S_k \le L_m + \tfrac{3}{2m} \le U_n + \tfrac{3}{2m}$ for every $m \ge k$ (the last step by the fact in the chapter). A fixed fraction $S_k - U_n$ that is at most $\tfrac{3}{2m}$ for every large $m$ cannot be positive. So $S_k \le U_n$.
+\end{fullproof}
+
+\problemgroup{Applications}
+
+\begin{problem}
+Bank A pays $4.9\%$ compounded daily; bank B pays $5\%$ once a year. Which is better?
+\end{problem}
+\begin{solution}
+A gives $\bigl(1 + \tfrac{0.049}{365}\bigr)^{365} \approx 1.050217$, just above B's $1.05$. A is better by about $0.02$ cents per dollar per year.
+\end{solution}
+
+\begin{problem}
+A credit card charges $24\%$ a year, compounded monthly ($2\%$ a month). What is the true yearly rate?
+\end{problem}
+\begin{solution}
+$1.02^{12} \approx 1.26824$, so about $26.8\%$.
+\end{solution}
+
+\begin{problem}
+Bacteria double every $20$ minutes. By what factor do they grow in $8$ hours, if nothing stops them?
+\end{problem}
+\begin{solution}
+$24$ doublings: $2^{24} = 16{,}777{,}216$.
+\end{solution}
+
+\begin{problem}
+Carbon-14 has a half-life of about $5730$ years. A sample has $30\%$ of its original carbon-14. Trap its age: $t = 5730 \cdot \tfrac{\ln(1/0.3)}{\ln 2}$, with $\ln(1/0.3)$ in $\ival{1.2039}{1.2040}$ and $\ln 2$ in $\ival{0.6931}{0.6932}$.
+\end{problem}
+\begin{solution}
+$t$ in $\ival{5730 \cdot \tfrac{1.2039}{0.6932}}{5730 \cdot \tfrac{1.2040}{0.6931}} \approx \ival{9951}{9954}$ years. The half-life itself is only known to about $\pm 40$ years, which matters far more.
+\end{solution}
+
+\begin{problem}
+World population (about $8.1$ billion) grows about $0.9\%$ a year. Estimate the doubling time, and say why the answer should not be trusted far.
+\end{problem}
+\begin{solution}
+$\tfrac{69.3}{0.9} \approx 77$ years. Growth rates have been falling for decades, so a constant-rate model fails over that span.
+\end{solution}
+
+\begin{problem}
+With $3\%$ inflation, how long until money loses half its value?
+\end{problem}
+\begin{solution}
+$\tfrac{\ln 2}{\ln 1.03} \approx 23.4$ years (the rule of 70 gives $23.3$).
+\end{solution}
+
+\begin{problem}
+A drug has a half-life of $6$ hours. What fraction remains after a day?
+\end{problem}
+\begin{solution}
+Four half-lives: $\tfrac{1}{16} = 6.25\%$.
+\end{solution}
+
+\begin{problem}
+If chip transistor counts double every $2$ years, what is the growth factor over $20$ years, and what continuous yearly rate is that?
+\end{problem}
+\begin{solution}
+$2^{10} = 1024$. Continuous rate $\tfrac{\ln 2}{2}$ in $\ival{0.3465}{0.3466}$, about $34.7\%$ a year.
+\end{solution}
+
+\begin{problem}
+Coffee at $90^\circ$C cools in a $20^\circ$C room; the difference from room temperature is $70\,e^{-0.05t}$ after $t$ minutes. When is it $60^\circ$C? Use $\ln 1.75$ in $\ival{0.5596}{0.5597}$.
+\end{problem}
+\begin{solution}
+Need $70 e^{-0.05t} = 40$, so $t = \tfrac{\ln 1.75}{0.05}$ in $\ival{11.192}{11.194}$ minutes.
+\end{solution}
+
+\begin{problem}
+Early in an epidemic, cases double every $3$ days. Find the daily growth rate and the factor over $30$ days. Why do such forecasts fail?
+\end{problem}
+\begin{solution}
+Rate $\tfrac{\ln 2}{3} \approx 0.231$ per day; factor $2^{10} = 1024$. Behaviour changes, immunity builds and testing changes, so the rate does not stay constant.
+\end{solution}

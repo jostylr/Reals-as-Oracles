@@ -1,0 +1,268 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+Compute $G_6 = 1 + \tfrac12 + \cdots + \tfrac1{32}$ directly and by the formula. How far is it from $2$?
+\end{problem}
+\begin{solution}
+$\tfrac{63}{32}$ both ways; it is $\tfrac1{32}$ short of $2$.
+\end{solution}
+
+\begin{problem}
+Write $0.\overline{123}$ as a fraction.
+\end{problem}
+\begin{solution}
+$\tfrac{123}{1000} \cdot \tfrac{1}{1 - 10^{-3}} = \tfrac{123}{999} = \tfrac{41}{333}$.
+\end{solution}
+
+\begin{problem}
+Write $0.4\overline{5}$ as a fraction.
+\end{problem}
+\begin{solution}
+$\tfrac4{10} + \tfrac{5}{100}\cdot\tfrac{10}{9} = \tfrac{4}{10} + \tfrac{5}{90} = \tfrac{41}{90}$.
+\end{solution}
+
+\begin{problem}
+Find $1 + \tfrac13 + \tfrac19 + \tfrac1{27} + \cdots$, and how many terms get within $0.001$ of it.
+\end{problem}
+\begin{solution}
+$\tfrac{1}{1 - 1/3} = \tfrac32$. After $n$ terms the shortfall is $\tfrac{(1/3)^n}{2/3} = \tfrac{1}{2 \cdot 3^{n-1}}$, below $0.001$ once $3^{n-1} > 500$, so $n = 7$.
+\end{solution}
+
+\begin{problem}
+Compute the next three Fibonacci ratios after $\tfrac{144}{89}$, and say which side of $\varphi$ each is on.
+\end{problem}
+\begin{solution}
+$\tfrac{233}{144} \approx 1.618056$ (above), $\tfrac{377}{233} \approx 1.618026$ (below), $\tfrac{610}{377} \approx 1.618037$ (above).
+\end{solution}
+
+\begin{problem}
+Check Cassini's identity $F_{n+1}F_{n-1} - F_n^2 = \pm1$ for $F_n = 8, 13, 21$.
+\end{problem}
+\begin{solution}
+$13 \cdot 5 - 64 = 1$; $21 \cdot 8 - 169 = -1$; $34 \cdot 13 - 441 = 1$.
+\end{solution}
+
+\begin{problem}
+Using the table, give an interval of width less than $0.0001$ for the sum of $\tfrac1{k^2}$.
+\end{problem}
+\begin{solution}
+The $n = 100$ row: $\ival{1.644885}{1.644984}$, width $\tfrac1{10100} < 0.0001$.
+\end{solution}
+
+\begin{problem}
+Apply $g(x) = \sqrt{1+x}$ four times starting from $2$, and give the interval with the sequence started from $1$.
+\end{problem}
+\begin{solution}
+From $2$: $1.73205, 1.65289, 1.62877, 1.62135$. From $1$ after four steps: $1.61185$. So $\varphi$ is in $\ival{1.61185}{1.62135}$.
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}
+Show that $G_n = \tfrac{1 - r^n}{1-r}$ also holds for $r > 1$ and $r < 0$. What goes wrong with the infinite sum when $r \ge 1$?
+\end{problem}
+\begin{solution}
+The cancellation $G_n - rG_n = 1 - r^n$ never used $0 < r < 1$. For $r \ge 1$ the partial sums grow without bound, so there is no tail bound and no number.
+\end{solution}
+
+\begin{problem}
+For $-1 < r < 0$, the geometric sum alternates. Use the alternating fact to trap $1 - \tfrac12 + \tfrac14 - \tfrac18 + \cdots$ and compare with $\tfrac{1}{1-r}$.
+\end{problem}
+\begin{solution}
+Partial sums $1, 0.5, 0.75, 0.625, 0.6875, \dots$ trap the value between consecutive ones; the formula gives $\tfrac{1}{1 + 1/2} = \tfrac23$, which lies in each interval.
+\end{solution}
+
+\begin{problem}
+Find a tail bound for $\sum \tfrac{1}{k^3}$ using $\tfrac{1}{k^3} < \tfrac{1}{(k-1)k(k+1)} = \tfrac12\Bigl(\tfrac{1}{(k-1)k} - \tfrac{1}{k(k+1)}\Bigr)$.
+\end{problem}
+\begin{solution}
+Adding from $k = n+1$ telescopes to less than $\tfrac{1}{2n(n+1)}$. With $S_{10} \approx 1.197532$, the sum is in $\ival{1.197532}{1.202078}$. (A lower tail bound $\tfrac{1}{2(n+1)(n+2)}$ from $\tfrac{1}{k(k+1)(k+2)}$ raises the lower end to $1.201320$.)
+\end{solution}
+
+\begin{problem}
+Show that the alternating sum $1 - \tfrac13 + \tfrac15 - \tfrac17 + \cdots$ satisfies the alternating fact, and trap four times it with $10$ and $11$ terms. (Its value is $\tfrac\pi4$.)
+\end{problem}
+\begin{solution}
+Terms alternate, shrink, and go to zero. Four times the partial sums: $3.04184$ and $3.23232$. So $\pi$ is in $\ival{3.0418}{3.2324}$, very slowly.
+\end{solution}
+
+\begin{problem}
+Check that the alternating intervals $\ival{0.645635}{0.736544}$ and $\ival{0.668771}{0.716390}$ both contain Chapter~12's interval for $\ln 2$.
+\end{problem}
+\begin{solution}
+$\ival{0.693}{0.694}$ lies inside both.
+\end{solution}
+
+\begin{problem}
+How many terms of $1 - \tfrac12 + \tfrac13 - \cdots$ guarantee $\ln 2$ to within $0.001$?
+\end{problem}
+\begin{solution}
+The error after $n$ terms is less than the next term $\tfrac1{n+1}$, so $n = 999$ terms suffice. (Averaging two consecutive partial sums does much better.)
+\end{solution}
+
+\begin{problem}
+Show that the harmonic sum after $2^m$ terms is at least $1 + \tfrac m2$. How many terms guarantee it passes $10$?
+\end{problem}
+\begin{solution}
+The block from $\tfrac{1}{2^{j-1}+1}$ to $\tfrac1{2^j}$ has $2^{j-1}$ terms, each at least $\tfrac1{2^j}$, so the block adds at least $\tfrac12$. The first two terms give $1 + \tfrac12$, and the blocks for $j = 2, \dots, m$ add at least $\tfrac{m-1}{2}$, for a total of at least $1 + \tfrac m2$. Passing $10$: $m = 18$, so $2^{18} = 262144$ terms suffice (in fact about $12{,}367$ are needed).
+\end{solution}
+
+\begin{problem}
+A ball dropped from $2$~m bounces back to $\tfrac34$ of its height each time. Find the total distance travelled.
+\end{problem}
+\begin{solution}
+Down $2$, then up and down $2 \cdot \tfrac34 \cdot 2 \cdot (1 + \tfrac34 + \cdots) = 3 \cdot 4 = 12$. Total $14$~m.
+\end{solution}
+
+\begin{problem}
+Show $\tfrac{x}{1} - \tfrac{x^2}{2} + \tfrac{x^3}{3} - \cdots$ satisfies the alternating fact for $0 < x \le 1$, and trap it for $x = \tfrac12$ with four and five terms.
+\end{problem}
+\begin{solution}
+$\tfrac{x^k}{k}$ decreases since $x \le 1$ and $k$ grows. Four terms: $0.5 - 0.125 + 0.041667 - 0.015625 = 0.401042$; five: $+0.00625 = 0.407292$. The value $\ln 1.5 \approx 0.405465$ is inside.
+\end{solution}
+
+\begin{problem}
+Starting from $x = 1$, iterate $f(x) = 1 + \tfrac1x$ and show that the results are the Fibonacci ratios.
+\end{problem}
+\begin{solution}
+If $x = \tfrac{F_{n+1}}{F_n}$ then $1 + \tfrac1x = \tfrac{F_{n+1} + F_n}{F_{n+1}} = \tfrac{F_{n+2}}{F_{n+1}}$. Starting at $\tfrac11$ gives $\tfrac21, \tfrac32, \dots$.
+\end{solution}
+
+\begin{problem}
+Show that if $1 \le x < \varphi$ then $x < \sqrt{1 + x} < \varphi$.
+\end{problem}
+\begin{solution}
+$\sqrt{1+x} < \sqrt{1+\varphi} = \varphi$. And $x < \sqrt{1+x}$ means $x^2 < 1 + x$, that is $x^2 - x - 1 < 0$, which holds for $x$ between the roots, so for $1 \le x < \varphi$.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+Prove Cassini's identity $F_{n+1}F_{n-1} - F_n^2 = (-1)^n$ by showing the left side changes sign from one $n$ to the next.
+\end{problem}
+\begin{solution}
+Replace $F_{n+1}$ with $F_n + F_{n-1}$: $F_{n+1}F_{n-1} - F_n^2 = F_nF_{n-1} + F_{n-1}^2 - F_n^2 = F_{n-1}^2 - F_n(F_n - F_{n-1}) = F_{n-1}^2 - F_nF_{n-2} = -(F_nF_{n-2} - F_{n-1}^2)$. So each value is minus the one before, starting from $F_2F_0 - F_1^2 = 1\cdot 0 - 1 = -1$ (with $F_0 = 0$).
+\end{solution}
+
+\begin{problem}
+Explain why the Fibonacci ratios alternate around $\varphi$. \emph{Hint:} $f(x) = 1 + \tfrac1x$ reverses order.
+\end{problem}
+\begin{solution}
+If $x < \varphi$ then $\tfrac1x > \tfrac1\varphi$, so $f(x) > f(\varphi) = \varphi$; and the reverse. Each step switches sides.
+\end{solution}
+
+\begin{problem}
+Show that the distance from $\tfrac{F_{n+1}}{F_n}$ to $\varphi$ shrinks by a factor of about $\varphi^2 \approx 2.6$ at each step.
+\end{problem}
+\begin{solution}
+$f(x) - \varphi = \tfrac1x - \tfrac1\varphi = -\tfrac{x - \varphi}{x\varphi}$. Near $\varphi$, $x\varphi \approx \varphi^2 \approx 2.618$, so the distance is divided by about $2.618$ and the sign flips.
+\end{solution}
+
+\begin{problem}
+The sum $\tfrac{1}{1\cdot2} + \tfrac{1}{2\cdot3} + \tfrac{1}{3\cdot4} + \cdots$ telescopes. Find its partial sums and its value.
+\end{problem}
+\begin{solution}
+$\tfrac{1}{k(k+1)} = \tfrac1k - \tfrac1{k+1}$, so $S_n = 1 - \tfrac{1}{n+1}$. The intervals $\ival{S_n}{1}$ show the value is $1$.
+\end{solution}
+
+\begin{problem}
+Prove the alternating fact: if $a_1 \ge a_2 \ge \cdots \ge 0$, then $S_{2m} \le S_{2m+2} \le S_{2m+1} \le S_{2m-1}$ for $S_n = a_1 - a_2 + \cdots \pm a_n$.
+\end{problem}
+\begin{solution}
+$S_{2m+2} - S_{2m} = a_{2m+1} - a_{2m+2} \ge 0$; $S_{2m+1} - S_{2m-1} = -a_{2m} + a_{2m+1} \le 0$; $S_{2m+1} - S_{2m+2} = a_{2m+2} \ge 0$. So the even sums rise, the odd sums fall, and every even sum is below every odd sum. The intervals $\ival{S_{2m}}{S_{2m+1}}$ are nested with width $a_{2m+1}$, which shrinks to zero.
+\end{solution}
+
+\begin{problem}
+The nested radical $\sqrt{2 + \sqrt{2 + \sqrt{2 + \cdots}}}$ comes from iterating $x \mapsto \sqrt{2 + x}$. Find its value and trap it after three steps from $0$ and from $3$.
+\end{problem}
+\begin{solution}
+The fixed point satisfies $x^2 = 2 + x$, so $x = 2$. From $0$: $1.41421, 1.84776, 1.96157$. From $3$: $2.23607, 2.05817, 2.01449$. So $2$ is in $\ival{1.96157}{2.01449}$.
+\end{solution}
+
+\begin{problem}
+Give an increasing sequence of fractions, each below $1$, for which you cannot tell from the first million terms whether the limit is below $0.5$.
+\end{problem}
+\begin{solution}
+Let $x_n = 0.4$ for $n \le 10^6$ and $x_n = 0.6$ after. Or less artificially: $x_n = 0.4$ until the $n$-th even number fails Goldbach's test (Chapter~9), and $0.6$ from then on. No finite piece settles where it ends.
+\end{solution}
+
+\begin{problem}
+Show that the reciprocal-squares intervals $\ival{S_n + \tfrac1{n+1}}{S_n + \tfrac1n}$ are nested.
+\end{problem}
+\begin{solution}
+From $n$ to $n+1$, the lower end changes by $\tfrac1{(n+1)^2} + \tfrac1{n+2} - \tfrac{1}{n+1} = \tfrac{1}{(n+1)^2} - \tfrac{1}{(n+1)(n+2)} > 0$, and the upper end by $\tfrac1{(n+1)^2} + \tfrac1{n+1} - \tfrac1n = \tfrac{1}{(n+1)^2} - \tfrac{1}{n(n+1)} < 0$.
+\end{solution}
+
+\problemgroup{Applications}
+
+\begin{problem}
+A loan of $P$ is repaid in $n$ monthly payments $M$ at monthly rate $i$. The payments, valued today, form the geometric sum $M\bigl(\tfrac{1}{1+i} + \tfrac{1}{(1+i)^2} + \cdots + \tfrac{1}{(1+i)^n}\bigr) = P$. Find $M$ for $P = 20000$, $i = 0.005$, $n = 60$.
+\end{problem}
+\begin{solution}
+The sum is $\tfrac{1 - (1.005)^{-60}}{0.005} \approx 51.7256$, so $M \approx \tfrac{20000}{51.7256} \approx 386.66$.
+\end{solution}
+
+\begin{problem}
+A drug dose of $100$~mg is taken daily, and $40\%$ of the body's amount is gone after a day. What level does the body approach just after a dose?
+\end{problem}
+\begin{solution}
+$100(1 + 0.6 + 0.36 + \cdots) = \tfrac{100}{0.4} = 250$~mg.
+\end{solution}
+
+\begin{problem}
+A perpetuity pays $\$100$ a year forever, valued at $4\%$. What is it worth today?
+\end{problem}
+\begin{solution}
+$100\bigl(\tfrac1{1.04} + \tfrac{1}{1.04^2} + \cdots\bigr) = \tfrac{100}{1.04} \cdot \tfrac{1}{1 - 1/1.04} = \tfrac{100}{0.04} = \$2500$.
+\end{solution}
+
+\begin{problem}
+Each new customer brings in on average $0.3$ more customers, who bring in more in the same way. How many customers does one advertisement-driven customer lead to in all?
+\end{problem}
+\begin{solution}
+$1 + 0.3 + 0.09 + \cdots = \tfrac1{0.7} \approx 1.43$.
+\end{solution}
+
+\begin{problem}
+Government spending of $\$1$ billion is re-spent at $80\%$ by each recipient. What is the total effect (the ``multiplier'')?
+\end{problem}
+\begin{solution}
+$\tfrac{1}{1 - 0.8} = 5$, so $\$5$ billion, in this simple model.
+\end{solution}
+
+\begin{problem}
+A stack of identical books, each $1$ unit long, can overhang a table edge by $\tfrac12 + \tfrac14 + \tfrac16 + \cdots + \tfrac{1}{2n}$ with $n$ books. Can the top book be entirely past the edge? How many books does that take?
+\end{problem}
+\begin{solution}
+The overhang is half the harmonic sum, which passes every bound. It passes $1$ when $1 + \tfrac12 + \tfrac13 + \tfrac14 = 2.083 > 2$: four books.
+\end{solution}
+
+\begin{problem}
+Sunflower seed heads show $34$ and $55$ spirals. Explain the link to the golden ratio.
+\end{problem}
+\begin{solution}
+Seeds placed at angle $\tfrac{360^\circ}{\varphi^2} \approx 137.5^\circ$ apart pack evenly. The visible spirals come from the Fibonacci ratios that approximate $\varphi$: $\tfrac{55}{34}$ is one of them.
+\end{solution}
+
+\begin{problem}
+A tournament halves its field each round. In a $64$-player knockout, how many games are played? Relate to a geometric sum.
+\end{problem}
+\begin{solution}
+$32 + 16 + 8 + 4 + 2 + 1 = 63 = 64(\tfrac12 + \cdots + \tfrac{1}{64})$, short of $64$ by $1$: one game per eliminated player.
+\end{solution}
+
+\begin{problem}
+Light dims by $10\%$ at each of a series of mirrors in a hall of mirrors. What total brightness reaches the eye from all the reflections, compared with one direct view?
+\end{problem}
+\begin{solution}
+$1 + 0.9 + 0.81 + \cdots = 10$ times, in this idealized model.
+\end{solution}
+
+\begin{problem}
+Zeno: Achilles runs $10$ times as fast as a tortoise with a $100$~m start. Find where he catches it as a geometric sum.
+\end{problem}
+\begin{solution}
+$100 + 10 + 1 + 0.1 + \cdots = \tfrac{100}{0.9} = 111.\overline{1}$~m.
+\end{solution}
