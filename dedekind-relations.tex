@@ -215,7 +215,7 @@ If relation has no root, then $x$ is said to be a completion point of $\mathcal{
 
 In a betweenness chain, the presence of $\xrel$ asserts the $x$-relation for the immediate base elements on either side, but Consistency allows for the conclusion of $x$-relatedness for any pair enclosing them. For example, Inward could have its concluding clause stated as there exists $c$ such that $a \betneq c \xrel b$. That betweenness chain implies $a \xrel b$, $c \xrel b$, $a \rint c \rint b$, and $a \neq c$. At this point, it is suggestive notation, but Theorem~\ref{thm:completion-betweenness} establishes that $\overline{Q}$ has a canonical betweenness that agrees with that of $\mathcal{Q}$, and that $a \xrel b$ then says exactly that $x$ is between $a$ and $b$.
 
-The Separation property is at the heart of this procedure being computationally useful. It is inspired by standard Intermediate Value Theorem proofs and it does apply here. Let a function $f \col\  Q \to P$ be strictly monotonic and $f(a) \rint u \rint f(b)$ for some base element $u \in P$. Let $c$ be an edge point if there is no $m$ such that $f(c) \betneq f(m) \rint u$.  Then define $x$ as $c \xrel d$ whenever at least one endpoint is an edge point or if  $f(c) \rint u \rint f(d)$.  The relation $x$ is a $\mathcal{Q}$-betweenness relation. 
+The Separation property is at the heart of this procedure being computationally useful. It is inspired by standard Intermediate Value Theorem proofs and it does apply here. Let a function $f :  Q \to P$ be strictly monotonic and $f(a) \rint u \rint f(b)$ for some base element $u \in P$. Let $c$ be an edge point if there is no $m$ such that $f(c) \betneq f(m) \rint u$.  Then define $x$ as $c \xrel d$ whenever at least one endpoint is an edge point or if  $f(c) \rint u \rint f(d)$.  The relation $x$ is a $\mathcal{Q}$-betweenness relation. 
 
 First, there can be at most one edge point. Assume there are two distinct edge points $c$ and $d$. By strict monotonicity, $f(c) \neq f(d)$. By Trichotomy, there are three possibilities:  $u \rint f(c) \betneq f(d)$,  $u \rint f(d) \betneq f(c)$, or  $f(c) \rint u \rint  f(d)$. In the first two cases, one edge point ceases to be an edge point, namely, $d$ in the first and $c$ in the second. For the third case, by density of $\mathcal{Q}$, there exists $m$ such that $c \betneq m \betneq d$. Then either $f(c) \betneq f(m) \rint u \rint f(d)$ or $f(c) \rint u \rint f(m) \betneq f(d)$. The first implies $c$ is not an edge point while the second implies $d$ is not an edge point. Thus, Singular does apply.  
 
@@ -1017,17 +1017,17 @@ The formal topology approach of Negri and Soravia \cite{NegriSoravia1999} also t
 The following table summarizes how several constructions compare.
 \begin{center}
 \begin{tabular}{llll}
-Construction & Primitive object & Unique representative & A rational $q$ is \\ \hline
-Cauchy sequences & sequence of rationals & no (equivalence classes) & any sequence tending to $q$ \\
-Nested intervals & sequence of closed intervals & no (equivalence classes) & any nest shrinking to $q$ \\
-Fine families & family of closed intervals & no (equivalence classes) & e.g.\ $\{q \rint q\}$ \\
+Construction & Primitive object & One Rep & A rational $q$ is \\ \hline
+Cauchy sequences & sequence of rationals & no  & any sequence tending to $q$ \\
+Nested intervals & sequence of closed intervals & no  & any nest shrinking to $q$ \\
+Fine families & family of closed intervals & no  & e.g.\ $\{q \rint q\}$ \\
 Dedekind cuts & lower set of rationals & yes & the rationals below $q$ \\
 Formal reals & family of open intervals & yes & all $(p, r)$ with $p < q < r$ \\
 Betweenness relations & family of closed intervals & yes & all intervals containing $q$
 \end{tabular}
 \end{center}
 
-In particular, imagine trying to get close to $\pi$ and let's say it is known that $\pi$ is between 3 and 4. For the relations, this is asserting that $3 \xrel[\pi] 4$. It is just a restatement of that fact. For the cuts, it would be the assertion that $3 \in \qlt[\pi]$ and $4 \in \qgt[\pi]$. It feels as if the message of the cuts is that we are filling up the sets $\qlt[\pi]$ and $\qgt[\pi]$. It has the feeling of looking away from the real number rather than the relations viewpoint which is to enclose the real number. 
+In particular, imagine trying to get close to $\pi$ and let's say it is known that $\pi$ is strictly between 3 and 4. For the first three entries, this is saying that eventually the tail is contained in that interval.  For the cuts, it is asserting that $3 \in \qlt[\pi]$ and $4 \in \qgt[\pi]$. It feels as if the message of the cuts is that we are filling up the sets $\qlt[\pi]$ and $\qgt[\pi]$, almost looking away from the real number. For the formal reals, is is saying that $(3, 4)$ is in the family. For the relations, it is asserting that $3 \xrel[\pi] 4$. The same can be said for the relations if the strict is dropped. 
 
 \section{Conclusion}
 
