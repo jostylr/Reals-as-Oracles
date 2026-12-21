@@ -6,3 +6,5 @@ import DedekindRelations.Generation
 import DedekindRelations.Completion
 import DedekindRelations.TightBlock
 import DedekindRelations.Cuts
+import DedekindRelations.Order
+import DedekindRelations.Archimedean
