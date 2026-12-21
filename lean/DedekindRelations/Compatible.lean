@@ -62,7 +62,7 @@ theorem IsBox.inter {x : ∀ i, Relation (Q i)} {I I' : ∀ i, Q i × Q i} (h : 
     have : p i ∈ interval (I'' i).1 (I'' i).2 := by rw [h2 i]; exact ⟨hp i, hp' i⟩
     exact this
 
-/-- Theorem 5(a) (Extension): any two members of `E_f[x]` intersect. -/
+/-- Theorem 6(a) (Extension): any two members of `E_f[x]` intersect. -/
 theorem pairwiseMeet_imageFamily (f : (∀ i, Q i) → P) (x : ∀ i, Relation (Q i)) :
     PairwiseMeet (imageFamily f x) := by
   rintro J ⟨I, hI, hJ⟩ J' ⟨I', hI', hJ'⟩
@@ -71,7 +71,7 @@ theorem pairwiseMeet_imageFamily (f : (∀ i, Q i) → P) (x : ∀ i, Relation (
   rw [hset] at hp
   exact ⟨f p, hJ p hp.1, hJ' p hp.2⟩
 
-/-- Theorem 5(a), second part. -/
+/-- Theorem 6(a), second part. -/
 theorem compatible_iff {f : (∀ i, Q i) → P} {x : ∀ i, Relation (Q i)} :
     Compatible f x ↔ (∃ (I : ∀ i, Q i × Q i) (J : P × P), IsBox x I ∧ ∀ p ∈ boxSet I, Bet J.1 (f p) J.2) ∧
       ∀ c d : P, c ≠ d → ∃ J ∈ imageFamily f x, ¬ (Bet J.1 c J.2 ∧ Bet J.1 d J.2) := by
@@ -97,7 +97,7 @@ theorem ext_rel_of_box {f : (∀ i, Q i) → P} {x : ∀ i, Relation (Q i)} (h :
     (ext f x h).rel a b :=
   imageFamily_subset_ext h (show (a, b) ∈ imageFamily f x from ⟨I, hI, hab⟩)
 
-/-- Theorem 5(b): a bracketing family inside `E_f[x]` makes `f` compatible at `x`. -/
+/-- Theorem 6(b): a bracketing family inside `E_f[x]` makes `f` compatible at `x`. -/
 theorem compatible_of_subset {f : (∀ i, Q i) → P} {x : ∀ i, Relation (Q i)} {G : Set (P × P)}
     (hG : IsBracketing G) (h : G ⊆ imageFamily f x) : Compatible f x := by
   obtain ⟨J, hJ⟩ := hG.1
@@ -105,7 +105,7 @@ theorem compatible_of_subset {f : (∀ i, Q i) → P} {x : ∀ i, Relation (Q i)
   obtain ⟨J, hJ, hn⟩ := hG.2.2 c d hcd
   exact ⟨J, h hJ, hn⟩
 
-/-- Theorem 5(b): and that family generates the extension. -/
+/-- Theorem 6(b): and that family generates the extension. -/
 theorem ext_eq_generate {f : (∀ i, Q i) → P} {x : ∀ i, Relation (Q i)} {G : Set (P × P)}
     (hG : IsBracketing G) (h : G ⊆ imageFamily f x) (hc : Compatible f x) :
     ext f x hc = generate G hG :=
@@ -118,7 +118,7 @@ theorem ext_eq_of_subset {f : (∀ i, Q i) → P} {x : ∀ i, Relation (Q i)} {G
   rw [ext_eq_generate hG h hc]
   exact generate_unique hG hz
 
-/-- Theorem 5(c): `f` is compatible at rooted tuples. -/
+/-- Theorem 6(c): `f` is compatible at rooted tuples. -/
 theorem compatible_rootedAt (f : (∀ i, Q i) → P) (q : ∀ i, Q i) :
     Compatible f (rootedAt q) := by
   refine compatible_of_subset (isBracketing_singleton (f q)) ?_
@@ -130,7 +130,7 @@ theorem compatible_rootedAt (f : (∀ i, Q i) → P) (q : ∀ i, Q i) :
   subst this
   exact bet_left _ _
 
-/-- Theorem 5(c): the extension at the tuple rooted at `q` is rooted at `f q`. -/
+/-- Theorem 6(c): the extension at the tuple rooted at `q` is rooted at `f q`. -/
 theorem ext_rootedAt (f : (∀ i, Q i) → P) (q : ∀ i, Q i) (h : Compatible f (rootedAt q)) :
     ext f (rootedAt q) h = Relation.ofPoint (f q) := by
   have hsub : ({(f q, f q)} : Set (P × P)) ⊆ imageFamily f (rootedAt q) := by
@@ -143,7 +143,7 @@ theorem ext_rootedAt (f : (∀ i, Q i) → P) (q : ∀ i, Q i) (h : Compatible f
     exact bet_left _ _
   rw [ext_eq_generate (isBracketing_singleton (f q)) hsub h, generate_singleton]
 
-/-- Theorem 5(d): an interval of the extension whose ends are not roots contains `f(I)` for
+/-- Theorem 6(d): an interval of the extension whose ends are not roots contains `f(I)` for
 some `x`-box `I`. -/
 theorem exists_box_of_ext_rel {f : (∀ i, Q i) → P} {x : ∀ i, Relation (Q i)}
     (h : Compatible f x) {a b : P} (hab : (ext f x h).rel a b) (ha : ¬ (ext f x h).IsRoot a)
@@ -172,7 +172,7 @@ theorem exists_box_of_ext_rel {f : (∀ i, Q i) → P} {x : ∀ i, Relation (Q i
   rw [bet_iff_le] at *
   grind
 
-/-- Theorem 5(d), consequence: such an interval is an interval of the extension at every
+/-- Theorem 6(d), consequence: such an interval is an interval of the extension at every
 tuple `y` that has `I` as a box. -/
 theorem exists_box_forall_ext_rel {f : (∀ i, Q i) → P} {x : ∀ i, Relation (Q i)}
     (h : Compatible f x) {a b : P} (hab : (ext f x h).rel a b) (ha : ¬ (ext f x h).IsRoot a)
@@ -248,7 +248,7 @@ theorem isBracketing_nonRootEnds [Unblocked P] (z : Relation P) :
       grind
 
 /-- Proposition 10.1: a rule `g` that agrees with `f` at rooted tuples and is determined
-locally in the sense of Theorem 5(d) agrees with the extension. -/
+locally in the sense of Theorem 6(d) agrees with the extension. -/
 theorem ext_unique [Unblocked P] {f : (∀ i, Q i) → P} {x : ∀ i, Relation (Q i)}
     (h : Compatible f x) (g : (∀ i, Relation (Q i)) → Relation P)
     (hroot : ∀ q, g (rootedAt q) = Relation.ofPoint (f q))

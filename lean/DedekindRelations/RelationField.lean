@@ -32,7 +32,7 @@ section Identities
 
 variable (x y z : Relation F)
 
-/-- Proves an identity of relations from the same identity in `F`, by Theorem 6. -/
+/-- Proves an identity of relations from the same identity in `F`, by Theorem 8. -/
 local macro "identity_tac" t:term "," e₁:term "," e₂:term : tactic =>
   `(tactic| exact Expr.identity (F := F) (ι := V3) $e₁ $e₂
       (fun p _ _ => by simp only [Expr.evalF]; ring) $t

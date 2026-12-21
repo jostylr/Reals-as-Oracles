@@ -451,7 +451,7 @@ theorem le_iff_ltSet_subset {x y : Relation F} : x ≤ y ↔ x.ltSet ⊆ y.ltSet
     obtain ⟨q, h1, h2⟩ := exists_ofPoint_between (not_le.1 hc)
     exact absurd (h h2) (not_lt.2 h1.le)
 
-/-- Theorem 7: `x < y` for relations exactly when `x_<` is a proper subset of `y_<`, the order
+/-- Theorem 9: `x < y` for relations exactly when `x_<` is a proper subset of `y_<`, the order
 of the cuts. -/
 theorem lt_iff_ltSet_ssubset {x y : Relation F} : x < y ↔ x.ltSet ⊂ y.ltSet := by
   rw [lt_iff_le_not_ge, le_iff_ltSet_subset, le_iff_ltSet_subset]

@@ -147,7 +147,7 @@ theorem orderIso_map_mul (x y : K) : φ (x * y) = φ x * φ y := by
   · simp [hφ0]
   · exact h1 x y hy
 
-/-- Theorem 8, general form: an order isomorphism of ordered fields that fixes a common dense
+/-- Theorem 10, general form: an order isomorphism of ordered fields that fixes a common dense
 subfield is an isomorphism of ordered fields. -/
 def orderRingIsoOfDense : K ≃+*o L where
   toFun := φ
@@ -164,7 +164,7 @@ end General
 
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F] [Archimedean F]
 
-/-- Theorem 8: an order isomorphism from `F̄` to an ordered field `L` containing `F` as a dense
+/-- Theorem 10: an order isomorphism from `F̄` to an ordered field `L` containing `F` as a dense
 subfield, that sends `q̄` to `q`, is an isomorphism of ordered fields.  In the paper, `L` is the
 field of Dedekind cuts and the isomorphism is the canonical bijection, which preserves order
 by `Relation.lt_iff_ltSet_ssubset`. -/

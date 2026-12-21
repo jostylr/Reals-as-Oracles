@@ -562,7 +562,7 @@ theorem approx (e : Expr F ι) (x : ι → Relation F) (h : e.DefR x) :
     obtain ⟨h3, h4⟩ := h2.inv hm hz (min_le_left _ _)
     exact ⟨⟨h1, h3⟩, h4.mono hδ2⟩
 
-/-- Theorem 6 (Identities): if two expressions agree at every tuple of `F` at which both are
+/-- Theorem 8 (Identities): if two expressions agree at every tuple of `F` at which both are
 defined, they agree at every tuple of relations at which both are defined. -/
 theorem identity (e₁ e₂ : Expr F ι)
     (h : ∀ p : ι → F, e₁.DefF p → e₂.DefF p → e₁.evalF p = e₂.evalF p)

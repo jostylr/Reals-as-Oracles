@@ -151,7 +151,7 @@ theorem sameSide_of_upperBounds {S : Set Q} {m m' : Q} (hm : m ∈ upperBounds S
       rcases this with rfl | rfl <;> assumption
     exact le_antisymm (hb' ha.1) (ha' hb.1)
 
-/-- Theorem (Least upper bound): with the Tight Block property, a nonempty set with an upper
+/-- Theorem 5 (Least upper bound): with the Tight Block property, a nonempty set with an upper
 bound `m` has a least upper bound, namely its tight block on the side of `m`. -/
 theorem isLUB_of_isTightBlock {S : Set Q} (hne : S.Nonempty) {m t : Q}
     (hm : m ∈ upperBounds S) (ht : IsTightBlock S t) (hs : SameSide S m t) : IsLUB S t := by

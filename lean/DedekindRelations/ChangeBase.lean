@@ -88,7 +88,7 @@ theorem exists_superset (k k' : Q) :
 
 variable [DenseBetweenness Q]
 
-/-- First step of the Change of base theorem: an `x`-interval `K` and an interval `L` disjoint
+/-- First step of Theorem 7: an `x`-interval `K` and an interval `L` disjoint
 from it give an `x`-interval with ends in `D` that contains `K` and is disjoint from `L`. -/
 theorem exists_rel_cover (x : Relation Q) {k k' l l' : Q} (hK : x.rel k k')
     (hdis : Disjoint (interval k k') (interval l l')) :
@@ -226,14 +226,14 @@ theorem restrict_lift (y : Relation D) : restrict (lift y) = y := by
   exact subset_generate (isBracketing_liftFamily y)
     (show (p.1.1, p.2.1) ∈ liftFamily y from ⟨p.1, p.2, hp, rfl⟩)
 
-/-- Theorem (Change of base): `ρ` is a bijection from `Q̄` to `D̄`, with inverse `σ`. -/
+/-- Theorem 7 (Change of base): `ρ` is a bijection from `Q̄` to `D̄`, with inverse `σ`. -/
 noncomputable def changeBase : Relation Q ≃ Relation D where
   toFun := restrict
   invFun := lift
   left_inv := lift_restrict
   right_inv := restrict_lift
 
-/-- Theorem (Change of base): `ρ` preserves betweenness. -/
+/-- Theorem 7 (Change of base): `ρ` preserves betweenness. -/
 theorem restrict_bet {x y z : Relation Q} :
     Bet (restrict (D := D) x) (restrict y) (restrict z) ↔ Bet x y z := by
   rw [Relation.bet_iff_rbet, Relation.bet_iff_rbet]
