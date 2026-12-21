@@ -1,0 +1,103 @@
+\chapter{Fractions and the Gaps Between Them}
+
+Every interval in this book has fractions for endpoints. Before we chase numbers that are not fractions, this chapter collects what we need to know about the fractions themselves: how to compare them, how crowded they are, and a curious way of finding one fraction between two others that will pay off in Chapter~5.
+
+\section{Comparing fractions}
+
+A fraction is a number $\tfrac{p}{q}$ with $p$ and $q$ whole numbers and $q \neq 0$. We will usually take $q$ positive, moving any minus sign to the top. Different-looking fractions can be equal: $\tfrac{2}{4} = \tfrac{1}{2}$. A fraction is in \emph{lowest terms} when $p$ and $q$ have no common factor larger than $1$.
+
+To compare two fractions with positive denominators, cross-multiply:
+\[
+  \frac{p}{q} < \frac{r}{s} \quad\text{exactly when}\quad ps < rq .
+\]
+The reason is that multiplying both sides by the positive number $qs$ does not change the direction of an inequality. For example, $\tfrac{5}{7} < \tfrac{3}{4}$ because $5 \cdot 4 = 20 < 21 = 3 \cdot 7$. Cross-multiplying turns every question about fractions into a question about whole numbers, and whole-number questions can always be settled by computation. We will lean on this constantly.
+
+\section{Fractions are everywhere}
+
+Between any two different fractions there is another one: their average. If $a < b$ then $a < \tfrac{a+b}{2} < b$, as Problem~\ref{p:midpoint} showed. Repeating the argument, between $a$ and the average there is another, and so on. So between any two different fractions there are infinitely many fractions. We say the fractions are \emph{dense}.
+
+Density means no interval of positive width, however narrow, is free of fractions. Between $0.3141$ and $0.3142$ lie $0.31415$, $0.314159$ and infinitely many more. Finding a fraction with a \emph{small denominator} in a given narrow interval is a more interesting problem, and averaging does not help with it: averages of fractions tend to have larger denominators. The mediant does better.
+
+\section{The mediant}
+
+The \emph{mediant} of $\tfrac{p}{q}$ and $\tfrac{r}{s}$ (with $q, s > 0$) is
+\[
+  \frac{p + r}{q + s},
+\]
+the fraction you get by adding tops and adding bottoms. Every student has been told this is the wrong way to add fractions. It is the wrong way to add, but it is a wonderful way to find a fraction in between.
+
+\begin{example}
+The mediant of $\tfrac{1}{2}$ and $\tfrac{2}{3}$ is $\tfrac{3}{5} = 0.6$, which lies between $0.5$ and $0.667$. The mediant of $\tfrac{3}{5}$ and $\tfrac{2}{3}$ is $\tfrac{5}{8} = 0.625$, between $0.6$ and $0.667$ again.
+\end{example}
+
+Try a few more yourself before reading why it always works.
+
+\begin{fact}
+If $\tfrac{p}{q} < \tfrac{r}{s}$ with $q, s > 0$, then $\dfrac{p}{q} < \dfrac{p+r}{q+s} < \dfrac{r}{s}$.
+\end{fact}
+
+\noindent\emph{Why.} Cross-multiply. The left inequality says $p(q+s) < (p+r)q$, which simplifies to $ps < rq$, true by assumption. The right inequality says $(p+r)s < r(q+s)$, which simplifies to the same thing. \qed
+
+A physical picture helps. If one basketball player makes $p$ of $q$ shots and another makes $r$ of $s$, then together they make $p + r$ of $q + s$. The team's success rate lands between the two players' rates.
+
+\section{Farey neighbours}
+
+The mediant is at its best when the two fractions are \emph{neighbours}.
+
+\begin{definition}
+Two fractions $\tfrac{p}{q} < \tfrac{r}{s}$ (with $q, s > 0$) are \emph{Farey neighbours} if $rq - ps = 1$.
+\end{definition}
+
+For instance $\tfrac{1}{2}$ and $\tfrac{2}{3}$ are neighbours, since $2 \cdot 2 - 1 \cdot 3 = 1$. So are $\tfrac{0}{1}$ and $\tfrac{1}{1}$, and $\tfrac{1}{1}$ and $\tfrac{1}{0}$, if we allow ourselves the symbol $\tfrac10$ as a stand-in for ``infinity'' (it is not a number, but it obeys the bookkeeping). Neighbours have three pleasant properties, each checked by a line of algebra.
+
+\begin{enumerate}
+  \item \textbf{Their gap is as simple as it can be.} $\dfrac{r}{s} - \dfrac{p}{q} = \dfrac{rq - ps}{qs} = \dfrac{1}{qs}$.
+  \item \textbf{The mediant is a neighbour of both.} With $m = \tfrac{p+r}{q+s}$, we have $(p+r)q - p(q+s) = rq - ps = 1$ and $r(q+s) - (p+r)s = rq - ps = 1$.
+  \item \textbf{The mediant is the simplest fraction between them.} Every fraction strictly between two neighbours has denominator at least $q + s$, and the mediant is the only one with exactly that denominator.
+\end{enumerate}
+
+The third property deserves an example before an argument. Between the neighbours $\tfrac{1}{3}$ and $\tfrac{1}{2}$, the mediant is $\tfrac{2}{5}$. Check by hand that no fraction with denominator $3$ or $4$ lies strictly between $\tfrac13 \approx 0.333$ and $\tfrac12$: the candidates $\tfrac{1}{4} = 0.25$ and $\tfrac{2}{4} = 0.5$ and $\tfrac{2}{3} \approx 0.667$ all miss.
+
+\noindent\emph{Why (sketch).} Suppose $\tfrac{p}{q} < \tfrac{x}{y} < \tfrac{r}{s}$. Then $xq - py \ge 1$ and $ry - xs \ge 1$, because each is a positive whole number. Multiply the first by $s$ and the second by $q$ and add: $y(rq - ps) \ge s + q$, that is, $y \ge q + s$. \qed
+
+Repeatedly inserting mediants between neighbours, starting from $\tfrac01$ and $\tfrac11$, produces every fraction between $0$ and $1$ exactly once, in lowest terms. The first few rounds are
+\[
+\begin{array}{ccccccccccccccccc}
+\tfrac01 &&&&&&&& \tfrac11\\[2pt]
+\tfrac01 &&&& \tfrac12 &&&& \tfrac11\\[2pt]
+\tfrac01 && \tfrac13 && \tfrac12 && \tfrac23 && \tfrac11\\[2pt]
+\tfrac01 & \tfrac14 & \tfrac13 & \tfrac25 & \tfrac12 & \tfrac35 & \tfrac23 & \tfrac34 & \tfrac11
+\end{array}
+\]
+Chapter~5 turns this into a method for trapping square roots.
+
+\section{Decimals are fractions}
+
+A terminating decimal is a fraction whose denominator is a power of $10$: $0.375 = \tfrac{375}{1000} = \tfrac{3}{8}$. A repeating decimal is also a fraction. Write $0.\overline{36}$ for $0.363636\ldots$; then $100 \times 0.\overline{36} - 0.\overline{36} = 36$, so $0.\overline{36} = \tfrac{36}{99} = \tfrac{4}{11}$.
+
+Conversely, the decimal of every fraction eventually repeats. Dividing $p$ by $q$ by long division, each step leaves a remainder from $0$ to $q - 1$. After at most $q$ steps a remainder must repeat, and from then on the digits cycle. For $\tfrac17$ the remainders run $1, 3, 2, 6, 4, 5, 1, \ldots$ and the decimal is $0.\overline{142857}$.
+
+\begin{keyidea}
+Fractions are exactly the numbers whose decimals end or repeat. They are dense: every interval of positive width contains infinitely many of them.
+\end{keyidea}
+
+So the fractions leave no interval empty. It is tempting to conclude that they fill the line. The next chapter shows they do not.
+
+\teachingit
+
+The mediant is a good hook because students have usually been scolded for computing it. Have them compute several mediants and check, numerically, that each lands between. Then ask \emph{why}; the cross-multiplication argument is within reach. The basketball picture makes it believable before it is proved.
+
+Building the rows of the Farey table by hand, in a group, is satisfying and shows the pattern: each new fraction appears exactly once, and neighbours always satisfy $rq - ps = 1$. Ask students to predict the next row.
+
+\inratmath
+
+RatMath keeps fractions exact, compares them, and accepts repeating decimals with a \texttt{\#} before the repeating block.
+\begin{rix}
+3/7 < 4/9 & true\\
+0.\#142857 & 1/7\\
+(1/2 + 2/3)/2 & 7/12\\
+gcd(12, 18) & 6
+\end{rix}
+A mediant is typed by hand: for $\tfrac{1}{2}$ and $\tfrac{2}{3}$, enter \texttt{(1+2)/(2+3)}.
+
+\input{ch02-problems}

@@ -1,0 +1,125 @@
+\chapter{Mediants and the Stern--Brocot Tree}
+
+Bisection splits an interval at its midpoint. This chapter splits at the mediant instead. The result traps roots with the simplest possible fractions, uses only whole-number arithmetic, and reveals a hidden pattern in each number.
+
+\section{Splitting at the mediant}
+
+Recall from Chapter~2 that the mediant of $\tfrac{p}{q}$ and $\tfrac{r}{s}$ is $\tfrac{p+r}{q+s}$, and that it always lies between them. The method is bisection with the mediant in place of the midpoint.
+
+\begin{enumerate}
+  \item Start with the neighbours $\tfrac{0}{1}$ and $\tfrac{1}{0}$. (Think of $\tfrac10$ as ``infinity''. It is never tested; it only serves as a starting endpoint.)
+  \item Form the mediant $\tfrac{p+r}{q+s}$ of the current endpoints and test it.
+  \item Keep the half that contains the root, and repeat.
+\end{enumerate}
+
+For an $n$-th root of a whole number $a$, testing $\tfrac{u}{v}$ means comparing $\bigl(\tfrac{u}{v}\bigr)^n$ with $a$, which is the same as comparing the whole numbers $u^n$ and $a\,v^n$. No fractions are ever divided.
+
+\begin{example}
+The mediant method for $\sqrt2$. ``Up'' means the mediant is too small and becomes the new left endpoint; ``down'' means it is too big and becomes the new right endpoint.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+interval & mediant & $u^2$ vs $2v^2$ & move & new interval \\
+\midrule
+$\ival{\tfrac01}{\tfrac10}$ & $\tfrac11$ & $1 < 2$ & up & $\ival{\tfrac11}{\tfrac10}$ \\
+$\ival{\tfrac11}{\tfrac10}$ & $\tfrac21$ & $4 > 2$ & down & $\ival{\tfrac11}{\tfrac21}$ \\
+$\ival{\tfrac11}{\tfrac21}$ & $\tfrac32$ & $9 > 8$ & down & $\ival{\tfrac11}{\tfrac32}$ \\
+$\ival{\tfrac11}{\tfrac32}$ & $\tfrac43$ & $16 < 18$ & up & $\ival{\tfrac43}{\tfrac32}$ \\
+$\ival{\tfrac43}{\tfrac32}$ & $\tfrac75$ & $49 < 50$ & up & $\ival{\tfrac75}{\tfrac32}$ \\
+$\ival{\tfrac75}{\tfrac32}$ & $\tfrac{10}{7}$ & $100 > 98$ & down & $\ival{\tfrac75}{\tfrac{10}{7}}$ \\
+$\ival{\tfrac75}{\tfrac{10}{7}}$ & $\tfrac{17}{12}$ & $289 > 288$ & down & $\ival{\tfrac75}{\tfrac{17}{12}}$ \\
+$\ival{\tfrac75}{\tfrac{17}{12}}$ & $\tfrac{24}{17}$ & $576 < 578$ & up & $\ival{\tfrac{24}{17}}{\tfrac{17}{12}}$ \\
+$\ival{\tfrac{24}{17}}{\tfrac{17}{12}}$ & $\tfrac{41}{29}$ & $1681 < 1682$ & up & $\ival{\tfrac{41}{29}}{\tfrac{17}{12}}$ \\
+$\ival{\tfrac{41}{29}}{\tfrac{17}{12}}$ & $\tfrac{58}{41}$ & $3364 > 3362$ & down & $\ival{\tfrac{41}{29}}{\tfrac{58}{41}}$ \\
+$\ival{\tfrac{41}{29}}{\tfrac{58}{41}}$ & $\tfrac{99}{70}$ & $9801 > 9800$ & down & $\ival{\tfrac{41}{29}}{\tfrac{99}{70}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+After eleven tests, $\sqrt2$ is in $\ival{\tfrac{41}{29}}{\tfrac{99}{70}}$, an interval of width $\tfrac{1}{2030}$. Bisection needed eleven steps and denominators up to $2048$ to do as well; here the denominators are at most $70$.
+\end{example}
+
+\section{Why the intervals stay simple}
+
+At every stage the two endpoints are Farey neighbours: $rq - ps = 1$. This is true at the start ($1 \cdot 1 - 0 \cdot 0 = 1$) and Chapter~2 showed that a mediant is a neighbour of each parent, so it stays true forever. Two consequences follow at once.
+
+\begin{fact}
+Each interval $\ival{\tfrac{p}{q}}{\tfrac{r}{s}}$ produced by the mediant method has width exactly $\dfrac{1}{qs}$.
+\end{fact}
+
+\begin{fact}
+Each mediant is the fraction with the smallest denominator in the interval it splits.
+\end{fact}
+
+So the mediant method never wastes effort on complicated fractions. Every fraction it tests is the simplest one that could still be the answer. In particular, if the root \emph{is} a fraction, the method will hit it exactly. For $\sqrt{\tfrac{25}{9}}$ it tests $\tfrac11$, $\tfrac21$, $\tfrac32$, $\tfrac53$ and stops, where bisection would run forever.
+
+\section{The tree of all fractions}
+
+Every positive fraction appears exactly once as a mediant in this process, if we follow all possible paths. Arranged by how they arise, the mediants form the \emph{Stern--Brocot tree}.
+
+\begin{center}
+\begin{tikzpicture}[level distance=1.05cm,
+  level 1/.style={sibling distance=6cm},
+  level 2/.style={sibling distance=3cm},
+  level 3/.style={sibling distance=1.5cm},
+  every node/.style={font=\small}]
+\node {$\tfrac11$}
+  child {node {$\tfrac12$}
+    child {node {$\tfrac13$} child {node {$\tfrac14$}} child {node {$\tfrac25$}}}
+    child {node {$\tfrac23$} child {node {$\tfrac35$}} child {node {$\tfrac34$}}}}
+  child {node {$\tfrac21$}
+    child {node {$\tfrac32$} child {node {$\tfrac43$}} child[mamber, thick] {node[text=mamber] {$\tfrac53$}}}
+    child {node {$\tfrac31$} child {node {$\tfrac52$}} child {node {$\tfrac41$}}}};
+\end{tikzpicture}
+\end{center}
+
+Searching for a root is walking down this tree, choosing left (``down'') or right (``up'') at each step. The highlighted branch is the path to $\tfrac53$: right, left, right. The path to $\sqrt2$ is
+\[
+  \text{R}\ \ \text{L}\,\text{L}\ \ \text{R}\,\text{R}\ \ \text{L}\,\text{L}\ \ \text{R}\,\text{R}\ \ \text{L}\,\text{L}\ \cdots
+\]
+and it never ends, because $\sqrt2$ is not a fraction.
+
+\section{Runs and continued fractions}
+
+The path for $\sqrt2$ has a striking pattern: one step right, then pairs of steps forever. Record the lengths of the runs:
+\[
+  \sqrt2 \;\longleftrightarrow\; 1, 2, 2, 2, 2, \ldots
+\]
+This list is called the \emph{continued fraction} of $\sqrt2$, and is usually written $[1; 2, 2, 2, \ldots]$. The fractions at which the path turns, $\tfrac11, \tfrac32, \tfrac75, \tfrac{17}{12}, \tfrac{41}{29}, \tfrac{99}{70}, \ldots$, are called \emph{convergents}. They alternate sides of $\sqrt2$ and are extraordinarily good approximations: no fraction with a smaller denominator comes closer.
+
+The name comes from another way of writing the same information,
+\[
+  \sqrt2 = 1 + \cfrac{1}{2 + \cfrac{1}{2 + \cfrac{1}{2 + \cdots}}}\,,
+\]
+which we will not need here; the runs in the tree carry the same information, and Chapter~13 returns to it.
+
+Every number has a path, and so a continued fraction. A fraction's path ends; this is the Euclidean algorithm in disguise. Square roots of whole numbers that are not squares have paths that eventually repeat. Other numbers, like the cube root of $2$, show no repeating pattern at all.
+
+\begin{example}
+The mediant method for $\sqrt[3]{2}$ compares $u^3$ with $2v^3$. It tests $\tfrac11$ (up), $\tfrac21$, $\tfrac32$, $\tfrac43$ (down three times), $\tfrac54$ (up), then $\tfrac97, \tfrac{14}{11}, \tfrac{19}{15}, \tfrac{24}{19}, \tfrac{29}{23}$ (down five times), $\tfrac{34}{27}$ (up), $\tfrac{63}{50}$ (down), and $\tfrac{97}{77}, \tfrac{160}{127}$ (up). So far the runs are $1, 3, 1, 5, 1, 1, \ldots$ and the root is in $\ival{\tfrac{160}{127}}{\tfrac{63}{50}}$, of width $\tfrac{1}{6350}$.
+\end{example}
+
+\begin{keyidea}
+Splitting at mediants keeps the endpoints as Farey neighbours. Each interval has width $\tfrac{1}{qs}$, each test uses the simplest fraction available, and the pattern of moves records the number's continued fraction.
+\end{keyidea}
+
+\section{Comparing with bisection}
+
+Bisection gains exactly one binary digit per test, no matter what. The mediant method can be faster or slower. A long run, like the five ``down'' steps for $\sqrt[3]{2}$, means many tests that each shrink the interval only a little. On the other hand, its fractions are as simple as possible, and when a convergent is reached the approximation is excellent for its size. For $\sqrt2$, the runs are all short and the method is very efficient. A refinement, which skips through long runs in a single step, turns the mediant method into the continued fraction algorithm; the solutions manual describes it.
+
+\teachingit
+
+Draw the top of the Stern--Brocot tree on a board and play ``guess my fraction'' by walking down it: the guesser names a fraction, the answer is ``higher'' or ``lower'', and the next guess is the next node down the tree. Students quickly see that any fraction is found this way.
+
+Then switch to $\sqrt2$ and let students discover that the game never ends. Writing down the R/L pattern and noticing the runs is a genuine discovery moment; let the class find it rather than announcing it.
+
+\inratmath
+
+RatMath writes continued fractions with \texttt{.\textasciitilde}: the run lengths go after the whole part, separated by \texttt{\textasciitilde}.
+\begin{rix}
+1.\textasciitilde 2\textasciitilde 2\textasciitilde 2\textasciitilde 2 & 41/29\\
+1.\textasciitilde 3\textasciitilde 1\textasciitilde 5 & 29/23\\
+99\^{}2 - 2*70\^{}2 & 1
+\end{rix}
+The RatTree explorer on \url{https://ratmath.com} walks the Stern--Brocot tree, and the site's ``Ask the oracle'' demonstration narrows an interval around $\sqrt2$ by exactly the mediant method of this chapter.
+
+\input{ch05-problems}

@@ -11,3 +11,6 @@
 /metric.pdf
 /median_convex.pdf
 /linear_structures.pdf
+
+# Built PDFs are not committed (existing articles stay tracked; use git add -f to update one)
+*.pdf

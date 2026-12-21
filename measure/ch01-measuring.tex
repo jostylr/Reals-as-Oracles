@@ -1,0 +1,105 @@
+\chapter{Measuring Is Trapping}
+
+\section{What a ruler really says}
+
+Lay a ruler along the edge of a table. The edge ends somewhere past the 74~cm mark, between two of the little millimetre lines. If you are careful you will say the table is $74.3$~cm long. But look again: the edge does not land exactly on the $74.3$ line. It lands somewhere between $74.3$ and $74.4$, closer to one than the other, and the ruler has nothing finer to offer.
+
+So what the ruler actually tells you is not a number. It is a pair of numbers with the length trapped between them:
+\[
+  74.3 \le \text{length} \le 74.4 \quad\text{(in cm).}
+\]
+Every measurement works this way. A kitchen scale that reads $412$~g means somewhere between about $411.5$ and $412.5$~g. A thermometer reading of $21.6^\circ$ means somewhere in a small range around it. A stopwatch, a speedometer, a GPS position: each gives a range, and the honest report is the range.
+
+\begin{keyidea}
+A measurement does not produce a number. It produces an interval that traps the quantity being measured.
+\end{keyidea}
+
+\section{Intervals and the colon notation}
+
+Throughout the book we write
+\[
+  \ival{a}{b}
+\]
+for the interval of all numbers between $a$ and $b$, with $a$ and $b$ included. The ruler reading is $\ival{74.3}{74.4}$. We will allow the endpoints in either order, so $\ival{74.4}{74.3}$ is the same interval; the colon just means ``between''. When the endpoints are equal, $\ival{a}{a}$ is the single number $a$, and we call it a \emph{singleton}.
+
+The endpoints of our intervals will always be fractions (rational numbers): numbers like $3$, $-\tfrac{5}{2}$, $74.3 = \tfrac{743}{10}$ and $0.125 = \tfrac{1}{8}$. Fractions are what rulers, scales and computers deal in, and we will see that they are all we ever need to name an endpoint.
+
+Two other ways of writing an interval are common.
+\begin{itemize}
+  \item \textbf{Bracket notation} $[a,b]$ is the same as $\ival{a}{b}$ when $a \le b$.
+  \item \textbf{Plus-or-minus notation} $m \pm r$ means the interval $\ival{m-r}{m+r}$. A physics lab that records $g = 9.8 \pm 0.1$~m/s$^2$ means $\ival{9.7}{9.9}$. Here $m$ is the \emph{midpoint} and $r$ the \emph{radius}.
+\end{itemize}
+The \emph{width} of $\ival{a}{b}$ is the distance $|b-a|$ between the endpoints. The width of $9.8 \pm 0.1$ is $0.2$, twice the radius. Width measures how much we still do not know.
+
+\begin{example}
+The interval $\ival{\tfrac{1}{3}}{\tfrac{1}{2}}$ has width $\tfrac{1}{2} - \tfrac{1}{3} = \tfrac{1}{6}$ and midpoint $\tfrac12\bigl(\tfrac13 + \tfrac12\bigr) = \tfrac{5}{12}$, so it can also be written $\tfrac{5}{12} \pm \tfrac{1}{12}$.
+\end{example}
+
+\section{Better instruments, narrower intervals}
+
+Suppose a second, finer ruler (one with tenths of a millimetre, say a pair of calipers) puts the table edge between $74.36$ and $74.37$~cm. The new interval $\ival{74.36}{74.37}$ sits inside the old one $\ival{74.3}{74.4}$ and is ten times narrower. A still better instrument might give $\ival{74.364}{74.365}$, inside that.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm]
+  \draw[->, mgray] (-0.3,0) -- (10.5,0);
+  \foreach \x/\l in {0/74.30, 2/74.32, 4/74.34, 6/74.36, 8/74.38, 10/74.40}{
+    \draw[mgray] (\x,0.08) -- (\x,-0.08) node[below,font=\scriptsize] {\l};}
+  \draw[very thick, mteal] (0,0.45) -- node[above,font=\scriptsize]{ruler} (10,0.45);
+  \draw[very thick, mteal] (6,0.95) -- node[above,font=\scriptsize]{calipers} (7,0.95);
+  \draw[very thick, mamber] (6.4,1.5) -- node[above,font=\scriptsize]{micrometer} (6.5,1.5);
+\end{tikzpicture}
+\end{center}
+
+Two things should be true of measurements of the same object, and they will become the rules of the whole book.
+\begin{enumerate}
+  \item \textbf{Measurements overlap.} Two honest measurements of the same length must share at least one number, because the true length is in both. If one person reports $\ival{74.3}{74.4}$ and another reports $\ival{74.6}{74.7}$, someone made a mistake.
+  \item \textbf{Measurements can be refined.} With enough care and better tools, any interval can be replaced by a narrower one inside it.
+\end{enumerate}
+
+The second statement is an idealization. Real instruments stop somewhere: at the size of atoms, at the limits of a clock, at the budget of a laboratory. Chapter~10 takes stock of where the limits are today. For most of the book we imagine that refinement can always go one step further, and we will be careful to say when we are imagining.
+
+\section{Asking instead of telling}
+
+Here is the shift in point of view that drives everything that follows. Instead of asking ``what is the length?'', which has no finite answer, ask
+\begin{center}
+  \emph{Is the length in the interval $\ival{a}{b}$?}
+\end{center}
+That question has a \Yes\ or \No\ answer, at least in principle. A good enough measurement settles it.
+
+\begin{tryit}[A game]
+One person thinks of a whole number from $1$ to $1000$. The other may only ask questions of the form ``is your number in $\ival{a}{b}$?''. How many questions are needed? Asking about the lower half each time, $\ival{1}{500}$, then $\ival{1}{250}$ or $\ival{501}{750}$, and so on, cuts the possibilities roughly in half with each question. Since $2^{10} = 1024$, ten questions always suffice.
+\end{tryit}
+
+For whole numbers the game ends: after ten questions, only one number is left. For lengths it does not end. Each answer narrows the interval, but there is always a narrower question to ask. The rest of the book is about numbers that live at the end of this endless game, and the surprising news is that we can work with them without ever reaching the end.
+
+\section{Calculating with measurements}
+
+A rectangular garden bed measures $\ival{2.4}{2.5}$~m by $\ival{1.1}{1.2}$~m. How much edging is needed to go around it? The perimeter is twice the sum of the sides. The smallest the sides could be is $2.4$ and $1.1$, giving a perimeter of $2(2.4 + 1.1) = 7.0$~m. The largest is $2(2.5 + 1.2) = 7.4$~m. So the perimeter is in $\ival{7.0}{7.4}$.
+
+The area is trapped the same way: at least $2.4 \times 1.1 = 2.64$ and at most $2.5 \times 1.2 = 3.00$ square metres, so the area lies in $\ival{2.64}{3.00}$.
+
+Notice what happened to the widths. Each side had width $0.1$, yet the perimeter has width $0.4$ and the area has width $0.36$. Uncertainty grows when measurements are combined. Chapter~8 studies how much, and why working with fractions rather than rounded decimals keeps that growth under control.
+
+\begin{keyidea}
+To trap the result of a calculation, find the smallest and largest values it can take as each input ranges over its interval. For sums, and for products of positive numbers, the extremes come from the endpoints.
+\end{keyidea}
+
+\teachingit
+
+Start with something physical. Hand out rulers and ask several people to measure the same object to the nearest millimetre, then compare. The readings will differ slightly, and the discussion of why leads straight to intervals. Ask whether any two readings are incompatible (non-overlapping) and what that would mean.
+
+The twenty-questions game works well in pairs. After a few rounds with whole numbers, change the rules: ``I'm thinking of a length between 0 and 1 metre.'' Players discover that the game can go on forever, and that is the point to stop and name the idea of this chapter.
+
+A common confusion is that $\pm$ notation and interval notation describe different things. Converting back and forth a few times usually clears it up.
+
+\inratmath
+
+The RatMath calculator accepts intervals with a colon, exactly as this book writes them, and does arithmetic on them exactly. It displays an interval in bracket form.
+\begin{rix}
+2.4:2.5 + 1.1:1.2 & [3.5, 3.7]\\
+2.4:2.5 * 1.1:1.2 & [2.64, 3]\\
+9.8 \textpm{} 0.1 & [9.7, 9.9]
+\end{rix}
+Typing the garden-bed perimeter as \texttt{2*(2.4:2.5 + 1.1:1.2)} gives \texttt{[7, 7.4]}, matching the answer above.
+
+\input{ch01-problems}

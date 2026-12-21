@@ -1,0 +1,169 @@
+\chapter{Newton's Method for Roots}
+
+The two methods so far test one candidate at a time and learn one bit from each test. This chapter's method learns far more from each step. It rests on a simple rule about \emph{partners}, which we will state, use and check on examples before explaining why it is true.
+
+\section{Guesses and their partners}
+
+Suppose we want $\sqrt{2}$ and we guess $x = \tfrac32$. Since $\tfrac32 \times \tfrac43 = 2$, the number $\tfrac43$ is the guess's \emph{partner}: the two multiply to $2$. If the guess were exactly right, the partner would equal it. Since it is not, one is too big and one too small.
+
+\begin{mrule}[Partner rule for square roots]
+For any positive fraction $x$, the square root of $a$ lies between $x$ and its partner $\dfrac{a}{x}$.
+\end{mrule}
+
+Let us check the rule on several guesses for $\sqrt2$, using the direct test of Chapter~4.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+guess $x$ & partner $2/x$ & squares & does $\ival{x}{2/x}$ pass the test? \\
+\midrule
+$\tfrac32$ & $\tfrac43$ & $\tfrac94 = 2.25$, $\tfrac{16}{9} \approx 1.78$ & \Yes \\
+$\tfrac75$ & $\tfrac{10}{7}$ & $1.96$, $\tfrac{100}{49} \approx 2.04$ & \Yes \\
+$1.4$ & $\tfrac{2}{1.4} = \tfrac{10}{7}$ & same as above & \Yes \\
+$1$ & $2$ & $1$, $4$ & \Yes \\
+$\tfrac{17}{12}$ & $\tfrac{24}{17}$ & $\tfrac{289}{144} \approx 2.0069$, $\tfrac{576}{289} \approx 1.9931$ & \Yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every time, one square is above $2$ and the other below. Try a few guesses of your own, including bad ones like $x = 10$ (partner $\tfrac15$).
+
+For higher roots the partner is what is left over when the guess is used $n-1$ times:
+
+\begin{mrule}[Partner rule]
+For a positive fraction $x$, the $n$-th root of $a$ lies between $x$ and its partner $y = \dfrac{a}{x^{n-1}}$.
+\end{mrule}
+
+The partner is chosen so that $x \cdot x \cdots x \cdot y$ (with $n - 1$ copies of $x$) equals $a$. Checking on the cube root of $2$:
+\begin{itemize}
+  \item $x = \tfrac54$, $y = \tfrac{2}{(5/4)^2} = \tfrac{32}{25} = 1.28$. Cubes: $1.25^3 \approx 1.953 < 2$ and $1.28^3 \approx 2.097 > 2$. \Yes.
+  \item $x = 1.3$, $y = \tfrac{2}{1.69} \approx 1.1834$. Cubes: $1.3^3 = 2.197 > 2$ and $y^3 \approx 1.657 < 2$. \Yes.
+  \item $x = 1$, $y = 2$. Cubes $1$ and $8$. \Yes.
+\end{itemize}
+
+\noindent\emph{Why the rule holds.} Suppose $x^n > a$, so $x$ is above the root. Then $x^{n-1}$ is above $a^{(n-1)/n}$, and dividing $a$ by something larger gives something smaller, so $y$ is below the root. To see this using only fractions, raise $y$ to the $n$-th power: $y^n = \dfrac{a^n}{x^{n(n-1)}}$, and since $x^n > a$ we have $x^{n(n-1)} > a^{n-1}$, so $y^n < \dfrac{a^n}{a^{n-1}} = a$. If instead $x^n < a$, every inequality flips. \qed
+
+\begin{keyidea}
+Every positive guess comes with a free interval. One division produces the partner, and the root is trapped between guess and partner.
+\end{keyidea}
+
+\section{Improving the guess: square roots}
+
+The root is between $x$ and $\tfrac{a}{x}$, so a natural better guess is their average. This is the ancient Babylonian method, also called Heron's method:
+\[
+  x' = \frac{1}{2}\Bigl(x + \frac{a}{x}\Bigr).
+\]
+Starting from $x = \tfrac32$ for $\sqrt2$:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+guess $x$ & partner $2/x$ & width of $\ival{2/x}{x}$ & $x^2 - 2$ \\
+\midrule
+$\tfrac32$ & $\tfrac43$ & $\tfrac16 \approx 0.17$ & $\tfrac14$ \\[2pt]
+$\tfrac{17}{12}$ & $\tfrac{24}{17}$ & $\tfrac{1}{204} \approx 0.0049$ & $\tfrac{1}{144}$ \\[2pt]
+$\tfrac{577}{408}$ & $\tfrac{816}{577}$ & $\tfrac{1}{235416} \approx 4.2 \times 10^{-6}$ & $\tfrac{1}{166464}$ \\[2pt]
+$\tfrac{665857}{470832}$ & $\tfrac{941664}{665857}$ & $\approx 3.2 \times 10^{-12}$ & $\tfrac{1}{221682772224}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Three steps from $\tfrac32$ trap $\sqrt2$ to about twelve decimal places. Bisection would need about forty steps.
+
+Look at the last column. Every new guess has $x^2 - 2$ positive: the average always lands \emph{above} the root, never below. And the numbers $\tfrac14, \tfrac1{144}, \tfrac1{166464}$ are perfect squares: $\bigl(\tfrac12\bigr)^2, \bigl(\tfrac1{12}\bigr)^2, \bigl(\tfrac{1}{408}\bigr)^2$. Here is the reason, which is just algebra. If $x \cdot y = a$ and $x' = \tfrac{x+y}{2}$, then
+\[
+  x'^2 - a = \Bigl(\frac{x+y}{2}\Bigr)^2 - xy = \Bigl(\frac{x-y}{2}\Bigr)^2 .
+\]
+A square is never negative, so $x'$ is never below the root. Better still, the excess $x'^2 - a$ is the square of half the old width. Squaring a small number makes it much smaller, which is why the method is so fast.
+
+\section{Improving the guess: higher roots}
+
+For cube roots, the root lies between $x$ and $y = \tfrac{a}{x^2}$, and again we want a better guess in between. But $x$ appears twice in the product $x \cdot x \cdot y = a$ and $y$ only once, so it is reasonable to give $x$ twice the weight. In general we use the weighted average
+\[
+  x' = \frac{(n-1)\,x + y}{n} = \frac{1}{n}\Bigl((n-1)\,x + \frac{a}{x^{n-1}}\Bigr).
+\]
+This is \emph{Newton's method} for $n$-th roots. For $n = 2$ it is the Babylonian method.
+
+\begin{example}
+Newton's method for $\sqrt[3]{2}$ from $x = \tfrac54$:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+guess $x$ & partner $2/x^2$ & interval & width \\
+\midrule
+$1.25$ & $1.28$ & $\ival{1.25}{1.28}$ & $0.03$ \\
+$\tfrac{63}{50} = 1.26$ & $\tfrac{5000}{3969} \approx 1.2597632$ & $\ival{1.2597632}{1.26}$ & $2.4 \times 10^{-4}$ \\
+$\tfrac{375047}{297675} \approx 1.25992105$ & $\approx 1.25992104$ & & $1.5 \times 10^{-8}$ \\
+next & & & $5.8 \times 10^{-17}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The number of correct digits roughly doubles each step: $2, 4, 8, 16$.
+\end{example}
+
+Check the pattern from before: $\bigl(\tfrac{63}{50}\bigr)^3 = 2.000376 > 2$. Once again the new guess lands above the root. Try a starting guess below the root, such as $x = 1$: then $y = 2$ and $x' = \tfrac{2 \cdot 1 + 2}{3} = \tfrac43$, and $\bigl(\tfrac43\bigr)^3 = \tfrac{64}{27} \approx 2.37 > 2$. Above again.
+
+\section{Why the new guess is never below the root}
+
+We have seen it in every example: Newton's new guess $x'$ is always at or above the root. The reason is a classical inequality, which we again check before explaining.
+
+\begin{fact}[Arithmetic mean--geometric mean inequality]
+For positive numbers $c_1, \ldots, c_n$, the average $\tfrac{c_1 + \cdots + c_n}{n}$ is at least the $n$-th root of the product $c_1 c_2 \cdots c_n$, with equality only when all the $c_i$ are equal.
+\end{fact}
+
+Checks: $2$ and $8$ have average $5$ and product $16$, whose square root is $4 \le 5$. The numbers $1, 1, 8$ have average $\tfrac{10}{3}$ and product $8$, whose cube root is $2 \le \tfrac{10}{3}$. The numbers $3, 3, 3$ have average $3$ and product $27$, cube root $3$: equality.
+
+For two numbers the inequality is the identity we already found: $\bigl(\tfrac{c_1 + c_2}{2}\bigr)^2 - c_1 c_2 = \bigl(\tfrac{c_1 - c_2}{2}\bigr)^2 \ge 0$. The general case is proved in the solutions manual.
+
+Now apply it to the $n$ numbers $x, x, \ldots, x, y$ ($n-1$ copies of $x$). Their product is $x^{n-1} y = a$, so the $n$-th root of the product is exactly the root we want. Their average is $\tfrac{(n-1)x + y}{n} = x'$. So $x'$ is at least the root, and equals it only if $x = y$, that is, only if $x$ was already exact. \qed
+
+\begin{keyidea}
+After one step of Newton's method, the guess $x'$ is always above the root and its partner $\tfrac{a}{x'^{\,n-1}}$ is below it. Each step gives a guaranteed interval, and its width shrinks roughly like the square of the previous width.
+\end{keyidea}
+
+\section{Putting it together}
+
+Here is a complete procedure for trapping $\sqrt[n]{a}$ to any desired width $w$.
+\begin{enumerate}
+  \item Choose any positive fraction $x$.
+  \item Compute the partner $y = \tfrac{a}{x^{n-1}}$. The root is in $\ival{x}{y}$. If the width $|x - y|$ is at most $w$, stop.
+  \item Replace $x$ by $\tfrac{(n-1)x + y}{n}$ and go back to step 2.
+\end{enumerate}
+In practice, round $x'$ to a nearby fraction with a short decimal before computing the partner: the partner rule works for \emph{any} guess, so rounding costs nothing in reliability and keeps the numbers small. For example, after $\tfrac{375047}{297675}$, use $x = 1.259921$ instead.
+
+\section{Comparing the three methods}
+
+\begin{center}
+\begin{tabular}{p{2.6cm}p{3.6cm}p{3.6cm}p{3.6cm}}
+\toprule
+& bisection & mediants & Newton \\
+\midrule
+per step & one $n$-th power & one $n$-th power, whole numbers only & one $(n-1)$-th power and one division \\
+gain per step & one binary digit & varies with the number & doubles the correct digits \\
+fractions used & powers of $2$ in the denominator & simplest possible & grow fast unless rounded \\
+works for & any \Yes/\No\ test & any \Yes/\No\ test & roots (and smooth equations, Appendix~A) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every method ends the same way: with an interval that the direct test certifies. That shared output is the subject of the next chapter.
+
+\teachingit
+
+Follow the order of the chapter. Hand out the partner rule and a list of guesses, and have students check each pair with the direct test before any explanation. Ask them to look for a guess that breaks the rule. They will not find one, and they will want to know why.
+
+The identity $\bigl(\tfrac{x+y}{2}\bigr)^2 - xy = \bigl(\tfrac{x-y}{2}\bigr)^2$ is worth expanding on the board; it is the whole reason the Babylonian method works and is fast. Many students find it striking that a two-line algebra fact explains a four-thousand-year-old algorithm.
+
+For the AM--GM inequality, let students test many triples before stating it. The weighted average for cube roots can be motivated by asking ``if $x$ appears twice in the product, how much should it count in the average?''
+
+\inratmath
+
+Define one Newton step as a function and apply it repeatedly.
+\begin{rix}
+h(x) = (x + 2/x)/2 & defined\\
+h(3/2) & 17/12\\
+h(h(3/2)) & 577/408\\
+c(x) = (2x + 2/x\^{}2)/3 & defined\\
+c(5/4) & 63/50\\
+(63/50)\^{}3 - 2 & 47/125000\\
+2/(63/50)\^{}2 & 5000/3969
+\end{rix}
+The last two lines confirm that $\tfrac{63}{50}$ is above the cube root of $2$ and give its partner below.
+
+\input{ch06-problems}
