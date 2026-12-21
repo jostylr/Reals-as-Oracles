@@ -120,6 +120,10 @@ class Oriented (Q : Type*) [LinearBetweenness Q] [LinearOrder Q] : Prop where
   sbet_iff : ∀ a b c : Q, SBet a b c ↔ (a < b ∧ b < c) ∨ (c < b ∧ b < a)
   bet_iff : ∀ a b c : Q, Bet a b c ↔ (a ≤ b ∧ b ≤ c) ∨ (c ≤ b ∧ b ≤ a)
 
+theorem Oriented.of_bet [LinearOrder Q]
+    (h : ∀ a b c : Q, Bet a b c ↔ (a ≤ b ∧ b ≤ c) ∨ (c ≤ b ∧ b ≤ a)) : Oriented Q :=
+  ⟨fun a b c => by rw [sbet_iff_bet, h]; grind, h⟩
+
 variable (Q) in
 theorem exists_oriented : ∃ _ : LinearOrder Q, Oriented Q := by
   obtain ⟨L, h1, h2⟩ := exists_orientation Q

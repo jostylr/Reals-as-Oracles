@@ -1,3 +1,7 @@
 import DedekindRelations.Betweenness
 import DedekindRelations.Orientation
 import DedekindRelations.Chains
+import DedekindRelations.Relations
+import DedekindRelations.Generation
+import DedekindRelations.Completion
+import DedekindRelations.TightBlock
