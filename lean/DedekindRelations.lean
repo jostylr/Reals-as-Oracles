@@ -11,3 +11,5 @@ import DedekindRelations.Archimedean
 import DedekindRelations.Compatible
 import DedekindRelations.Arithmetic
 import DedekindRelations.RelationField
+import DedekindRelations.Dedekind
+import DedekindRelations.Isomorphism
