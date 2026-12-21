@@ -1,0 +1,28 @@
+\documentclass[11pt,openany]{book}
+\usepackage{measure}
+\solutionstrue
+
+\title{\sffamily\bfseries\color{mtealdark}Taking the Measure of Real Numbers\\[0.6em]
+  \large\mdseries\color{mgray}Solutions Manual, with Full Proofs}
+\author{James Taylor}
+\date{Draft of \today}
+
+% Each chapter file defines its text and problems; here only the problems are read.
+% \chapterproblems{title}{file} starts the chapter with the book's title, then inputs the problems file.
+\newcommand{\chapterproblems}[2]{\chapter{#1}\input{#2}}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+\chapter*{About this manual}
+This manual repeats every problem from \emph{Taking the Measure of Real Numbers} in gray and follows it with a solution. Problem numbers match the book. Boxes marked \emph{Full proof} give complete arguments for facts that the book only sketches; they are here for readers who want every detail, and none of the book depends on reading them.
+
+\mainmatter
+\chapterproblems{Measuring Is Trapping}{ch01-problems}
+\chapterproblems{Fractions and the Gaps Between Them}{ch02-problems}
+\chapterproblems{The Diagonal of a Square}{ch03-problems}
+\chapterproblems{Direct Testing and Bisection}{ch04-problems}
+\chapterproblems{Mediants and the Stern--Brocot Tree}{ch05-problems}
+\chapterproblems{Newton's Method for Roots}{ch06-problems}
+\end{document}

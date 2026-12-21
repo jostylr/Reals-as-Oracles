@@ -1,0 +1,243 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+Run the mediant method for $\sqrt3$ for six tests. Record each mediant and the move.
+\end{problem}
+\begin{solution}
+$\tfrac11$ up, $\tfrac21$ down, $\tfrac32$ up, $\tfrac53$ up, $\tfrac74$ down, $\tfrac{12}{7}$ up. Interval $\ival{\tfrac{12}{7}}{\tfrac74}$.
+\end{solution}
+
+\begin{problem}
+Check that the endpoints of $\ival{\tfrac{12}{7}}{\tfrac{7}{4}}$ are Farey neighbours and find the width.
+\end{problem}
+\begin{solution}
+$7 \cdot 7 - 12 \cdot 4 = 1$. Width $\tfrac{1}{28}$.
+\end{solution}
+
+\begin{problem}
+Find the path in the Stern--Brocot tree (as a string of R and L) to $\tfrac{3}{5}$, to $\tfrac{7}{3}$, and to $\tfrac{4}{1}$.
+\end{problem}
+\begin{solution}
+$\tfrac35$: from $\tfrac11$ go L to $\tfrac12$, R to $\tfrac23$, L to $\tfrac35$: L\,R\,L. $\tfrac73$: R to $\tfrac21$, L to $\tfrac32$, R to $\tfrac53$, R to $\tfrac73$: R\,L\,R\,R. $\tfrac41$: R\,R\,R.
+\end{solution}
+
+\begin{problem}
+Which fraction is at the end of the path R\,L\,L\,R starting from $\tfrac11$?
+\end{problem}
+\begin{solution}
+R: $\tfrac21$ (between $\tfrac11$ and $\tfrac10$). L: $\tfrac32$. L: $\tfrac43$. R: $\tfrac75$.
+\end{solution}
+
+\begin{problem}
+Use the mediant method to find $\sqrt{\tfrac{49}{16}}$ exactly. How many tests does it take?
+\end{problem}
+\begin{solution}
+Compare $16u^2$ with $49v^2$. $\tfrac11$: $16 < 49$, up. $\tfrac21$: $64 > 49$, down. $\tfrac32$: $144 < 196$, up. $\tfrac53$: $400 < 441$, up. $\tfrac74$: $784 = 784$, exact. Five tests, and $\sqrt{\tfrac{49}{16}} = \tfrac74$.
+\end{solution}
+
+\begin{problem}
+Evaluate the continued fractions $[1; 2]$, $[1; 2, 2]$, $[2; 1, 1]$ and $[0; 3]$ by the formula $[a_0; a_1, a_2] = a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2}}$.
+\end{problem}
+\begin{solution}
+$[1;2] = \tfrac32$. $[1;2,2] = 1 + \tfrac{1}{5/2} = \tfrac75$. $[2;1,1] = 2 + \tfrac{1}{2} = \tfrac52$. $[0;3] = \tfrac13$.
+\end{solution}
+
+\begin{problem}
+Show that testing $\tfrac{u}{v}$ against $\sqrt[3]{5}$ needs only whole-number arithmetic. Test $\tfrac{17}{10}$ and $\tfrac{12}{7}$.
+\end{problem}
+\begin{solution}
+Compare $u^3$ with $5v^3$. $17^3 = 4913 < 5000$, so $\tfrac{17}{10}$ is below. $12^3 = 1728 > 1715 = 5 \cdot 343$, so $\tfrac{12}{7}$ is above.
+\end{solution}
+
+\begin{problem}
+The interval $\ival{\tfrac{41}{29}}{\tfrac{99}{70}}$ traps $\sqrt2$. Which endpoint is closer to $\sqrt2$? Use $41^2 - 2 \cdot 29^2$ and $99^2 - 2 \cdot 70^2$.
+\end{problem}
+\begin{solution}
+$\bigl(\tfrac{41}{29}\bigr)^2 - 2 = -\tfrac{1}{841}$ and $\bigl(\tfrac{99}{70}\bigr)^2 - 2 = \tfrac{1}{4900}$. Since $x^2 - 2 = (x - \sqrt2)(x + \sqrt2)$ and $x + \sqrt2 \approx 2.83$ for both, $\tfrac{99}{70}$ is closer, by a factor of about $\tfrac{4900}{841} \approx 5.8$.
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}
+Run the mediant method for $\sqrt5$ for ten tests and read off the first run lengths.
+\end{problem}
+\begin{solution}
+$\tfrac11, \tfrac21$ up; $\tfrac31, \tfrac52, \tfrac73, \tfrac94$ down; $\tfrac{11}{5}, \tfrac{20}{9}, \tfrac{29}{13}, \tfrac{38}{17}$ up. Runs $2, 4, 4, \ldots$; indeed $\sqrt5 = [2; 4, 4, 4, \ldots]$.
+\end{solution}
+
+\begin{problem}
+Run the mediant method for $\sqrt{10}$ and explain why the first fraction tested after the first run of ``up'' moves is $\tfrac41$.
+\end{problem}
+\begin{solution}
+$\tfrac11, \tfrac21, \tfrac31$ are all below ($9 < 10$), then $\tfrac41$ is above. Since $3 < \sqrt{10} < 4$, the path first climbs to the whole numbers just below and above. The runs continue $6, 6, \ldots$: $\sqrt{10} = [3; 6, 6, \ldots]$, and the interval after $10$ tests is $\ival{\tfrac{19}{6}}{\tfrac{22}{7}}$.
+\end{solution}
+
+\begin{problem}
+Show that if the endpoints are neighbours with denominators $q$ and $s$, then after the next test the width is $\tfrac{1}{q(q+s)}$ or $\tfrac{1}{s(q+s)}$. Which is smaller?
+\end{problem}
+\begin{solution}
+The new interval pairs the mediant (denominator $q + s$) with one old endpoint. Its width is $\tfrac{1}{q(q+s)}$ if $\tfrac pq$ is kept and $\tfrac{1}{s(q+s)}$ if $\tfrac rs$ is kept. The one keeping the larger denominator is smaller.
+\end{solution}
+
+\begin{problem}
+Explain why a long run in one direction shrinks the interval slowly. Illustrate with the five ``down'' moves for $\sqrt[3]{2}$.
+\end{problem}
+\begin{solution}
+During a run one endpoint stays fixed, say $\tfrac54$, while the other has denominators $7, 11, 15, 19, 23$ (adding $4$ each time). The widths $\tfrac{1}{28}, \tfrac{1}{44}, \tfrac{1}{60}, \tfrac{1}{76}, \tfrac{1}{92}$ shrink only additively in the denominator, not by a constant factor.
+\end{solution}
+
+\begin{problem}
+Find $[2; 1, 1, 1, 4]$ and check that it traps $\sqrt7$ well.
+\end{problem}
+\begin{solution}
+Working from the inside: $1 + \tfrac14 = \tfrac54$; $1 + \tfrac45 = \tfrac95$; $1 + \tfrac59 = \tfrac{14}{9}$; $2 + \tfrac{9}{14} = \tfrac{37}{14}$. And $37^2 = 1369$, $7 \cdot 14^2 = 1372$, so $\bigl(\tfrac{37}{14}\bigr)^2$ is just below $7$.
+\end{solution}
+
+\begin{problem}
+The golden ratio $\varphi$ is the positive solution of $x^2 = x + 1$. Test $\tfrac{u}{v}$ by comparing $u^2$ with $uv + v^2$. Run eight tests and describe the pattern.
+\end{problem}
+\begin{solution}
+$\tfrac11$ up, $\tfrac21$ down, $\tfrac32$ up, $\tfrac53$ down, $\tfrac85$ up, $\tfrac{13}{8}$ down, $\tfrac{21}{13}$ up, $\tfrac{34}{21}$ down. Every run has length $1$: $\varphi = [1; 1, 1, 1, \ldots]$, and the fractions are ratios of consecutive Fibonacci numbers.
+\end{solution}
+
+\begin{problem}
+\label{p:golden-slow}Explain why, of all numbers, the golden ratio makes the mediant method shrink intervals most slowly in terms of the denominators reached. (Hint: compare how fast the denominators grow.)
+\end{problem}
+\begin{solution}
+Denominators grow by adding the last two, the slowest possible growth for a path that keeps turning. Every turn is a ``run'' of length $1$, so the method never jumps ahead. The denominators are Fibonacci numbers, growing by a factor of about $1.618$ per step. Paths with long runs give convergents with much larger denominators relative to their accuracy, so $\varphi$ is in a sense the hardest number to approximate by fractions.
+\end{solution}
+
+\begin{problem}
+Show that every fraction that appears as an endpoint in the mediant method is in lowest terms.
+\end{problem}
+\begin{solution}
+The endpoints are Farey neighbours, and Problem~\ref{p:neighbours-lowest} shows that neighbours are in lowest terms.
+\end{solution}
+
+\begin{problem}
+Using the width formula, show that after reaching neighbours $\tfrac pq$ and $\tfrac rs$ around a number $x$, the endpoint $\tfrac pq$ satisfies $\bigl|x - \tfrac pq\bigr| < \tfrac{1}{q^2}$ if $s \ge q$.
+\end{problem}
+\begin{solution}
+$\bigl|x - \tfrac pq\bigr| \le \tfrac{1}{qs} \le \tfrac{1}{q^2}$, and the first inequality is strict when $x$ is not an endpoint.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+Prove that the mediant method finds any positive fraction root exactly, after finitely many tests.\label{p:mediant-finds}
+\end{problem}
+\begin{solution}
+The root $\tfrac xy$ always lies between neighbours $\tfrac pq$ and $\tfrac rs$, so $y \ge q + s$ unless it is the mediant (Chapter~2). The sum $q + s$ increases with every test, so after at most $y$ tests the mediant must be $\tfrac xy$.
+\end{solution}
+
+\begin{problem}
+Show that the number of tests the mediant method needs to reach a fraction $\tfrac{x}{y}$ is the sum of its continued fraction terms (written so that the last term is at least $2$). Check for $\tfrac{7}{5} = [1; 2, 2]$ and $\tfrac53 = [1; 1, 2]$.
+\end{problem}
+\begin{solution}
+Each test after the first is one move along the path, and the path to $\tfrac xy$ is made of runs whose lengths are the terms, except that the last run is one move short, since the last test lands on the fraction instead of passing it. So the number of moves is the sum of the terms minus one, and the number of tests is one more. For $\tfrac75$ the tests are $\tfrac11, \tfrac21, \tfrac32, \tfrac43, \tfrac75$: five, and $1 + 2 + 2 = 5$. For $\tfrac53$: $\tfrac11, \tfrac21, \tfrac32, \tfrac53$, four, and $1 + 1 + 2 = 4$.
+\end{solution}
+
+\begin{problem}
+Describe how to skip a whole run in one computation. If the current neighbours are $\tfrac pq$ (below the root) and $\tfrac rs$ (above), and the next $k$ moves are all ``down'', then the new right endpoint is $\tfrac{r + kp}{s + kq}$. Show how to find $k$ by a single comparison for $\sqrt{a}$, or by trying $k = 1, 2, 4, 8, \ldots$ and bisecting.
+\end{problem}
+\begin{solution}
+The candidates $\tfrac{r + jp}{s + jq}$ for $j = 1, 2, \ldots$ decrease toward $\tfrac pq$. The run ends at the last $j$ for which the candidate is still above the root. Doubling $j$ until a candidate falls below, then bisecting on $j$, finds $k$ with about $2\log_2 k$ tests instead of $k$. This is the continued fraction algorithm. See the full proof below.
+\end{solution}
+\begin{fullproof}{Mediant runs and continued fractions}
+Let $x > 0$ not be a fraction, and let $\tfrac{p_{-1}}{q_{-1}} = \tfrac10$, $\tfrac{p_{-2}}{q_{-2}} = \tfrac01$. Define $a_0, a_1, \ldots$ as the run lengths of the mediant path to $x$ (with the first run, of ``up'' moves, having length $a_0 = \lfloor x \rfloor$; if $x < 1$, $a_0 = 0$). During run $k$, one endpoint is the turning point $\tfrac{p_{k-1}}{q_{k-1}}$ and the other moves through $\tfrac{p_{k-2} + j p_{k-1}}{q_{k-2} + j q_{k-1}}$ for $j = 1, \ldots, a_k$. Setting $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$ gives the next turning point, and these are the standard recurrences for the convergents $[a_0; a_1, \ldots, a_k]$. One checks by induction that $[a_0; a_1, \ldots, a_{k-1}, t] = \tfrac{t p_{k-1} + p_{k-2}}{t q_{k-1} + q_{k-2}}$ for every $t > 0$, which identifies the mediant path with the continued fraction of $x$.
+\end{fullproof}
+
+\begin{problem}
+Explain why the path for $\sqrt{a}$ (with $a$ a whole number that is not a square) cannot end, but the path for any fraction does.
+\end{problem}
+\begin{solution}
+The path ends only when a mediant equals the root, which requires the root to be a fraction. By Chapter~3, $\sqrt a$ is not a fraction. Problem~\ref{p:mediant-finds} shows the path for a fraction does end.
+\end{solution}
+
+\begin{problem}
+Prove that the convergents of $\sqrt2$, the turning points $\tfrac11, \tfrac32, \tfrac75, \tfrac{17}{12}, \ldots$, satisfy $p^2 - 2q^2 = \pm1$, alternating in sign.
+\end{problem}
+\begin{solution}
+The recurrence for runs of length $2$ is $(p, q) \to (2p + p', 2q + q')$ where $\tfrac{p'}{q'}$ is the previous convergent; equivalently $(p, q) \to (p + 2q, p + q)$. Then $(p + 2q)^2 - 2(p+q)^2 = -p^2 + 2q^2 = -(p^2 - 2q^2)$, and the sign flips each time starting from $1 - 2 = -1$.
+\end{solution}
+
+\begin{problem}
+A fraction $\tfrac pq$ is a \emph{best approximation} to $x$ if every fraction closer to $x$ has a larger denominator. Show that each endpoint of each mediant interval is a best approximation from its side: no fraction between it and $x$ has a smaller or equal denominator.
+\end{problem}
+\begin{solution}
+Any fraction strictly between the two neighbours has denominator at least $q + s$, which exceeds both $q$ and $s$. A fraction between $\tfrac pq$ and $x$ lies strictly between the neighbours, so its denominator is larger than $q$.
+\end{solution}
+
+\begin{problem}
+Compare the mediant method and bisection for the golden ratio: after $10$ tests, which has the narrower interval?
+\end{problem}
+\begin{solution}
+Bisection from $\ival{1}{2}$: width $\tfrac{1}{1024}$ after $10$ tests (or $\tfrac{1}{512}$ counting the start differently). Mediants: after $10$ tests the endpoints are consecutive Fibonacci ratios $\tfrac{55}{34}$ and $\tfrac{89}{55}$, width $\tfrac{1}{34 \cdot 55} = \tfrac{1}{1870}$. The mediant method wins slightly, even for the golden ratio, with much simpler fractions.
+\end{solution}
+
+\problemgroup{Applications}
+
+\begin{problem}
+A gear train must approximate the ratio $\sqrt2$ using gears with at most $50$ teeth. Using the mediant table, which pair of tooth counts is best?
+\end{problem}
+\begin{solution}
+The best approximations with denominators up to $50$ are the convergents $\tfrac{41}{29}$ (error about $0.00042$) and $\tfrac{17}{12}$. With numerator also at most $50$, $\tfrac{41}{29}$ is best: $41$ and $29$ teeth.
+\end{solution}
+
+\begin{problem}
+Pi is about $3.14159265$. The mediant method gives turning points $\tfrac31, \tfrac{22}{7}, \tfrac{333}{106}, \tfrac{355}{113}$. Check the errors of $\tfrac{22}{7}$ and $\tfrac{355}{113}$.
+\end{problem}
+\begin{solution}
+$\tfrac{22}{7} \approx 3.142857$, error about $0.00126$. $\tfrac{355}{113} \approx 3.14159292$, error about $0.00000027$, remarkably good for denominator $113$.
+\end{solution}
+
+\begin{problem}
+A year is $365.2422$ days. Its fractional part $0.2422$ has continued fraction $[0; 4, 7, 1, 3, \ldots]$. Compute the convergents $\tfrac14$, $\tfrac{7}{29}$, $\tfrac{8}{33}$ and relate them to calendar rules.
+\end{problem}
+\begin{solution}
+$[0;4] = \tfrac14$ (Julian, a leap day every $4$ years). $[0;4,7] = \tfrac{7}{29}$. $[0;4,7,1] = \tfrac{8}{33}$, the $33$-year cycle (Problem~\ref{p:calendar}). Each is a best approximation for its denominator.
+\end{solution}
+
+\begin{problem}
+Piano tuners compare a perfect fifth, $\tfrac32$, with the equal-tempered fifth $2^{7/12}$. Show that $12$ fifths almost equal $7$ octaves by checking $\bigl(\tfrac32\bigr)^{12}$ against $2^7$.
+\end{problem}
+\begin{solution}
+$\bigl(\tfrac32\bigr)^{12} = \tfrac{531441}{4096} \approx 129.75$, versus $2^7 = 128$. The ratio $1.0136$ is the Pythagorean comma. This near-equality is why $\tfrac{7}{12}$ is a good convergent of $\log_2 \tfrac32$.
+\end{solution}
+
+\begin{problem}
+A screen's aspect ratio is $\sqrt2 : 1$ (like A4 paper). A designer wants a pixel grid with whole numbers of pixels at most $100$ on the short side. Which grid best matches?
+\end{problem}
+\begin{solution}
+Convergents of $\sqrt2$ with denominator at most $100$: $\tfrac{99}{70}$ is best. A $99 \times 70$ grid.
+\end{solution}
+
+\begin{problem}
+A bicycle wheel turns $\sqrt3$ times for each turn of a sensor wheel (an idealization). A counter can only record whole turns. After how many sensor turns does the bike wheel complete a nearly whole number of turns, off by less than $0.05$? Use the convergents of $\sqrt3$.
+\end{problem}
+\begin{solution}
+Convergents of $\sqrt3$: $\tfrac21, \tfrac53, \tfrac74, \tfrac{19}{11}, \tfrac{26}{15}, \ldots$. For $\tfrac pq$, $q\sqrt3$ is near $p$: $q = 4$ gives $4\sqrt3 \approx 6.928$ (off by $0.072$), $q = 11$ gives $19.053$ (off by $0.053$), and $q = 15$ gives $25.981$ (off by $0.019$). So $15$ turns.
+\end{solution}
+
+\begin{problem}
+Explain why, to cut a strip of length $\sqrt2$ from whole-centimetre marks using a fold ratio $\tfrac{p}{q}$, mediants give the most economical choices.
+\end{problem}
+\begin{solution}
+Economy means small $q$ for a given accuracy. Mediant endpoints are best approximations, so no smaller $q$ is more accurate.
+\end{solution}
+
+\begin{problem}
+An orbit has period ratio $1.6180$ to another (approximately the golden ratio). Explain, using Problem~\ref{p:golden-slow}, why such orbits avoid repeated close alignments (resonances).
+\end{problem}
+\begin{solution}
+Resonance happens when the ratio is close to a fraction with small denominator, so the bodies line up regularly. The golden ratio is badly approximated by fractions (all continued fraction terms are $1$), so there are no unusually good small-denominator approximations, and alignments do not repeat regularly.
+\end{solution}
+
+\begin{problem}
+A carpenter's ruler has $\tfrac{1}{16}$-inch marks. Find the fraction with denominator at most $16$ closest to $\sqrt3$ inches, using the convergents.
+\end{problem}
+\begin{solution}
+Convergents $\tfrac74 = 1.75$, $\tfrac{19}{11}$, $\tfrac{26}{15}$; but the ruler only shows sixteenths. Among sixteenths, $\tfrac{28}{16} = 1.75$ and $\tfrac{27}{16} = 1.6875$; $\sqrt3 \approx 1.7321$, so $\tfrac{28}{16} = \tfrac74$ is closest. The convergent $\tfrac74$ happens to be on the ruler.
+\end{solution}

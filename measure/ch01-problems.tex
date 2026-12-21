@@ -1,0 +1,247 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+Write each interval in colon notation: (a) $[2,5]$; (b) $3 \pm 0.5$; (c) all numbers at least $-1$ and at most $4$; (d) $\tfrac{1}{2} \pm \tfrac{1}{4}$.
+\end{problem}
+\begin{solution}
+(a) $\ival{2}{5}$. (b) $\ival{2.5}{3.5}$. (c) $\ival{-1}{4}$. (d) $\ival{\tfrac14}{\tfrac34}$.
+\end{solution}
+
+\begin{problem}
+Write each interval in $\pm$ notation: (a) $\ival{4}{10}$; (b) $\ival{1.41}{1.42}$; (c) $\ival{\tfrac13}{1}$; (d) $\ival{7}{3}$.
+\end{problem}
+\begin{solution}
+The midpoint is the average of the endpoints and the radius is half the width. (a) $7 \pm 3$. (b) $1.415 \pm 0.005$. (c) $\tfrac23 \pm \tfrac13$. (d) $5 \pm 2$; the order of the endpoints does not matter.
+\end{solution}
+
+\begin{problem}
+Find the width and midpoint of (a) $\ival{0.3}{0.35}$; (b) $\ival{-2}{\tfrac12}$; (c) $\ival{\tfrac{2}{7}}{\tfrac{3}{7}}$.
+\end{problem}
+\begin{solution}
+(a) Width $0.05$, midpoint $0.325$. (b) Width $\tfrac52$, midpoint $-\tfrac34$. (c) Width $\tfrac17$, midpoint $\tfrac{5}{14}$.
+\end{solution}
+
+\begin{problem}
+Which of these numbers are in $\ival{\tfrac{2}{3}}{\tfrac{3}{4}}$: $0.7$, $\tfrac{5}{7}$, $0.75$, $\tfrac{13}{20}$?
+\end{problem}
+\begin{solution}
+$\tfrac23 \approx 0.6667$ and $\tfrac34 = 0.75$. Then $0.7$ is in, $\tfrac57 \approx 0.714$ is in, $0.75$ is in (it is an endpoint), and $\tfrac{13}{20} = 0.65$ is not.
+\end{solution}
+
+\begin{problem}
+A ruler marked in millimetres shows a pencil ending between the $14.2$~cm and $14.3$~cm marks. Write the length as an interval in centimetres and in millimetres.
+\end{problem}
+\begin{solution}
+$\ival{14.2}{14.3}$~cm, which is $\ival{142}{143}$~mm.
+\end{solution}
+
+\begin{problem}
+Do $\ival{1}{3}$ and $\ival{2}{5}$ overlap? Do $\ival{1}{2}$ and $\ival{2}{3}$? Do $\ival{1}{2}$ and $\ival{2.1}{3}$?
+\end{problem}
+\begin{solution}
+Yes, they share $\ival{2}{3}$. Yes, they share the single number $2$. No.
+\end{solution}
+
+\begin{problem}
+Is $\ival{1.4}{1.5}$ inside $\ival{1}{2}$? Is $\ival{0.9}{1.1}$ inside $\ival{1}{2}$?
+\end{problem}
+\begin{solution}
+Yes, since $1 \le 1.4$ and $1.5 \le 2$. No, since $0.9 < 1$.
+\end{solution}
+
+\begin{problem}
+In the twenty-questions game with whole numbers from $1$ to $100$, how many questions are always enough? From $1$ to $1{,}000{,}000$?
+\end{problem}
+\begin{solution}
+Halving each time, $k$ questions handle up to $2^k$ numbers. Since $2^7 = 128 \ge 100$, seven questions suffice. Since $2^{20} = 1{,}048{,}576 \ge 10^6$, twenty questions suffice.
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}
+If $x$ is in $\ival{2}{3}$ and $y$ is in $\ival{5}{7}$, find intervals that trap $x+y$, $y-x$, and $xy$.
+\end{problem}
+\begin{solution}
+$x + y$ is in $\ival{7}{10}$. For $y - x$, the smallest value is $5 - 3 = 2$ and the largest $7 - 2 = 5$, so $\ival{2}{5}$. For $xy$, both are positive, so $\ival{10}{21}$.
+\end{solution}
+
+\begin{problem}
+Explain why the width of the interval for $x+y$ is the sum of the widths for $x$ and $y$. Is the same true for $y - x$?
+\end{problem}
+\begin{solution}
+If $x$ is in $\ival{a}{b}$ and $y$ in $\ival{c}{d}$ (with $a \le b$, $c \le d$), then $x+y$ is in $\ival{a+c}{b+d}$, whose width is $(b-a) + (d-c)$. For $y - x$ the interval is $\ival{c-b}{d-a}$ with width $(d-c) + (b-a)$, again the sum. Subtracting does not cancel uncertainty.
+\end{solution}
+
+\begin{problem}
+The interval $m \pm r$ is multiplied by $3$. What is the new midpoint and radius? What if it is multiplied by $-3$?
+\end{problem}
+\begin{solution}
+Times $3$: $3m \pm 3r$. Times $-3$: $-3m \pm 3r$; the radius never becomes negative because the endpoints simply swap roles.
+\end{solution}
+
+\begin{problem}
+A square has side in $\ival{4.9}{5.1}$. Trap its perimeter and its area. Compare the width of the area interval with the width of the side interval.
+\end{problem}
+\begin{solution}
+Perimeter: $\ival{19.6}{20.4}$. Area: $\ival{24.01}{26.01}$, of width $2$, which is ten times the side's width of $0.2$. Near $5$, a small change in the side changes the area about $2 \times 5 = 10$ times as much.
+\end{solution}
+
+\begin{problem}
+Three people measure the same desk: Ana gets $\ival{120.2}{120.4}$, Ben $\ival{120.3}{120.6}$, Cy $\ival{120.5}{120.7}$. Can all three be honest? Which pairs are compatible?
+\end{problem}
+\begin{solution}
+Ana and Ben overlap on $\ival{120.3}{120.4}$; Ben and Cy on $\ival{120.5}{120.6}$; Ana and Cy do not overlap. So at least one of Ana and Cy made an error, and all three cannot be correct.
+\end{solution}
+
+\begin{problem}
+Show that if three intervals on a line overlap in pairs, then some number lies in all three. (Hint: consider the largest left endpoint and the smallest right endpoint.)
+\end{problem}
+\begin{solution}
+For intervals on a line, let $L$ be the largest left endpoint and $R$ the smallest right endpoint. Say $L$ belongs to interval $I$ and $R$ to interval $J$. Since $I$ and $J$ overlap, $L \le R$, and then every number in $\ival{L}{R}$ lies in all three intervals. (Things do go wrong for regions in the plane: three disks can overlap in pairs without a common point. That is why the ``line'' in the problem matters.)
+\end{solution}
+
+\begin{problem}
+Find the interval in which both $\ival{0.4}{0.9}$ and $\ival{0.7}{1.3}$ hold. Explain why, if a length is known to be in each, it is in this smaller interval.
+\end{problem}
+\begin{solution}
+The overlap is $\ival{0.7}{0.9}$. A number in both intervals is at least $0.7$ (from the second) and at most $0.9$ (from the first).
+\end{solution}
+
+\begin{problem}
+Starting from $\ival{0}{1}$, apply three halving steps where the answer is always ``the upper half''. What interval results? What if the answers are upper, lower, upper?
+\end{problem}
+\begin{solution}
+Upper three times: $\ival{\tfrac12}{1}$, $\ival{\tfrac34}{1}$, $\ival{\tfrac78}{1}$. Upper, lower, upper: $\ival{\tfrac12}{1}$, $\ival{\tfrac12}{\tfrac34}$, $\ival{\tfrac58}{\tfrac34}$.
+\end{solution}
+
+\begin{problem}
+After $k$ halving steps starting from an interval of width $1$, what is the width? How many steps until the width is below $0.001$?
+\end{problem}
+\begin{solution}
+The width is $1/2^k$. Since $2^{10} = 1024 > 1000$, ten steps give width $\tfrac{1}{1024} < 0.001$, and nine steps give $\tfrac{1}{512} > 0.001$. So ten steps.
+\end{solution}
+
+\begin{problem}
+A rectangle has sides in $\ival{3}{3.2}$ and $\ival{2}{2.1}$. Trap its diagonal's \emph{square} using the Pythagorean theorem.
+\end{problem}
+\begin{solution}
+The diagonal squared is the sum of the squares of the sides. Squares of positive numbers grow with the number, so the side squares lie in $\ival{9}{10.24}$ and $\ival{4}{4.41}$, and the diagonal squared lies in $\ival{13}{14.65}$.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+If $x$ is in $\ival{-1}{2}$, trap $x^2$. Why is the answer not $\ival{1}{4}$?
+\end{problem}
+\begin{solution}
+$x^2$ ranges over $\ival{0}{4}$. The smallest value $0$ comes from $x = 0$, which is inside the interval but is not an endpoint. Squaring does not keep order for negative numbers, so the endpoints alone are not enough when the interval contains $0$.
+\end{solution}
+
+\begin{problem}
+If $x$ is in $\ival{2}{4}$, trap $\tfrac{1}{x}$ and $x - \tfrac1x$.
+\end{problem}
+\begin{solution}
+$\tfrac1x$ is in $\ival{\tfrac14}{\tfrac12}$. For $x - \tfrac1x$: as $x$ increases, $x$ increases and $\tfrac1x$ decreases, so $x - \tfrac1x$ increases. Its extremes are $2 - \tfrac12 = \tfrac32$ and $4 - \tfrac14 = \tfrac{15}{4}$, giving $\ival{\tfrac32}{\tfrac{15}{4}}$. Treating $x$ and $\tfrac1x$ as independent quantities gives the same answer here, because the smallest $x$ and the largest $\tfrac1x$ happen at the same moment. The next problem shows that this shortcut can overestimate.
+\end{solution}
+
+\begin{problem}
+If $x$ is in $\ival{1}{2}$, trapping $x - x$ by treating the two copies of $x$ separately gives $\ival{-1}{1}$, although $x - x = 0$. Explain what went wrong and what it suggests about rewriting expressions before computing with intervals.
+\end{problem}
+\begin{solution}
+The rule ``smallest minus largest'' assumes the two inputs can vary independently. Here they are the same number, so the true range is just $0$. Simplifying an expression so each uncertain quantity appears once gives the tightest intervals. This is called the dependency problem and returns in Chapter~8.
+\end{solution}
+
+\begin{problem}
+\label{p:midpoint}Show that the midpoint of $\ival{a}{b}$ lies in the interval and that it splits the interval into two pieces of equal width.
+\end{problem}
+\begin{solution}
+Suppose $a \le b$ and let $m = \tfrac{a+b}{2}$. Then $m - a = \tfrac{b-a}{2} \ge 0$ and $b - m = \tfrac{b-a}{2} \ge 0$, so $a \le m \le b$, and the two pieces $\ival{a}{m}$ and $\ival{m}{b}$ each have width $\tfrac{b-a}{2}$.
+\end{solution}
+
+\begin{problem}
+In a twenty-questions game on lengths between $0$ and $1$, a player may ask about any interval, not just halves. Is there any strategy that pins the length to width $\tfrac{1}{100}$ in fewer than $7$ questions, no matter what the answers are? Explain.
+\end{problem}
+\begin{solution}
+No. Each answer at best splits the current set of possibilities into two parts, one of which the answerer can choose. After $6$ questions, some sequence of answers leaves a set containing an interval of width at least $\tfrac{1}{2^6} = \tfrac{1}{64} > \tfrac{1}{100}$. A careful version of this argument counts the widths: if a question splits an interval into two parts of widths $u$ and $v$ with $u + v$ at least the starting width, the worse answer leaves at least half.
+\end{solution}
+
+\begin{problem}
+Explain why, if one person's interval for a length is inside another's, the first measurement is at least as good as the second. Is the converse true: if a measurement has smaller width, must it be inside the other?
+\end{problem}
+\begin{solution}
+An interval inside another excludes everything the outer one excludes and possibly more, so it carries at least as much information. The converse fails: $\ival{1.0}{1.1}$ is narrower than $\ival{1.05}{1.25}$ but is not inside it. Both may still be honest, as long as they overlap, and then their overlap $\ival{1.05}{1.1}$ is better than either.
+\end{solution}
+
+\problemgroup{Applications}
+
+\begin{problem}
+A recipe calls for $250$~g of flour, and your scale reads to the nearest $5$~g. What interval of flour might you actually add if the scale shows exactly $250$?
+\end{problem}
+\begin{solution}
+A reading of $250$ to the nearest $5$~g means the mass is in $\ival{247.5}{252.5}$~g.
+\end{solution}
+
+\begin{problem}
+A car's speedometer reads $60$~mph and is accurate to within $3\%$. Write the true speed as an interval. How long, in minutes, would it take to travel $30$~miles at that speed?
+\end{problem}
+\begin{solution}
+Speed in $\ival{58.2}{61.8}$~mph. Time is distance over speed, which decreases as speed increases: between $30/61.8$ and $30/58.2$ hours, that is about $\ival{29.13}{30.93}$ minutes.
+\end{solution}
+
+\begin{problem}
+A machined bolt must have diameter $10.00 \pm 0.02$~mm to fit. A caliper reads $10.01$ and is accurate to $\pm 0.005$~mm. Does the bolt certainly pass? What if it reads $10.018$?
+\end{problem}
+\begin{solution}
+The reading $10.01 \pm 0.005$ is $\ival{10.005}{10.015}$, inside the tolerance $\ival{9.98}{10.02}$, so it passes. The reading $10.018 \pm 0.005$ is $\ival{10.013}{10.023}$, which pokes outside, so the caliper cannot certify it.
+\end{solution}
+
+\begin{problem}
+A fence is to enclose a rectangular yard measured as $\ival{18.4}{18.6}$~m by $\ival{12.1}{12.3}$~m. Fencing costs \$$24$ per metre. Trap the cost.
+\end{problem}
+\begin{solution}
+Perimeter in $\ival{61}{61.8}$~m, so the cost is in $\ival{1464}{1483.20}$ dollars.
+\end{solution}
+
+\begin{problem}
+A room's floor is measured as $\ival{4.2}{4.3}$~m by $\ival{3.6}{3.7}$~m. Tiles come in boxes covering $1.5$~m$^2$ each. How many boxes guarantee enough tile, ignoring waste?
+\end{problem}
+\begin{solution}
+Area in $\ival{15.12}{15.91}$~m$^2$. To be sure, cover $15.91$: $15.91/1.5 \approx 10.6$, so $11$ boxes.
+\end{solution}
+
+\begin{problem}
+A runner's 400~m lap is timed by hand as $62.4$~s, and hand timing is good to $\pm 0.2$~s. Trap the runner's average speed in m/s.
+\end{problem}
+\begin{solution}
+Time in $\ival{62.2}{62.6}$~s, so speed in $\ival{400/62.6}{400/62.2}$, about $\ival{6.390}{6.431}$~m/s.
+\end{solution}
+
+\begin{problem}
+Two thermometers in the same room read $21.4 \pm 0.3^\circ$C and $22.0 \pm 0.2^\circ$C. Are they consistent? If so, what is the best interval for the temperature?
+\end{problem}
+\begin{solution}
+The intervals are $\ival{21.1}{21.7}$ and $\ival{21.8}{22.2}$. They do not overlap, so at least one thermometer is off by more than claimed.
+\end{solution}
+
+\begin{problem}
+A phone's GPS says you are within $5$~m of a point. A second reading a moment later, with you standing still, says within $4$~m of a point $7$~m east of the first. Along the east--west line, what interval is consistent with both?
+\end{problem}
+\begin{solution}
+Measuring eastward from the first point: the first says $\ival{-5}{5}$, the second $\ival{3}{11}$. Both hold on $\ival{3}{5}$.
+\end{solution}
+
+\begin{problem}
+A sheet of paper is $0.1$~mm thick, to within $0.005$~mm. A ream has $500$ sheets. Trap the height of the ream. Then explain how measuring the ream gives a better interval for one sheet than measuring one sheet directly.
+\end{problem}
+\begin{solution}
+Height in $\ival{47.5}{52.5}$~mm. Conversely, if the ream is measured with a ruler as $\ival{50}{51}$~mm, one sheet is in $\ival{0.100}{0.102}$~mm, a width of $0.002$~mm, far better than any ruler gives for one sheet. Measuring many copies and dividing narrows the interval.
+\end{solution}
+
+\begin{problem}
+A survey finds a field's length to be $\ival{100.0}{100.5}$~m. The plan needs the length to within $0.1$~m. Suggest how the surveyor might narrow the interval, and explain why repeated measurements with the same tool can only help if they are combined by overlap.
+\end{problem}
+\begin{solution}
+Use a finer instrument or measure in shorter sections and add them. With repeated honest measurements, the true length lies in every interval, hence in their common overlap. The overlap can be narrower than any single reading when the readings are offset from one another.
+\end{solution}

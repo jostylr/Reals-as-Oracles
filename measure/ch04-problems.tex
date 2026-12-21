@@ -1,0 +1,254 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+Use the direct test to decide: (a) is $\sqrt{3}$ in $\ival{1.7}{1.8}$? (b) is $\sqrt[3]{5}$ in $\ival{1.7}{1.8}$? (c) is $\sqrt[4]{10}$ in $\ival{1.7}{1.8}$?
+\end{problem}
+\begin{solution}
+(a) $2.89 \le 3 \le 3.24$, \Yes. (b) $4.913 \le 5 \le 5.832$, \Yes. (c) $1.7^4 = 8.3521$, $1.8^4 = 10.4976$, \Yes.
+\end{solution}
+
+\begin{problem}
+Do four bisection steps for $\sqrt3$ starting from $\ival{1}{2}$.
+\end{problem}
+\begin{solution}
+Midpoints $\tfrac32$ ($\tfrac94 < 3$, upper), $\tfrac74$ ($\tfrac{49}{16} > 3$, lower), $\tfrac{13}{8}$ ($\tfrac{169}{64} < 3$, upper), $\tfrac{27}{16}$ ($\tfrac{729}{256} < 3$, upper). Result $\ival{\tfrac{27}{16}}{\tfrac74} = \ival{1.6875}{1.75}$.
+\end{solution}
+
+\begin{problem}
+Use decimal search to trap $\sqrt{10}$ to two decimal places.
+\end{problem}
+\begin{solution}
+$3^2 = 9$, $3.2^2 = 10.24$, $3.1^2 = 9.61$: $\ival{3.1}{3.2}$. $3.16^2 = 9.9856$, $3.17^2 = 10.0489$: $\ival{3.16}{3.17}$.
+\end{solution}
+
+\begin{problem}
+\label{p:bisect-steps}How many bisection steps from $\ival{1}{2}$ are needed to reach width at most $\tfrac{1}{1000}$? At most $10^{-6}$?
+\end{problem}
+\begin{solution}
+Width $2^{-k}$. $2^{10} = 1024$, so $10$ steps. $2^{20} = 1048576 > 10^6$, so $20$ steps.
+\end{solution}
+
+\begin{problem}
+Give a starting interval for bisection for: (a) $\sqrt{50}$; (b) $\sqrt[3]{0.3}$; (c) $\sqrt[5]{1000}$.
+\end{problem}
+\begin{solution}
+Any interval passing the test works. (a) $\ival{7}{8}$ ($49 \le 50 \le 64$). (b) $\ival{0.3}{1}$, or better $\ival{0.6}{0.7}$ ($0.216 \le 0.3 \le 0.343$). (c) $\ival{3}{4}$ ($243 \le 1000 \le 1024$).
+\end{solution}
+
+\begin{problem}
+Trap $\sqrt[3]{10}$ to two decimal places by decimal search.
+\end{problem}
+\begin{solution}
+$2^3 = 8$, $2.2^3 = 10.648$, $2.1^3 = 9.261$: $\ival{2.1}{2.2}$. $2.15^3 \approx 9.938$, $2.16^3 \approx 10.078$: $\ival{2.15}{2.16}$.
+\end{solution}
+
+\begin{problem}
+Flip the interval $\ival{1.41}{1.42}$ for $\sqrt2$ to get an interval for $\tfrac{1}{\sqrt2}$. Check it with the direct test for $\sqrt{0.5}$.
+\end{problem}
+\begin{solution}
+$\ival{\tfrac{1}{1.42}}{\tfrac{1}{1.41}} \approx \ival{0.70423}{0.70922}$. Squares: $\tfrac{1}{1.42^2} = \tfrac{1}{2.0164} < 0.5$ and $\tfrac{1}{1.41^2} = \tfrac{1}{1.9881} > 0.5$, \Yes.
+\end{solution}
+
+\begin{problem}
+Is $\sqrt[5]{3}$ in $\ival{1.24}{1.25}$?
+\end{problem}
+\begin{solution}
+$1.24^5 \approx 2.9316$ and $1.25^5 \approx 3.0518$, so \Yes.
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}
+Bisection for $\sqrt2$ produced only fractions with denominators that are powers of $2$. Explain why.
+\end{problem}
+\begin{solution}
+The starting endpoints are whole numbers. The midpoint of two fractions with denominator $2^j$ has denominator dividing $2^{j+1}$, so by induction every endpoint has a power of $2$ as denominator.
+\end{solution}
+
+\begin{problem}
+Explain why bisection can never land exactly on $\sqrt2$, and why it \emph{can} land exactly on $\sqrt{\tfrac{9}{4}}$ starting from $\ival{1}{2}$.
+\end{problem}
+\begin{solution}
+$\sqrt2$ is not a fraction, so no midpoint equals it. $\sqrt{\tfrac94} = \tfrac32$, which is the first midpoint.
+\end{solution}
+
+\begin{problem}
+Bisection for $\sqrt{\tfrac{25}{9}} = \tfrac53$ starting at $\ival{1}{2}$ never stops. Why not, and what do the intervals do?
+\end{problem}
+\begin{solution}
+$\tfrac53$ does not have a power of $2$ as denominator, so no midpoint equals it. The intervals keep halving around $\tfrac53$: $\ival{\tfrac32}{2}$, $\ival{\tfrac32}{\tfrac74}$, $\ival{\tfrac{13}{8}}{\tfrac74}$, $\ival{\tfrac{13}{8}}{\tfrac{27}{16}}$, and so on, always containing $\tfrac53$ strictly inside.
+\end{solution}
+
+\begin{problem}
+The direct test answered \Yes\ for $\ival{1.41}{1.42}$ and for $\ival{1.414}{1.415}$. Without computing, what does it answer for $\ival{1.414}{1.42}$, and why?
+\end{problem}
+\begin{solution}
+\Yes. The interval contains the \Yes\ interval $\ival{1.414}{1.415}$, and anything containing a \Yes\ interval contains the root.
+\end{solution}
+
+\begin{problem}
+Explain why, for $0 < a < 1$ and $n \ge 2$, the root $\sqrt[n]{a}$ is larger than $a$.
+\end{problem}
+\begin{solution}
+$a^n < a$ when $0 < a < 1$ (multiplying by a number below $1$ makes a positive number smaller). By the direct test, $\sqrt[n]{a}$ is in $\ival{a}{1}$ since $a^n \le a \le 1^n$, and it is not $a$ because $a^n \ne a$.
+\end{solution}
+
+\begin{problem}
+Trisection splits an interval into three equal parts and tests two points. Compare it with bisection: how much width is removed per test?
+\end{problem}
+\begin{solution}
+Two tests reduce the width by a factor of $3$, so each test buys a factor $\sqrt3 \approx 1.73$. Bisection buys a factor $2$ per test, which is better.
+\end{solution}
+
+\begin{problem}
+Decimal search uses up to $9$ tests per digit (often fewer). Bisection gains a digit in about $3.3$ tests. Explain where $3.3$ comes from.
+\end{problem}
+\begin{solution}
+A digit is a factor of $10$. Each bisection test is a factor of $2$, and $2^k = 10$ when $k = \log_2 10 \approx 3.32$.
+\end{solution}
+
+\begin{problem}
+Show how to run decimal search with only about $4$ tests per digit by bisecting among the ten candidate digits.
+\end{problem}
+\begin{solution}
+Test the digit $5$ first; then test $2$ or $7$ (or so) depending on the answer; then one or two more. Halving ten candidates takes at most $4$ tests since $2^4 = 16 \ge 10$.
+\end{solution}
+
+\begin{problem}
+Write the direct test for ``is $\sqrt[n]{a}$ in $\ival{p}{q}$'' for odd $n$ and any fraction $a$, positive or negative, and any $p < q$.
+\end{problem}
+\begin{solution}
+For odd $n$, $x \mapsto x^n$ is increasing on all numbers, so the test is simply $p^n \le a \le q^n$, with no sign conditions.
+\end{solution}
+
+\begin{problem}
+How many bisection steps from $\ival{1}{2}$ guarantee that $\sqrt[3]{2}$ is known to six decimal places (width at most $10^{-6}$)? Does the answer depend on $n$?
+\end{problem}
+\begin{solution}
+$20$ steps, as in Problem~\ref{p:bisect-steps}. The number of steps does not depend on $n$, but each step costs an $n$-th power.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+Explain why the direct test gives answers that fit together: any two \Yes\ intervals overlap, and if $\ival{p}{q}$ is \Yes\ and $p < m < q$, then exactly one of $\ival{p}{m}$, $\ival{m}{q}$ is \Yes\ unless $m^n = a$.
+\end{problem}
+\begin{solution}
+If $\ival{p}{q}$ and $\ival{r}{s}$ are \Yes, then $p^n \le a \le s^n$ and $r^n \le a \le q^n$; hence $p \le s$ and $r \le q$ (powers keep order), so the intervals overlap. If $m^n < a$, then $\ival{m}{q}$ is \Yes\ and $\ival{p}{m}$ is \No\ (it would need $a \le m^n$). If $m^n > a$, the reverse.
+\end{solution}
+
+\begin{problem}
+In the cube root example, bisection kept the lower half four times in a row. What does a long run of ``lower'' tell you about where the root sits in the original interval?
+\end{problem}
+\begin{solution}
+Each ``lower'' means the root is in the lower half. Four in a row from $\ival{\tfrac54}{\tfrac32}$ means the root is within the lowest $\tfrac{1}{16}$ of that interval, close to $\tfrac54$. The binary digits of the root record these choices: lower is $0$, upper is $1$.
+\end{solution}
+
+\begin{problem}
+Show that after $k$ bisection steps for $\sqrt2$ from $\ival{1}{2}$, the endpoints $\tfrac{u}{2^k}$ satisfy $u^2 < 2 \cdot 4^k < (u+1)^2$ for the lower endpoint $\tfrac{u}{2^k}$. What is $u$ in terms of square roots of whole numbers?
+\end{problem}
+\begin{solution}
+The interval is $\ival{\tfrac{u}{2^k}}{\tfrac{u+1}{2^k}}$ with $\bigl(\tfrac{u}{2^k}\bigr)^2 < 2 < \bigl(\tfrac{u+1}{2^k}\bigr)^2$; multiply by $4^k$. So $u$ is the whole-number square root of $2 \cdot 4^k$, rounded down. For $k = 7$: $2 \cdot 4^7 = 32768$, and $181^2 = 32761 \le 32768 < 33124 = 182^2$, so $u = 181$.
+\end{solution}
+
+\begin{problem}
+\label{p:golden-bisect}Describe a bisection method for the positive solution of $x^2 = x + 1$. Run three steps from $\ival{1}{2}$.
+\end{problem}
+\begin{solution}
+Test the sign of $g(m) = m^2 - m - 1$: negative means the solution is above $m$ (since $g$ increases for $x \ge \tfrac12$). $g(1.5) = -0.25$, upper: $\ival{1.5}{2}$. $g(1.75) = 0.3125$, lower: $\ival{1.5}{1.75}$. $g(1.625) \approx 0.0156$, lower: $\ival{1.5}{1.625}$.
+\end{solution}
+
+\begin{problem}
+A machine can only answer ``is the root less than $m$?'' for a given $m$. Show that this is enough to run bisection, and to answer ``is the root in $\ival{p}{q}$?''.
+\end{problem}
+\begin{solution}
+Bisection only needs to know on which side of $m$ the root is. For the interval question with $p < q$: the root is in $\ival{p}{q}$ exactly when it is not less than $p$ and it is less than or equal to $q$. For a root that is not a fraction, ``less than or equal to $q$'' is the same as ``less than $q$''. A careful treatment of the case when the root equals an endpoint needs one extra question about equality.
+\end{solution}
+
+\begin{problem}
+Bisection for a root of $x^3 - 2x - 5 = 0$ (a classic example) starts with $\ival{2}{3}$. Check that this interval is a valid start and do four steps.
+\end{problem}
+\begin{solution}
+$h(2) = -1$, $h(3) = 16$: a sign change, and $h$ increases on $\ival{2}{3}$. $h(2.5) = 5.625$, lower. $h(2.25) \approx 1.89$, lower. $h(2.125) \approx 0.346$, lower. $h(2.0625) \approx -0.351$, upper. Result $\ival{2.0625}{2.125}$.
+\end{solution}
+
+\begin{problem}
+Suppose each multiplication of two fractions takes time proportional to the product of their digit counts. Explain why squaring $\tfrac{u}{2^k}$ gets more expensive as $k$ grows, and roughly how the cost of step $k$ grows.
+\end{problem}
+\begin{solution}
+$u$ and $2^k$ have about $0.3k$ decimal digits. Squaring costs about $(0.3k)^2$, so step $k$ costs roughly proportional to $k^2$, and $k$ steps cost roughly proportional to $k^3$. For $n$-th powers the cost grows faster still.
+\end{solution}
+
+\problemgroup{Applications}
+
+\begin{problem}
+A square solar panel must have area $1.5$~m$^2$. Use bisection from $\ival{1}{1.5}$ for four steps to trap the side length.
+\end{problem}
+\begin{solution}
+$1.25^2 = 1.5625$ lower; $1.125^2 = 1.2656$ upper; $1.1875^2 \approx 1.4102$ upper; $1.21875^2 \approx 1.4854$ upper. Result $\ival{1.21875}{1.25}$~m.
+\end{solution}
+
+\begin{problem}
+An investment doubles in $10$ years at a constant annual growth factor $g$, so $g^{10} = 2$. Use decimal search to trap $g$ to three decimal places.
+\end{problem}
+\begin{solution}
+$1.07^{10} \approx 1.967$, $1.08^{10} \approx 2.159$; then $1.071^{10} \approx 1.986$, $1.072^{10} \approx 2.004$. So $g$ is in $\ival{1.071}{1.072}$, about $7.2\%$ per year.
+\end{solution}
+
+\begin{problem}
+A spherical tank must hold $10$~m$^3$, so its radius satisfies $\tfrac43\pi r^3 = 10$. Using $\pi$ in $\ival{3.14}{3.15}$, trap $r^3$, then trap $r$ to two decimals.
+\end{problem}
+\begin{solution}
+$r^3 = \tfrac{30}{4\pi}$ is in $\ival{\tfrac{30}{12.6}}{\tfrac{30}{12.56}} \approx \ival{2.381}{2.389}$. $1.33^3 \approx 2.3526$, $1.34^3 \approx 2.4061$, so $r$ is in $\ival{1.33}{1.34}$~m.
+\end{solution}
+
+\begin{problem}
+A loan of \$$1000$ is repaid as \$$1100$ after $2$ years with yearly compounding at rate $i$. So $(1+i)^2 = 1.1$. Trap $i$ to $0.1\%$.
+\end{problem}
+\begin{solution}
+$1.048^2 = 1.098304$, $1.049^2 = 1.100401$. So $1 + i$ is in $\ival{1.048}{1.049}$ and $i$ in $\ival{4.8\%}{4.9\%}$.
+\end{solution}
+
+\begin{problem}
+A pendulum's period is $T = 2\pi\sqrt{L/g}$. For a period of $2$~s with $g = 9.8$, show $L = 9.8/\pi^2$. Using $\pi$ in $\ival{3.14}{3.15}$, trap $L$.
+\end{problem}
+\begin{solution}
+$\sqrt{L/g} = \tfrac{1}{\pi}$, so $L = \tfrac{g}{\pi^2}$. $\pi^2$ is in $\ival{9.8596}{9.9225}$, so $L$ is in $\ival{0.9877}{0.9940}$~m.
+\end{solution}
+
+\begin{problem}
+A bacterial culture grows by a constant factor each hour and multiplies by $5$ in $3$ hours. Trap the hourly factor to two decimals.
+\end{problem}
+\begin{solution}
+The factor is $\sqrt[3]{5}$. $1.70^3 = 4.913$, $1.71^3 \approx 5.000211$, so $\ival{1.70}{1.71}$.
+\end{solution}
+
+\begin{problem}
+In a binary search through a sorted list of $1000$ names, each comparison halves the remaining range. What is the most comparisons needed to find a name? How is this the same as bisection?
+\end{problem}
+\begin{solution}
+$10$, since $2^{10} = 1024 \ge 1000$. It is bisection on positions: each comparison is a test that says which half to keep.
+\end{solution}
+
+\begin{problem}
+A cube of ice has volume $500$~cm$^3$. Trap its edge to $0.1$~cm.
+\end{problem}
+\begin{solution}
+$7.9^3 \approx 493.04$, $8^3 = 512$. So $\ival{7.9}{8.0}$~cm.
+\end{solution}
+
+\begin{problem}
+A GPS receiver estimates a distance by bisection on time delays, halving the uncertainty with each of $30$ comparisons from an initial window of $1$~ms. Light travels $300$~km per ms. Find the final distance uncertainty.
+\end{problem}
+\begin{solution}
+$1$~ms $/ 2^{30} \approx 9.3 \times 10^{-10}$~ms, times $300$~km/ms gives about $2.8 \times 10^{-7}$~km, roughly $0.28$~mm. (Real GPS is limited by other effects long before this.)
+\end{solution}
+
+\begin{problem}
+An A-series paper sheet has width $w$ and length $\sqrt2\,w$, and A0 has area $1$~m$^2$. Show $w^2 = \tfrac{1}{\sqrt2}$, so $w^4 = \tfrac12$, and trap $w$ in millimetres to the nearest millimetre.
+\end{problem}
+\begin{solution}
+$w \cdot \sqrt2 w = 1$ gives $w^2 = \tfrac1{\sqrt2}$ and $w^4 = \tfrac12$. Test $0.840^4 \approx 0.4979$ and $0.841^4 \approx 0.5002$. So $w$ is in $\ival{840}{841}$~mm; A0 is listed as $841$~mm wide.
+\end{solution}

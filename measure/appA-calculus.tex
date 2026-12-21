@@ -1,0 +1,49 @@
+\chapter{Calculus Behind the Methods}
+
+This appendix explains, for readers who know some calculus, where Newton's method comes from and why it is so fast. Nothing in the main text depends on it.
+
+\section{Newton's method as following a tangent line}
+
+To solve $f(x) = 0$, start from a guess $x$. Near $x$, the graph of $f$ is close to its tangent line, which passes through $(x, f(x))$ with slope $f'(x)$. The tangent line crosses zero at
+\[
+  x' = x - \frac{f(x)}{f'(x)} .
+\]
+Newton's method takes this crossing as the next guess.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+  \draw[->, mgray] (0.9,0) -- (2.15,0) node[right, font=\small] {$x$};
+  \draw[->, mgray] (1,-0.3) -- (1,2.6);
+  \draw[very thick, mteal, domain=1.05:2.05, samples=50] plot (\x, {\x*\x - 2});
+  \draw[mamber, thick] (2,2) -- (1.5,0);
+  \fill[mamber] (2,2) circle (0.025) node[right, font=\small] {$(x, f(x))$};
+  \fill[mamber] (1.5,0) circle (0.025) node[below, font=\small] {$x'$};
+  \fill[mtealdark] (1.41421,0) circle (0.025) node[above left, font=\small] {$\sqrt2$};
+\end{tikzpicture}
+\end{center}
+
+For $f(x) = x^n - a$, the derivative is $f'(x) = n x^{n-1}$ and
+\[
+  x' = x - \frac{x^n - a}{n x^{n-1}} = \frac{(n-1)\,x}{n} + \frac{a}{n\,x^{n-1}} = \frac{(n-1)\,x + y}{n},
+\]
+where $y = \tfrac{a}{x^{n-1}}$ is the partner. This is exactly the weighted average of Chapter~6.
+
+\section{Why the guess lands above the root}
+
+The curve $f(x) = x^n - a$ is convex for $x > 0$ (its second derivative $n(n-1)x^{n-2}$ is positive), so it lies above each of its tangent lines. The tangent line at $x$ reaches zero at $x'$, where the curve is still at or above zero. So $f(x') \ge 0$, that is, $x'^n \ge a$. This is the calculus version of the AM--GM argument.
+
+\section{Why the digits double}
+
+Let $r$ be the root and write $e = x - r$ for the error. Taylor's theorem gives $f(r) = f(x) - f'(x)\,e + \tfrac12 f''(\xi)\,e^2$ for some $\xi$ between $r$ and $x$. Since $f(r) = 0$,
+\[
+  x' - r = x - \frac{f(x)}{f'(x)} - r = e - \frac{f(x)}{f'(x)} = \frac{f''(\xi)}{2 f'(x)}\, e^2 .
+\]
+So the new error is a constant times the square of the old one. When the error is $10^{-k}$, the next is about $10^{-2k}$: the number of correct digits roughly doubles. For $\sqrt2$, the constant is about $\tfrac{2}{2 \cdot 2\sqrt2} \approx 0.35$.
+
+\section{Newton's method with guaranteed intervals}
+
+For general $f$, Newton's method can wander off when the starting guess is poor, and it gives no interval by itself. The \emph{interval Newton method} repairs this: given an interval $I$ where $f'$ is known to lie in $\ival{m}{M}$ with $0 < m$, and a point $x$ in $I$, every root of $f$ in $I$ also lies in
+\[
+  x - \frac{f(x)}{\ival{m}{M}} ,
+\]
+an interval computed by interval arithmetic. Intersecting with $I$ gives a smaller interval that still contains every root. For roots of $x^n - a$ this reduces to the partner rule. Chapter~15 uses it for general polynomials.

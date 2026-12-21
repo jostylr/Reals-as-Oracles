@@ -1,0 +1,259 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+Square each fraction and say whether it is above or below $2$: $\tfrac{4}{3}$, $\tfrac{10}{7}$, $\tfrac{24}{17}$, $\tfrac{41}{29}$.
+\end{problem}
+\begin{solution}
+$\tfrac{16}{9} \approx 1.778$ below; $\tfrac{100}{49} \approx 2.041$ above; $\tfrac{576}{289} \approx 1.993$ below; $\tfrac{1681}{841} \approx 1.9988$ below.
+\end{solution}
+
+\begin{problem}
+Decide whether $\sqrt2$ is in each interval: (a) $\ival{1.4}{1.45}$; (b) $\ival{1.415}{1.42}$; (c) $\ival{\tfrac75}{\tfrac{17}{12}}$; (d) $\ival{\tfrac{3}{2}}{2}$.
+\end{problem}
+\begin{solution}
+(a) $1.96 \le 2 \le 2.1025$, \Yes. (b) $1.415^2 = 2.002225 > 2$, \No. (c) $1.96 \le 2 \le 2.0069$, \Yes. (d) $2.25 > 2$, \No.
+\end{solution}
+
+\begin{problem}
+Write down the test for ``is $\sqrt{5}$ in $\ival{a}{b}$'' for $0 < a < b$, and use it on $\ival{2.2}{2.3}$ and $\ival{2.23}{2.24}$.
+\end{problem}
+\begin{solution}
+$a^2 \le 5 \le b^2$. $4.84 \le 5 \le 5.29$, \Yes. $4.9729 \le 5 \le 5.0176$, \Yes.
+\end{solution}
+
+\begin{problem}
+Is the cube root of $2$ in $\ival{1.2}{1.3}$? In $\ival{1.25}{1.26}$?
+\end{problem}
+\begin{solution}
+$1.728 \le 2 \le 2.197$, \Yes. $1.953125 \le 2 \le 2.000376$, \Yes.
+\end{solution}
+
+\begin{problem}
+Find the length of the diagonal of a $3$ by $4$ rectangle and of a $1$ by $3$ rectangle. Which is a fraction?
+\end{problem}
+\begin{solution}
+$\sqrt{25} = 5$, a whole number. $\sqrt{10}$, not a fraction since $10$ is not a perfect square.
+\end{solution}
+
+\begin{problem}
+Show that the square of an odd number is odd.
+\end{problem}
+\begin{solution}
+$(2k+1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$.
+\end{solution}
+
+\begin{problem}
+Which of these are fractions: $\sqrt{49}$, $\sqrt{\tfrac{9}{16}}$, $\sqrt{12}$, $\sqrt{0.25}$, $\sqrt{0.4}$?
+\end{problem}
+\begin{solution}
+$7$, $\tfrac34$, and $0.5$ are fractions. $\sqrt{12}$ is not, since $12 = 2^2 \cdot 3$ has $3$ to an odd power. $\sqrt{0.4} = \sqrt{\tfrac{2}{5}}$: if it were $\tfrac pq$ then $5p^2 = 2q^2$, and the count of $2$'s is odd on the right and even on the left, so it is not.
+\end{solution}
+
+\begin{problem}
+The diagonal of a unit cube: explain why its square is $3$.
+\end{problem}
+\begin{solution}
+The diagonal of the bottom face has square $1 + 1 = 2$. The space diagonal is the hypotenuse of a right triangle with legs that face diagonal and a vertical edge of length $1$, so its square is $2 + 1 = 3$.
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}
+Adapt the parity proof to show $\sqrt{3}$ is not a fraction. (Hint: use remainders on division by $3$.)
+\end{problem}
+\begin{solution}
+Suppose $p^2 = 3q^2$ in lowest terms. If $3$ does not divide $p$, then $p = 3k \pm 1$ and $p^2 = 9k^2 \pm 6k + 1$ leaves remainder $1$, not $0$. So $3$ divides $p$, $p = 3k$, $9k^2 = 3q^2$, $q^2 = 3k^2$, and $3$ divides $q$ too. Contradiction.
+\end{solution}
+
+\begin{problem}
+Where does the parity proof break if you try it on $\sqrt{4}$?
+\end{problem}
+\begin{solution}
+From $p^2 = 4q^2$ we get $p$ even, $p = 2k$, then $4k^2 = 4q^2$, so $q = k$, and nothing forces $q$ to be even. Indeed $\tfrac21$ works.
+\end{solution}
+
+\begin{problem}
+Use the counting-factors proof to show that $\sqrt{18}$ is not a fraction but $\sqrt{\tfrac{18}{8}}$ is.
+\end{problem}
+\begin{solution}
+$18 = 2 \cdot 3^2$ has an odd number of $2$'s. And $\tfrac{18}{8} = \tfrac94 = \bigl(\tfrac32\bigr)^2$.
+\end{solution}
+
+\begin{problem}
+Show that if $\sqrt{2}$ is not a fraction, then neither is $1 + \sqrt{2}$, nor $3\sqrt{2}$, nor $\tfrac{1}{\sqrt{2}}$.
+\end{problem}
+\begin{solution}
+If $1 + \sqrt2 = r$ were a fraction, $\sqrt2 = r - 1$ would be one. If $3\sqrt2 = r$, $\sqrt2 = \tfrac{r}{3}$. If $\tfrac{1}{\sqrt2} = r$, then $\sqrt2 = \tfrac1r$. Each is a contradiction.
+\end{solution}
+
+\begin{problem}
+\label{p:pell-step}In the chapter, $99^2 = 2 \cdot 70^2 + 1$. Check that $17^2 = 2 \cdot 12^2 + 1$ and $3^2 = 2 \cdot 2^2 + 1$. Find the next pair after $(99, 70)$ by trying $(p, q) \to (3p + 4q, 2p + 3q)$.
+\end{problem}
+\begin{solution}
+$289 = 288 + 1$; $9 = 8 + 1$. From $(99, 70)$: $(297 + 280, 198 + 210) = (577, 408)$, and $577^2 = 332929 = 2 \cdot 166464 + 1$.
+\end{solution}
+
+\begin{problem}
+Using $577^2 = 2 \cdot 408^2 + 1$, give an interval of width less than $\tfrac{1}{100000}$ that contains $\sqrt2$. (Hint: $\tfrac{577}{408}$ is slightly too big. What is $\tfrac{2}{577/408}$?)
+\end{problem}
+\begin{solution}
+$\tfrac{2 \cdot 408}{577} = \tfrac{816}{577}$, and the product $\tfrac{577}{408} \cdot \tfrac{816}{577} = 2$, so one is above $\sqrt2$ and the other below. The interval $\ival{\tfrac{816}{577}}{\tfrac{577}{408}}$ has width $\tfrac{577^2 - 816 \cdot 408}{408 \cdot 577} = \tfrac{1}{235416}$.
+\end{solution}
+
+\begin{problem}
+Show that if $x > 0$ and $x^2 < 2$, then $\tfrac{2}{x} > \sqrt2$. (Use the idea of the previous problem.)
+\end{problem}
+\begin{solution}
+If $x < \sqrt2$ then $\tfrac{2}{x} > \tfrac{2}{\sqrt2} = \sqrt2$. To avoid using $\sqrt2$ as a number: $\bigl(\tfrac2x\bigr)^2 = \tfrac{4}{x^2} > \tfrac{4}{2} = 2$.
+\end{solution}
+
+\begin{problem}
+Show that the test ``$a^2 \le 2 \le b^2$'' gives \Yes\ for every interval $\ival{a}{b}$ that contains both $\tfrac{7}{5}$ and $\tfrac{3}{2}$. Why should it?
+\end{problem}
+\begin{solution}
+If $a \le \tfrac75$ and $b \ge \tfrac32$ (with $a > 0$), then $a^2 \le 1.96 < 2 < 2.25 \le b^2$. It should, because $\ival{\tfrac75}{\tfrac32}$ is a \Yes\ interval, and any interval containing a \Yes\ interval also traps the number.
+\end{solution}
+
+\begin{problem}
+The interval $\ival{-2}{-1}$ is handed to the $\sqrt2$ test. What should the answer be, and what goes wrong if you blindly compare squares?
+\end{problem}
+\begin{solution}
+\No, since $\sqrt2$ is positive. Blindly, $(-2)^2 = 4 \ge 2 \ge 1 = (-1)^2$, which looks like \Yes. The squaring test is only valid for positive endpoints; a full test must first check signs.
+\end{solution}
+
+\begin{problem}
+Write a complete test for ``is $\sqrt2$ in $\ival{a}{b}$'' that works for any fractions $a \le b$, including negative ones.
+\end{problem}
+\begin{solution}
+If $b \le 0$, answer \No. Otherwise the answer is \Yes\ exactly when $b^2 \ge 2$ and either $a \le 0$ or $a^2 \le 2$.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+Prove that if $a$ is a whole number and $\sqrt{a}$ is a fraction, then $\sqrt{a}$ is a whole number.
+\end{problem}
+\begin{solution}
+Let $\sqrt a = \tfrac pq$ in lowest terms, so $p^2 = a q^2$. Any prime dividing $q$ divides $p^2$, hence $p$, contradicting lowest terms. So $q = 1$.
+\end{solution}
+
+\begin{problem}
+Show that $\sqrt2 + \sqrt3$ is not a fraction. (Hint: square it.)
+\end{problem}
+\begin{solution}
+If $\sqrt2 + \sqrt3 = r$, then $r^2 = 5 + 2\sqrt6$, so $\sqrt6 = \tfrac{r^2 - 5}{2}$ would be a fraction. But $6$ is not a perfect square.
+\end{solution}
+
+\begin{problem}
+Give a test for ``is $\sqrt2 + \sqrt3$ in $\ival{a}{b}$'' for $0 < a < b$ that uses only arithmetic on fractions.
+\end{problem}
+\begin{solution}
+Let $s = \sqrt2 + \sqrt3$, so $s^2 = 5 + 2\sqrt6$ and $(s^2 - 5)^2 = 24$. Since $s > \sqrt5$ and the function $x \mapsto (x^2 - 5)^2$ increases for $x \ge \sqrt5$, we can test: \Yes\ exactly when $b^2 \ge 5$, $(b^2 - 5)^2 \ge 24$, and either $a^2 \le 5$ or $(a^2 - 5)^2 \le 24$.
+\end{solution}
+
+\begin{problem}
+Prove the general fact of the chapter: if $a$ is a whole number that is not a perfect $n$-th power, then $a^{1/n}$ is not a fraction.
+\end{problem}
+\begin{solution}
+Suppose $p^n = a q^n$ in lowest terms. Every prime's count in $p^n$ and $q^n$ is a multiple of $n$, so every prime's count in $a$ is a multiple of $n$ too, making $a$ a perfect $n$-th power. See the full proof below.
+\end{solution}
+\begin{fullproof}{Roots of whole numbers}
+We use unique factorization: every whole number greater than $1$ is a product of primes in exactly one way, apart from order. For a prime $\ell$ and a whole number $m \ge 1$, write $v_\ell(m)$ for the number of times $\ell$ appears in $m$. Then $v_\ell(xy) = v_\ell(x) + v_\ell(y)$, so $v_\ell(x^n) = n\,v_\ell(x)$.
+
+Suppose $a \ge 1$ and $\bigl(\tfrac pq\bigr)^n = a$ with $p, q \ge 1$. Then $p^n = a q^n$, so for every prime $\ell$, $n\,v_\ell(p) = v_\ell(a) + n\,v_\ell(q)$. Hence $v_\ell(a) = n\bigl(v_\ell(p) - v_\ell(q)\bigr)$ is a multiple of $n$, and it is not negative. Let $c = \prod_\ell \ell^{v_\ell(a)/n}$. Then $c^n = a$, so $a$ is a perfect $n$-th power. Contrapositively, if $a$ is not a perfect $n$-th power, no fraction has $n$-th power $a$.
+\end{fullproof}
+
+\begin{problem}
+\label{p:pell-forever}Explain why the sequence of pairs in Problem~\ref{p:pell-step} gives fractions $\tfrac{p}{q}$ with $p^2 - 2q^2 = 1$ forever. (Show that if $p^2 - 2q^2 = 1$, then the new pair satisfies the same equation.)
+\end{problem}
+\begin{solution}
+$(3p + 4q)^2 - 2(2p + 3q)^2 = 9p^2 + 24pq + 16q^2 - 8p^2 - 24pq - 18q^2 = p^2 - 2q^2 = 1$.
+\end{solution}
+
+\begin{problem}
+Using Problem~\ref{p:pell-forever}, show that for every $n$ there is a fraction $\tfrac{p}{q}$ with $\bigl|\tfrac{p^2}{q^2} - 2\bigr| < \tfrac{1}{n}$.
+\end{problem}
+\begin{solution}
+For a pair with $p^2 - 2q^2 = 1$, $\tfrac{p^2}{q^2} - 2 = \tfrac{1}{q^2}$. The values of $q$ grow without bound ($q \to 2p + 3q > q$), so $\tfrac1{q^2}$ eventually drops below $\tfrac1n$.
+\end{solution}
+
+\begin{problem}
+A student says: ``Since no fraction squares to $2$, the square root of $2$ does not exist.'' Write a short reply.
+\end{problem}
+\begin{solution}
+What exists is a length we can draw and a question we can always answer: for any interval with fraction endpoints, we can decide whether that length is in it. That is a perfectly good description of a number, even though no fraction fits. Chapter~7 makes this precise: a real number is exactly such a question-answering rule.
+\end{solution}
+
+\problemgroup{Applications}
+
+\begin{problem}
+A carpenter checks that a rectangular frame $90$~cm by $120$~cm is square-cornered by measuring the diagonal. What should it be? What if the frame is $100$ by $100$?
+\end{problem}
+\begin{solution}
+$\sqrt{8100 + 14400} = \sqrt{22500} = 150$~cm. For $100$ by $100$, $100\sqrt2 \approx 141.42$~cm, which can only be checked to within the tape's resolution, say $\ival{141.4}{141.5}$.
+\end{solution}
+
+\begin{problem}
+Paper sizes A4, A3, \ldots\ have sides in the ratio $1 : \sqrt2$ so that folding in half gives the same shape. A4 is $210$ by $297$~mm. Check how close $\tfrac{297}{210}$ is to $\sqrt2$ by squaring.
+\end{problem}
+\begin{solution}
+$\tfrac{297^2}{210^2} = \tfrac{88209}{44100} \approx 2.00020$. So $\tfrac{297}{210}$ is just above $\sqrt2$, by about $0.00007$.
+\end{solution}
+
+\begin{problem}
+A square garden has area $50$~m$^2$. Trap its side length in an interval of width $0.01$~m.
+\end{problem}
+\begin{solution}
+$7.07^2 = 49.9849$ and $7.08^2 = 50.1264$, so $\ival{7.07}{7.08}$.
+\end{solution}
+
+\begin{problem}
+A TV is advertised as $55$~inches (the diagonal) with a $16{:}9$ screen. Trap the width to within $0.1$ inch. (The width is $55 \cdot \tfrac{16}{\sqrt{16^2 + 9^2}}$.)
+\end{problem}
+\begin{solution}
+$16^2 + 9^2 = 337$, and $18.35^2 = 336.72$, $18.36^2 = 337.09$, so $\sqrt{337}$ is in $\ival{18.35}{18.36}$. Width in $\ival{55 \cdot 16 / 18.36}{55 \cdot 16 / 18.35}$, about $\ival{47.93}{47.96}$ inches.
+\end{solution}
+
+\begin{problem}
+A camera lens's f-stops go $1.4, 2, 2.8, 4, 5.6, 8$; each lets in half the light of the one before, so each is $\sqrt2$ times the previous. Which marked values are rounded, and by how much?
+\end{problem}
+\begin{solution}
+Exact values are $\sqrt2^k$: $1.414\ldots$, $2$, $2.828\ldots$, $4$, $5.657\ldots$, $8$. The odd powers are rounded: $1.4$, $2.8$ and $5.6$ are each about $1\%$ low.
+\end{solution}
+
+\begin{problem}
+A ladder $5$~m long leans against a wall with its foot $1$~m out. Trap the height it reaches to within $1$~cm.
+\end{problem}
+\begin{solution}
+Height $\sqrt{24}$. $4.89^2 = 23.9121$, $4.90^2 = 24.01$, so $\ival{4.89}{4.90}$~m.
+\end{solution}
+
+\begin{problem}
+A cube-shaped tank must hold $2$~m$^3$. Trap its edge length to within $1$~cm.
+\end{problem}
+\begin{solution}
+$1.25^3 = 1.953$, $1.26^3 = 2.000376$, so $\ival{1.25}{1.26}$~m.
+\end{solution}
+
+\begin{problem}
+A city block is a square $100$~m on a side. Walking along two sides takes $200$~m. Trap the distance saved by cutting diagonally.
+\end{problem}
+\begin{solution}
+Diagonal $100\sqrt2$ in $\ival{141.42}{141.43}$, so the saving is in $\ival{58.57}{58.58}$~m.
+\end{solution}
+
+\begin{problem}
+Musical equal temperament divides the octave (ratio $2$) into $12$ equal steps, so a semitone is the 12th root of $2$. Is it in $\ival{1.059}{1.06}$? (Use $1.059^{12} \approx 1.9895$ and $1.06^{12} \approx 2.0122$.)
+\end{problem}
+\begin{solution}
+$1.9895 \le 2 \le 2.0122$, so \Yes.
+\end{solution}
+
+\begin{problem}
+A surveyor lays out a right angle with a $3$--$4$--$5$ rope triangle. Explain why a $1$--$1$--$\sqrt2$ triangle would be impractical with a knotted rope.
+\end{problem}
+\begin{solution}
+Knots are placed at whole-number spacings; $\sqrt2$ is not a fraction, so no knot spacing gives it exactly. The $3$--$4$--$5$ triangle uses whole numbers throughout.
+\end{solution}

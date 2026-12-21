@@ -1,0 +1,261 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+Find the partner of each guess for $\sqrt3$ and check the partner rule with the direct test: $x = 2$, $x = \tfrac74$, $x = 1.7$.
+\end{problem}
+\begin{solution}
+$y = \tfrac32$: $4 > 3 > \tfrac94$. $y = \tfrac{12}{7}$: $\tfrac{49}{16} \approx 3.06 > 3 > \tfrac{144}{49} \approx 2.94$. $y = \tfrac{30}{17} \approx 1.7647$: $2.89 < 3 < \tfrac{900}{289} \approx 3.114$. All \Yes.
+\end{solution}
+
+\begin{problem}
+Find the partner of $x = 2$ for $\sqrt[3]{10}$ and for $\sqrt[4]{10}$, and check with the direct test.
+\end{problem}
+\begin{solution}
+Cube root: $y = \tfrac{10}{4} = 2.5$; $8 < 10 < 15.625$. Fourth root: $y = \tfrac{10}{8} = 1.25$; $1.25^4 \approx 2.44 < 10 < 16$.
+\end{solution}
+
+\begin{problem}
+Do two Babylonian steps for $\sqrt3$ from $x = 2$. Give the interval after each step.
+\end{problem}
+\begin{solution}
+$x' = \tfrac{2 + 3/2}{2} = \tfrac74$, interval $\ival{\tfrac{12}{7}}{\tfrac74}$. Then $x'' = \tfrac{7/4 + 12/7}{2} = \tfrac{97}{56}$, partner $\tfrac{168}{97}$, width about $0.00018$.
+\end{solution}
+
+\begin{problem}
+Do two Babylonian steps for $\sqrt{10}$ from $x = 3$.
+\end{problem}
+\begin{solution}
+Partner $\tfrac{10}{3}$, $x' = \tfrac{19}{6}$, partner $\tfrac{60}{19}$. Then $x'' = \tfrac{721}{228}$, partner $\tfrac{2280}{721}$, width about $6.1 \times 10^{-6}$.
+\end{solution}
+
+\begin{problem}
+Do one Newton step for $\sqrt[3]{10}$ from $x = 2$. Is the new guess above or below the root? Check.
+\end{problem}
+\begin{solution}
+$y = 2.5$, $x' = \tfrac{2 \cdot 2 + 2.5}{3} = \tfrac{13}{6} \approx 2.1667$. $\bigl(\tfrac{13}{6}\bigr)^3 = \tfrac{2197}{216} \approx 10.17 > 10$: above, as predicted.
+\end{solution}
+
+\begin{problem}
+Verify the identity $\bigl(\tfrac{x+y}{2}\bigr)^2 - xy = \bigl(\tfrac{x-y}{2}\bigr)^2$ for $x = 5$, $y = 3$, and then in general.
+\end{problem}
+\begin{solution}
+$16 - 15 = 1 = 1^2$. In general, both sides equal $\tfrac{x^2 - 2xy + y^2}{4}$.
+\end{solution}
+
+\begin{problem}
+Check the AM--GM inequality for $(4, 9)$, $(1, 2, 4)$, and $(2, 2, 2, 32)$.
+\end{problem}
+\begin{solution}
+$6.5 \ge 6$. $\tfrac73 \approx 2.33 \ge 2$. Average $9.5$, product $256$, fourth root $4$, and $9.5 \ge 4$.
+\end{solution}
+
+\begin{problem}
+A guess for $\sqrt2$ is $1.4142$. Find its partner and the width of the interval.
+\end{problem}
+\begin{solution}
+$\tfrac{2}{1.4142} \approx 1.4142271$. Width about $0.0000271$.
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}
+Start the Babylonian method for $\sqrt2$ at the bad guess $x = 10$. List the first five guesses (to four decimals). How many steps before the method ``catches on''?
+\end{problem}
+\begin{solution}
+$10, 5.1, 2.7461, 1.7372, 1.4442, 1.4145$. The early steps roughly halve the guess; once close, the digits start doubling. About four steps to get going.
+\end{solution}
+
+\begin{problem}
+Explain why, when $x$ is much bigger than $\sqrt a$, the Babylonian step roughly halves $x$.
+\end{problem}
+\begin{solution}
+The partner $\tfrac ax$ is then tiny compared with $x$, so the average is about $\tfrac x2$.
+\end{solution}
+
+\begin{problem}
+Show that if $x$ is above $\sqrt a$, then the Babylonian step gives $x'$ between $\sqrt{a}$ and $x$. (Use the partner rule and the fact that an average lies between.)
+\end{problem}
+\begin{solution}
+The partner is below the root, so $x'$, the average of $x$ and the partner, is below $x$. By the identity, $x'$ is at or above the root.
+\end{solution}
+
+\begin{problem}
+Do two Newton steps for $\sqrt[5]{2}$ from $x = 1$. Round the second guess to three decimals before computing its partner, and give the final interval.
+\end{problem}
+\begin{solution}
+$y = 2$, $x' = \tfrac{4 + 2}{5} = \tfrac65$. Partner $\tfrac{2}{(6/5)^4} = \tfrac{625}{648} \approx 0.9645$. $x'' = \tfrac{4 \cdot 1.2 + 0.9645}{5} \approx 1.1529$; round to $x = 1.153$. Partner $\tfrac{2}{1.153^4} \approx 1.1302$, so $\ival{1.1302}{1.153}$. (A third step from $1.153$ gives about $\ival{1.1486}{1.1487}$.)
+\end{solution}
+
+\begin{problem}
+Explain why the plain average $\tfrac{x+y}{2}$ is not a good choice for cube roots, using $x = 1$, $y = 2$ for $\sqrt[3]{2}$.
+\end{problem}
+\begin{solution}
+The plain average $1.5$ has cube $3.375$, far above $2$. The weighted average $\tfrac43$ has cube $2.37$, closer. In general the plain average does not respect that $x$ appears twice in the product, and the method loses its digit-doubling speed.
+\end{solution}
+
+\begin{problem}
+For $\sqrt{a}$, show that $x'^2 - a = \tfrac{(x^2 - a)^2}{4x^2}$. Use it to explain why the number of correct digits roughly doubles.
+\end{problem}
+\begin{solution}
+With $y = \tfrac ax$, $x - y = \tfrac{x^2 - a}{x}$, and the identity gives $x'^2 - a = \bigl(\tfrac{x^2 - a}{2x}\bigr)^2$. If $x^2 - a$ is about $10^{-k}$, then $x'^2 - a$ is about $10^{-2k}$ divided by $4x^2$.
+\end{solution}
+
+\begin{problem}
+The width of the interval from guess $x$ is $|x - \tfrac ax|$. Starting from a width of $0.01$ for $\sqrt2$, estimate the widths after one and two more steps.
+\end{problem}
+\begin{solution}
+Width $w = \tfrac{|x^2 - a|}{x}$. From the previous problem, the new $x'^2 - a$ is about $\tfrac{(xw)^2}{4x^2} = \tfrac{w^2}{4}$, so the new width is about $\tfrac{w^2}{4x} \approx \tfrac{w^2}{5.66}$. From $0.01$: about $1.8 \times 10^{-5}$, then about $5.6 \times 10^{-11}$.
+\end{solution}
+
+\begin{problem}
+Use the partner rule to prove that $\sqrt2$ is in $\ival{1.41421}{1.41422}$ with a single division.
+\end{problem}
+\begin{solution}
+$1.41422^2 = 2.0000182\ldots > 2$, so $1.41422$ is above; its partner $\tfrac{2}{1.41422} \approx 1.414207$ is below and larger than $1.41421$. Hence $\sqrt2$ is in $\ival{1.414207}{1.41422}$, which is inside $\ival{1.41421}{1.41422}$. (The direct test with $1.41421^2 = 1.99999\ldots$ confirms.)
+\end{solution}
+
+\begin{problem}
+Newton's method for the reciprocal $\tfrac1a$ without division: show that if $x$ is a guess for $\tfrac1a$, then $x' = x(2 - ax)$ is a better guess, and test it for $a = 7$, $x = 0.1$.
+\end{problem}
+\begin{solution}
+If $x = \tfrac{1}{a}(1 - e)$, then $ax = 1 - e$ and $x' = \tfrac1a(1-e)(1+e) = \tfrac1a(1 - e^2)$: the error is squared. For $a = 7$: $x' = 0.1 \cdot 1.3 = 0.13$, then $0.13 \cdot 1.09 = 0.1417$, then $0.1417 \cdot (2 - 0.9919) \approx 0.142848$, close to $\tfrac17 \approx 0.142857$.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+Prove the AM--GM inequality for four numbers using the two-number case twice. Then deduce it for three numbers by using four numbers $c_1, c_2, c_3, m$ where $m$ is the average of the three.
+\end{problem}
+\begin{solution}
+For four: $\tfrac{c_1 + c_2 + c_3 + c_4}{4} = \tfrac12\bigl(\tfrac{c_1 + c_2}{2} + \tfrac{c_3 + c_4}{2}\bigr) \ge \sqrt{\tfrac{c_1+c_2}{2}\cdot\tfrac{c_3+c_4}{2}} \ge \sqrt{\sqrt{c_1c_2}\sqrt{c_3c_4}}$. For three: with $m = \tfrac{c_1+c_2+c_3}{3}$, the average of $c_1, c_2, c_3, m$ is $m$, so $m \ge \sqrt[4]{c_1c_2c_3 m}$, so $m^4 \ge c_1c_2c_3 m$, so $m^3 \ge c_1c_2c_3$. See the full proof below for all $n$.
+\end{solution}
+\begin{fullproof}{The AM--GM inequality}
+Let $c_1, \ldots, c_n > 0$, $A = \tfrac{1}{n}\sum c_i$ and $G = (\prod c_i)^{1/n}$. We show $A \ge G$ with equality only when all $c_i$ are equal.
+
+\emph{Powers of two.} For $n = 2$, $A^2 - G^2 = \bigl(\tfrac{c_1 - c_2}{2}\bigr)^2 \ge 0$. If the claim holds for $n = m$, then for $2m$ numbers, split them into two halves with averages $A_1, A_2$ and geometric means $G_1, G_2$: $A = \tfrac{A_1 + A_2}{2} \ge \sqrt{A_1A_2} \ge \sqrt{G_1G_2} = G$. Equality forces $A_1 = A_2$ and both halves constant, so all equal.
+
+\emph{Any $n$.} Choose $N = 2^k \ge n$ and pad with $N - n$ copies of $A$. The padded list has average $A$, so $A \ge (G^n A^{N-n})^{1/N}$, i.e.\ $A^N \ge G^n A^{N-n}$, i.e.\ $A^n \ge G^n$. Equality forces all padded entries equal, hence all $c_i = A$.
+\end{fullproof}
+
+\begin{problem}
+Show that Newton's guess for the $n$-th root never undershoots, directly for $n = 3$: if $x, y > 0$ and $x^2 y = a$, show $\bigl(\tfrac{2x + y}{3}\bigr)^3 \ge a$. (Hint: expand $(2x + y)^3 - 27x^2y$ and factor out $(x - y)^2$.)
+\end{problem}
+\begin{solution}
+$(2x+y)^3 - 27x^2y = 8x^3 + 12x^2y + 6xy^2 + y^3 - 27x^2y = 8x^3 - 15x^2y + 6xy^2 + y^3 = (x - y)^2(8x + y)$, which is not negative. Dividing by $27$ gives the claim.
+\end{solution}
+
+\begin{problem}
+Show that after the first step, Newton's guesses for $\sqrt[n]{a}$ decrease from step to step. Why does this, together with the partner rule, guarantee that the intervals are nested?
+\end{problem}
+\begin{solution}
+After one step $x \ge$ root, so $x^n \ge a$ and $y \le x$; then $x' = \tfrac{(n-1)x + y}{n} \le x$. The partner of a smaller guess above the root is larger (dividing $a$ by a smaller power), so the lower ends increase while the upper ends decrease: each interval is inside the previous one.
+\end{solution}
+
+\begin{problem}
+The Babylonian guesses for $\sqrt2$ from $\tfrac32$ are $\tfrac32, \tfrac{17}{12}, \tfrac{577}{408}, \ldots$. These are every other convergent from Chapter~5, but only some of them. Which convergents appear, and why do they all satisfy $p^2 - 2q^2 = 1$?
+\end{problem}
+\begin{solution}
+They are the convergents $\tfrac{p}{q}$ with $p^2 - 2q^2 = +1$, at positions $2, 4, 8, \ldots$ in the list $\tfrac11, \tfrac32, \tfrac75, \tfrac{17}{12}, \ldots$. From $x = \tfrac pq$ with $p^2 - 2q^2 = 1$, the step gives $\tfrac{p^2 + 2q^2}{2pq}$, and $(p^2 + 2q^2)^2 - 2(2pq)^2 = (p^2 - 2q^2)^2 = 1$.
+\end{solution}
+
+\begin{problem}
+Show that rounding the guess before computing the partner never breaks the method's guarantee, but can slow it down. What is a sensible amount of rounding?
+\end{problem}
+\begin{solution}
+The partner rule holds for every positive guess, so any rounded guess still yields a valid interval. Rounding adds an error about the size of the rounding, so round to about twice as many digits as the current interval guarantees: that keeps the doubling.
+\end{solution}
+
+\begin{problem}
+Newton's method applies to any equation $f(x) = 0$ with a formula from calculus (Appendix~A). For $f(x) = x^n - a$ the formula gives $x' = x - \tfrac{x^n - a}{n x^{n-1}}$. Show that this is the same as the weighted average in the chapter.
+\end{problem}
+\begin{solution}
+$x - \tfrac{x^n - a}{nx^{n-1}} = \tfrac{nx^n - x^n + a}{nx^{n-1}} = \tfrac{(n-1)x}{n} + \tfrac{a}{nx^{n-1}} = \tfrac{(n-1)x + y}{n}$.
+\end{solution}
+
+\begin{problem}
+A student proposes the ``partner rule'' for solving $x^2 = x + 1$: the partner of $x$ is $1 + \tfrac1x$. Check whether the solution lies between $x$ and its partner for $x = 1$, $x = 2$, $x = 1.6$. Explain using the direct test from Problem~\ref{p:golden-bisect}.
+\end{problem}
+\begin{solution}
+The equation is equivalent (for $x > 0$) to $x = 1 + \tfrac1x$. Partners: $x = 1 \to 2$, $x = 2 \to 1.5$, $x = 1.6 \to 1.625$. In each case one of the pair has $u^2 - u - 1 < 0$ and the other $> 0$: e.g.\ $1.6^2 - 1.6 - 1 = -0.04$ and $1.625^2 - 1.625 - 1 \approx 0.0156$. It works because $x \mapsto 1 + \tfrac1x$ is decreasing, so if $x$ is above the solution the partner is below, and vice versa.
+\end{solution}
+
+\begin{problem}
+Explain why Newton's method, started at a fraction that is not the root, never lands exactly on the root, even when the root is a fraction such as $\tfrac32 = \sqrt{\tfrac94}$. Compare with the mediant method.
+\end{problem}
+\begin{solution}
+By AM--GM, the new guess equals the root only when $x = y$, that is, only when the old guess was already the root. So from any other starting point every guess differs from the root, although the intervals close in on it very fast. The mediant method, by contrast, lands exactly on a fraction root after finitely many tests (Problem~\ref{p:mediant-finds}).
+\end{solution}
+
+\problemgroup{Applications}
+
+\begin{problem}
+Before calculators, engineers found square roots by the Babylonian method. Find $\sqrt{30}$ to four decimal places starting from $x = 5.5$.
+\end{problem}
+\begin{solution}
+Partner $\tfrac{30}{5.5} \approx 5.4545$, $x' \approx 5.47727$, partner $\approx 5.47718$. So $\sqrt{30}$ is in $\ival{5.47718}{5.47728}$, about $5.4772$.
+\end{solution}
+
+\begin{problem}
+A square field has area $2000$~m$^2$. Use one Babylonian step from $45$ to trap its side.
+\end{problem}
+\begin{solution}
+Partner $\tfrac{2000}{45} \approx 44.444$; $x' \approx 44.722$; partner $\approx 44.721$. Side in $\ival{44.720}{44.723}$~m.
+\end{solution}
+
+\begin{problem}
+Computer chips compute $\tfrac{1}{\sqrt{a}}$ by Newton's method for graphics (normalizing vectors). Using $x' = x\bigl(\tfrac32 - \tfrac a2 x^2\bigr)$, do two steps for $a = 2$ from $x = 0.7$.
+\end{problem}
+\begin{solution}
+$x' = 0.7(1.5 - 0.49) = 0.707$. $x'' = 0.707(1.5 - 0.499849) \approx 0.7071068$, close to $\tfrac{1}{\sqrt2} \approx 0.70710678$.
+\end{solution}
+
+\begin{problem}
+A bank quotes an annual rate that compounds to $1.2$ times the money in $3$ years. Find the yearly factor $\sqrt[3]{1.2}$ with one Newton step from $1.06$.
+\end{problem}
+\begin{solution}
+$y = \tfrac{1.2}{1.06^2} \approx 1.06800$; $x' = \tfrac{2 \cdot 1.06 + 1.068}{3} \approx 1.062667$; partner $\tfrac{1.2}{1.062667^2} \approx 1.062645$, so the factor is in $\ival{1.062645}{1.062667}$. So about $6.27\%$ per year.
+\end{solution}
+
+\begin{problem}
+The geometric mean of growth rates gives the average growth. A city grew by factors $1.10$, $1.02$, $1.05$ over three years. Find the average factor $\sqrt[3]{1.10 \cdot 1.02 \cdot 1.05}$ and compare with the arithmetic mean. Which inequality guarantees which is larger?
+\end{problem}
+\begin{solution}
+Product $1.1781$. Arithmetic mean $1.0567$. Newton from $1.0567$: $y = \tfrac{1.1781}{1.0567^2} \approx 1.05505$, $x' \approx 1.05615$, partner $\approx 1.056154$. Geometric mean about $1.0561$, smaller, as AM--GM guarantees.
+\end{solution}
+
+\begin{problem}
+An $80$~cm by $45$~cm rectangle must be replaced by a square of the same area. Find the side to the millimetre.
+\end{problem}
+\begin{solution}
+Area $3600$, side exactly $60$~cm. (The partner of $60$ is $60$: a perfect square.)
+\end{solution}
+
+\begin{problem}
+A box with square base and height equal to the base side must hold $5$~L ($5000$~cm$^3$). Find the side to $0.1$~mm with Newton's method from $17$.
+\end{problem}
+\begin{solution}
+$\sqrt[3]{5000}$: $y = \tfrac{5000}{289} \approx 17.301$, $x' \approx 17.1003$, partner $\approx 17.0989$. Side in $\ival{17.098}{17.101}$, about $17.10$~cm. One more step settles the tenth of a millimetre at $17.0998$.
+\end{solution}
+
+\begin{problem}
+The standard deviation of a data set is a square root. For variance $13.7$, find the standard deviation to three decimals.
+\end{problem}
+\begin{solution}
+From $3.7$: partner $\tfrac{13.7}{3.7} \approx 3.7027$, $x' \approx 3.70135$, partner $\approx 3.70135$. So about $3.701$.
+\end{solution}
+
+\begin{problem}
+The geometric mean of two lens focal lengths, $50$~mm and $200$~mm, is used to choose a middle zoom. Compute it and compare with the arithmetic mean.
+\end{problem}
+\begin{solution}
+$\sqrt{10000} = 100$~mm, versus the arithmetic mean $125$~mm.
+\end{solution}
+
+\begin{problem}
+A sound engineer needs the frequency ratio $2^{1/12}$. Starting from $1.06$, do one Newton step for the 12th root of $2$, using $1.06^{11} \approx 1.8983$.
+\end{problem}
+\begin{solution}
+$y = \tfrac{2}{1.8983} \approx 1.05357$; $x' = \tfrac{11 \cdot 1.06 + 1.05357}{12} \approx 1.059464$. Partner would need $x'^{11}$; the interval from the first pair is $\ival{1.05357}{1.06}$, and $x' \approx 1.05946$ is already correct to five decimals ($2^{1/12} \approx 1.059463$).
+\end{solution}

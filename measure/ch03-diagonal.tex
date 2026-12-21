@@ -1,0 +1,88 @@
+\chapter{The Diagonal of a Square}
+
+\section{A length we can draw but cannot name}
+
+Take a square tile with sides $1$ unit long and draw its diagonal. By the Pythagorean theorem the diagonal $d$ satisfies
+\[
+  d^2 = 1^2 + 1^2 = 2 .
+\]
+The diagonal is a perfectly definite length. You can cut a stick to match it. So it is natural to expect a fraction $\tfrac{p}{q}$ with $\bigl(\tfrac{p}{q}\bigr)^2 = 2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+  \fill[mtealpale] (0,0) rectangle (1,1);
+  \draw[mteal, thick] (0,0) rectangle (1,1);
+  \draw[mamber, very thick] (0,0) -- (1,1) node[midway, above left, font=\small] {$d$};
+  \node[below, font=\small] at (0.5,0) {$1$};
+  \node[right, font=\small] at (1,0.5) {$1$};
+\end{tikzpicture}
+\end{center}
+
+Let us look. $\tfrac{3}{2}$ squared is $\tfrac{9}{4} = 2.25$, too big. $\tfrac{7}{5}$ squared is $\tfrac{49}{25} = 1.96$, too small. $\tfrac{17}{12}$ squared is $\tfrac{289}{144} \approx 2.0069$, too big but close. $\tfrac{99}{70}$ squared is $\tfrac{9801}{4900} \approx 2.0002$. These are getting very close, and the numerators of the squares are always one away from twice the denominators: $9801 = 2 \cdot 4900 + 1$. Close, but never equal. In fact it never will be.
+
+\section{The square root of 2 is not a fraction}
+
+\begin{fact}
+There is no fraction $\tfrac{p}{q}$ with $\bigl(\tfrac{p}{q}\bigr)^2 = 2$.
+\end{fact}
+
+\noindent\emph{Proof.} Suppose there were one, and write it in lowest terms, so $p$ and $q$ are whole numbers with no common factor. Then $p^2 = 2q^2$. The right side is even, so $p^2$ is even, and so $p$ is even (the square of an odd number is odd). Write $p = 2k$. Then $4k^2 = 2q^2$, so $q^2 = 2k^2$, and by the same reasoning $q$ is even. Now $p$ and $q$ are both even, contradicting lowest terms. \qed
+
+Here is a second proof, worth knowing because it generalizes. In $p^2 = 2q^2$, count the factors of $2$ on each side. However many $2$'s divide $p$, twice as many divide $p^2$: an even number. On the right, $q^2$ also has an even number of $2$'s, and the extra factor makes the count odd. An even number cannot equal an odd number. \qed
+
+The second proof works for any whole number that is not a perfect square: $\sqrt{3}$, $\sqrt{5}$, $\sqrt{6}$, $\sqrt{8}$ are not fractions, because some prime appears an odd number of times in the number. Counting prime factors and asking whether each count is a multiple of $3$ shows that the cube root of $2$ is not a fraction, and in general:
+
+\begin{fact}
+If $a$ is a whole number that is not a perfect $n$-th power, then no fraction raised to the power $n$ equals $a$.
+\end{fact}
+
+The solutions manual has a complete proof. The Greek mathematicians knew the result for square roots around 400~BC, and legend has it that the discovery was unwelcome.
+
+\section{But we can still answer questions}
+
+So the diagonal is not a fraction. What, then, is it? Rather than answer directly, notice what we \emph{can} do. Given any interval $\ival{a}{b}$ with positive fraction endpoints, $a < b$, we can decide whether the diagonal lies in it:
+\[
+  d \text{ is in } \ival{a}{b} \quad\text{exactly when}\quad a^2 \le 2 \le b^2 .
+\]
+This works because for positive numbers, larger numbers have larger squares. If $d$ were bigger than $b$, then $d^2 = 2$ would be bigger than $b^2$, and similarly at the other end.
+
+\begin{example}
+Is $d$ in $\ival{1.41}{1.42}$? Compute $1.41^2 = 1.9881$ and $1.42^2 = 2.0164$. Since $1.9881 \le 2 \le 2.0164$, the answer is \Yes. Is $d$ in $\ival{1.42}{1.43}$? Since $1.42^2 = 2.0164 > 2$, the answer is \No.
+\end{example}
+
+Each answer is a finite computation with fractions, and the answers fit together exactly as measurements of a single length should. Any two \Yes\ intervals overlap (they both contain $d$). And any \Yes\ interval can be replaced by a narrower \Yes\ interval inside it: split it at its midpoint and test the halves. The next three chapters develop efficient ways to do that narrowing, and Chapter~7 takes the decisive step of saying that this ability to answer questions is \emph{all there is} to the number.
+
+\begin{keyidea}
+The square root of 2 is not a fraction. But for every interval with fraction endpoints, we can decide by a finite computation whether the square root of 2 lies in it.
+\end{keyidea}
+
+A note on equality. Because $2$ is never the square of a fraction, the test $a^2 \le 2 \le b^2$ is never close to a tie that we cannot resolve: $a^2$ is a fraction and differs from $2$, so the comparison always comes out strictly one way. For numbers like the square root of $4$, the test sometimes lands exactly on an endpoint, and then the number \emph{is} that fraction. This difference between ``hit exactly'' and ``always strictly on one side'' will matter later.
+
+\section{More numbers of the same kind}
+
+Many lengths from geometry behave the same way.
+\begin{itemize}
+  \item A cube with edge $1$ has volume $1$. The edge of a cube with volume $2$ is the cube root of $2$. It is not a fraction, but ``is it in $\ival{a}{b}$?'' is answered by comparing $a^3$ and $b^3$ with $2$.
+  \item The diagonal of a $1$ by $2$ rectangle has square $5$; we test $a^2 \le 5 \le b^2$.
+  \item The diagonal of a unit cube has square $3$ (two applications of Pythagoras).
+\end{itemize}
+In each case the number is described by a question we can always answer, even though no fraction is the number.
+
+\teachingit
+
+Begin by having students hunt for a fraction whose square is $2$, by trial. Let them get close. The proof lands better after the search has failed a few times. The parity proof is short enough to reconstruct as a group, and asking ``does the same proof work for $\sqrt{4}$? where does it break?'' is a good check of understanding.
+
+Some students resist the conclusion: ``but $1.41421356\ldots$ is right there on my calculator.'' That is a good moment to ask what the calculator actually shows. It shows a fraction, $\tfrac{141421356}{100000000}$, whose square is not $2$. The calculator gives an interval in disguise.
+
+\inratmath
+
+RatMath squares fractions exactly and compares the result.
+\begin{rix}
+(99/70)\^{}2 & 9801/4900\\
+1.41\^{}2 <= 2 & true\\
+1.42\^{}2 <= 2 & false\\
+sqrt(2) & 1.41421356237309\ldots
+\end{rix}
+The last line is RatMath's own interval for the square root of 2, shown by its proven digits. Press \textsf{More digits} to narrow it.
+
+\input{ch03-problems}

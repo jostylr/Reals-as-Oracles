@@ -1,0 +1,94 @@
+\chapter{Direct Testing and Bisection}
+
+Chapter~3 gave us a test: the square root of $2$ lies in $\ival{a}{b}$ (with $0 < a < b$) exactly when $a^2 \le 2 \le b^2$. This chapter turns that test into a method for producing intervals as narrow as we like, and extends it to every root.
+
+\section{The test for any root}
+
+Let $a$ be a positive fraction and $n$ a whole number at least $2$. The $n$-th root of $a$, written $\sqrt[n]{a}$ or $a^{1/n}$, is the positive number whose $n$-th power is $a$. Whether or not it is a fraction, we can answer questions about it.
+
+\begin{mrule}[Direct test]
+For fractions $0 < p < q$,
+\[
+  \sqrt[n]{a} \text{ is in } \ival{p}{q} \quad\text{exactly when}\quad p^n \le a \le q^n .
+\]
+\end{mrule}
+
+The reason is the same as for square roots: for positive numbers, a larger number has a larger $n$-th power. So $\sqrt[n]{a}$ is below $p$ exactly when $a < p^n$, and above $q$ exactly when $a > q^n$.
+
+Notice what the test needs: two powers and two comparisons of fractions. No knowledge of the root is required, only of $a$. The test \emph{is} the number, as far as any question about intervals is concerned.
+
+\section{Bisection}
+
+Start with any interval that passes the test. For $a > 1$, the interval $\ival{1}{a}$ always does, since $1^n = 1 < a \le a^n$. Then repeat:
+\begin{enumerate}
+  \item Find the midpoint $m$ of the current interval $\ival{p}{q}$.
+  \item If $m^n = a$, stop: the root is the fraction $m$.
+  \item If $m^n < a$, the root is in $\ival{m}{q}$. Otherwise it is in $\ival{p}{m}$.
+\end{enumerate}
+Each step halves the width. After $k$ steps from a starting width $w$, the width is $w / 2^k$.
+
+\begin{example}
+Bisection for $\sqrt{2}$, starting from $\ival{1}{2}$.
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+step & interval & midpoint $m$ & $m^2$ & keep \\
+\midrule
+0 & $\ival{1}{2}$ & $\tfrac32$ & $\tfrac94 = 2.25$ & lower \\
+1 & $\ival{1}{\tfrac32}$ & $\tfrac54$ & $\tfrac{25}{16} = 1.5625$ & upper \\
+2 & $\ival{\tfrac54}{\tfrac32}$ & $\tfrac{11}{8}$ & $\tfrac{121}{64} \approx 1.8906$ & upper \\
+3 & $\ival{\tfrac{11}{8}}{\tfrac32}$ & $\tfrac{23}{16}$ & $\tfrac{529}{256} \approx 2.0664$ & lower \\
+4 & $\ival{\tfrac{11}{8}}{\tfrac{23}{16}}$ & $\tfrac{45}{32}$ & $\tfrac{2025}{1024} \approx 1.9775$ & upper \\
+5 & $\ival{\tfrac{45}{32}}{\tfrac{23}{16}}$ & $\tfrac{91}{64}$ & $\tfrac{8281}{4096} \approx 2.0217$ & lower \\
+6 & $\ival{\tfrac{45}{32}}{\tfrac{91}{64}}$ & $\tfrac{181}{128}$ & $\approx 1.99957$ & upper \\
+7 & $\ival{\tfrac{181}{128}}{\tfrac{91}{64}}$ & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+After seven steps, $\sqrt2$ is in $\ival{1.4140625}{1.421875}$, of width $\tfrac{1}{128}$. Three more steps give $\ival{\tfrac{181}{128}}{\tfrac{1449}{1024}} = \ival{1.4140625}{1.4150390625}$, of width $\tfrac{1}{1024}$: we have pinned down $1.41$ and most of the next digit.
+\end{example}
+
+Bisection has two great virtues. It always works, for any question-answering rule, not just roots. And it is completely predictable: ten steps buy a factor of $1024$, roughly three decimal digits. Its weakness is that it is slow. Every digit costs more than three steps, and the denominators double at every step, whether or not that helps.
+
+\section{Decimal search}
+
+A variation splits into ten pieces instead of two. To find the first decimal digit of $\sqrt2$, test $1.0, 1.1, 1.2, \ldots$: the squares are $1, 1.21, 1.44, 1.69, 1.96, 2.25$, so $\sqrt2$ is in $\ival{1.4}{1.5}$. For the next digit, test $1.41, 1.42, \ldots$: $1.41^2 = 1.9881$ and $1.42^2 = 2.0164$, so $\ival{1.41}{1.42}$. And so on.
+
+This is how the decimal digits of a number come from the test. Each digit is the answer to a few questions. Written out, the digits $1.41421356\ldots$ are a record of the \Yes\ intervals $\ival{1.4}{1.5}$, $\ival{1.41}{1.42}$, $\ival{1.414}{1.415}$, and so on. Chapter~14 returns to this view of decimals.
+
+\section{Higher roots}
+
+Nothing changes for cube roots and beyond except the power.
+
+\begin{example}
+For $\sqrt[3]{2}$, bisection from $\ival{1}{2}$ gives midpoints $\tfrac32$ (cube $3.375$, keep lower), $\tfrac54$ (cube $1.953$, keep upper), $\tfrac{11}{8}$ (cube $2.600$, lower), $\tfrac{21}{16}$ (cube $2.260$, lower), $\tfrac{41}{32}$ (cube $2.103$, lower), $\tfrac{81}{64}$ (cube $2.027$, lower), reaching $\ival{\tfrac54}{\tfrac{81}{64}} = \ival{1.25}{1.265625}$ after six steps. Decimal search is quicker to read: $1.25^3 = 1.953125$ and $1.26^3 = 2.000376$, so $\sqrt[3]{2}$ is in $\ival{1.25}{1.26}$.
+\end{example}
+
+The cost grows with $n$: testing a midpoint means raising it to the $n$-th power. With exact fractions, $m^n$ has a numerator with about $n$ times as many digits as $m$. That is no problem for a computer and a real nuisance by hand, which is one reason the methods of the next two chapters matter.
+
+\begin{keyidea}
+The direct test answers any question about an $n$-th root with a few multiplications. Bisection repeats the test to halve the interval each time: reliable, simple, and slow.
+\end{keyidea}
+
+\section{Roots of numbers less than one}
+
+If $0 < a < 1$, the root is between $a$ and $1$, since $a^n \le a < 1$. So start bisection with $\ival{a}{1}$. Alternatively, use $\sqrt[n]{a} = 1 / \sqrt[n]{1/a}$: trap the root of $1/a > 1$ and flip the interval. Flipping $\ival{p}{q}$ gives $\ival{1/q}{1/p}$, since taking reciprocals reverses the order of positive numbers.
+
+\teachingit
+
+Run bisection as a class race: one group does bisection, another does decimal search, and both report their interval after five minutes. Then compare the width each got per multiplication. It is a natural way to raise the question ``can we do better?'' which the next two chapters answer.
+
+Make sure students record intervals, not just midpoints. A common slip is to report ``$1.4140625$'' as the answer after seven steps, when what bisection has actually established is the interval.
+
+\inratmath
+
+Define the test once and reuse it.
+\begin{rix}
+f(x) = x\^{}2 - 2 & defined\\
+f(3/2) & 1/4\\
+f(5/4) & -7/16\\
+f(11/8) & -7/64
+\end{rix}
+A positive value means the midpoint is too big; negative means too small. For cube roots, define \texttt{g(x) = x\^{}3 - 2} and proceed the same way. RatMath's \texttt{sqrt(2)} and \texttt{2\^{}(1/3)} give certified intervals directly; bisection by hand shows how such intervals can be produced.
+
+\input{ch04-problems}
