@@ -20,3 +20,4 @@ import DedekindRelations.IntervalArithmetic
 import DedekindRelations.Examples
 import DedekindRelations.IVTExample
 import DedekindRelations.RudinCuts
+import DedekindRelations.FunctionExamples
