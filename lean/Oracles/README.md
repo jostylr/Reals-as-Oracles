@@ -13,8 +13,8 @@ corollaries each have their own counter within a section.
 
 ## What was found
 
-The mathematics holds up. Two statements need a change of wording; neither change has been made
-in the `.tex`.
+The mathematics holds up. Two statements needed a change of wording. Both changes have been
+made in the `.tex` in this pull request; they are described here as they were found.
 
 1. **Proposition 11.1(a), "with the same prophecies".** `R'(I, δ) = R(I, I_{δ/2})` only runs `R`
    with guards that are symmetric halos, and `R` may answer differently for other guards. So the
@@ -24,8 +24,8 @@ in the `.tex`.
    (`lopsided_counterexample`). What is true, and proved: every prophecy of `R'` is a prophecy
    of `R` (`haloOracle_pro`), `R'` is a proto-oracle with the same relation
    (`IsProto.haloOracle`, `haloOracle_rel`), and `R'` is complete if `R` is
-   (`IsComplete.haloOracle`). "With the same relation" in place of "with the same prophecies"
-   repairs the statement.
+   (`IsComplete.haloOracle`). The statement now says "with the same relation", and the proof
+   notes that the converse inclusion can fail.
 2. **Section 10, "the results hold with the same proofs ... with one adjustment".** Coarse
    Bisection (Proposition 5.3) needs an adjustment too. Its formula
    `|P_n| < |P_0|/2^n + 4η` uses exact midpoints, which need not lie in `D`. Splitting anywhere
@@ -34,7 +34,9 @@ in the `.tex`.
    "prophecies shorter than `4η + ε`" does hold over every base, by splitting at an element of
    `D` within `ε/8` of the midpoint (`OracleType.Coarse.exists_short`). The formula itself is
    proved under the assumption that the midpoints lie in `D` (`OracleType.Coarse.bisection`),
-   which covers `D = ℚ` and, for decimals or dyadics, costs nothing beyond one extra digit.
+   which covers `D = ℚ`. Section 10 now describes the split near the midpoint, with the bound
+   `|P_n| < |P_0|/2^n + 4η + 2s` for splits within `s` of it (`OracleType.Coarse.exists_shorter`
+   is one step).
 
 Smaller remarks, none of which affects a result:
 
