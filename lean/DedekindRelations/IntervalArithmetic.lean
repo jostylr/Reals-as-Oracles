@@ -1,4 +1,5 @@
 import DedekindRelations.RelationField
+import DedekindRelations.ChangeBase
 
 /-!
 # Interval formulas (Section 11 of the paper)
@@ -298,5 +299,101 @@ theorem Relation.inv_rel_iff {x : Relation F} (hx : x ≠ 0) {c d : F} :
     rintro K ⟨I, hI, hK⟩
     obtain ⟨p, hp, -, hpJ⟩ := exists_inv_mem_of_one_mem_hull (h _ _ (hI ())).1 (h _ _ (hI ())).2
     exact ⟨p⁻¹, hpJ, hK (fun _ => p) (fun _ => hp)⟩
+
+/-! ## Reciprocals over a base -/
+
+/-- A point of `D` strictly between two points of the field. -/
+theorem IsBase.exists_between {D : Set F} [hD : IsBase D] {a b : F} (h : a < b) :
+    ∃ s ∈ D, a < s ∧ s < b := by
+  obtain ⟨s, hs, hsb⟩ := hD.dense a b h.ne
+  rw [sbet_iff_lt] at hsb
+  exact ⟨s, hs, by grind⟩
+
+/-- For `x ≠ 0̄`, the intervals containing `1 / I` for an `x`-interval `I` with ends in `D`
+include intervals of every positive length. -/
+theorem exists_short_inv_base {D : Set F} [IsBase D] {x : Relation F} (hx : x ≠ 0) {ε : F}
+    (hε : 0 < ε) : ∃ a ∈ D, ∃ b ∈ D, x.rel a b ∧ ∃ c : F,
+      ∀ t, Bet a t b → t ≠ 0 ∧ |t⁻¹ - c| ≤ ε := by
+  obtain ⟨m, hm, hz⟩ := exists_pos_of_ne_zero hx
+  set δ := min (m / 4) (ε * m ^ 2 / 16) with hδdef
+  have hδ : 0 < δ := lt_min (by positivity) (by positivity)
+  have hδm : δ ≤ m / 4 := min_le_left _ _
+  have hδ2 : 2 * (2 * δ) / (m / 2) ^ 2 ≤ ε := by
+    have : δ ≤ ε * m ^ 2 / 16 := min_le_right _ _
+    rw [div_le_iff₀ (by positivity)]; nlinarith
+  obtain ⟨r, hr⟩ := exists_near x hδ
+  rcases hz with hz | hz
+  · have h1 : m ≤ r + δ := Relation.ofPoint_le_ofPoint.1 (le_trans hz hr.2)
+    obtain ⟨a, ha, ha1, ha2⟩ := IsBase.exists_between (D := D)
+      (show max (r - δ) m - δ < max (r - δ) m by linarith)
+    obtain ⟨b, hb, hb1, hb2⟩ := IsBase.exists_between (D := D) (show r + δ < r + δ + δ by linarith)
+    have hmax1 := le_max_left (r - δ) m
+    have hmax2 := le_max_right (r - δ) m
+    have hxa : Relation.ofPoint a ≤ x := by
+      refine le_trans (Relation.ofPoint_le_ofPoint.2 ha2.le) ?_
+      rcases max_cases (r - δ) m with ⟨e, -⟩ | ⟨e, -⟩ <;> rw [e]
+      · exact hr.1
+      · exact hz
+    have hxb : x ≤ Relation.ofPoint b := le_trans hr.2 (Relation.ofPoint_le_ofPoint.2 hb1.le)
+    have hab : a ≤ b := Relation.ofPoint_le_ofPoint.1 (le_trans hxa hxb)
+    refine ⟨a, ha, b, hb, (Relation.rel_iff_le_of_le hab).2 ⟨hxa, hxb⟩, r⁻¹, fun t ht => ?_⟩
+    rw [bet_iff_le] at ht
+    have ht' : a ≤ t ∧ t ≤ b := by grind
+    have htm : m / 2 ≤ t := by linarith
+    refine ⟨by intro h0; rw [h0] at htm; linarith, le_trans (est_inv (by positivity) ?_ ?_ ?_) hδ2⟩
+    · rw [abs_of_pos (by linarith)]; exact htm
+    · rw [abs_of_pos (by linarith)]; linarith
+    · rw [abs_le]; constructor <;> linarith
+  · have h1 : r - δ ≤ -m := Relation.ofPoint_le_ofPoint.1 (le_trans hr.1 hz)
+    obtain ⟨b, hb, hb1, hb2⟩ := IsBase.exists_between (D := D)
+      (show min (r + δ) (-m) < min (r + δ) (-m) + δ by linarith)
+    obtain ⟨a, ha, ha1, ha2⟩ := IsBase.exists_between (D := D) (show r - δ - δ < r - δ by linarith)
+    have hmin1 := min_le_left (r + δ) (-m)
+    have hmin2 := min_le_right (r + δ) (-m)
+    have hxb : x ≤ Relation.ofPoint b := by
+      refine le_trans ?_ (Relation.ofPoint_le_ofPoint.2 hb1.le)
+      rcases min_cases (r + δ) (-m) with ⟨e, -⟩ | ⟨e, -⟩ <;> rw [e]
+      · exact hr.2
+      · exact hz
+    have hxa : Relation.ofPoint a ≤ x := le_trans (Relation.ofPoint_le_ofPoint.2 ha2.le) hr.1
+    have hab : a ≤ b := Relation.ofPoint_le_ofPoint.1 (le_trans hxa hxb)
+    refine ⟨a, ha, b, hb, (Relation.rel_iff_le_of_le hab).2 ⟨hxa, hxb⟩, r⁻¹, fun t ht => ?_⟩
+    rw [bet_iff_le] at ht
+    have ht' : a ≤ t ∧ t ≤ b := by grind
+    have htm : t ≤ -(m / 2) := by linarith
+    refine ⟨by intro h0; rw [h0] at htm; linarith, le_trans (est_inv (by positivity) ?_ ?_ ?_) hδ2⟩
+    · rw [abs_of_neg (by linarith)]; linarith
+    · rw [abs_of_neg (by linarith)]; linarith
+    · rw [abs_le]; constructor <;> linarith
+
+/-- Proposition 11.3, second statement: over a base `D`, an interval `J` is a `1/x`-interval
+exactly when `1 ∈ I · J` for every `x`-interval `I` with ends in `D`.  (That `D` contains `1`
+and is closed under multiplication is not needed for this; it keeps the products in `D`.) -/
+theorem Relation.inv_rel_iff_base {D : Set F} [IsBase D] {x : Relation F} (hx : x ≠ 0)
+    {c d : F} : (x⁻¹).rel c d ↔
+      ∀ a ∈ D, ∀ b ∈ D, x.rel a b → mulLo a b c d ≤ 1 ∧ 1 ≤ mulHi a b c d := by
+  constructor
+  · intro h a _ b _ hab
+    exact (Relation.inv_rel_iff hx).1 h a b hab
+  · intro h
+    -- the intervals containing `1 / I`, for `I` with ends in `D`
+    set G : Set (F × F) := {K | ∃ a ∈ D, ∃ b ∈ D, x.rel a b ∧ ∀ t, Bet a t b → Bet K.1 t⁻¹ K.2}
+      with hG
+    have hsub : G ⊆ (x⁻¹).family := by
+      rintro K ⟨a, _, b, _, hab, hK⟩
+      exact Relation.inv_rel (I := (a, b)) hab hK
+    have hfine : IsFineFamily G := by
+      refine ⟨pairwiseMeet_of_subset hsub, fun ε hε => ?_⟩
+      obtain ⟨a, ha, b, hb, hab, c, hc⟩ := exists_short_inv_base (D := D) hx
+        (show 0 < ε / 3 by positivity)
+      refine ⟨(c - ε / 3, c + ε / 3), ⟨a, ha, b, hb, hab, fun t ht => bet_of_abs_le (hc t ht).2⟩, ?_⟩
+      show |c - ε / 3 - (c + ε / 3)| < ε
+      rw [abs_lt]; constructor <;> linarith
+    have hgen : x⁻¹ = generate G hfine.isBracketing := generate_unique _ hsub
+    rw [hgen]
+    rintro K ⟨a, ha, b, hb, hab, hK⟩
+    obtain ⟨p, hp, -, hpJ⟩ :=
+      exists_inv_mem_of_one_mem_hull (h a ha b hb hab).1 (h a ha b hb hab).2
+    exact ⟨p⁻¹, hpJ, hK p hp⟩
 
 end DedekindRelations
