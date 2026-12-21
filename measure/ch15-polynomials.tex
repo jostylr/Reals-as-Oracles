@@ -46,10 +46,31 @@ Divide the quotient by $x - a$ again, and again, collecting the remainders. The 
 \[
   p(x) = c_0 + c_1(x - a) + c_2(x - a)^2 + \cdots + c_n(x - a)^n .
 \]
-For our cubic at $a = 2$, three more rounds of synthetic division give
+Why this works: the first division gives $p(x) = (x - a)q_1(x) + c_0$. Dividing $q_1$ gives $q_1(x) = (x - a)q_2(x) + c_1$, so $p(x) = c_0 + c_1(x - a) + (x - a)^2 q_2(x)$, and so on until the quotient is a constant.
+
+For our cubic at $a = 2$, the rounds can be stacked in one table. Each round works on the row above it, without its last entry, and the last entry of each round (boxed) is the next coefficient:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{r|rrrr}
+ & $1$ & $0$ & $-2$ & $-5$ \\
+$2$ & & $2$ & $4$ & $4$ \\
+\hline
+ & $1$ & $2$ & $2$ & \hlc{-1} \\
+$2$ & & $2$ & $8$ & \\
+\hline
+ & $1$ & $4$ & \hlc{10} & \\
+$2$ & & $2$ & & \\
+\hline
+ & $1$ & \hlc{6} & & \\
+\hline
+ & \hlc{1} & & &
+\end{tabular}
+\end{center}
+Reading the boxed numbers from the top: $c_0 = -1$, $c_1 = 10$, $c_2 = 6$, $c_3 = 1$. So
 \[
   x^3 - 2x - 5 = -1 + 10(x - 2) + 6(x - 2)^2 + (x - 2)^3 .
 \]
+(Check at $x = 3$: $-1 + 10 + 6 + 1 = 16 = p(3)$.)
 This is the polynomial as seen from $2$. Writing $h = x - 2$, near $h = 0$ the terms $6h^2 + h^3$ are small, so $p \approx -1 + 10h$, which is zero at $h = 0.1$. So the root is near $2.1$. That is Newton's method, read off the coefficients.
 
 The coefficient $c_1$ is the slope of $p$ at $a$: the \emph{derivative} $p'(a)$. For a polynomial it can be computed directly by the rule ``multiply each coefficient by its power and lower the power by one'':
@@ -65,12 +86,41 @@ The polynomial $s(x) = x^3 - 3x + 2$ factors as $(x - 1)^2(x + 2)$. At $x = 1$ i
 A repeated root of $p$ is also a root of $p'$, and the \emph{greatest common divisor} of $p$ and $p'$ collects exactly the repeated factors. It is found by Euclid's algorithm, just as for whole numbers: divide, keep the remainder, divide the divisor by the remainder, and stop at remainder zero.
 
 \begin{example}
-$s(x) = x^3 - 3x + 2$ and $s'(x) = 3x^2 - 3$.
-\begin{itemize}
-\item $x^3 - 3x + 2 = \tfrac{x}{3}(3x^2 - 3) + (-2x + 2)$.
-\item $3x^2 - 3 = \bigl(-\tfrac32 x - \tfrac32\bigr)(-2x + 2) + 0$.
-\end{itemize}
-The last nonzero remainder is $-2x + 2$, a multiple of $x - 1$. So $\gcd(s, s') = x - 1$, and dividing it out leaves $\tfrac{s(x)}{x - 1} = x^2 + x - 2 = (x - 1)(x + 2)$, which has the same roots as $s$, each only once.
+\emph{Factoring $s$ with synthetic division.} Trying small whole numbers, $s(1) = 0$, so divide by $x - 1$; the quotient also vanishes at $1$, so divide again:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{r|rrrr}
+ & $1$ & $0$ & $-3$ & $2$ \\
+$1$ & & $1$ & $1$ & $-2$ \\
+\hline
+ & $1$ & $1$ & $-2$ & \hlc{0} \\
+$1$ & & $1$ & $2$ & \\
+\hline
+ & $1$ & $2$ & \hlc{0} & \\
+\end{tabular}
+\end{center}
+The first round gives $s(x) = (x - 1)(x^2 + x - 2)$, the second $x^2 + x - 2 = (x - 1)(x + 2)$. So $s(x) = (x - 1)^2(x + 2)$. Here a lucky guess found the root; the gcd finds a repeated root without any guessing.
+\end{example}
+
+\begin{example}
+\emph{Euclid's algorithm for $s$ and $s'$.} By the rule of the previous section, $s'(x) = 3x^2 - 3$. Each division step cancels the highest power with a multiple of the divisor.
+
+\emph{Step 1: divide $s$ by $s'$.} The leading terms are $x^3$ and $3x^2$, and $x^3 = \tfrac{x}{3} \cdot 3x^2$. So subtract $\tfrac x3 s'(x) = x^3 - x$:
+\[
+  s(x) - \tfrac{x}{3}\,s'(x) = (x^3 - 3x + 2) - (x^3 - x) = -2x + 2 .
+\]
+The remainder has lower degree than $s'$, so this step is done: $s(x) = \tfrac{x}{3}\,s'(x) + (-2x + 2)$.
+
+\emph{Step 2: divide $s'$ by the remainder $-2x + 2$.} Now $3x^2 = -\tfrac32 x \cdot (-2x)$, so subtract $-\tfrac32 x(-2x + 2) = 3x^2 - 3x$:
+\[
+  (3x^2 - 3) - (3x^2 - 3x) = 3x - 3 .
+\]
+That still has degree $1$, the same as $-2x + 2$, so take another step: $3x = -\tfrac32 \cdot (-2x)$, and subtracting $-\tfrac32(-2x + 2) = 3x - 3$ leaves $0$. Together,
+\[
+  3x^2 - 3 = \bigl(-\tfrac32 x - \tfrac32\bigr)(-2x + 2) + 0 .
+\]
+
+The last nonzero remainder is $-2x + 2 = -2(x - 1)$. A gcd is only fixed up to a constant multiple, so we take $\gcd(s, s') = x - 1$. Dividing it out with one round of synthetic division (the first round of the table above) leaves $\tfrac{s(x)}{x - 1} = x^2 + x - 2 = (x - 1)(x + 2)$, which has the same roots as $s$, each only once.
 \end{example}
 
 \begin{keyidea}
