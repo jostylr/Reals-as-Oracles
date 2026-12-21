@@ -3,689 +3,430 @@
 \usepackage{realoracles}
 
 
-\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{corollary}{Corollary}[section]
 \newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}{Theorem}
 
-\title{Topological Completions with Oracles}
+\newcommand{\Dref}{\cite{taylor24dedekind}}        % the betweenness relations paper
+\newcommand{\Oref}{\cite{taylor24oraclerbr}}       % the oracles paper
+\newcommand{\ball}[2]{B[#1, #2]}                   % the ball with center #1 and radius #2
+\newcommand{\cE}{\overline{E}}                     % the set of locating families of E
+\newcommand{\cd}{\overline{d}}                     % the distance on locating families
+\newcommand{\spn}[2]{D(#1, #2)}                    % span of two balls
+\newcommand{\gap}[2]{s(#1, #2)}                    % gap of two balls
+\newcommand{\rad}[1][x]{\rho_{#1}}                 % the radius function of a locating family
+
+\title{Completing Metric Spaces with Families of Balls}
 \jtauthor
-\date{December 19, 2023}
+\date{\today}
 
-
-
-
-%\sloppy%\openup-.1\jot
 \begin{document}\maketitle
 \begin{abstract}
-Completing a metric space using equivalence classes of Cauchy sequences is a standard approach. Another approach is to use ultrafilters. The approach of this paper is to do something somewhat intermediate between them. A point in the completed space will be an object, called an oracle, which says Yes or No when presented with a ball in the metric space. It says Yes if the completed point ought to be in it and No otherwise. The contractive fixed point theorem is established in this context as a demonstration of the similarities and differences of this approach to the standard approach. The paper finishes with some thoughts on more generic topological spaces where this approach can be used to explore quotient spaces and compactifications of Hausdorff spaces. 
+A point of the completion of a metric space is usually defined as an equivalence class of Cauchy sequences. This paper defines it instead as the set of balls that ought to contain the point. A ball is a center together with a radius, and two balls meet when the distance between their centers is at most the sum of their radii. A locating family is a set of balls that is closed under enlargement, pairwise meeting, contains balls of arbitrarily small radius, and contains the smallest ball at each center. There is exactly one locating family for each point of the completion, so no equivalence classes are needed, and no sequences appear in the construction or in the proof that it is complete. Completeness takes the form that completing a second time adds nothing, or equivalently that every pairwise meeting family of balls with arbitrarily small radii has a common point. Any such family generates exactly one locating family, which is how points are produced in practice. As an illustration, the contraction mapping theorem is proved by writing down one family of balls and checking a single inequality. The construction is the metric counterpart of the rational betweenness relations of \Dref{}, with balls in place of intervals, and it agrees with Richman's completion by locations.
 \end{abstract}
 
-\tableofcontents
-
-
 \section{Introduction}
 
-The goal is to expand the ideas of \cite{taylor24oraclerbr} to more general spaces. The basic structure on the space will be a scale-indexed set of indistinguishability relations. This structure is equivalent to the structure of approach spaces, a structure which covers metric spaces, uniform spaces, and even general topological spaces in a certain trivializing sense. 
+In \Dref{}, a real number $x$ is defined as a rational betweenness relation: the set of inclusive rational intervals that ought to contain $x$. The relation is a single object, with no equivalence classes, and a rational $q$ is represented exactly, by the presence of the singleton interval $q \rint q$. Any pairwise intersecting family of intervals that narrows to a point generates exactly one relation, and this is how real numbers are produced in practice.
 
+This paper does the same for a metric space $E$. Intervals are replaced by balls, and a point of the completion is the set of balls that ought to contain it. Three choices make this work cleanly.
 
+First, a ball is the pair of its center and its radius, not the set of points it contains. In an incomplete space, two balls can be disjoint as sets of points while they visibly share a missing point. In the rationals, the ball of radius $\sqrt{2}$ about $0$ and the ball of radius $3 - \sqrt{2}$ about $3$ have no rational in common, though both ought to contain $\sqrt{2}$. So the basic notion is that two balls \emph{meet} when the distance between their centers is at most the sum of their radii. This is decided from the data of the balls alone.
 
-\section{Introduction}
+Second, balls are closed, and radius $0$ is allowed. The ball $\ball{p}{0}$ plays the role of the singleton interval. A point $p$ of $E$ is represented by the family of all balls that contain it, and that family is recognized by containing $\ball{p}{0}$.
 
-Our primary task is to explore how to complete metric spaces using the notion of oracles. Oracles are defined on a collection of containers of points in a space. For completing the rationals to real numbers, these containers were inclusive rational intervals, including singleton intervals consisting of exactly one rational. For metric spaces, the containers will be nominally closed balls with the data being the center point and the radius. For more general topological spaces, these ideas lead to the well-trodden theory of ultrafilters \cite{samuel}. But metric spaces allow for slightly simpler structures to consider. 
+Third, pairwise meeting is not enough in a metric space, and this is the main difference from the linear case. Three intervals that pairwise intersect have a common point, but three balls in the plane can pairwise meet without having one. So the requirement that a family contain arbitrarily small balls, which is a theorem in \Dref{} for the rationals, is an axiom here.
 
-This idea is based on, but not dependent on, the idea of viewing real numbers as oracles. Namely, that a real number is an object that identifies whether a real number is between two given rational numbers or not. See \cite{taylor23main} for the full details and \cite{taylor23teaser} for a very brief overview of it. 
- 
-In a separate work, \cite{taylor23maudlin}, these ideas will be pursued in the context of the theory of Linear Structures, a recent alternative topological framework put forth by Tim Maudlin \cite{maudlin}. The idea of Linear Structures is that lines are fundamental to physical spaces and can be a better unifying notion across finite, discrete, dense, and complete spaces than the standard notion of open sets. The concept of betweenness is essential in that work and this makes the ideas of oracles a natural fit. 
+The resulting objects are called \textbf{locating families}. Section~\ref{sec:balls} sets up balls. Section~\ref{sec:locating} defines locating families by five independent properties and shows that each is determined by one function on $E$, the smallest admissible radius at each center. Section~\ref{sec:fine} shows that every fine family of balls generates exactly one locating family; fine families are the working tool, and a Cauchy sequence is one way to produce one. Section~\ref{sec:completion} puts a distance on the set $\cE$ of locating families and shows that $E$ sits in it isometrically and densely, and that a ball is in a locating family exactly when it contains the corresponding point of $\cE$. Section~\ref{sec:complete} proves that $\cE$ is complete in the sense that its own locating families are all rooted, and compares this with Cauchy completeness; the comparison is the only place sequences and a choice principle appear. Section~\ref{sec:maps} extends Lipschitz maps and proves that the completion is unique. Section~\ref{sec:contraction} proves the contraction mapping theorem. Section~\ref{sec:covering} gives the analog of the Separation property of \Dref{}, which requires that balls can be covered by finitely many small balls, and describes the oracles that query a locating family with a tolerance. Section~\ref{sec:related} compares with other constructions.
 
-\section{Filters}
+The real numbers are assumed, since distances and radii are real numbers. They may be taken from \Dref{} or from anywhere else. The paper is otherwise self-contained.
 
-Here we briefly define what a filter will be for us and useful filter related definitions. Filters are generally presented as a collection of sets that satisfy a set of properties to allow for a partial ordering. We will present a slightly different view of this though, at base, it is the same. 
+Throughout, $(E, d)$ is a nonempty metric space: $d(p,q) \geq 0$ with equality exactly when $p = q$, $d(p,q) = d(q,p)$, and $d(p,q) \leq d(p,m) + d(m,q)$. The letters $a, b, c, p, q$ denote points of $E$, the letters $r, s, t$ denote radii, and $x, y, z$ denote locating families.
 
-A realm of containers is a defined set of objects that have an ability to say when there is overlap between the two objects and also have the ability to say when one object contains another. Set containment and set intersection are the foundations of this idea, but we often try to formulate it more on the level of rules rather than set element checking. 
+\section{Balls}\label{sec:balls}
 
-A rule on a realm of containers is a function which takes in a container and returns Yes or No, also coded as 1 or 0, respectively. A Yes-container is a container for which the rule says Yes on it. A No-container is one which the rule says No.
+A \textbf{ball} of $E$ is a pair consisting of a point $c \in E$, its \textbf{center}, and a real number $r \geq 0$, its \textbf{radius}. It is written $\ball{c}{r}$. For a ball named $A$, its center is $c_A$ and its radius is $r_A$. Two balls are equal only when they have the same center and the same radius. The point $q$ is \textbf{in} $\ball{c}{r}$, or $\ball{c}{r}$ \textbf{contains} $q$, when $d(c,q) \leq r$. The set of points in a ball does not determine the ball: in the space $\mathbb{Q} \cap [0,1]$, the balls $\ball{0}{2}$ and $\ball{0}{5}$ contain the same points.
 
-A filter-rule is a rule on a realm of containers which satisfies:
+Three quantities compare two balls $A$ and $B$:
+\begin{align*}
+    \text{the \textbf{span}} \quad & \spn{A}{B} = r_A + d(c_A, c_B) + r_B, \\
+    \text{the \textbf{gap}} \quad & \gap{A}{B} = d(c_A, c_B) - r_A - r_B, \\
+    \text{the \textbf{moat} of $B$ in $A$} \quad & r_A - d(c_A, c_B) - r_B.
+\end{align*}
+If $p$ is in $A$ and $q$ is in $B$, the triangle inequality gives
+\[ \gap{A}{B} \leq d(p,q) \leq \spn{A}{B}. \]
+The span and the gap are symmetric in $A$ and $B$.
 
+The ball $A$ \textbf{encloses} $B$ if the moat of $B$ in $A$ is nonnegative, that is, if $d(c_A, c_B) + r_B \leq r_A$. If $A$ encloses $B$, then every point in $B$ is in $A$, since $d(c_A, q) \leq d(c_A, c_B) + d(c_B, q) \leq d(c_A, c_B) + r_B$. Enclosing is reflexive and transitive: if $A$ encloses $B$ and $B$ encloses $C$, then $d(c_A, c_C) + r_C \leq d(c_A, c_B) + d(c_B, c_C) + r_C \leq d(c_A, c_B) + r_B \leq r_A$. A ball $\ball{c}{r'}$ encloses $\ball{c}{r}$ exactly when $r' \geq r$, and $\ball{c}{r}$ encloses $\ball{p}{0}$ exactly when $p$ is in $\ball{c}{r}$.
+
+The balls $A$ and $B$ \textbf{meet} if their gap is not positive, that is, if $d(c_A, c_B) \leq r_A + r_B$. They are \textbf{separated} if their gap is positive. If some point is in both $A$ and $B$, then they meet. The converse fails in general, as the example in the Introduction shows, and it is meeting, not having a common point of $E$, that is used throughout. If $A$ encloses $B$, then $A$ meets every ball that $B$ meets: if $d(c_B, c_C) \leq r_B + r_C$, then $d(c_A, c_C) \leq d(c_A, c_B) + r_B + r_C \leq r_A + r_C$. The balls $\ball{p}{0}$ and $\ball{q}{0}$ meet only when $p = q$, and $\ball{c}{r}$ meets $\ball{p}{0}$ exactly when $p$ is in $\ball{c}{r}$.
+
+When $E = \mathbb{Q}$ with $d(p,q) = |p - q|$ and the radius is rational, the ball $\ball{c}{r}$ is the inclusive interval $(c - r) \rint (c + r)$ of \Dref{}, every interval is such a ball, enclosing is containment, and meeting is intersecting.
+
+\section{Locating Families}\label{sec:locating}
+
+A \textbf{locating family} of $E$ is a set $x$ of balls of $E$ with the following properties. The members of $x$ are called \textbf{$x$-balls}.
 \begin{enumerate}
-    \item Consistency. If $A$ contains $B$ and $B$ is a Yes-container, then $A$ is a Yes-container. 
-    \item Existence. There exists a container $A$ which is a Yes-container. 
-    \item Overlapping. If $A$ and $B$ are Yes-containers, then $A$ and $B$ overlap as containers. 
+    \item Existence. There is an $x$-ball.
+    \item Consistency. If $B$ is an $x$-ball and $A$ encloses $B$, then $A$ is an $x$-ball.
+    \item Meeting. Any two $x$-balls meet.
+    \item Fine. For every $\varepsilon > 0$, there is an $x$-ball of radius less than $\varepsilon$.
+    \item Closed. If $\ball{c}{r'}$ is an $x$-ball for every $r' > r$, then $\ball{c}{r}$ is an $x$-ball.
 \end{enumerate}
+The set of locating families of $E$ is denoted $\cE$. The intent is that $x$ is a possibly new point and that the $x$-balls are the balls that contain it. Theorem~\ref{thm:balls-are-balls} makes this literally true.
 
-A filter-rule is proper if there exists at least one No container. All of the filter-rules we consider will be proper. 
+For $p \in E$, let $\qrel{p}$ be the set of all balls that contain $p$. It is a locating family. Existence and Fine hold because $\ball{p}{0}$ is a member. Consistency holds because a ball enclosing a ball that contains $p$ also contains $p$. Meeting holds because two balls with the common point $p$ meet. Closed holds because $d(c,p) \leq r'$ for all $r' > r$ gives $d(c,p) \leq r$. A locating family $x$ is \textbf{rooted} at $p$ if $\ball{p}{0}$ is an $x$-ball, and $p$ is then the \textbf{root} of $x$.
 
-A filter-rule $R$ extends the filter-rule $S$ if a container being Yes for $S$ implies it is Yes for $R$. A filter is a maximal filter if it cannot be extended by any proper filter-rule. 
-
-The idea of a filter is that one is trying to filter out irrelevant bits and zoom in on the object of concern. A rooted maximal filter is one in which there is a single container that is contained in all the other containers. A neighborly maximal filter is one which has no root, that is, there is no Yes-container contained in all the other Yes containers.\footnote{A maximal filter is essentially an ultra-filter, a rooted maximal filter is essentially a principal ultra-filter, and a neighborly maximal filter is essentially a free ultra-filter. We use different terms as the standard terms generally represent set constructs and we are focusing on rule-based concepts.  }
-
- 
-\section{Metric Spaces}
-
-
-Given a dense metric space, we can complete it by considering containment in balls. In completing the real numbers, we used the Interval Separation property, namely, that in splitting a Yes interval, one would generally find one subinterval to be Yes and the other No. The exception was exactly when the partitioning rational was the root of the oracle, in which case both subintervals would be Yes as well as the singleton interval. 
-
-For a general metric space, that property does not seem to have an analog. But an alternative property is the Two Point Separation Property which is roughly that given two points, we can find a Yes-ball that does not include one of those points. This is a way of expressing that the oracle is converging on just one point. The downside of this property is that it is a little less constructive than the Interval Separation Property in that it just wills the existence of a Yes-ball rather than being presented with choices to check.
-
-A metric space is a set $E$ equipped with a distance function, $d$, which takes in pairs of points from $E$ and returns a non-negative number. We will use $d_E$ if we need to distinguish different distance functions for different metric spaces. A distance function must be symmetric, non-negative, and is zero exactly when computing the distance from a point to itself. In addition, it must satisfy the triangle inequality $d(x,y) \leq d(x,y) + d(y,z)$. 
-
-A ball is specified by a point $c$ (the center) and a radius $r$. It is a rule $B[c,r]$ such that $B[c,r](q) = 1$ if and only if the distance $d(c,q) \leq  r$; we say that $q$ is contained in $B[c,r]$ and may write $q \in B[c,r]$ to indicate that. The radius is generally taken to be non-negative real numbers though non-negative rationals would be sufficient for most of our purposes. If we name a ball $A$, for example, then we will denote its radius as $r_A$ and its center as $c_A$. Two balls $A$ and $B$ are disjoint if there does not exist any point $q$ that is contained in both $A$ and $B$. They are separated if the separation $s_{A,B} = d(c_A, c_B) - r_A - r_B > 0$. In that case, every pair of $a \in A$ and $b \in B$, we have $d(a,b) \geq s_{A,B}$ by the Triangle Inequality ($d(c_A, c_B) \leq d(c_A, a) + d(a,b) + d(c_B, b) \leq r_A + d(a,b) + r_B$).  Two  balls can be disjoint and not separated if the balls are not full from missing regions of the space in terms of the metric. 
-
-
-The intuition of one ball $B$ being inside another ball $A$ is that  $B(p) = 1$ implies $A(p) = 1$. We will say $A$ contains $B$ in that case. But when we say that $B$ is strictly contained in $A$ or that $A$ strictly contains $B$, it will mean that $d(c_A, c_B) + r_B < r_A$. This does imply that if $p$ is in $B$, then $p$ is in $A$ as $d(c_A, p) \leq d(c_A, c_B) + d(c_B, p) \leq d(c_A,c_B) + r_B < r_A$. It does not imply, however, that all balls that satisfy the set containment are strictly contained in $A$ by the distance condition. We are essentially demanding a gap between the contained ball and the boundary of the containing ball. In particular, $m = r_A - d(c_A,c_B) - r_B > 0$ is the \textbf{moat} of $B$ in $A$. Any two balls which have the same center but different radii will have the property that the one with the smaller radii has a moat in the larger one. Strict containment is transitive.
-
-We do consider balls of the form $B[p, 0]$. As a point set, this is just the set containing $p$. They represent $p$ and will be the roots of rooted maximal filters.  For ease of statements, we consider balls of radius 0 to be strictly contained in themselves. They are strictly contained in another ball $B[c, r]$ if and only if $d(c, p) < r$. 
-
-Our first primary interest will be with dense regions in a metric space. A region is \textbf{dense} if for any given point $c$ in the region, and any radius $r>0$, there exists a point $q \in E$ such that $q \neq c$ and $q$ is in $B[c,r]$. An \textbf{isolated point $c$} is a point in which there exists an \textbf{isolating} ball $B[c, r]$, $r > 0$, with the property that $c$ is the only point in the ball. Necessarily, if $0 < s < r$, then $B[c, s]$ is also an isolating ball and identical as a point set to both $B[c,r]$ and $B[c,0]$. Note that by our definition, despite them being all the same point-set, we do have that $B[c,s]$ is moated in $B[c,r]$.
-
-
-
-\section{Neighborly Oracles in a Metric Space}
-
-We can now give our definition of a neighborly oracle for a metric space $E$. The Oracle of $\alpha$ is a rule defined on balls that decides on whether they are a Yes-ball or No-ball and satisfies: 
-\begin{enumerate}
-    \item Consistency. If ball $B$ strictly contains $C$ and $C$ is a Yes-ball, then $B$ is a Yes-ball.
-    \item Existence. There exists $B$ such that $B$ is a Yes-ball.
-    \item Intersecting. If $B$ and $C$ are Yes-balls, then there is a ball that is strictly contained in both $B$ and $C$. 
-    \item Two Point Separation. Given a Yes-ball $B$ and two points in $B$, then there is a Yes-ball strictly contained in $B$ which does not contain at least one of the given points. 
-    \item Closed. If a point $p$ is in all Yes balls, then $B[p,0]$ is a Yes ball. 
-\end{enumerate}
-
-The first three items are ensuring that this is a filter in the realm of containers that are balls where containment is strict containment and intersection is the overlapping with a strictly contained ball in the overlap. 
-
-The last two items are what ensures it narrows down to a given point. The Closed property ensures that existing points are contained in the oracles. 
-
-As we will later explain, the oracle presentation is equivalent to looking at a maximal family of overlapping, notionally shrinking balls (fonsbs). The oracle presentation is preferred to emphasize the querying nature of it, but the fonsbs often naturally arise and are sufficient to know what oracle is being discussed. 
-
-\subsection{Rooted Oracles}
-
-The first example of an oracle is that of the oracles that contain an existing point. Namely, let $p \in E$. Then the Oracle of $p$ is defined as the set of all balls that strictly contain $P = B[p,0]$ and we add in $P$ as well. We can quickly establish that it is an oracle.
-
-\begin{enumerate}
-    \item Consistency. If a ball $B$ strictly contains a ball $C$ and $C$ is a Yes-ball, then $C$ strictly contains $P$. Thus, $B$ strictly contains $P$ and is therefore a Yes-ball. 
-    \item Existence. $B[p, r]$ for any $r \geq 0$ is an example. Such balls are not empty as they contain $p$. 
-    \item Intersecting. They both strictly contain $P$. 
-    \item Two Point Separation. $P$ is strictly contained in any of the Yes balls and contains one point. Thus, this property is satisfied. 
-    \item Closed. $P$ is explicitly contained it. 
-\end{enumerate}
-
-
-We have established that there is a natural injection from $E$ into the space of Oracles of $E$, namely, $p$ is mapped to the Oracle of $p$. Note that the Oracle of $q$ and the Oracle of $p$ are distinct if $p \neq q$ since $B[p,0]$ and $B[q,0]$ are disjoint and will be Yes for their own Oracle, but No for the other one. 
-
-We say an oracle $\alpha$ is \textbf{rooted} at $p$ if $\alpha$ is the Oracle of $p$. If $p$ is contained in all Yes balls, then we claim that it is the Oracle of $p$. The Closed property tells us that under these conditions, $B[p, 0]$ is a Yes-ball. Consistency then implies that all balls that strictly contain $B[p,0]$ are Yes balls. Furthermore, the Intersection property implies that all Yes-balls must intersect $B[p,0]$ which implies they contain it. Thus, it is the Oracle of $p$. 
-
-Furthermore, if an isolating ball of $p$ is a Yes-ball for an oracle, then it is also the Oracle of $p$. Indeed, because of the Intersection property, all the Yes balls have to intersect with the isolating ball which means they contain $p$. By the Closed property, we then have $B[p,0]$ as a Yes ball which implies it is the Oracle of $p$. 
-
-
-\subsection{The Narrowing Property}
-
-An equivalent replacement for the Two Point Separation Property is the Narrowing Property: Given any Yes-ball $B$ for the oracle $\alpha$ and real number $\varepsilon >0$, we can find a Yes-ball whose diameter is less than $\varepsilon$ and is strictly contained in $B$.
-
-\begin{proposition}
-    The Two Point Separation Property and the Narrowing Property are equivalent.
+\begin{proposition}\label{prop:rooted}
+    A locating family $x$ is rooted at $p$ if and only if $x = \qrel{p}$, and this holds if and only if $p$ is in every $x$-ball. A locating family has at most one root.
 \end{proposition}
 
 \begin{proof}
+    Let $\ball{p}{0}$ be an $x$-ball. Every $x$-ball meets it, by Meeting, and so contains $p$; thus $x \subseteq \qrel{p}$. Every ball that contains $p$ encloses $\ball{p}{0}$ and is an $x$-ball by Consistency; thus $\qrel{p} \subseteq x$. Conversely, $\ball{p}{0}$ is a member of $\qrel{p}$.
 
-If we have the Narrowing Property, then we can choose a Yes-ball strictly contained in the given ball whose radius is strictly less than half the distance between the two points. This ball will not be able to contain both points since the distance between any two points $p, q$ in a ball $B[c, r]$ is $d(p,q) \leq d(p, c) + d(q,c) \leq 2r$. Thus, if $ r < \frac{d(q,p)}{2}$, then the previous fact implies that if $p$ and $q$ were in the ball $B[c, r]$, then $d(p,q) \leq 2 r < 2\frac{d(p,q)}{2} = d(p,q)$ which is not possible. 
+    If $x = \qrel{p}$, then $p$ is in every $x$-ball. Suppose instead that $p$ is in every $x$-ball, and let $r' > 0$. By Fine there is an $x$-ball $\ball{c}{t}$ with $t \leq r'/2$. Since $p$ is in it, $d(p,c) + t \leq 2t \leq r'$, so $\ball{p}{r'}$ encloses it and is an $x$-ball. By Closed, $\ball{p}{0}$ is an $x$-ball.
 
-For the other direction, let $B_0 = B[c_0, r_0]$ be the initial Yes-ball. Assume $B_i = B[c_i, r_i]$ is defined and a Yes-ball. We proceed as follows. 
-
-If $B[c_i, \frac{r_i}{3}]$ is an isolating ball, then $B[c_i, 0]$ works as the desired ball and we are done. This includes the case of $r_i = 0$.
-
-If it is not an isolating ball, then we choose a point $p$ in $B[c_i, \frac{r_i}{3}]$ which is not $c_i$; the existence of such a point is what it means to not be isolating.
-
-Apply the Two Point Separation Property to $c_i$ and $p$. Let $B_{i+1} = B[c_{i+1}, r_{i+1}]$  be the Yes-ball that excludes at least one of them and is strictly contained in $B_i$.
-
-We wish to argue that $r_{i +1} \leq \frac{2r_i}{3}$. Let $a = d(c_{i+1}, c_i)$. 
-
-We proceed by cases: 
-
-\begin{itemize}
-    \item $a \geq \frac{r_i}{3}$.  As $B_{i+1}$ is strictly contained in $B_i$, our presumption on what that means implies that $r_{i+1} + a < r_i$ implying $ r_{i+1} < \frac{2 r_i}{3}$. 
-    \item $a < \frac{r_i}{3}$, $c_i$ is excluded from $B_{i+1}$. Then, $r_{i+1} \leq a < \frac{r_i}{3} < \frac{2 r_i}{3}$. 
-    \item $a < \frac{r_i}{3}$, $c_i$ is included, but $p$ is excluded. This implies that $r_{i+1} \leq d(p, c_{i+1})$. Using the triangle inequality, we have $d(p, c_{i+1}) \leq d(p, c_i) + d(c_i, c_{i+1}) \leq \frac{r_i}{3} + a < \frac{2r_i}{3}$ 
-\end{itemize}
-
-Inductively, we have that $r_i < \frac{2}{3}^i r_0$. Thus, given any $\varepsilon$, we can choose $n$ such that $n > \frac{\ln(\varepsilon) - \ln(r_0)}{\ln(2) - \ln(3)}$ which will guarantee that $B_n$ has a radius smaller than $\varepsilon$ and is strictly contained in $B_0$.
+    If $p$ and $q$ are both roots, then $\ball{p}{0}$ and $\ball{q}{0}$ meet, so $d(p,q) \leq 0$ and $p = q$.
 \end{proof}
 
+A locating family that is not rooted is a \textbf{completion point} of $E$. For a completion point and any $p \in E$, the proposition gives an $x$-ball that does not contain $p$.
 
-There is a strong sense in which each Yes-ball of an oracle contains all the much smaller Yes-balls. 
+\subsection{The radius function}
 
-\begin{proposition}{\label{prop:zcontain}}
-    Given an oracle $\alpha$ and a Yes-ball $A$ of that oracle, there exists a number $z$ such that all Yes-balls whose radius is strictly less than $z$ are strictly contained in $A$. 
-\end{proposition}
+The next lemma shows that a locating family is known once the smallest radius at each center is known.
 
-\begin{proof}
-Let $A$ be a Yes ball of the oracle $\alpha$. If $A$ is isolated, then all Yes balls less than the radius $r_A$ are isolating since $p$ is the only point in the ball, all Yes balls must contain $p$, and to reach $p$, they must be at least as large as $r_A$. 
-
-Otherwise, we can pick a point in $A$ which is not equal to $c_A$. Then there exists a Yes-ball $B$ which excludes either $r_A$ or the random point and $B$ is strictly contained in $A$. Let $m = r_A - (d(c_A,c_B) + r_B)$ be the moat of $B$ in $A$. It is positive because $B$ is strictly contained in $A$.  Any ball $D$ whose radius $r_D < \frac{m}{2}$ that intersects $B$ will be strictly contained in $A$ as we will now show.
-
-Let $p$ be a point in the intersection. Consider $n = r_A - (d(c_A, c_D) + r_D)$. We need to show that this is positive. Since $r_D < \frac{m}{2}$, we have $n > r_A - (d(c_A, c_D) + \frac{m}{2}$. We also know $d(c_A, c_D) \leq d(c_A, c_B) + d(c_B, p) + d(p, c_D) < d(c_A, c_B) + r_B + \frac{m}{2}$ leading to $n > r_A - (d(c_A, c_B) + r_B  + m) = 0 $. So $n$ is positive and $D$ is strictly contained in $A$. 
-
-Since every Yes ball intersects every other Yes ball, we have that if a Yes ball has radius strictly less than $\frac{m}{2}$, then it is strictly contained in $A$. 
-\end{proof}
-
-We also have that oracles cannot be extended into other oracles. 
-
-\begin{corollary}\label{cor:noextension}
-    If $\alpha$ and $\beta$ are oracles such that being a Yes-ball of $\alpha$ implies being a Yes-ball of $\beta$, then $\alpha=\beta$.
-\end{corollary}
-
-\begin{proof}
-    Assume that every Yes-ball of $\alpha$ is a Yes-ball for $\beta$.
-
-    Let $A$ be any Yes-ball of $\beta$. We are done if we can show that $A$ is also a Yes-ball for $\alpha$.
-    
-    By the proposition, there exists a radius $z$ such that all Yes-balls of $\beta$ whose radius is strictly less than $z$ are strictly contained in $A$. By the Narrowing property, there exists Yes-balls of $\alpha$ whose radius is less than $z$. As all Yes-balls of $\alpha$ are also Yes-balls of $\beta$, these balls are strictly contained in $A$. But then by Consistency, $A$ is a Yes-ball for $\alpha$.
-
-    Since $A$ was arbitrary, we have that the two oracles are identical. 
-    
-\end{proof}
-
-\begin{corollary}\label{cor:yesno}
-    If $\alpha$ and $\beta$ are oracles and there exists a ball $A$ which is Yes for $\alpha$ and No for $\beta$, then there exists a ball $B$ which is Yes for $\beta$ and No for $\alpha$. 
-\end{corollary}
-
-Thus, if we have an oracle which contains all the Yes-balls of the Oracle of $p$, then there cannot be any additional Yes-balls for that oracle. 
-
-
-
-\section{Distance Between Oracles}
-
-The distance can be defined as follows. Let $\alpha$ and $\beta$ be two oracles. Then $\underline{d}(\alpha,\beta)$ is defined as the real number oracle which is the infimum of the set of distances $d(A, B)$ where $A$ is a $\alpha$-Yes ball and $B$ is a $\beta$-Yes ball. The distance between two balls in the original space say with centers $c_A$ and $c_B$ and radii $r_A$ and $r_B$, respectively, is defined as $r_A + d(c_A,c_B) + r_B$. This should encompass the distances of the points within the ball. Indeed, let $a \in A$ and $b\in B$. Then $d(a, b) \leq d(a,c_A) + d(c_A,c_B) + d(c_B,b) \leq r_A + d(c_A,c_B) + r_B$ by application of the triangle inequality.\footnote{There need not be any points $a$ and $b$ such that $d(a,b) = d(A, B)$ due to the balls being incomplete. As a simple example, consider two isolated balls with different centers. Their distance as point sets will just be the distance of the centers since there are no other points in them. But the distance we have proposed here would add in the radii. For our purposes, we do not care much as we are interested in the radii shrinking to zero. } 
-
-We need to show that this is a distance function. The core difficulty is that of equality and so we will do a lemma for that first. 
-
-
-\begin{lemma}
-    Given two oracles $\alpha$ and $\beta$ that are not the same, there exists an $\alpha$-Yes ball that is disjoint from some $\beta$-Yes ball.
+\begin{lemma}\label{lem:radius}
+    Let $x$ be a locating family. For each $c \in E$ there is a real number $\rad(c) \geq 0$ such that $\ball{c}{r}$ is an $x$-ball exactly when $r \geq \rad(c)$. The function $\rad$ satisfies, for all $c, c' \in E$,
+    \begin{enumerate}[label=(\alph*)]
+        \item $\rad(c) \leq d(c,c') + \rad(c')$,
+        \item $d(c,c') \leq \rad(c) + \rad(c')$,
+        \item $\inf_{c \in E} \rad(c) = 0$.
+    \end{enumerate}
+    The family $x$ is rooted at $p$ exactly when $\rad(p) = 0$, and in that case $\rad(c) = d(c,p)$.
 \end{lemma}
 
 \begin{proof}
-Assume not. That is, every $\alpha$-Yes ball intersects every $\beta$-Yes ball. We claim that this implies that every $\alpha$-Yes ball is a $\beta$-Yes ball. 
-    
-     Let $A$ be an $\alpha$-Yes ball which is $\beta$-No and $B$ be a $\beta$-Yes, $\alpha$-No ball. They exist by Corollary $\ref{cor:yesno}$ and the fact that the oracles are different. 
+    By Existence there is an $x$-ball $\ball{a}{t}$. For any $c$, the ball $\ball{c}{d(c,a) + t}$ encloses it, so it is an $x$-ball by Consistency. Thus the set of radii $r$ for which $\ball{c}{r}$ is an $x$-ball is nonempty. It is closed upward by Consistency, since $\ball{c}{r'}$ encloses $\ball{c}{r}$ when $r' \geq r$. Let $\rad(c)$ be its infimum. Then $\ball{c}{r'}$ is an $x$-ball for every $r' > \rad(c)$, and so $\ball{c}{\rad(c)}$ is an $x$-ball by Closed. This gives the first statement.
 
-    Let $A'$ be an $\alpha$-Yes ball strictly contained in $A$. Let $m_{AA'}$ be the moat of $A'$ in $A$. By the Narrowing property, there exists a $\beta$-Yes ball $B'$ strictly contained in $B$ with a radius less than $\frac{m_{AA'}}{3}$. Since every $\beta$-Yes ball intersects every $\alpha$-Yes ball, $A'$ and $B'$ intersect at a point $p$.
-
-    We claim that $B'$ is strictly contained in $A$ and this implies $A$ is a $\beta$-Yes ball. To show it is strictly contained, we need to show that $m{AB'} = r_A - (d(c_A, c_{B'}) + r_{B'})$ is positive. We can replace $d(c_A, c_{B'}) \leq d(c_A, c_{A'}) + d(c_{A'}, c_{B'}) \leq d(c_A, c_{A'}) + r_{A'} + r_{B'}$ leading to $m_{AB'} \geq r_A - (d(c_A, c_{A'}) + r_{A'}) - 2 r_{B'} \geq m_{AA'} - \frac{2 m_{AA'}}{3} = \frac{m_{AA'}}{3}  > 0$. Thus, $B'$ is strictly contained in $A$ and so $A$ is $\beta$-Yes by Consistency. 
-    
-    Since we assumed $A$ was $\alpha$-Yes and $\beta$-No, this shows that we get a contradiction from that and $A$ is $\alpha$-Yes if and only if it is $\beta$-Yes (by relabelling, we can argue the reverse case). 
+    For (a), $\ball{c}{d(c,c') + \rad(c')}$ encloses the $x$-ball $\ball{c'}{\rad(c')}$. For (b), the $x$-balls $\ball{c}{\rad(c)}$ and $\ball{c'}{\rad(c')}$ meet. For (c), an $x$-ball $\ball{c}{r}$ with $r < \varepsilon$ has $\rad(c) \leq r < \varepsilon$. Finally, $\ball{p}{0}$ is an $x$-ball exactly when $\rad(p) = 0$, and then (a) and (b) with $c' = p$ give $\rad(c) = d(c,p)$.
 \end{proof}
 
+The number $\rad(c)$ ought to be the distance from $c$ to the point that $x$ represents, and Theorem~\ref{thm:balls-are-balls} confirms it. The three conditions are all that is needed.
 
-Furthermore, by taking strictly contained Yes balls in the disjoint ones, we can easily see that we can assume having Yes balls  that are positively separated. 
-
-
-\begin{proposition}
-    The function $\underline{d}$ defined above is a distance function for the space of oracles of $E$. 
+\begin{proposition}\label{prop:location}
+    Let $\rho \colon E \to [0, \infty)$ satisfy (a), (b), and (c) of Lemma~\ref{lem:radius}. Then the set of balls $\ball{c}{r}$ with $r \geq \rho(c)$ is a locating family whose radius function is $\rho$. Consequently $x \mapsto \rad$ is a bijection from $\cE$ to the set of such functions.
 \end{proposition}
 
 \begin{proof}
-We need to check the properties. 
-\begin{enumerate}
-\item Non-negativity. We need to show that $\underline{d}(\alpha, \beta) \geq 0$. This is trivial as this quantity is the greatest lower bound of a set of numbers bounded below by 0. 
-\item Symmetry. We need to show that $\underline{d}(\alpha,\beta) = \underline{d}(\beta,\alpha)$. This follows as $d(A,B) = d(B,A)$ due to $d(c_A, c_B) = d(c_B, c_A)$ and addition is commutative. Thus, the set of distances for the greatest lower bound of $\underline{d}(\alpha,\beta)$ is the same as the set of distances for $\underline{d}(\beta,\alpha)$.
-\item Equality. We need to show $\underline{d}(\alpha,\beta) = 0$ exactly when $\alpha=\beta$. If $\alpha=\beta$, then we can consider the set of distances $d(A,A)= 2r_A$ of $\alpha$-Yes balls. Since we can take the balls to be arbitrarily small, we have the greatest lower bound is 0. If $\alpha \neq \beta$, then there exists $\alpha$-Yes ball $A$ and $\beta$-Yes ball $B$ that have separation $s_{AB} > 0$, as we showed above. Thus, $\underline{d}(\alpha,\beta) \geq s_{AB}$ 
-\item Triangle Inequality. We need to show $\underline{d}(\alpha,\gamma) \leq \underline{d}(\alpha,\beta) + \underline{d}(\beta,\gamma)$. Let $A$, $B$, and $C$ be Yes-balls for $\alpha$, $\beta$, and $\gamma$, respectively. Let $(q_A,c_A, r_A)$, $(q_B,c_B, r_B)$, and $(q_C,c_C, r_C)$ be points in, centers and radii for, respectively, the similarly named balls. Then $r_A + d(c_A, c_C) + r_C$ is the quantity that represents an element of the distance set whose infimum is $\underline{d}(\alpha,\gamma)$. We need to compare it to the representatives of the other two distances summed. Well, $d(c_A,c_C) \leq d(c_A,c_B) + d(c_B, c_C)$ by the triangle inequality. Using that, we have  $d(A, C) = r_A + d(c_A, c_C) + r_C \leq r_A +  d(c_A,c_B) + d(c_B, c_C) + r_C \leq  r_A +  d(c_A,c_B) + r_B + r_B + d(c_B, c_C) + r_ C = d(A,B) + d(B, C)$. As this inequality is true for all of the respective Yes-balls of the oracles, we have that it is true of the infimum so that $\underline{d}(\alpha, \gamma) \leq \underline{d}(\alpha,\beta) + \underline{d}(\beta,\gamma)$. 
-\end{enumerate}
+    Existence and Closed are immediate. For Consistency, if $A$ encloses $B$ and $r_B \geq \rho(c_B)$, then by (a), $\rho(c_A) \leq d(c_A, c_B) + \rho(c_B) \leq d(c_A, c_B) + r_B \leq r_A$. For Meeting, (b) gives $d(c,c') \leq \rho(c) + \rho(c') \leq r + r'$. For Fine, (c) gives $c$ with $\rho(c) < \varepsilon$, and $\ball{c}{\rho(c)}$ is a member. The radius function of this family is $\rho$ by construction, and Lemma~\ref{lem:radius} shows that a locating family is recovered from its radius function.
 \end{proof}
 
+Functions satisfying (a), (b), and (c) are the \emph{locations} of Richman \cite{richman2008}, who uses them to define the completion of a metric space in a constructive setting. Locating families are locations presented as sets of balls. The presentation by balls is what connects to the interval families of \Dref{}, and it is what makes fine families, the subject of the next section, the natural way to produce points.
 
-\section{The Completion of \texorpdfstring{$E$}{E}}
+\subsection{Independence of the properties}
 
-We now wish to argue that the space of Oracles of $E$, denoted $\mathcal{O}_E$, is the Completion of $E$, denoted $\overline{E}$. This means that $E$ is contained in the space of oracles with the same distance between the points, that Cauchy sequences converge to a point in the space of oracles, $E$ is dense in the space of oracles, and applying this procedure again produces an equivalent space. These are all fairly easy to see.
+Let $E$ have at least two points and fix $p \in E$. Each of the following sets of balls satisfies four of the five properties and fails the fifth.
+\begin{enumerate}
+    \item Existence. The empty set satisfies the other four vacuously.
+    \item Consistency. The set of balls $\ball{p}{r}$, $r \geq 0$, with center $p$ satisfies Existence, Meeting, Fine, and Closed. For $q \neq p$, the ball $\ball{q}{d(p,q)}$ encloses $\ball{p}{0}$ and is not a member.
+    \item Meeting. The set of all balls satisfies the other four, and for $q \neq p$ the balls $\ball{p}{0}$ and $\ball{q}{0}$ do not meet.
+    \item Fine. The set of balls $\ball{c}{r}$ with $r \geq d(c,p) + 1$ satisfies the other four; this follows as in the proof of Proposition~\ref{prop:location}, with $\rho(c) = d(c,p) + 1$, where only Fine used condition (c). No member has radius less than $1$.
+    \item Closed. The set of balls $\ball{c}{r}$ with $r > d(c,p)$ satisfies Existence, Consistency, Meeting, and Fine. The balls $\ball{p}{r'}$ with $r' > 0$ are members and $\ball{p}{0}$ is not.
+\end{enumerate}
 
-The key item is, of course, that every Cauchy sequence has a limit. We will prove that first.  
+The example for Fine describes the ball of radius $1$ about $p$ rather than a point, in the way that a coarse family of intervals in \Dref{} describes an interval. A more interesting failure of Fine is the following. Let $E$ consist of two points $p$ and $q$ at distance $1$, and let $x$ be the set of balls of radius at least $\frac{1}{2}$. It satisfies every property but Fine, and for the two points of $E$ it contains a ball that does not contain both. It describes a midpoint of $p$ and $q$. Midpoints are not part of a completion, and $E$, being finite, is already complete. So the condition of \Dref{} that no two points survive in every member, which defines bracketing families there, cannot replace Fine in a metric space.\footnote{Functions satisfying (a) and (b) without (c) include the points of the injective envelope of Isbell \cite{isbell1964}, which adds midpoints and much else.}
 
-A \textbf{Cauchy sequence of oracles} is a sequence of oracles $\alpha_n$ such that given $\varepsilon > 0$, there exists $N$ such that $\underline{d}(\alpha_n, \alpha_m) < \varepsilon$ for all $n, m \geq N$. We call $N$ a Cauchy $N$ for $\varepsilon$ and may denote it $N_{\varepsilon}$. A sequence of oracles $\alpha_n$ has a limit oracle $\alpha$ if, given $\varepsilon > 0$, there exists $N$ such that $\underline{d}(\alpha, \alpha_n) < \varepsilon$ for all $n \geq N$. These are the usual notions. 
+\section{Fine Families and Generation}\label{sec:fine}
 
-If there is an oracle limit of a Cauchy sequence, then it is unique. The usual argument applies: Let $\alpha$ and $\beta$ be two such oracles. Then $\underline{d}(\alpha, \beta) \leq \underline{d}(\alpha, \alpha_n) + \underline{d}(\alpha_n, \beta)$. Since these are limit oracles, the $n$ can be chosen so that each distance is less than $\frac{\varepsilon}{2}$ implying the distance is less than $\varepsilon$. As that can be taken arbitrarily small, their distance is 0. But we established that this is a distance function which implies these oracles are the same. 
+A \textbf{fine family} of $E$ is a nonempty set $\mathcal{F}$ of balls of $E$ such that any two members meet and, for every $\varepsilon > 0$, some member has radius less than $\varepsilon$. A locating family is a fine family. So is the single ball $\ball{p}{0}$.
 
-Now we need to produce the existence of the oracle. 
-
-\begin{theorem}
-    Every Cauchy sequence of oracles has a limit oracle. 
+\begin{theorem}[Generation]\label{thm:generation}
+    Let $\mathcal{F}$ be a fine family, and let $x_{\mathcal{F}}$ be the set of balls that meet every member of $\mathcal{F}$. Then $x_{\mathcal{F}}$ is a locating family, and it is the only locating family that contains $\mathcal{F}$. Its radius function is
+    \[ \rho(c) \;=\; \sup_{\ball{a}{t} \in \mathcal{F}} \bigl( d(c,a) - t \bigr) \;=\; \inf_{\ball{a}{t} \in \mathcal{F}} \bigl( d(c,a) + t \bigr). \]
 \end{theorem}
 
 \begin{proof}
-     Let $\alpha_n$ be a Cauchy sequence in $\mathcal{O}_E$.  We define the limit oracle $\alpha$ as the oracle whose neighborly Yes balls uniformly strictly contain the tail of this sequence. In particular, a neighborly $\alpha$-Yes ball $A$ has the property that there is an $N$ such that there exists a $\delta > 0$ such that for each $\alpha_n$ with $n \geq N$, there is a ball $A_{n, \delta}$ whose moat in $A$ is at least as large as $\delta$. Additionally, we add in any singleton which is contained in all the neighborly Yes balls of $\alpha$.
+    Since the members of $\mathcal{F}$ meet one another, $\mathcal{F} \subseteq x_{\mathcal{F}}$. A ball $\ball{c}{r}$ meets $\ball{a}{t}$ exactly when $r \geq d(c,a) - t$. So $\ball{c}{r}$ is in $x_{\mathcal{F}}$ exactly when $r \geq \rho(c)$, where $\rho(c)$ is the supremum in the statement, provided that supremum is finite.
 
-     We claim that this is an oracle and it is the limit of the Cauchy sequence. 
+    Let $\ball{a}{t}$ and $\ball{a'}{t'}$ be members of $\mathcal{F}$. They meet, so
+    \[ d(c,a) - t \leq d(c,a') + d(a',a) - t \leq d(c,a') + t'. \]
+    Hence every term of the supremum is at most every term of the infimum; the supremum is finite and at most the infimum. For a single member $\ball{a}{t}$, the two terms $d(c,a) - t$ and $d(c,a) + t$ differ by $2t$, and $t$ can be taken as small as desired. So the supremum equals the infimum. Also $\rho(c) \geq d(c,a) - t \geq -t$ for members of arbitrarily small radius, so $\rho(c) \geq 0$.
 
-    Let $\varepsilon > 0$ be given. Take $N = N_{\frac{\varepsilon}{2}}$ to be a Cauchy $N$ for $\frac{\varepsilon}{2} = \gamma$. Our goal is to find a ball $A$ which is a Yes ball for every $\alpha_n$, $n \geq N$, strictly contained in a ball of radius $\varepsilon$. By assumption, $\underline{d}(\alpha_N, \alpha_n) < \gamma$. This means there exists balls $A_{N,\gamma}$ and $A_{n, \gamma}$ such that $r_{A_{N, \gamma}} + d(c_{A_{N, \gamma}}, c_{A_{n, \gamma}}) + r_{A_{n,\gamma}} <\gamma$. This implies that $B_N = B(c_{A_{N, \gamma}}, \gamma)$ strictly contains $A_{n,\gamma}$. This is clear as what we need to show is that $r_{B_N} > d(c_{B_N}, c_{A_{n, \gamma}}) + r_{A_{n, \gamma}}$. But we have that $r_{B_N} = \gamma > r_{A_{N, \gamma}} + d(c_{A_{N, \gamma}}, c_{A_{n,\gamma}}) + r_{A_{n,\gamma}} \geq d(c_{A_{N, \gamma}}, c_{A_{n,\gamma}}) + r_{A_{n, \gamma}}$ and $c_{B_N} = c_{A_{N,\gamma}}$. 
+    Now the conditions of Proposition~\ref{prop:location} are checked. For (a), each function $c \mapsto d(c,a) - t$ satisfies $d(c,a) - t \leq d(c,c') + d(c',a) - t$, and taking suprema gives $\rho(c) \leq d(c,c') + \rho(c')$. For (b), for any member $\ball{a}{t}$,
+    \[ d(c,c') \leq d(c,a) + d(a,c') \leq (\rho(c) + t) + (\rho(c') + t), \]
+    and $t$ can be taken arbitrarily small. For (c), a member $\ball{a}{t}$ has $\rho(a) \leq d(a,a) + t = t$ by the infimum formula. So $x_{\mathcal{F}}$ is a locating family with radius function $\rho$.
 
-    But we also have $B_N$ is strictly contained in the ball $C_N = B_{c_{A_N, \gamma}, \varepsilon}$ as $2 \gamma = \varepsilon$ and these balls have the same center. This implies that the $A_{n, \gamma}$ balls are strictly contained in $C_N$ all with moat at least $\frac{\varepsilon}{2}$. Thus, these are Yes balls of the limit oracle $\alpha$.\footnote{Note that to claim the existence of the sequence of the $C_N$ requires Countable Choice, but the existence of the oracle sidesteps this as it is an object that will produce such things upon demand.} 
-    
-    Consistency is clear from the definition as any ball that strictly contains a Yes ball of $\alpha$ will also strictly contain the Yes balls of $\alpha_n$ that being a Yes ball of $\alpha$ implies exists with an even larger moat for all the containing balls. Thus, the containing ball is also Yes. 
-    
-    Closed is clear because we added it. In practice, establishing that a point is in every Yes ball may be hard to accomplish. 
-    
-    Existence follows from what we established above applied to, say, $\varepsilon = 1$.    
-
-    Intersecting follows from the fact that both will be Yes balls for $\alpha_n$ where $n$ is greater than the max of their two $N$'s. Thus, they intersect from being a part of that same oracle. For the possible singleton, it is only there if it is contained in all of the neighborly Yes balls and thus intersects with them. If we had two such singletons, then let their distance be $2\varepsilon$. We would then have the $C_N$ for $\varepsilon$ which would be unable to include them both. 
-
-    Two point separation would be basically the same, but we need to require with the strictly contained part. We find it slightly more convenient to work with the Narrowing property. Let a Yes ball $B$ and $\varepsilon$ be given. If $B$ is a singleton, then it satisfies the property. Assume it is neighborly then. This implies that it uniformly strictly contains the tail of the sequence. Let $\delta > 0$ be the moat that works. Take $C_N$ from above to be the $N$ associated with $\min(\varepsilon, \frac{\delta}{3})$. Then $C_N$ is a Yes ball whose diameter is less than $\varepsilon$. We need to argue that it is strictly contained in $B$. Since $C_N$ contains the tail and the tail was uniformly contained in $B$ with moat $\delta$, $C_N$ must intersect those representative balls. Thus, its closest point to the edge of $B$ could at most be $\frac{\delta}{3}$ away from it implying strict containment.\footnote{More explicitly, the uniformly strictly contained implies the existence of $A_n$ for each $n$ such that $A_n= B[c_n, r_n]$ has moat at least $\delta$ in $B$. $C_N$ must intersect $A_n$ implying $r_B - d(c_B, c_{C_N}) - r_{C_N} \geq r_B - d(c_B, c_n) - d(c_n, c_{C_N}) - r_{C_N} \geq r_B - d(c_B, c_n) -  d(c_n, p) -  d(p, c_{C_N})  - r_{C_N}  \geq  r_B - d(c_B, c_n) - r_n -  - 2r_{C_N} > \delta - \frac{2 \delta}{3} = \frac{\delta}{3}$.  }
-
-    Next we show that this is the limit. Given $\varepsilon >0$, we take the $C_{N, \frac{\varepsilon}{2}} = C$ from above. Then $d(C, C) = \varepsilon$. Since $C$ is a Yes ball for both $\alpha$ and $\alpha_n$, $n \geq N$, we have that  $\underline{d}(\alpha, \alpha_n) \leq \varepsilon$, as was needed to be shown. 
+    For uniqueness, let $y$ be a locating family containing $\mathcal{F}$. By Meeting, every $y$-ball meets every member of $\mathcal{F}$, so $y \subseteq x_{\mathcal{F}}$. In the other direction, for each member $\ball{a}{t}$ of $\mathcal{F}$, the ball $\ball{c}{d(c,a) + t}$ encloses it and so is a $y$-ball. Hence $\rad[y](c) \leq d(c,a) + t$ for every member, which gives $\rad[y](c) \leq \rho(c)$ by the infimum formula. So every ball $\ball{c}{r}$ with $r \geq \rho(c)$ is a $y$-ball, that is, $x_{\mathcal{F}} \subseteq y$.
 \end{proof}
 
-
-Let us now establish that $\mathcal{O}_E$ is the completion of $E$. 
-
-\begin{enumerate}
-    \item $E$ is embedded in $\mathcal{O}_E$ with the distances preserved. The rooted oracles are the representatives of $E$. Let $p, q \in E$. Let $\alpha$ be the Oracle of $q$ and $\beta$ be the Oracle of $p$. Then $\underline{d}(\alpha, \beta)$ is $d(p,q)$ as $d(B[p,0], B[q, 0]) \leq d(A, B)$ for any ball $A$ containing $B[p,0]$ and ball $B$ containing $B[q,0]$.  
-    
-    \item All Cauchy sequences have limits. We just established this. 
-
-    \item $E$ is dense in $\mathcal{O}_E$. That is, given any point $\alpha \in \mathcal{O}_E$ and $\varepsilon > 0$, there is a point $p \in E$ such that the Oracle of $p$, denoted $p_\mathcal{O}$, has the property that $\underline{d}(\alpha, p_\mathcal{O}) < \varepsilon$. This is clear from the Narrowing property. Indeed, let $A$ be an $\alpha$-Yes ball whose radius is less than $\frac{\varepsilon}{2}$. Then $p = c_A$ will work as $d(A, A) < \varepsilon$ and $A$ is a Yes ball for both $\alpha$ and $p_{\mathcal{O}}$ implying the distance of the oracles is less than that, which is what we wanted to show. If it is an isolated oracle, then this implies that it is an oracle of $E$ which would then satisfy the requirement itself.
-
-    \item Applying the oracle process to the space of oracles does not lead to a new space. By this we mean that the embedding of the oracle space into the meta oracle space is just itself. Instead of establishing this directly, we will establish a broader statement that this oracle process\footnote{There are potentially other kinds of oracle processes with different properties that can lead to different spaces.} applied to a complete metric space leads to the embedded space being the same. 
-
-    Let $E$ be a complete metric space and let $\alpha \in \mathcal{O}_E$ be an oracle and $A_0$ be a Yes ball, guaranteed by existence. By the Narrowing property, we can associate each $N$ with a $\alpha$-Yes ball $A_N$ such that $A_N$ is strictly contained in $A_{N-1}$ and has radius $r_N < \frac{1}{N}$; this would generically require the axiom of countable choice. Let $c_N$ be the center of the ball $A_N$. Then the sequence $c_N$ is Cauchy in $E$ as $d(c_{n+m},  c_n) < r_n < \frac{1}{N}$. There is thus a point $c \in E$ such that $c$ is the limit of that sequence as $E$ is complete. 
-
-    Our first claim about $c$ is that it is contained in $A_N$ for all $N$. Let $\delta$ be the moat of $A_{N+1}$ in $A_N$. Then, since $A_n$ is strictly contained in $A_{N+1}$ for all $n > N+1$, we have that $A_n$ has moat of at least $\delta$. Let $M > N+1$ be such that $d(c, c_M) < \frac{\delta}{2}$; this exists as $c$ is the limit of the sequence. But this then implies $d(c, c_N) \leq d(c, c_M) + d(c_M, c_N) \leq \frac{\delta}{2} + (r_N - \delta - r_{M}) = r_N - \frac{\delta}{2} - r_{M} < r_N$ where we used that $\delta$ was at least as large as the moat of $A_M$ in $A_N$ since $A_M$ was contained in $A_{N+1}$ whose moat was $\delta$. In any event, $c \in A_N$. 
-
-    We then claim that the oracle of $c$, $c_{\mathcal{O}}$, is $\alpha$. To do this, we need to establish that $c$ is contained in every Yes ball of $\alpha$. Let $B$ be a Yes ball of $\alpha$. Then from Proposition \ref{prop:zcontain}, there exists a radius $z$ in which all Yes balls of that radius are strictly contained in $B$. Consider $N$ such that $\frac{1}{N} < z$. Then $A_N$ is strictly contained in $B$ and hence $c$ is as well. 
-
-    Thus, $c$ is contained in every neighborly Yes ball of $\alpha$. By the Closed property, the singleton ball of $c$ is therefore a Yes ball as well. This makes $\alpha$ the Oracle of $c$ as we argued before when discussing rooted oracles. 
-\end{enumerate}
-
-This demonstrates that the oracle process described using Two Point Separation and the Closed property is exactly what is needed for ensuring that every Cauchy sequence has a limit. It adds nothing more than that. 
-
-\section{Family of Overlapping Notionally Shrinking Balls}
-
-A Family of Overlapping, Notionally Shrinking Balls (fonsb) is a family of balls for which 1) every pair of balls in the family strictly contains a common ball in the family, 2) there is at least one ball in the family, and 3) the Narrowing Property holds for the family: Given any ball $A$ in the family and a $\varepsilon > 0$, there is a ball strictly contained in $A$ in the family whose radius is less than $\varepsilon$. Any such family can be uniquely completed to a maximal family, one which is equivalent to the Yes-balls of an oracle, as we will now demonstrate. 
-
-
-\begin{theorem}
-    Given a fonsb $\mathcal{B}$, there exists a unique oracle $\alpha$ such that all of the elements of the fonsb are Yes-balls of $\alpha$.
-\end{theorem}
-
-\begin{proof}
-    There are two cases. 
-    
-    The first case is that there is a point $p$ contained in all of the balls in the fonsb. Then the oracle is the Oracle of $p$. It is immediate that all of the elements of the fonsb are Yes-balls of this oracle since they all contain $p$ by assumption. Furthermore, we can argue by the Narrowing property that the singleton ball containing $p$ is strictly contained in the neighborly balls of the family. 
-    
-    We also need to show that no other oracle could contain this fonsb.
-
-    Assume there was a different oracle that did contain this fonsb. Then there would exist a Yes-ball $B[c,r]$ of that oracle which does not contain $p$. This means that $d(c,p) > r$; let's say that the distance is $r +s$. Then, by the Narrowing property, there exists a ball in the fonsb such that its radius is less than $s/3$. Since it contains $p$ by assumption, the farthest point, say $q$, of the ball from $p$ has distance no more than $\frac{2s}{3}$. If $q$ was contained in the Yes-ball, then $d(c,q)  \leq r$ and so $d(c, p) \leq d(c, q) + d(q,p) \leq r + \frac{2s}{3}$. But the distance was assumed to be  $r + s$ which is a contradiction. Thus there is only one oracle that contains this fonsb. 
-
-    The other case is that there is no point that is in common to all of the elements of the fonsb. That is, if $p$ is given, then we can find a ball $B$ in $\mathcal{B}$ which does not contain $p$. 
-
-    In this case, we define the oracle as the rule that says Yes if a ball strictly contains a ball of the fonsb. We now argue that this is an oracle. Note that by the Narrowing property, this oracle does say Yes to all the balls in the fonsb as they strictly contain some balls of smaller size.
-
-    \begin{enumerate}
-        \item Consistency. If $B$ contains $C$ and $C$ is a Yes-ball, then $C$ strictly contains a fonsb ball $A$ which is then also strictly contained in $B$. So $B$ is a Yes-ball.
-        \item Existence. There is a ball in the fonsb by assumption so that is a Yes-ball. 
-        \item Two Point Separation. Given the Yes-ball $C$ and two points $p$ and $q$ in $C$, we need to show that there is a Yes-ball that excludes one of those points. Since $C$ is a Yes-ball, there exists a fonsb ball $A$ strictly contained in $C$ by definition of the Yes rule. Because the fonsb satisfies the Narrowing Property, there exists a fonsb ball $B$ strictly contained in $A$ whose radius is smaller than half the distance between $p$ and $q$. Thus, it must exclude one of them. 
-        \item Intersection. Let $C_1$ and $C_2$ be two Yes-balls. Then there exists two fonsb balls $B_1$ and $B_2$ that are strictly contained in $C_1$ and $C_2$, respectively. By assumption of a fonsb, there exists a fonsb ball $A$ contained in $B_1$ and $B_2$. $A$ is a Yes-ball as it is in the fonsb and thus $C_1$ and $C_2$ both strictly contain the Yes-ball $A$.
-        \item Closed. Since there is no point contained in all of the elements of the fonsb and all of them are Yes-balls, there is no point contained in all of the Yes-balls of this oracle. 
+\begin{corollary}\label{cor:generation}
+    \begin{enumerate}[label=(\alph*)]
+        \item A ball is an $x$-ball if and only if it meets every $x$-ball. If $A$ is not an $x$-ball, then some $x$-ball is separated from $A$.
+        \item The locating families are exactly the maximal fine families.
+        \item Fine families $\mathcal{F}$ and $\mathcal{G}$ generate the same locating family if and only if every member of $\mathcal{F}$ meets every member of $\mathcal{G}$.
+        \item Locating families $x$ and $y$ are equal if and only if every $x$-ball meets every $y$-ball. If $x \neq y$, then some $x$-ball is separated from some $y$-ball.
+        \item A fine family $\mathcal{F}$ generates $\qrel{p}$ if and only if $p$ is in every member of $\mathcal{F}$.
     \end{enumerate}
-
-    What we have defined is therefore an oracle and it contains the given fonsb. To finish the proof, we need to show that there is no other oracle that can contain this fonsb. By consistency, we know that all of the Yes-balls must contain elements of the fonsb. Thus, an oracle can only differ from this one by having additional Yes-balls and this is not possible as shown with Corollary \ref{cor:noextension}.
-    
-\end{proof}
-
-
-\begin{proposition}
-    Two fonsbs $\mathcal{A}$ and $\mathcal{B}$ will lead to the same oracle if and only if they have the intersection property, namely, for every neighborly $A \in \mathcal{A}$ and neighborly $B \in \mathcal{B}$, there exists a ball $C$ strictly contained in both. 
-\end{proposition}
-
-\begin{proof}
-That the fonsbs must have this property to lead to the same oracle is easy as to be part of the same oracle, then each of their balls would have to satisfy the intersection property which is just what has been asserted here. 
-
-That it is sufficient to have this property is reasonable, but requires a little bit of argumentation. Let $\alpha$ be the oracle associated with $\mathcal{A}$ and $\beta$ be the oracle associated with $\mathcal{B}$. Let $A$ be an $\alpha$-Yes ball. We need to show that $A$ is then also a $\beta$-Yes ball as our previous work has shown that is sufficient to claim equality. 
-
-Since $A$ is $\alpha$-Yes, there exists an $\alpha$-Yes ball $A'$ strictly contained in $A$ which is also a member of $\mathcal{A}$ and such that its radius is less than a fourth of its moat in $A$; this can always be done as we can take the moat of a strictly contained Yes ball in $A$ and demand a strictly contained ball in that whose radius is smaller than the moat of the containing one. Take $B \in \mathcal{B}$ whose radius is also less than a fourth of the moat. Both $A'$ and $B$ intersect by assumption. That means that $B$ is strictly contained in $A$ with moat at least a fourth of the moat of $A'$ in $A$. Hence, $A$ is a Yes-ball of $\beta$.
-\end{proof}
-
-
-\section{Fixed Point Theorem}
-
-We will establish the fixed point theorem. First, we need to define the natural extension of a map $f: E \to E$ to a map $\overline{f} : \overline{E} \to \overline{E}$. Here we will content ourselves with extending contraction mappings. See the function oracle paper \cite{taylor23funora} for a more generalized notion. 
-
-A function $f: E \to E$ is a contractive mapping exactly when there exists a $k$ satisfying $0 < k < 1$ such that for all $x, y \in E$, $d(x,y) \leq k d(x,y)$. We are excluding $k=0$ as that is a constant map which, while trivial to extend, adds asides in some of the claims of strictly contained. 
-
-For such functions, we can naturally extend it to $\mathcal{O}_E$. We define $f(\alpha)$ for the oracle $\alpha$ to be the unique oracle in $\mathcal{O}_E$ defined by the rule that a ball is an $f(\alpha)$-Yes ball if it strictly contains the image of an $\alpha$-Yes ball or is a singleton contained in each. The notion of strictly contained for a general contained set in a ball $A$ is that the set is contained in another ball which is strictly contained in $A$. 
-
-We need to prove that this is an oracle, that it agrees with $f$ on $E$, and that it also is still a contractive mapping. The last two are fairly easy. Once $f(\alpha)$ is established to be an oracle, then $f(B[p, 0])$ is strictly contained in every ball that strictly contains the image of a Yes ball of the Oracle of $p$. But that image of a singleton is just $f(p)$. Thus, it is the oracle of $f(p)$. Hence, this agrees with $f$ on the embedded $E$ in the oracle space. To demonstrate it is a contractive mapping, let $\alpha$ and $\beta$ be given. Then given $\alpha$-Yes ball $A$ and $\beta$-Yes ball $B$, we have that the contraction applies to distances between sets, namely, $d(A,B) \leq k d(f(A), f(B))$. If we consider the smallest balls that contain $f(A)$ and, separately, $f(B)$, we see that the infimum of the distances between the images will satisfy that and that $\underline{d}(\alpha, \beta) \leq k \underline{d}(f(\alpha), f(\beta)) $.
-
-Now we need to demonstrate the $f(\alpha)$, as defined above, is an oracle. A useful fact to observe is that if $A$ is a ball of radius $r$, then $f(A)$ will be contained in a ball of radius $kr$. One consequence of this is that if $A$ strictly contains $B$, then $f(A)$ is contained in a ball that strictly contains a ball containing $f(B)$. Indeed, $f(A)$ is contained in $B[f(c_A), kr_A]$ and $f(B)$ is contained in $B[f(c_B), kr_B]$. For example, if $p$ is in $A$, then $d(f(p), f(c_A)) \leq k d(p, c_A) \leq k r_A$.  The moat of $f(B)$ in $f(A)$ is $k(r_A - d(c_A, c_B) - r_B)$ which is positive if the moat of $B$ in $A$ is. 
-
-\begin{itemize}
-    \item Consistency. If a ball $A$ strictly contains an $f(\alpha)$-Yes ball $C$ that strictly contains the image of a $\alpha$-Yes ball, then the image is strictly contained in $A$ as well.
-    \item Existence. By existence applied to $\alpha$, there is a closed ball $A$ that is $\alpha$-Yes. Then $f(A)$ is contained in $B[f(c_A), kr_A]$. It will be strictly contained in, say, $B[f(c_A), r_A]$, which is then an $f(\alpha)$-Yes ball. 
-    \item Two Point Separating. Let $A$ be an $f(\alpha)$-Yes ball with $p$ and $q$ in $A$. Let $\varepsilon= d(p, q)$. Let $B$ be an $\alpha$-Yes ball such that $f(B)$ is strictly contained in $A$ and the radius of $B$ is less than $\frac{\varepsilon}{3}$. This is what being an $f(\alpha)$-Yes ball means combined with the Narrowing property for $\alpha$. Because the image of $B$ is contained in a ball of smaller radius, both $p$ and $q$ cannot be in it. 
-    \item Intersecting. Let $A$ and $B$ be $f(\alpha)$-Yes balls. Let $C$ and $D$ be $\alpha$-Yes balls such that $f(C)$ is strictly contained in $A$ and $f(D)$ is strictly contained in $B$. As $\alpha$ is an oracle, $C$ and $D$ both strictly contain a ball $G$. $f(G)$ is therefore strictly contained in any ball strictly containing $f(C)$ and $f(D)$.
-    \item Closed. This was included by definition. 
-\end{itemize}
-
-Now that we know how to extend a contractive mapping on $E$ to the oracles of $E$, we can prove that the extended map has a fixed point. 
-
-\begin{proposition}
-    Given a function $f:E \to E$ that satisfies $d(f(x), f(y)) \leq k d(x, y)$ for all $x, y \in E$ and for a $0 < k < 1$, then there exists an oracle $\alpha$ such that the natural extension of $f$ to $\overline{E}$, called $\overline{f}$, has the property that $\overline{f}(\alpha) = \alpha$.
-\end{proposition}
-
-While the basic calculation is the same as in the proof of a fixed point using Cauchy sequences, the emphasis is quite different. Note that while we excluded $k=0$, such a case is an uninteresting constant mapping, namely, there exists $p \in E$, such that $f(q) = p$ for all $q \in E$. In particular, $f(p) = p$ is the fixed point. 
-
-\begin{proof}
-    Pick a point $p \in E$. Then let $m = d(p, f(p) )$. By the contraction property, $d(f(p), f(f(p)) = km$. Repeating this, we have $d(f^n(p), f^{n+1}(p) )  = k^n m$. Using the triangle inequality we have $d(p, f^n(p)) \leq d(p, f(p)) + d(f(p), f^2(p)) + \cdots + d(f^n(p), f^(p) ) = \sum_{i=0}^{n-1} k^i m = \frac{1-k^{n}}{1-k} m  < \frac{m}{1-k}$. It is possible that the fixed point is exactly at that distance.\footnote{Consider $f(x) = \frac{x}{2}$. This is a contraction mapping with fixed point $0$. If one starts with $x=1$, then $m=\frac{1}{2}$ and $\frac{m}{1-k} = \frac{1/2}{1 - 1/2} = 1$. The fixed point is therefore the maximal distance and is not strictly contained in the ball centered at $1$ with radius $1$.} Thus, we can conclude, that the repeated application of $f$, when starting with $p$, will remain in the ball $B[p, \frac{m}{1-k}]$. As those balls are slightly too small, we double the radius and define $B_{f,p} = B[p, \frac{2m}{1-k}]$. Note that $B_{f,f^n(p)}$ has a radius less than $\frac{2 m k^n}{1-k}$. This can be made arbitrarily small thanks to $k < 1$.
-    
-    We assert that the collection of $B_{f,p}$, for all $p \in E$, forms a fonsb and that fonsb extended to an oracle is the unique fixed point of the extended $f$. Two of the properties of being a fonsb are trivial to establish.  Given the existence of a point $p$, we have that this collection is not empty. As we stated just above, we can find an arbitrarily small ball in this collection and note that those smaller balls are strictly contained.
-
-    The only other property to demonstrate is the intersection of the two contain another ball.  Assume we have two points $p$ and $q$. We need to show that $B_{f, p} = B_p$ and $B_{f, q}= B_q$ intersect with a ball $B_{f, t}$ being strictly contained in that intersection. Let $c = d(p,q)$, $m_p = d(p, f(p))$, and $m_q = d(q, f(q))$. The contraction property then tells us $d(f(p), f(q)) \leq kc$ and generally, $d(f^n(p), f^n(q)) \leq k^n c$. We will assume the labelling is such that $m_q \leq m_p$. 
-
-    Let $t = f^n(p)$ for some $n >  \max( \log_k( \frac{2}{3}), \log_k (\frac{2m_q}{m_q +c(1-k) + m_p} ) )$.\footnote{There are various items to note about why that makes sense. First, $0  < k <1$ implies that if it is the base of a logarithm applied to a number between 0 and 1, then we do have a positive number. Second, $2m_q \leq m_q + m_p + d$ where $d$ is any positive quantity, because we chose the labelling such that $m_q$ is the not larger one. Here $d$ would be $c(1-k)$ which is non-negative. If $c$ was zero, then $f(p) = f(q)$ and they are both in $B_p$ ad $B_q$.} We claim that $B_{f, f^n(p)} = B_t$ is contained in both balls. Let $a$ be any element of $B_t$. We need to show $a$ is in $B_p$ and $B_q$. For $B_p$, we have $d(p, a) \leq d(p, f^n(p)) + d(f^n(p), a) < \frac{m_p k^n}{1-k} + \frac{2m_p k^n}{1-k} = \frac{3m_p k^n}{1-k}$.  We need that to be less than $\frac{2 m_p}{1-k}$ which occurs when $3 k^n < 2$ leading to $n > \log_k (\frac{2}{3}) $. 
-
-    We do something similar for $B_q$. Compute $d(q,a) \leq d(q, f^n(q)) + d(f^n(q), f^n(p)) + d(f^n(p), a) < \frac{m_q k^n}{1-k} + k^n c + \frac{2m_p k^n}{1-k} = \frac{ k^n (m_q + c(1 - k) + m_p)}{1-k}$. We need $k^n (m_q + c(1-k) + m_p) < 2 m_q $. We therefore need $n > \log_k (\frac{2 m_q}{(m_q + c(1-k) + m_p)})$.
-
-    Thus, $B_t$ is included in both $B_q$ and $B_p$. Since $p$ and $q$ were arbitrary, we have that all of the elements of this family of balls intersect each other in a way that includes another ball of the family. 
-
-    Therefore, we do have a family of notionally shrinking balls which leads to a unique oracle. 
-
-    Let $\alpha$ be this oracle. We need to show that $f(\alpha) = \alpha$. Take any $B_{f,p}$. We claim that this is a Yes-ball of $f(\alpha)$.  This means that we need to find the image of an $\alpha$-Yes ball strictly contained in $B_{f,p}$. Choose $n$ such that $\frac{2mk^n}{1-k} < \frac{m}{2(1-k)}$. Then $B_{f, f^n(p)}$ has the property that its image is strictly contained in $B_{f, p}$. Indeed, $f( B_{f, f^n(p)})$ is contained in $B[f^{n+1}(p), \frac{2mk^n}{1-k}]$ and this has the property that $\frac{2m}{1-k} - d(p, f^n(p)) - \frac{2mk^{n+1}}{1-k} > \frac{2m - m - m/2}{1-k} > 0$ implying it is strictly contained in $B_{f,p}$. Thus, the fonsb generating $\alpha$ is also a fonsb for $f(\alpha)$ implying they are the same oracles. 
-
-    The usual proof of there is a unique fixed point applies. In particular, given two fixed points, $\alpha$ and $\beta$, we have $d(\alpha, \beta) = d(f (\alpha), f(\beta)) = k d(\alpha, \beta)$ implying either $k=1$ or $d(\alpha, \beta) = 0$.  Since $k$ is not 1, we have that the distance is zero and thus they are equal. 
-    
-\end{proof}
-
-
-\section{Convergence Spaces}
-
-convergence spaces do not have the structure needed. 
-
-Current idea. 
-
-A set of containers. The intersection of two noncontainers either is empty or has a container in it. Two points p and q  are distinguishable if there are two disjoint containers such that p is in one and q is in another. Being indistinguishable forms a reflexive, symmetric, and transitive relation. Not sure if disjointness is needed or provable by something. Maybe just distinct containers that do not contain the other points. A distinguishment is a set consisting of all mutually indistinguishable points. Every distinguishment is a container. Given a container and a distinguishment, the distinguishment is either all in it or not. 
-
-A convergence is a set of containers that satisfy existence, consistency, intersecting. Closed is the statement the if a point p is in all Yes containers, then the distinguishment of p is a Yes container. Two point separation is given a Yes-container and two distinguishments in there, there exists a Yes-container strictly contained in the given container that excludes one of the distinguishments. 
-
-The hope that this is enough to give a convergence to something. 
-
-An oracle ought to be a potential skeleton of a convergence. Need to understand what the expanded delta range would be. something like given a a container, a nbhd container is one in which every distinguishment in the original is contained in a separate container fully ocntained in the other. Doesn't seem to reall make sense. 
-
-
-
-\section{Approach Spaces}
-
-This is a space with a family of distance functions, say $d_x (A)$ where A is a subset and x is a point in the space. It produces a non-negative real number.
-
-
-given topology, approach to recover is  $d(x, A) = 0$ if $x \in \bar{A}$, the closure of $A$ and is $\infty$ otherwise. Then a set is closed exactly when $\{x | d(x, A) = 0\} = A$. 
-
-
-
-All metrics and uniform structures provide such a thing, but it is more general. We will talk about completing it. 
-
-The balls $B[p, r]$ are defined as the the union of the sets whose distances to $p$ are less than or equal to $r$. 
-
-
-\section{Uniform Spaces}
-
-Uniform spaces are a generalization beyond metric spaces. There is a uniform structure that allows for comparing closeness across the space. In a metric space, the set $U_{\varepsilon} = \{(x,y) | d(x,y) < \varepsilon\}$ is the canonical example. Balls are then formed by $U_\varepsilon [x] = \{y | d(x,y) < \varepsilon\}$. Note that the triangle inequality leads to $U_\varepsilon \circ U_\varepsilon \subset U_{2 \varepsilon}$.  A topological space has a uniformity if and only if it is completely regular, that is, given a point and a closed set that does not contain that point, there is a continuous function $f$ that separates the point from the closed set. It need not be Hausdorff, but will be if it is a separated uniformity which also happens if every point is distinguishable from every other point. 
-
-Define entourages in general. 
-
-Define a fonsi relation, basically. Given a U[x], there should be a q and V such that V[q] circ V[q] is contained in U[x] and is a Yes ball. 
-
-A 
-
-
-\section{General Topological Spaces}
-
-The concept of filter will be retained, namely, Consistency (containment going up), Existence, and Intersection. But the other properties will give us different results. 
-
-
-
-
-\section{OLD Other Topological Spaces}
-
-We have defined oracles for the real numbers and oracles for being the completion points of a metric space. They have a common structure and some topology has crept in. We will now see what this kind of structure can do more generally. 
-
-There is a generic concept called a filter. When applied to collection of open sets, a filter is a collection that satisfies three properties: 1) The empty set is not in the collection and the collection is not the empty set; 2) if an open set contains an open set in the collection, then it too is in the collection; and 3) any two elements of the collection have a non-empty intersection (which is open). The first property is the Existence property; the second property is our Consistency property; and the third property is our Intersection property. 
-
-Oddly, the collection of sets is called a filter. It would make more sense to have our oracle rule be called the filter as it is a gate-keeping function that filters out the unwanted sets. In any case, the filter is the set of Yes open sets for a given limited oracle. A full oracle is one whose Yes sets form an ultrafilter, or maximal filter. These are the filters that are not contained in any other filters. If one thinks of these objects as zooming in on a particular point in a space, the non-ultrafilters are those that have not fully zoomed in. The zooming can also be in the direction of away from everything. 
-
-We will investigate three different kinds of oracles: 1) House Oracles, 2) Neighborly Oracles, 3) Outlying Oracles. The House Oracles replace the Rooted Oracles in non-Hausdorff spaces, i.e., spaces in which there exists a set of a single point which is not closed. The Neighborly Oracles are those which simulate missing House Oracles and are similar to the neighborly oracles above. The Outlying Oracles are new and they represent the oracles at the boundary or at infinity. They are used in producing a compact space. 
-
-All oracles from now on will be filters on the set of open sets.
-
-\subsection{House Oracles}
-
-We wish to explore the idea of a  collection of points which cannot be disassociated by open sets. As often with topology, this intuition comes in a few different forms. 
-
-A common assumption is that a space is Hausdorff. This means that given any two points in the space, there are disjoint open sets containing them. If open sets represent ways of categorizing points together, this is a clear signal that these two points have been categorized as different. Metric spaces are Hausdorff and much of our intuition about topological spaces rests on this. These are the singleton oracles or rooted oracles. 
-
-But there are other such spaces. In particular, one can imagine a scenario where one wants to model a space where there are points clustered together but not detectable as such by the given open sets. We could either endeavor to get a finer topology that does distinguish them or one can abstract away the different points that cannot be distinguished. We give one way below fo proceeding. 
-
-Given a point $p$, the House of $p$ is the intersection of all closed sets containing $p$. It is not empty as $p$ is in it and the whole space is closed. We will write $H_p$ for the House of $p$. An \textbf{exclusive house} is one in which each member of the house has that house as its house as well. That is, if this is the House of $p$ and $q$ is in the House of $p$, then the House of $q$ is the same as the House of $p$. 
-
-A \textbf{well-housed space} is a space in which all houses are exclusive and, given any two houses, there are two open sets, each containing one of the houses, that are disjoint. 
-
-A housed oracle is the set of open sets that contain the given house. The space of house oracles over a space $X$ can be given a topology as follows: an open set is a set in which given any element $\alpha$ in the open set $\mathcal{O}$, there exists an $\alpha$-Yes open set $O_{\alpha}$ in $X$ such that if $p \in O_{\alpha}$, then the oracle of $H_p$ is in $\mathcal{O}$. For a well-housed space, this would lead to a Hausdorff space. 
-
-One can easily recognize that the house oracle space is a quotient space where the equivalence is that of being in an exclusive house.  
-
-This also suggests that given a space and an equivalence relation, we can define a space of oracles based on the open sets that contain elements of that equivalence class. We would use the same definition of an open set as above for the houses. This leads to the same topology as the usual quotient topology. Indeed, if you look at the quotient map from an element $x$ to an equivalence class oracle, then the inverse image of a set is  
-
-
-\subsection{Neighborly Oracles}
-
-
-
-\begin{enumerate}
-    \item Consistency. If ball $B$ contains $C$ and $C$ is a Yes-ball, then $B$ is a Yes-ball.
-    \item Existence. There exists $B$ such that $B$ is a Yes-ball.
-    \item Intersecting. If $B$ and $C$ are Yes-balls, then there is a Yes-ball $D$ that is strictly contained in both of them. 
-    \item Two Point Separation. Given a Yes-ball $B$ and two points in $B$, then there is a Yes-ball strictly contained in $B$ which does not contain at least one of the given points. 
-\end{enumerate}
-
-\subsection{Outlying Oracles}
-
----
-
-Other topological spaces can be handled in a similar fashion. This is even closer to the standard story of ultrafilters, but there is a subtle difference. Consistency, Existence, and Closed all apply without change. The containers in question are open sets plus the point-like sets. Two Point Separating still makes sense as does the intersection, but we can change this to directly be the intersection is a Yes open set since finite intersections of open sets are open.  A point-like set is a set of points that are not distinguishable by being in different open sets. In a Hausdorff space, these are one-element sets. For non-Hausdorff spaces, this constructs a topological space which is Hausdorff and in which all the elements of a given point-like set are made to look like one point. 
-
-The new topology is such that if an oracle is in a set V, then there is a Yes open set in the original space for that oracle such that all of the oracles that this set is Yes for are included in the set V. 
-
-Is the space of all of these oracles not amenable to new oracles? Yes because open sets go to open sets and are contained in them so that given an oracle in the new new oracle space, the it actually defines an oracle in the first oracle space. 
-
-Can we argue for completion? The issue is that we do not have a notion of convergence. The tail can be trapped in open sets, but there is no notion of notionally shrinking. But the two point separation property can be applied to say that it is getting smaller. So convergent sequences or nets can be exactly those whose containment of the tail leads to an oracle. So rather than defining convergence and showing that there is an oracle, we instead define the oracle and therefore establish that it is convergent. How one would do that in a practical sense for an abstract space is beyond me. 
-
-Compactification requires changing the Two Point Separating and removing the closed property. The closed property gets replaced with some kind of exclusion of any given point. Somehow define a boundary or somehow say it does not exist and allow those points in, but not other points. Maybe something like, given a compact subset of the space, there must exist a Yes-open set that excludes the compact set. This forces it to be away. Not sure if the space of all such oracles it the Stone-Cech compactification. Would also want a criteria for saying that a collection of compactifying oracles has fully compactified the space. 
-
-One-point compactification: Any open set that is the complement of a compact set is Yes. It is compact as any open cover must include this new point and the open sets of that point are the Yes open sets. One of them is in the cover and thus it plus a finite covering of its matching compact set is a finite covering. 
-
-Two point compactification of R: Complement of a compact set intersected with the positives / negatives for the +oo / -oo.  Similarly for (0,1) being to the left or right of 0, 1. 
-
-For anitpodal identification of the open disk, the criteria would be for a given line through the origin, complement of compact set intersected with open sets that contain the end segments of the line. 
-
-$f: X -> K$ a compact space, f continuous and onto. The oracles are then defined as $\alpha_k$ as the oracle such that it consists of $f^-1(V_k) \cap A^C$ where $A$ is compact, $A^C$ is its complement, $k$ is a point in $K$, and $V_k$ is an arbitrary open set in $K$ containing little $k$. That is, the open Yes-balls for $\alpha_k$ are the inverse images of neighborhoods of $k$ with a compact set in X removed. 
-
-Claim is that these oracles based on $f$ will form a compact space in addition to an already completed space. 
-
-Let an open cover of $X_f$ be given. We need to show it has a finite subcover. The elements $\alpha_k$ are contained in some element of this cover, possibly many. There is associated an open $V_k$ for $f$. Maybe we do that for every element including inner ones. Then $V_k$ is a cover of $K$ and thus there are finitely many of them. The open sets in $X$ corresponding to the $k$ .....
-
-$X$ is dense in this new space if we have Hausdorff. Otherwise, the points that are grouped together block it. 
-
-
-
-
-
-\medskip
-
-\normalem %restoring normal emphasis in bibliography 
-\printbibliography
-
-\end{document}
-
-Delete: 
-
-
-
-\subsection{Why the Moat?}
-
-DELETE
-
-Our goal is to produce a mechanism that singles out a point which may not exist, in a unique way. We do this by considering the balls that contain the missing point. Since we are trying to model situations where the point being contained does not exist in the given space, we need to use properties to describe that without actually requiring containment. A key desire is that our description of this point is unique within what we are considering. 
-
-For example, let's consider the rational plane, $\mathbf{Q}\times \mathbf{Q}$. The point $(\sqrt{2}, 0)$ is not in this space, but the space is dense around it. We want to produce balls that contain it.  of this is the set of circles $(x-b)^2 + y^2 = (1-b)^2$ for $b < 1$. These are all attached to the point $(0,1)$ though they do not contain it. If we did not insist on moated containment, then these would be a perfectly fine base for describing $(0,1)$. The circles of that form with $b > 1$ would be a distinct base also attached to and describing $(0,1)$. These two bases never overlap and must therefore give rise to distinct filters. This is where the insistence on strictly contained comes from in the oracle definition. To be clear, strictly contained is the insistence on a moat around the contained set. 
-
-We phrased containment using distances. This allows a space with a boundary to recover its boundary. For example, if the space is  the interval $[0, 1]$, then a ball of radius, say, 100 is equal to a ball of radius 2 in terms of set containment because both are the entire space. But in our definition, the larger ball strictly contains the smaller one as the moat condition is satisfied. Since our primary concern is with making balls smaller, this condition should not impact any conclusion. 
-
-Related to this, our balls may have boundary points despite being open balls. As an example, consider again $[0,1]$ and a ball of radius $\frac{2}{3}$ centered at $\frac{1}{3}$. This ball will extend past the endpoint of the interval, $0$, and thus gets clipped there. These are perfectly acceptable in our setup. A ball of radius $\frac{1}{2}$ centered at $\frac{1}{3}$ will be strictly contained in the larger ball even though at the point $0$, there is no moat separating. This is not a problem with what we need. 
-
-We should also note that when defining real numbers as oracles, we used inclusive rational intervals, not exclusive ones. The difference is that the interval definition could always have its endpoints. With this approach using balls, if we were to have inclusive balls, there could be gaps on the boundary and the oracle may be modelling such a gap as a new point. That would then lead to a possible lack of overlapping balls modelling that same gap. We want to demand that other Yes-balls overlap. The counterexample to keep in mind is two sets of disks in the rational plane who have on their boundary the point $(0, \sqrt{2})$. These sets could be part of oracles using closed balls for $(0, \sqrt{2})$, but they would have no overlaps, losing the uniqueness that we seek from oracles. We handle this by prohibiting considering these ``closed'' disks. If we wanted to model this point, we would need to use open disks that surround where that point should be. 
-
-
-
-
-DELETE:
-    
-    Given two Yes-balls, we can construct a Yes-ball $A$ centered at $p$ whose radius is such that it is included in both of the given balls with a moat around them. Take the radius to be $r_A = \frac{1}{2}\min\{r_1 - d(c_1, p), r_2 - d(c_2, p)\}$ for the given balls of $B_1 = B[c_1, r_1]$ and $B_2 = B[c_2, r_2]$. We need to show that $A$ is strictly contained in $B_1$ and $B_2$. The condition to show is that $d(c_i, p) + r_A < r_i$. But we have $r_A \leq \frac{r_i - d(c_i, p)}{2}$ and so $d(c_i, p) + r_A \leq \frac{d(c_i, p) + r_i}{2} < \frac{2 r_i}{2} = r_i$. We thus have strict containment. 
-    
-    Two Point Separation. Let $A = B[c_A, r_A]$ be a Yes-ball. Let $q_1$ and $q_2$ be two points in $A$. We need to find a ball in $A$ which excludes at least one of those points. Let $m = \frac{ r_A - d(c_A, p)}{2}$. Any ball centered at $p$ with radius less than $m$ will be a Yes ball with a moat in $A$. If one of the two points is $p$, say $q_1 = p$, then we choose $B[p, \min(m, d(p, q_2))]$ which will be a Yes-ball as it contains $p$, it does exclude $q_2$, and it is moated inside of $A$. If neither of the points is $p$, then we can use $B[p, \min(m, d(p, q_1), d(p, q_2)]$ which will exclude both of the points and be a Yes-ball moated in $A$. 
-
-----
-\begin{corollary}
-If $p \in E$ is contained in all Yes-balls of the oracle $\alpha$, then $\alpha$ is the Oracle of $p$. 
 \end{corollary}
 
 \begin{proof}
-We need to establish that all balls that strictly contain $B[p, 0]$ are Yes-balls of the Oracle of $p$. By assumption, if a ball does not contain $p$, then it is a No-ball. 
+    (a) The locating family $x$ is a fine family contained in $x$, so $x = x_x$ by uniqueness, and $x_x$ is the set of balls that meet every $x$-ball. A ball that is not in $x_x$ fails to meet some $x$-ball.
 
-Let $A$ be a ball that strictly contains $B[p,0]$. Let $m = r_A - d(c_A,p)$. By the existence property, there is a Yes-ball and by the Narrowing property, we have a Yes-ball $B$, $r_B < \frac{m}{2}$, strictly contained in that ball. By the hypothesis, $p$ is contained in every Yes-ball and so $p \in B$. We want to show that $B$ is strictly contained in $A$ in order to use Consistency.
+    (b) Let $x$ be a locating family contained in a fine family $\mathcal{G}$. Then $x_{\mathcal{G}}$ is a locating family that contains the fine family $x$, so $x_{\mathcal{G}} = x$ by uniqueness, and $x \subseteq \mathcal{G} \subseteq x_{\mathcal{G}} = x$. So $x$ is maximal. Conversely, a maximal fine family $\mathcal{M}$ is contained in the fine family $x_{\mathcal{M}}$ and so is equal to it.
 
-Let $q \in B$. Then by the triangle inequality, we have $d(q, c_A) \leq d(q, c_B) + d(c_B, p) +  d(p,c_A) \leq r_B + r_B + d(c_A,p) < m + d(c_A,p) = r_A$. So $q \in A$. 
+    (c) If $x_{\mathcal{F}} = x_{\mathcal{G}}$, then the members of $\mathcal{F}$ and of $\mathcal{G}$ all belong to one locating family and meet by Meeting. If every member of $\mathcal{F}$ meets every member of $\mathcal{G}$, then $\mathcal{F} \cup \mathcal{G}$ is a fine family, and the locating family it generates contains both $\mathcal{F}$ and $\mathcal{G}$; by uniqueness it is both $x_{\mathcal{F}}$ and $x_{\mathcal{G}}$.
 
-By consistency, since $A$ contains the Yes-ball $B$, we have that $A$ is a Yes-ball as well. Therefore, the Yes-balls contain all the balls that contain $p$ and no others. This is the Oracle of $p$. 
+    (d) This is (c) applied to $x$ and $y$ as fine families.
+
+    (e) The family $\{\ball{p}{0}\}$ generates $\qrel{p}$, and $\ball{p}{0}$ meets a ball exactly when $p$ is in it. Apply (c).
 \end{proof}
 
+Part (a) is the reason for calling the fifth property Closed: an $x$-ball is one that no $x$-ball can be separated from. Part (d) says that two points of the completion are told apart by a finite amount of information, a pair of separated balls, while establishing equality requires knowing that all the balls meet. This is the same asymmetry as for real numbers.
 
-\begin{proposition}
-    If $\alpha$ is an oracle, and $\beta$ is a filter-rule which agrees with all of the Yes-balls of $\alpha$, then $\beta$ is $\alpha$.
+In practice a point is given by a fine family and not by its full locating family. Here are three standard sources.
+
+\emph{Cauchy sequences.} Let $(p_n)$ be a Cauchy sequence in $E$, and let $t_n = \sup_{m \geq n} d(p_n, p_m)$, which is finite and tends to $0$. The balls $\ball{p_n}{t_n}$ form a fine family: for $n \leq m$, $d(p_n, p_m) \leq t_n \leq t_n + t_m$. The locating family it generates is the limit of the sequence, in a sense made precise in Section~\ref{sec:complete}. Any numbers $t_n' \geq t_n$ tending to $0$ serve equally well and generate the same locating family by Corollary~\ref{cor:generation}(c), so a modulus of convergence is enough.
+
+\emph{Nested balls.} If each of the balls $A_1, A_2, \ldots$ encloses the next and the radii tend to $0$, the balls form a fine family, since a ball meets any ball it encloses.
+
+\emph{Error bounds.} Whenever a computation produces approximations $c$ together with guaranteed error bounds $r$ for one and the same target, the balls $\ball{c}{r}$ pairwise meet, for the reason they are guaranteed. If the bounds can be made arbitrarily small, the family is fine. Section~\ref{sec:contraction} is an example.
+
+A fine family need not be countable, and no enumeration or ordering of its members is used. Two fine families are compared by Corollary~\ref{cor:generation}(c) directly, with no need to interleave or reindex anything.
+
+\section{The Completion}\label{sec:completion}
+
+For locating families $x$ and $y$, define
+\[ \cd(x,y) = \inf \{ \spn{A}{B} : A \text{ an $x$-ball}, \; B \text{ a $y$-ball} \}. \]
+
+\begin{lemma}\label{lem:distance}
+    Let $A, A'$ be $x$-balls and $B, B'$ be $y$-balls. Then $\gap{A}{B} \leq \spn{A'}{B'}$. Consequently
+    \[ \cd(x,y) = \sup \{ \gap{A}{B} : A \text{ an $x$-ball}, \; B \text{ a $y$-ball} \}, \]
+    and $\gap{A}{B} \leq \cd(x,y) \leq \spn{A}{B}$ for every $x$-ball $A$ and $y$-ball $B$.
+\end{lemma}
+
+\begin{proof}
+    Since $A$ meets $A'$ and $B$ meets $B'$,
+    \[ d(c_A, c_B) \leq d(c_A, c_{A'}) + d(c_{A'}, c_{B'}) + d(c_{B'}, c_B) \leq (r_A + r_{A'}) + d(c_{A'}, c_{B'}) + (r_{B'} + r_B), \]
+    which is the inequality. So the supremum of the gaps is at most the infimum of the spans. For a single pair, $\spn{A}{B} - \gap{A}{B} = 2(r_A + r_B)$, which can be made arbitrarily small by Fine. So they are equal.
+\end{proof}
+
+Thus each pair of an $x$-ball and a $y$-ball traps the distance in the real interval from $\gap{A}{B}$ to $\spn{A}{B}$. These intervals pairwise intersect and become arbitrarily short, so they form a fine family of intervals in the sense of \Dref{}, and $\cd(x,y)$ is the real number it generates. The distance in the completion is computed from the base space in the same way that points of the completion are.
+
+\begin{theorem}\label{thm:metric}
+    $(\cE, \cd)$ is a metric space. The map $p \mapsto \qrel{p}$ is an isometry of $E$ into $\cE$, that is, $\cd(\qrel{p}, \qrel{q}) = d(p,q)$, and its image is dense: for every $x \in \cE$ and $\varepsilon > 0$ there is $p \in E$ with $\cd(x, \qrel{p}) < \varepsilon$.
+\end{theorem}
+
+\begin{proof}
+    The distance $\cd(x,y)$ is an infimum of nonnegative numbers, so it is nonnegative, and it is symmetric because the span is.
+
+    Taking $A = B$ of small radius gives $\cd(x,x) \leq 2 r_A$, so $\cd(x,x) = 0$. If $\cd(x,y) = 0$, then by Lemma~\ref{lem:distance} every gap $\gap{A}{B}$ is at most $0$, so every $x$-ball meets every $y$-ball, and $x = y$ by Corollary~\ref{cor:generation}(d).
+
+    For the triangle inequality, let $A$ be an $x$-ball, $B$ and $B'$ be $y$-balls, and $C$ a $z$-ball. Since $B$ and $B'$ meet,
+    \[ \spn{A}{C} \leq r_A + d(c_A, c_B) + d(c_B, c_{B'}) + d(c_{B'}, c_C) + r_C \leq \spn{A}{B} + \spn{B'}{C}. \]
+    So $\cd(x,z) \leq \spn{A}{B} + \spn{B'}{C}$. Taking the infimum over $A$ and $B$, and then over $B'$ and $C$, gives $\cd(x,z) \leq \cd(x,y) + \cd(y,z)$.
+
+    For the isometry, $\ball{p}{0}$ and $\ball{q}{0}$ have span and gap both equal to $d(p,q)$, so $\cd(\qrel{p}, \qrel{q}) = d(p,q)$ by Lemma~\ref{lem:distance}. For density, let $\ball{p}{r}$ be an $x$-ball with $r < \varepsilon$. Its span with the $\qrel{p}$-ball $\ball{p}{0}$ is $r$. So $\cd(x, \qrel{p}) \leq r < \varepsilon$.
+\end{proof}
+
+The next theorem is the analog of the result in \Dref{} that $a \xrel b$ says exactly that $x$ is between $a$ and $b$ in the completion.
+
+\begin{theorem}\label{thm:balls-are-balls}
+    For a locating family $x$ and $c \in E$, $\cd(x, \qrel{c}) = \rad(c)$. Consequently $\ball{c}{r}$ is an $x$-ball if and only if $\cd(\qrel{c}, x) \leq r$.
+\end{theorem}
+
+\begin{proof}
+    The span of the $x$-ball $\ball{c}{\rad(c)}$ and the $\qrel{c}$-ball $\ball{c}{0}$ is $\rad(c)$, so $\cd(x, \qrel{c}) \leq \rad(c)$. For the other inequality, let $r < \rad(c)$. Then $\ball{c}{r}$ is not an $x$-ball, so by Corollary~\ref{cor:generation}(a) some $x$-ball $A$ is separated from it: $d(c, c_A) - r - r_A > 0$. The gap of $A$ and the $\qrel{c}$-ball $\ball{c}{0}$ is $d(c, c_A) - r_A > r$, so $\cd(x, \qrel{c}) > r$ by Lemma~\ref{lem:distance}. Hence $\cd(x, \qrel{c}) \geq \rad(c)$. The last statement is Lemma~\ref{lem:radius}.
+\end{proof}
+
+So after identifying $p$ with $\qrel{p}$, the $x$-balls are exactly the balls with centers in $E$ that contain the point $x$ of $\cE$, and the three conditions on $\rad$ in Lemma~\ref{lem:radius} are two forms of the triangle inequality and the density of $E$. Two formulas follow that involve only radius functions:
+\[ \cd(x,y) = \inf_{c \in E} \bigl( \rad(c) + \rad[y](c) \bigr) = \sup_{c \in E} \bigl| \rad(c) - \rad[y](c) \bigr|. \]
+For the first, $\cd(x,y) \leq \cd(x, \qrel{c}) + \cd(\qrel{c}, y)$ for every $c$, and a $c$ with $\rad(c) < \varepsilon$ has $\rad[y](c) \leq \cd(y,x) + \rad(c)$, so the sum is less than $\cd(x,y) + 2\varepsilon$. For the second, $|\rad(c) - \rad[y](c)| \leq \cd(x,y)$ by the triangle inequality, and the same $c$ has $\rad[y](c) - \rad(c) \geq \cd(x,y) - 2\varepsilon$. The second formula says that $x \mapsto \rad$ is an isometry into functions on $E$ with the supremum distance, which is a form of the embedding of Kuratowski \cite{kuratowski1935}.
+
+\section{Completeness}\label{sec:complete}
+
+A metric space $M$ is \textbf{complete} if every locating family of $M$ is rooted. In other words, $M$ is complete if the map $p \mapsto \qrel{p}$ from $M$ to $\overline{M}$ is onto, so that constructing $\overline{M}$ adds nothing.
+
+\begin{proposition}\label{prop:complete-fine}
+    A metric space $M$ is complete if and only if for every fine family of $M$ there is a point of $M$ that is in every member. That point is unique.
 \end{proposition}
 
 \begin{proof}
-    Let $B$ be a Yes-ball of $\beta$ which is not a Yes ball of $\alpha$. Let $A$ be any Yes-ball of $\alpha$. By the filter properties, $A$ and $B$ both strictly contain  Yes-ball of 
+    If $M$ is complete and $\mathcal{F}$ is a fine family, then $x_{\mathcal{F}}$ is rooted at some $p$, and $p$ is in every member of $\mathcal{F}$ since $\mathcal{F} \subseteq x_{\mathcal{F}} = \qrel{p}$. Conversely, a locating family $x$ is a fine family; if $p$ is in every $x$-ball, then $x$ is rooted at $p$ by Proposition~\ref{prop:rooted}. If $p$ and $q$ are in every member of a fine family, then $d(p,q) \leq 2t$ for members of arbitrarily small radius $t$, so $p = q$.
 \end{proof}
 
+\begin{theorem}[Completeness]\label{thm:complete}
+    For every metric space $E$, the space $\cE$ is complete.
+\end{theorem}
 
+\begin{proof}
+    Let $X$ be a locating family of $\cE$. Its members are balls $\ball{x}{r}$ with $x \in \cE$. Let $\mathcal{F}$ be the set of balls $\ball{c}{r}$ of $E$ such that $\ball{\qrel{c}}{r}$ is an $X$-ball.
 
+    \emph{$\mathcal{F}$ is a fine family of $E$.} Its members pairwise meet, because the corresponding $X$-balls meet and $\cd(\qrel{c}, \qrel{c'}) = d(c,c')$. Let $\varepsilon > 0$, and let $\ball{x}{t}$ be an $X$-ball with $t < \varepsilon/2$. If $t = 0$, then $X$ is rooted at $x$ and there is nothing to prove, so let $t > 0$. By density there is $c \in E$ with $\cd(x, \qrel{c}) \leq t$. Then $\ball{\qrel{c}}{2t}$ encloses $\ball{x}{t}$, so it is an $X$-ball, and $\ball{c}{2t}$ is a member of $\mathcal{F}$ of radius less than $\varepsilon$.
 
-1. $E$ is in it
+    Let $z = x_{\mathcal{F}}$, a point of $\cE$. \emph{$X$ is rooted at $z$.} The balls $\ball{\qrel{c}}{r}$ with $\ball{c}{r} \in \mathcal{F}$ form a fine family $\widehat{\mathcal{F}}$ of $\cE$ contained in $X$, so $X$ is the locating family generated by $\widehat{\mathcal{F}}$, and by Theorem~\ref{thm:generation} its radius function at $z$ is
+    \[ \sup_{\ball{c}{r} \in \mathcal{F}} \bigl( \cd(z, \qrel{c}) - r \bigr). \]
+    Each $\ball{c}{r} \in \mathcal{F}$ is a $z$-ball, so $\cd(z, \qrel{c}) \leq r$ by Theorem~\ref{thm:balls-are-balls}. The supremum is therefore at most $0$, and $\ball{z}{0}$ is an $X$-ball.
+\end{proof}
 
-2. E bar is complete, i.e., every Cauchy sequence converges. Easy to define the oracle.
+By Proposition~\ref{prop:complete-fine}, every fine family of $\cE$ has exactly one common point. In particular, for a fine family $\mathcal{F}$ of $E$, the point $x_{\mathcal{F}}$ is the one point of $\cE$ that is in every member of $\mathcal{F}$, where the members are read as balls of $\cE$ with centers in $E$.
 
-3. The space of oracles of the oracles is just itself again. 
+No sequence was used. The definition of completeness, the construction of $\cE$, and the proof of Theorem~\ref{thm:complete} involve only sets of balls. The usual definition is recovered as follows.
 
-To establish the original space is still in there, we identify the singletons as their own representatives and note that the distance as defined above for oracles immediately gives us that the distance between the singletons is unchanged from the original space. 
+\begin{theorem}\label{thm:cauchy}
+    Let $M$ be a metric space.
+    \begin{enumerate}[label=(\alph*)]
+        \item If $M$ is complete, then every Cauchy sequence in $M$ converges.
+        \item If every Cauchy sequence in $M$ converges, then $M$ is complete.
+    \end{enumerate}
+\end{theorem}
 
-The final step is to show that the new space is complete. This could follow largely on how we did Cauchy sequences. Define a Cauchy sequence as a sequence of points such that we have a sequence of nested balls that contain the tail of the sequence and the size can be taken as small as we like. A Yes-ball is then any ball which contains one of these nesting balls. Consistency and existence are immediate from the definitions. Intersection is easy to see since the nesting balls contain one another and thus there must be a common nested ball inside any ball which contains a nested ball. The Closed property, as we did before, is simply postulated as part of the definition of the balls. As for the two point separation property, given two points, there exists a small enough ball that cannot contain them both due to the non-zero distance between them. At that point, we should have a nested Yes-ball that does not contain at least one of them. 
+\begin{proof}
+    (a) Let $(p_n)$ be a Cauchy sequence and form the fine family of balls $\ball{p_n}{t_n}$ of Section~\ref{sec:fine}. By Proposition~\ref{prop:complete-fine} there is a point $z$ in all of them, so $d(p_n, z) \leq t_n$, and $t_n$ tends to $0$.
 
-We call the space of oracles with this induced metric $\overline{E}$, the \textbf{closure} of $E$.
+    (b) Let $x$ be a locating family of $M$. For each $n \geq 1$, choose an $x$-ball $\ball{c_n}{r_n}$ with $r_n < 1/n$. By Meeting, $d(c_n, c_m) \leq r_n + r_m$, so $(c_n)$ is a Cauchy sequence. Let $z$ be its limit. Letting $m$ tend to infinity gives $d(c_n, z) \leq r_n$. For any $x$-ball $\ball{c}{r}$,
+    \[ d(c, z) \leq d(c, c_n) + d(c_n, z) \leq (r + r_n) + r_n, \]
+    and so $d(c,z) \leq r$. Thus $z$ is in every $x$-ball, and $x$ is rooted at $z$ by Proposition~\ref{prop:rooted}.
+\end{proof}
 
+Part (a) involves no choices: a Cauchy sequence determines its fine family. Part (b) chooses one ball for each $n$ from among many, which is an instance of countable choice. This is the price of describing a point by a sequence when it is given by a family. The same contrast holds for the constructions themselves. A point of $\cE$ is one locating family, and equality of points is equality of sets. In the completion by Cauchy sequences, a point is an equivalence class, and working with it means choosing representatives.
 
+\section{Extending Maps and Uniqueness}\label{sec:maps}
 
+Let $(E, d)$ and $(M, d_M)$ be metric spaces, and let $f \colon E \to M$ be Lipschitz with constant $K \geq 0$: $d_M(f(p), f(q)) \leq K\, d(p,q)$. For $x \in \cE$, let $f[x]$ be the set of balls $\ball{f(c)}{Kr}$ of $M$ with $\ball{c}{r}$ an $x$-ball. If $\ball{c}{r}$ and $\ball{c'}{r'}$ are $x$-balls, then
+\[ d_M(f(c), f(c')) \leq K\, d(c,c') \leq Kr + Kr', \]
+so the members of $f[x]$ pairwise meet, and their radii are arbitrarily small. So $f[x]$ is a fine family of $M$. The \textbf{extension} of $f$ is the map $\overline{f} \colon \cE \to \overline{M}$ that sends $x$ to the locating family generated by $f[x]$.
 
+\begin{theorem}[Extension]\label{thm:extension}
+    Let $f \colon E \to M$ be Lipschitz with constant $K$.
+    \begin{enumerate}[label=(\alph*)]
+        \item $\overline{f}(\qrel{p}) = \qrel{f(p)}$ for $p \in E$.
+        \item $\overline{f}$ is Lipschitz with constant $K$, and it is the only continuous map from $\cE$ to $\overline{M}$ satisfying (a).
+        \item If $\mathcal{F}$ is a fine family generating $x$, then the balls $\ball{f(a)}{Kt}$ with $\ball{a}{t} \in \mathcal{F}$ form a fine family generating $\overline{f}(x)$.
+        \item If $f$ is an isometry, that is, $d_M(f(p), f(q)) = d(p,q)$, then so is $\overline{f}$.
+    \end{enumerate}
+\end{theorem}
 
+\begin{proof}
+    (a) $\ball{p}{0}$ is a $\qrel{p}$-ball, so $\ball{f(p)}{0}$ is in $f[\qrel{p}]$, and the locating family generated is rooted at $f(p)$.
 
-The distance 
+    (c) The balls in question form a fine family by the computation above, and it is contained in $f[x]$ because $\mathcal{F} \subseteq x$. So $\overline{f}(x)$ contains it, and it generates $\overline{f}(x)$ by the uniqueness in Theorem~\ref{thm:generation}.
 
-We can use this in establishing a notion of separation of oracles and a criteria for equality. 
+    (b) and (d). Let $A$ be an $x$-ball and $B$ a $y$-ball, with images $A' = \ball{f(c_A)}{K r_A}$ and $B' = \ball{f(c_B)}{K r_B}$, which are balls of $\overline{f}(x)$ and $\overline{f}(y)$. Then $\spn{A'}{B'} \leq K \spn{A}{B}$, so $\cd(\overline{f}(x), \overline{f}(y)) \leq K \spn{A}{B}$, and taking the infimum gives the Lipschitz bound. If $f$ is an isometry, then $K = 1$ and $\gap{A'}{B'} = \gap{A}{B}$, so by Lemma~\ref{lem:distance}, $\cd(\overline{f}(x), \overline{f}(y)) \geq \gap{A}{B}$ for all such pairs and hence $\cd(\overline{f}(x), \overline{f}(y)) \geq \cd(x,y)$. Two continuous maps that agree on the dense set of rooted families agree everywhere.
+\end{proof}
 
-Two oracles are \textbf{separated} if there exists a length $s$ and a radius $r$ such that any two balls, one from each of the two oracles, of radius $r$ or less, has a distance from each other of at least $s$. Intuitively, the distance between two balls is the distance of the two closest points of the balls. As $d(c_1, c_2) - r_1 - r_2$ is an upper bound for the distance of two balls with centers $c_1$ and $c_2$ and radii $r_1$ and $r_2$, respectively, we will take that as our distance criteria here. 
+Only Lipschitz maps are treated, to keep the radii explicit. A uniformly continuous map is handled in the same way, using balls $\ball{f(c)}{\varepsilon}$ for those $x$-balls $\ball{c}{r}$ such that $d(p,q) \leq 2r$ implies $d_M(f(p), f(q)) \leq \varepsilon$.
 
-\begin{proposition}
-If a Yes-ball $A = B[c_A, r_A]$ of oracle $\alpha$ and Yes-ball $B=[c_B, r_B]$ of oracle $\beta$ are disjoint with distance $s$, then the two oracles are separated by any amount $s-\varepsilon$.
+\begin{theorem}[Uniqueness of the completion]\label{thm:unique}
+    Let $M$ be a complete metric space and $i \colon E \to M$ an isometry whose image is dense in $M$. Then there is a unique isometry $j$ from $\cE$ onto $M$ with $j(\qrel{p}) = i(p)$ for all $p \in E$.
+\end{theorem}
+
+\begin{proof}
+    Since $M$ is complete, $u \mapsto \qrel{u}$ is an isometry of $M$ onto $\overline{M}$; let $j(x)$ be the root of $\overline{i}(x)$. By Theorem~\ref{thm:extension}, $j$ is an isometry with $j(\qrel{p}) = i(p)$, and it is unique because it is continuous and determined on a dense set. To see that it is onto, let $u \in M$, and let $\mathcal{F}$ be the set of balls $\ball{c}{r}$ of $E$ with $d_M(i(c), u) \leq r$. Its members pairwise meet since $d(c,c') = d_M(i(c), i(c')) \leq r + r'$, and it has members of arbitrarily small radius because the image of $i$ is dense. So $\mathcal{F}$ is a fine family; let $x = x_{\mathcal{F}}$. By Theorem~\ref{thm:extension}(c), $\overline{i}(x)$ is generated by the balls $\ball{i(c)}{r}$ with $\ball{c}{r} \in \mathcal{F}$, and $u$ is in all of them. So $\overline{i}(x) = \qrel{u}$ by Corollary~\ref{cor:generation}(e), and $j(x) = u$.
+\end{proof}
+
+By Theorem~\ref{thm:cauchy}, the completion by equivalence classes of Cauchy sequences is complete in the present sense, so it is isometric to $\cE$ by this theorem. The isometry sends the class of $(p_n)$ to the locating family generated by the balls $\ball{p_n}{t_n}$.
+
+\section{The Contraction Mapping Theorem}\label{sec:contraction}
+
+A map $f \colon E \to E$ is a \textbf{contraction} if it is Lipschitz with a constant $k < 1$. The usual proof of the contraction mapping theorem picks a starting point, iterates, sums a geometric series to show the iterates are a Cauchy sequence, and takes the limit. With fine families the fixed point is written down directly, with no starting point singled out.
+
+For $p \in E$, let $m_p = d(p, f(p))$, and let $\mathcal{F}_f$ be the set of balls
+\[ \ball{p}{\tfrac{m_p}{1 - k}}, \qquad p \in E. \]
+
+\begin{theorem}[Contraction mapping]\label{thm:contraction}
+    Let $f \colon E \to E$ be a contraction with constant $k < 1$. Then $\mathcal{F}_f$ is a fine family, and the locating family $z$ that it generates is the unique fixed point of $\overline{f}$ in $\cE$. For every $p \in E$ and $n \geq 0$,
+    \[ \cd(\qrel{f^n(p)}, z) \leq \frac{k^n}{1-k}\, d(p, f(p)). \]
+    If $E$ is complete, then $z$ is rooted and its root is the unique fixed point of $f$.
+\end{theorem}
+
+\begin{proof}
+    \emph{The members pairwise meet.} For $p, q \in E$,
+    \[ d(p,q) \leq d(p, f(p)) + d(f(p), f(q)) + d(f(q), q) \leq m_p + k\, d(p,q) + m_q, \]
+    so $d(p,q) \leq \frac{m_p}{1-k} + \frac{m_q}{1-k}$.
+
+    \emph{The radii are arbitrarily small.} $m_{f(p)} = d(f(p), f(f(p))) \leq k\, m_p$, so $m_{f^n(p)} \leq k^n m_p$, which tends to $0$.
+
+    So $\mathcal{F}_f$ is a fine family. Let $z$ be the locating family it generates.
+
+    \emph{$\overline{f}(z) = z$.} By Theorem~\ref{thm:extension}, $\overline{f}(z)$ is generated by the balls $\ball{f(c)}{kr}$ with $\ball{c}{r}$ a $z$-ball. By Corollary~\ref{cor:generation}(c), it suffices to show that each of these meets each member $\ball{p}{\frac{m_p}{1-k}}$ of $\mathcal{F}_f$. Both $\ball{c}{r}$ and $\ball{p}{\frac{m_p}{1-k}}$ are $z$-balls, so they meet: $d(c,p) \leq r + \frac{m_p}{1-k}$. Then
+    \[ d(f(c), p) \leq d(f(c), f(p)) + d(f(p), p) \leq k\, d(c,p) + m_p \leq kr + \frac{k\, m_p}{1-k} + m_p = kr + \frac{m_p}{1-k}. \]
+
+    \emph{Uniqueness.} If $\overline{f}(y) = y$, then $\cd(z,y) = \cd(\overline{f}(z), \overline{f}(y)) \leq k\, \cd(z,y)$ by Theorem~\ref{thm:extension}(b), so $\cd(z,y) = 0$.
+
+    \emph{The estimate.} The ball about $f^n(p)$ of radius $\frac{m_{f^n(p)}}{1-k} \leq \frac{k^n m_p}{1-k}$ is a $z$-ball, so the estimate is Theorem~\ref{thm:balls-are-balls}.
+
+    If $E$ is complete, $z = \qrel{u}$ for some $u \in E$, and $\qrel{u} = \overline{f}(\qrel{u}) = \qrel{f(u)}$ gives $f(u) = u$. A fixed point $v$ of $f$ gives the fixed point $\qrel{v}$ of $\overline{f}$, so $v = u$.
+\end{proof}
+
+The radius $\frac{m_p}{1-k}$ is the familiar a posteriori error bound: a point that $f$ moves by $m_p$ is within $\frac{m_p}{1-k}$ of the fixed point. The proof shows that this bound is the whole content of the theorem. The bounds for different points are consistent with each other, which is the first inequality, and they can be made small, which is the second. Iteration appears only as the means to find small members of the family. If $k = 0$, the map is constant and the family contains the ball of radius $0$ about its value.
+
+\section{Covering and Queries}\label{sec:covering}
+
+In \Dref{}, the Separation property says that a point strictly inside an $x$-interval splits it into two intervals, of which exactly one is an $x$-interval unless the point is the root. Existence and Separation together produce short intervals by bisection, so Fine is a consequence there and not an axiom. A point does not split a ball. What replaces Separation is covering a ball by finitely many smaller ones.
+
+A finite set $a_1, \ldots, a_n$ of points of $E$ is an \textbf{$\varepsilon$-net} for a ball $A$ if every point in $A$ is within distance $\varepsilon$ of some $a_i$.
+
+\begin{proposition}[Covering]\label{prop:covering}
+    Let $x$ be a locating family, $\ball{c}{r}$ an $x$-ball, and $s > r$. If $a_1, \ldots, a_n$ is an $\varepsilon$-net for $\ball{c}{s}$, then at least one of the balls $\ball{a_i}{\varepsilon}$ is an $x$-ball.
 \end{proposition}
 
-By considering the closest points on the balls as the root of the oracles, we see that anything less than $s$ is not guaranteed. By considering a situation in which the ``closest point'' does not exist by is what the oracles are converging to in a neighborly fashion, we see that we cannot guarantee $s$ itself as being realizable though it can get as close as we like. 
-
 \begin{proof}
-    By the narrowing property, we can find balls of any radius that we desire as Yes-balls and they must intersect all the other Yes-balls. Let $C = B[c_C, r_C]$ be a Yes-ball of $\alpha$. Then as it must intersect $A$, the farthest point from $A$ for $C$ is $2r_C$. If we choose $r_C$ such that $r_C \leq \frac{\varepsilon}{4}$ and similarly for a small ball of $\beta$, then we can guarantee, by the intersection with $A$ and $B$, respectively, that their closest distance is $s - \varepsilon$. 
+    Let $0 < \eta < s - r$. By Fine there is an $x$-ball $\ball{e}{t}$ with $t \leq \eta$. It meets $\ball{c}{r}$, so $d(c,e) \leq r + \eta < s$ and $e$ is in $\ball{c}{s}$. Hence $d(a_i, e) \leq \varepsilon$ for some $i$, and $\ball{a_i}{\varepsilon + \eta}$ encloses $\ball{e}{t}$ and is an $x$-ball. There are finitely many indices, so some $i$ arises for arbitrarily small $\eta$. For that $i$, $\ball{a_i}{\varepsilon + \eta}$ is an $x$-ball for arbitrarily small $\eta > 0$, hence for all $\eta > 0$ by Consistency, and $\ball{a_i}{\varepsilon}$ is an $x$-ball by Closed.
 \end{proof}
 
-If two oracles have separation 0, then all of their Yes-balls intersect
+The slightly larger radius $s$ is needed because the point being located may be at distance exactly $r$ from $c$ and not in $E$. Several of the balls $\ball{a_i}{\varepsilon}$ may be $x$-balls. In \Dref{} that happens only at a root; here it is the normal situation, since small balls overlap.
 
-\begin{proposition}
-    Two oracles $\alpha$ and $\beta$ are equal if and only if all of their Yes-balls intersect. 
+A metric space has \textbf{finitely covered balls} if every ball has an $\varepsilon$-net for every $\varepsilon > 0$. The rational points of a Euclidean space with any of the usual distances are an example, as is any space in which closed balls are compact. Infinite dimensional normed spaces are not.
+
+\begin{corollary}\label{cor:covering}
+    Let $E$ have finitely covered balls, and let $x$ be a set of balls satisfying Existence, Consistency, Meeting, and Closed. Then $x$ is a locating family if and only if it has the property in the conclusion of Proposition~\ref{prop:covering}.
+\end{corollary}
+
+\begin{proof}
+    A locating family has the property. Conversely, an $x$-ball $\ball{c}{r}$ exists, $\ball{c}{r+1}$ has an $\varepsilon$-net, and the property gives an $x$-ball of radius $\varepsilon$. So $x$ is fine.
+\end{proof}
+
+So in such spaces Fine may be replaced by a statement of the same form as Separation: when an $x$-ball is covered by finitely many small balls, one of them is an $x$-ball.
+
+\subsection{Oracles}
+
+A locating family classifies every ball. As with real numbers, this can ask for too much: deciding whether $\ball{c}{r}$ is an $x$-ball when the distance from $c$ to the point is exactly $r$ is the same kind of question as deciding whether a real number equals a given rational. The paper \Oref{} treats this for real numbers by attaching a tolerance to each question. The same device works here, and a short account is given to show how the pieces fit.
+
+An \textbf{oracle} for a locating family $x$ is a procedure $R$ that takes a ball $\ball{c}{r}$ and a tolerance $\delta > 0$ and returns $1$ or $0$ such that
+\begin{itemize}
+    \item if $R(\ball{c}{r}, \delta)$ returns $1$, then $\ball{c}{r + \delta}$ is an $x$-ball;
+    \item if $R(\ball{c}{r}, \delta)$ returns $0$, then $\ball{c}{r}$ is not an $x$-ball.
+\end{itemize}
+For every input at least one of the two answers is allowed, since if $\ball{c}{r}$ is an $x$-ball then so is $\ball{c}{r + \delta}$. When $r < \rad(c) \leq r + \delta$ both answers are allowed, and this is where the oracle is spared an undecidable question. An oracle amounts to the ability to compute each distance $\rad(c)$ to within any tolerance.
+
+\begin{proposition}\label{prop:search}
+    Let $R$ be an oracle for $x$, let $\ball{c}{r}$ be an $x$-ball, and let $a_1, \ldots, a_n$ be an $\varepsilon$-net for $\ball{c}{s}$ with $s > r$. Then $R(\ball{a_i}{\varepsilon}, \varepsilon)$ returns $1$ for at least one $i$, and each $i$ for which it returns $1$ gives an $x$-ball $\ball{a_i}{2\varepsilon}$.
 \end{proposition}
 
 \begin{proof}
-    Let Yes-ball $A$ of oracle $\alpha$ and Yes-ball $B$ of oracle $\beta$, not intersect. 
-    Now for the other direction. 
-    Given a Yes-ball $A$ of $\alpha$, we will show that it is a Yes-ball of $\beta$. 
+    By Proposition~\ref{prop:covering}, some $\ball{a_i}{\varepsilon}$ is an $x$-ball, and for that $i$ the answer $0$ is not allowed. An answer of $1$ means $\ball{a_i}{2\varepsilon}$ is an $x$-ball.
 \end{proof}
 
+So in a space with finitely covered balls and computable nets, an oracle and one $x$-ball are enough to produce $x$-balls of any desired radius with finitely many queries. This is the counterpart of bisection.
 
+\section{Related Constructions}\label{sec:related}
 
-A \textbf{community of balls} in a fonsb is a collection of balls in the fonsb such that their intersection is non-empty. Any finite collection of balls in a fonsb is a community as we just demonstrated. For infinite collections, the intersection may be empty. 
+\emph{Cauchy sequences.} The standard completion takes equivalence classes of Cauchy sequences. Theorem~\ref{thm:unique} shows the result is the same space. The differences are those discussed after Theorem~\ref{thm:cauchy}: one object per point in place of a class, no indexing, and no choice of representatives. The balls $\ball{p_n}{t_n}$ attached to a Cauchy sequence carry what the sequence leaves implicit, namely how close each term is known to be to the limit.
 
-\begin{proposition}
-Let $U$ be the intersection of a community of balls $\mathcal{C}$ for the fonsb $\mathcal{B}$. If the intersection contains at least two points, say, $a_1$ and $a_2$, then the intersection contains a Yes-ball of $\mathcal{B}$.
-\end{proposition}
+\emph{Locations.} Richman \cite{richman2008} defines the completion as the set of functions satisfying the conditions of Lemma~\ref{lem:radius}, with the supremum distance, and develops it constructively. Proposition~\ref{prop:location} shows that locating families are the same objects. What the present account adds is the description by balls, the generation of a point by any fine family, with the two formulas for the radius function in Theorem~\ref{thm:generation}, and the use of fine families to compare and to compute.
 
+\emph{Formal balls.} Pairs of a center and a radius, ordered by the relation called enclosing here, were introduced by Weihrauch and Schreier \cite{weihrauchschreier1981} and studied by Edalat and Heckmann \cite{edalatheckmann1998} as a computational model for metric spaces. There a point of the completion appears as the limit of a chain of balls, each enclosing the next, with radii tending to $0$. Such a chain is a fine family, and the locating family it generates is the set of all balls that enclose members of the chain up to arbitrarily small enlargement.
 
+\emph{Filters.} Bourbaki \cite{bourbaki} completes a uniform space with minimal Cauchy filters. A locating family is not a filter of subsets of $E$, since its members are balls as data, but it plays the same role: a canonical, maximal object in place of an equivalence class. Maximality here is Corollary~\ref{cor:generation}(b).
 
+\emph{Relations.} For $E = \mathbb{Q}$, a locating family restricted to balls of rational radius is a rational betweenness relation of \Dref{}, and every relation arises this way. The two theories differ in what is assumed. In the linear case, Separation is an axiom and fineness is the theorem that bisection works in an Archimedean field. In the metric case, Fine is an axiom and the Covering property is the theorem. The linear theory also allows bracketing families that are not fine, because pairwise intersecting intervals behave better than pairwise meeting balls.
 
-We need at least two points as the fonsb could be representing a singleton oracle with a single point common to all, but a fonsb does not need to contain that singleton, unlike the oracle. But with two points, we then have a distance we can use. 
+Several directions are left open. Locating families without Fine describe objects larger than points; with a bound on the radii they are the natural form of information at a fixed resolution, which is the subject of the coarse oracles of \Oref{}. Replacing the distance by a uniform structure requires replacing radii by entourages, and it is not clear what replaces the Closed property. Compactifications add points that no small ball contains, and need a different notion of small.
 
-\begin{proof}
-Let $B = B[c,r]$ be a ball in the community $\mathcal{C}$. By assumption, both $a_1$ and $a_2$ are contained in $B$. Let $s = \frac{1}{2}d(a_1, a_2)$. By the Narrowing property, there exists a ball $B_s$ in $\mathcal{B}$ whose radius is less than $s$. There is then a ball in the family that is strictly contained in both $B$ and $B_s$. 
+\medskip
 
+\normalem %restoring normal emphasis in bibliography
+\printbibliography
 
-
-Assume we had a point $q$ such that $d(a_1, q)= s = d(a_2, q)$ 
-\end{proof}
-
-
-We will proceed in a similar fashion to how fonsis were dealt with in \cite{taylor23main}, in Section 3.4.  
-
-\begin{proposition}
-    Let $\mathcal{B}$ be a fonsb and $\{B_i\}_{i=1}^n$ be a finite collection of balls in $\mathcal{B}$. Then there is a common ball $B \in \mathcal{B}$ which is strictly contained in each of the $B_i$.
-\end{proposition}
-
-\begin{proof}
-    We proceed by induction. This holds for $i=2$ by assumption. Now assume that this holds for $n-1$. Let $C$ be that fonsb ball in $\{B_i\}_{i=1}^{n-1}$. Then because $C$ is in $\mathcal{B}$ along with $B_n$, there is a ball $B$ in the family that is strictly contained in both of them. This is the ball we needed to find. 
-\end{proof}
-
-Fonsb $\mathcal{A}$ is compatible with fonsb $\mathcal{B}$ if given any ball $A$ in $\mathcal{A}$, there exists a ball $B$ in $\mathcal{B}$ such that $B$ is strictly contained in $A$. This is clearly reflexive thanks to the Narrowing Property. We will show that it is symmetric and transitive. This will lead us to the conclusion that the union of compatible fonsbs is a fonsb and that the union over all of the fonsbs compatible to a given fonsb is a maximal fonsb equivalent to the Yes-balls of an oracle.  
-
-\begin{proposition}
- Fonsb compatibility is symmetric.
-\end{proposition}
-
-\begin{proof}
-    Assume fonsb $\mathcal{A}$ is compatible with fonsb $\mathcal{B}$. We need to show the reverse. Let $B$ be a ball in $\mathcal{B}$. We need to show that there is a ball $A$ in $\mathcal{A}$ which is contained in $B$. Take any ball $C \in \mathcal{A}$. By the compatibility, there exists a ball $B_C \in \mathcal{B}$ which is strictly contained in $C$. 
-\end{proof}
-
-\begin{proof}
-    Fonsb compatibility is transitive.
-\end{proof}
-
-\begin{proof}
-    
-\end{proof}
-
- Assume fonsb B has the property that given any ball A in another
-fonsb A, we have the existence of a ball B in B such that B is in A. Then this is
-symmetric, namely, given a ball C in B, there exists a ball D in A which is contained
-in C. 
-
-
-Furthermore, the union of A and B is a fonsb.
-Proof. Let C be given. Also let there be a ball A in A whose
-
-
-satisfies\textbf{ $\varepsilon-\delta$ continuity} if, for given $x \in E$ and $\varepsilon > 0$, there exists a $\delta > 0$ such that $f(B_{x} (\delta))$ is strictly contained in $B_{f(x)} (\varepsilon)$. 
-
-If a function $f:E \to E'$ satisfies $\varepsilon-\delta$ continuity, then the \textbf{natural extension} of $f$ to $\overline{E}$ is the function $\overline{f}:\overline{E} \to \overline{E'}$ defined by, for oracle $\alpha \in \overline{E}$, $\overline{f(\alpha)}$ is the unique oracle in $\overline{E'}$ defined to be the collection of all balls in $E'$ that strictly contain images under $f$ of Yes balls of $\alpha$. 
-
-We need to establish that for a given $\alpha$, the images of its Yes containers does form an oracle in $\overline{E'}$. 
-
-To do so, let $f$ and $\alpha$ be given. Then: 
+\end{document}

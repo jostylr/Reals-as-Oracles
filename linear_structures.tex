@@ -1,0 +1,346 @@
+\documentclass[12pt]{article}
+\usepackage{personal}
+\usepackage{realoracles}
+
+
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{question}{Question}
+\newtheorem{example}{Example}[section]
+
+\newcommand{\Dref}{\cite{taylor24dedekind}}        % the betweenness relations paper
+\newcommand{\Oref}{\cite{taylor24oraclerbr}}       % the oracles paper
+\newcommand{\Mref}{\cite{taylor23metric}}          % the metric paper
+\newcommand{\Cref}{\cite{taylor26median}}          % the median and convex paper
+\newcommand{\cS}{\overline{S}}
+\newcommand{\cL}{\overline{\Lambda}}
+\newcommand{\inc}[1]{\iota_{#1}}                   % the map from the completion of a line into the completed space
+
+\title{Linear Structures and Betweenness Relations: Completing Along Lines}
+\jtauthor
+\date{\today}
+
+\begin{document}\maketitle
+\begin{abstract}
+In Maudlin's Theory of Linear Structures, the geometry of a space is carried by its lines, each of which is a linearly ordered set of points, and lines may be discrete, dense, or continuous. The rational betweenness relations of \Dref{} complete a dense line. This paper asks how far that completion extends to a space of lines. Three things are established. On a single line, of any kind, the objects that the Separation property locates are the prime filters of intervals: on a discrete line these are the points and the pairs of adjacent points, and on a dense line they are the relations together with the two sides of each point. Discrete lines are complete, and inserting the adjacent pairs as new points, repeatedly, turns a discrete line into a dense one. For a space in which every line is dense, there is a canonical completion along lines: the new points are the gaps of lines, two lines have a gap in common exactly when they share a segment around it, and the result is a space of the same kind in which every line is complete and which is unchanged by completing again. Finally, examples show what lines alone cannot do. Gaps of lines that cross without sharing a segment are not identified, open ends of lines are not filled, and a definition of dimension by separation gives the wrong answer both for straight lines and for a lattice. Identifying crossing gaps is additional structure, of the kind supplied by convex sets or by a distance.
+\end{abstract}
+
+\section{Introduction}
+
+Maudlin \cite{maudlin} proposes to found the geometry of a space on its lines instead of on its open sets. A Linear Structure is a set of points together with a collection of subsets, the lines, each of which can be linearly ordered so that its sublines are exactly its intervals. Neighborhoods, open sets, continuity, and connectedness are defined from the lines. A central motivation is that the definitions make sense, and say something, for discrete spaces, where the standard topology is trivial. Maudlin distinguishes spaces by the order type of their lines: discrete, dense but not complete (which he calls rational), and continua.
+
+The betweenness relations of \Dref{} are a way to pass from the second kind of line to the third. A relation on a dense line is the set of closed intervals that ought to contain a possibly new point; relations are the maximal bracketing families of intervals, and they form a complete line containing the original as a dense subset. The whole development is phrased in terms of betweenness, with no preferred direction, which suits lines in a space, since a line through a point has no natural direction.
+
+The question of this paper is how far this goes for a space of lines. It has three parts.
+
+\emph{One line} (Section~\ref{sec:one-line}). The Separation property of \Dref{} makes sense on any line. The sets of intervals that satisfy it, together with closure under enlargement and intersection, are the prime filters of intervals. They are classified: on a discrete line they are the points and the links (pairs of adjacent points); on a dense line they are the relations of \Dref{} and, for each point, its two sides. The additional requirement that makes a prime filter a relation removes the links and the sides. So a discrete line has no new relations and is complete, while its links are exactly what is needed to refine it: adding them as points gives a finer discrete line, and repeating forever gives a dense line, which can then be completed.
+
+\emph{A space of dense lines} (Section~\ref{sec:completion}). Completing each line separately produces new points line by line, and the question is when new points of different lines are the same. The answer that the lines themselves provide is: when the two lines share a segment around the gap. With that identification, the completed space is again a space of lines, each completed line is complete, the original space is dense in each line, and a second completion changes nothing (Theorem~\ref{thm:completion}).
+
+\emph{Limits} (Sections~\ref{sec:limits} and~\ref{sec:between}). If two lines cross at a missing point without sharing a segment, the completion produces two points where one is wanted. If lines approach a missing point without passing through it, the completion produces none. Examples show that these are not defects of the construction but of the data: the lines do not determine whether two gaps coincide. In the rational plane with straight lines, the completion consists of exactly the real points that lie on a rational line. Extra structure decides the matter. With convex sets the completion is treated in \Cref{}, and with a distance in \Mref{}. The last section considers betweenness for sets, where a set is between two points if every line joining them meets it, and shows that the dimension this suggests is not reliable without further conditions.
+
+The account of Maudlin's theory given here is a paraphrase in the language of betweenness, with some changes that are noted, and \cite{maudlin} should be consulted for his formulations.
+
+\section{Line systems}\label{sec:systems}
+
+A \textbf{linear betweenness space} is as in \Dref{}: a set with at least two points in which each three-element subset has a designated middle, subject to the Four-point condition. Every finite subset is then the set of entries of a unique strict chain, up to reversal. A subset $C$ is \textbf{convex} if it contains every point between two of its points. The \textbf{interval} $a \rint b$ is the set of points between $a$ and $b$, inclusive, and $a \rint a = \{a\}$. An \textbf{endpoint} is a point that is not strictly between two others. The space is \textbf{dense} if there is a point strictly between any two distinct points.
+
+Let $S$ be a set. A \textbf{line system} on $S$ is a set $\Lambda$ of subsets of $S$, called \textbf{lines}, such that
+\begin{enumerate}
+    \item[(L1)] every line has at least two points, and
+    \item[(L2)] every line $\lambda$ carries a linear betweenness such that a subset of $\lambda$ with at least two points is a line if and only if it is convex in $\lambda$. (A set of exactly two points carries the trivial betweenness.)
+\end{enumerate}
+These are Maudlin's Minimality and Segment axioms, with a linear order replaced by the betweenness it induces. A line contained in a line is a \textbf{segment} of it. A \textbf{closed line} is a line with two endpoints; it is the interval $a \rint b$ between them.
+
+\begin{lemma}\label{lem:unique-betweenness}
+    The betweenness of a line in (L2) is unique. If $\mu \subseteq \lambda$ are lines, the betweenness of $\mu$ is the restriction of that of $\lambda$.
+\end{lemma}
+
+\begin{proof}
+    Let $a, b, c$ be distinct points of $\lambda$. In a betweenness as in (L2), $b$ is the middle exactly when every segment of $\lambda$ containing $a$ and $c$ contains $b$. Indeed, if $b$ is the middle, every convex set containing $a$ and $c$ contains $b$. If $b$ is not the middle, then $a \rint c$ is a convex set with at least two points, hence a segment, and it contains $a$ and $c$ but not $b$. Which subsets of $\lambda$ are segments is determined by $\Lambda$, so the middle is. For the second statement, $\mu$ is convex in $\lambda$ by (L2). The restriction to $\mu$ of the betweenness of $\lambda$ is a linear betweenness on $\mu$. A subset of $\mu$ that is convex for it is convex in $\lambda$, hence a line when it has at least two points, and conversely a line contained in $\mu$ is convex in $\lambda$ and so in $\mu$. By uniqueness the restriction is the betweenness of $\mu$.
+\end{proof}
+
+So a line system is nothing more than the set $\Lambda$; the betweenness on each line is read off from it.
+
+Maudlin's Linear Structures satisfy two further axioms, which say that $\Lambda$ is closed under certain constructions. In paraphrase:
+\begin{enumerate}
+    \item[(L3)] Point-splicing. If two lines $\lambda$ and $\mu$ have exactly one point $p$ in common, and $p$ is an endpoint of both, then $\lambda \cup \mu$ is a line, provided no line contained in $(\lambda \cup \mu) \setminus \{p\}$ meets both $\lambda$ and $\mu$.
+    \item[(L4)] Completion. A subset of $S$ with a linear betweenness in which every interval between two distinct points is a closed line is a line.
+\end{enumerate}
+The word completion in (L4) refers to the collection of lines being complete, and it has nothing to do with the completion of a line in the sense of \Dref{}. Most of this paper uses only (L1) and (L2), and the results are stated for line systems. Where (L3) and (L4) matter, this is said.
+
+In a line system, a set $U$ is a \textbf{neighborhood} of a point $p \in U$ if every line with endpoint $p$ has a segment with endpoint $p$ contained in $U$, and $U$ is \textbf{open} if it is a neighborhood of each of its points. This is how Maudlin recovers a topology from the lines.
+
+A line is \textbf{discrete} if each of its intervals is finite, \textbf{dense} if it is a dense linear betweenness space, and \textbf{complete} if it is dense and every relation on it is rooted, in the sense recalled in Section~\ref{sec:one-line}. A line system is discrete, dense, or complete if all its lines are. In a discrete line system, the lines with exactly two points are called \textbf{links}, and two points forming a link are \textbf{adjacent}. By (L2), two points of a line $\lambda$ form a link exactly when no point of $\lambda$ is strictly between them, so adjacency does not depend on the line.
+
+\begin{example}\label{ex:line}
+    A linear betweenness space $Q$ with $\Lambda$ the set of its convex subsets with at least two points. It satisfies (L3) and (L4).
+\end{example}
+
+\begin{example}\label{ex:straight}
+    $S = \mathbb{Q}^n$ and $\Lambda$ the set of convex subsets, with at least two points, of rational straight lines. This is a dense line system. It does not satisfy (L3): two segments meeting at an angle would have to form a line. In Maudlin's terms, the straight lines are an additional affine structure chosen from among the lines of a Linear Structure.
+\end{example}
+
+\begin{example}\label{ex:parabola}
+    $S = \mathbb{Q}^2$ and $\Lambda$ the set of convex subsets, with at least two points, of the horizontal axis $\{(q, 0)\}$ and of the parabola $\{(q, q^2 - 2)\}$, each ordered by $q$. The axis and the parabola have no point in common, since $q^2 = 2$ has no rational solution. So no subset of one is a line of the other, and (L2) holds. This is a dense line system with two lines that ought to cross at $(\sqrt{2}, 0)$ and at $(-\sqrt{2}, 0)$.
+\end{example}
+
+\begin{example}\label{ex:cut}
+    $S = \mathbb{Q}$ and $\Lambda$ the set of convex subsets, with at least two points, that lie entirely below $\sqrt{2}$ or entirely above it. This satisfies (L1) to (L4). As a space of lines, it is two disjoint lines with nothing relating them.
+\end{example}
+
+\begin{example}\label{ex:lattice}
+    $S = \mathbb{Z}^k$, and $\Lambda$ the set of vertex sets of nearest-neighbor paths, finite or infinite, in which no two vertices are adjacent in the lattice unless they are consecutive on the path. The links are the pairs of lattice neighbors. A subset of such a path that is itself such a path is a stretch of consecutive vertices, so (L2) holds. The condition that the path not pass next to itself is the one imposed by the proviso in (L3).
+\end{example}
+
+\section{One line: what Separation finds}\label{sec:one-line}
+
+Let $Q$ be a linear betweenness space, dense or not. An \textbf{interval filter} on $Q$ is a nonempty set $x$ of intervals such that
+\begin{enumerate}
+    \item Consistency. An interval that contains a member of $x$ is a member of $x$.
+    \item Intersection. The intersection of two members of $x$ is a member of $x$. In particular it is not empty.
+\end{enumerate}
+It is \textbf{prime} if it has the property
+\begin{enumerate}
+    \item[3.] Separation. If $a \rint b$ is a member of $x$ and $c \in a \rint b$, then $a \rint c$ or $c \rint b$ is a member of $x$.
+\end{enumerate}
+It is \textbf{closed} if
+\begin{enumerate}
+    \item[4.] Closed. Every interval that intersects every member of $x$ is a member of $x$.
+\end{enumerate}
+The intersection of two intersecting intervals is an interval, as one sees from the strict chain of the four ends.
+
+A \textbf{relation} on $Q$ is a closed interval filter. Equivalently, it is a maximal family of pairwise intersecting intervals with the property that no two distinct points lie in every member; this is a maximal bracketing family as in \Dref{} and \Cref{}, and for dense $Q$ it is a $Q$-betweenness relation of \Dref{}. The equivalence is as follows. A maximal bracketing family $x$ equals the set of intervals that intersect all its members, by the Generation Theorem, which holds for every linear betweenness space as a special case of the theorem for median algebras in \Cref{}; that set is closed under enlargement, and under intersection because three pairwise intersecting intervals have a common point. Conversely, the members of a closed interval filter pairwise intersect, no pairwise intersecting family can be larger since any interval added would intersect all members, and if two points $u \neq v$ were in every member, the singletons $u \rint u$ and $v \rint v$ would both be members and would not intersect.
+
+For $p \in Q$, the \textbf{point filter} $\qrel{p}$ is the set of intervals containing $p$. It is a relation, and a relation that contains a singleton $p \rint p$ is $\qrel{p}$; such a relation is \textbf{rooted}.
+
+\begin{proposition}\label{prop:closed-prime}
+    Every relation is a prime interval filter.
+\end{proposition}
+
+\begin{proof}
+    Let $a \rint b \in x$ and $c \in a \rint b$, and suppose neither $a \rint c$ nor $c \rint b$ is a member. By Closed there are members $G'$ and $G''$ with $G' \cap (a \rint c) = \emptyset$ and $G'' \cap (c \rint b) = \emptyset$. Then $G' \cap G'' \cap (a \rint b)$ is a member, hence nonempty, but it lies in $a \rint b = (a \rint c) \cup (c \rint b)$ and misses both parts.
+\end{proof}
+
+The converse fails, and how it fails depends on the kind of line.
+
+\subsection{Discrete lines}
+
+Let $Q$ be discrete. For adjacent points $a$ and $b$, the \textbf{link filter} of $\{a, b\}$ is the set of intervals that contain both $a$ and $b$.
+
+\begin{proposition}\label{prop:discrete}
+    The prime interval filters of a discrete line are its point filters and its link filters. Its relations are its point filters. So every relation on a discrete line is rooted.
+\end{proposition}
+
+\begin{proof}
+    Let $x$ be a prime interval filter. A member $I$ is finite, and the members contained in $I$ are closed under intersection, so there is a least member $I_0 = a \rint b$, and it is contained in every member by Intersection. By Consistency, $x$ is the set of intervals containing $I_0$. If some $c$ were strictly between $a$ and $b$, Separation would make $a \rint c$ or $c \rint b$ a member smaller than $I_0$. So $a = b$, and $x$ is a point filter, or $a$ and $b$ are adjacent, and $x$ is a link filter.
+
+    Point filters are relations. A link filter is prime: if an interval containing $a$ and $b$ is split at $c$, then $c$ is not strictly between $a$ and $b$, and one of the two parts contains both. It is not closed: $a \rint a$ intersects every member and is not a member.
+\end{proof}
+
+So a discrete line is already complete, in agreement with the fact that a discrete order has no gaps. What Separation finds beyond the points is the links: bisection of an interval of a discrete line ends at a point or at a pair of adjacent points, and in the second case there is nothing further to ask. A link is the discrete counterpart of a gap, with the difference that the two sides of the gap have nearest points.
+
+The links can be made into points. Let $Q'$ be the set of prime interval filters of a discrete line $Q$, that is, its points and its links. Choose one of the two linear orders of $Q$ compatible with its betweenness, and extend it to $Q'$ by placing each link $\{a, b\}$ with $a < b$ after $a$ and before $b$. The betweenness of $Q'$ is that of this order; choosing the other order of $Q$ reverses it and gives the same betweenness.
+
+\begin{proposition}\label{prop:subdivision}
+    Let $Q$ be a discrete line. Then $Q'$ is a discrete line containing $Q$ with its betweenness, and each link $\{a, b\}$ of $Q$ is strictly between $a$ and $b$ in $Q'$ and adjacent to each. Let $Q^{(0)} = Q$ and $Q^{(k+1)} = (Q^{(k)})'$. Then the union $Q^{(\infty)}$ of the $Q^{(k)}$ is a dense linear betweenness space.
+\end{proposition}
+
+\begin{proof}
+    $Q'$ is linearly ordered, with exactly one new element between each two consecutive points of $Q$ and nothing else new, so each of its intervals is finite and the points of $Q$ keep their betweenness. The elements adjacent to the link $\{a, b\}$ are $a$ and $b$. In $Q^{(\infty)}$, two distinct elements both lie in some $Q^{(k)}$, and if no element of $Q^{(k)}$ is strictly between them they are adjacent there and have an element of $Q^{(k+1)}$ strictly between them.
+\end{proof}
+
+For $Q = \mathbb{Z}$, the line $Q^{(k)}$ is $2^{-k}\mathbb{Z}$ and $Q^{(\infty)}$ is the set of dyadic rationals, whose completion by relations is the real line. So the passage from a discrete line to a continuum has two steps of different character. The first, refinement, adds the links as points and is repeated without end. The second, completion, adds the gaps and is done once.
+
+In a discrete line system the first step is unambiguous for the whole space at once. A link is a two-point line, so it belongs to the space and not to any particular line through its two points. The refinement of the space adds one new point for each link and extends each line by the links it contains; in graph terms it is the subdivision of every edge. No question arises of whether a new point on one line is the same as a new point on another. The second step is different, as the next section shows.
+
+\subsection{Dense lines}
+
+Let $Q$ be dense. For $q \in Q$ and a point $e \neq q$, the \textbf{side filter} of $q$ toward $e$ is the set of intervals that contain $q$ and some point $c \neq q$ with $q$ not between $c$ and $e$. An endpoint has one side and every other point has two.
+
+\begin{proposition}\label{prop:dense}
+    The prime interval filters of a dense line are its relations and its side filters.
+\end{proposition}
+
+\begin{proof}
+    A side filter is an interval filter, and it is prime: if a member $a \rint b$ is split at $c$, one of the two parts contains $q$ and a point on the given side. It is not closed, since $q \rint q$ intersects every member.
+
+    Let $x$ be a prime interval filter. No two points $u \neq v$ are in every member: by density there is $c$ strictly between them, a member $a \rint b$ containing $u$ and $v$ contains $c$, and neither $a \rint c$ nor $c \rint b$ contains both $u$ and $v$. So $x$ is a bracketing family, and it is contained in exactly one relation $y$, the set of intervals that intersect every member of $x$.
+
+    Suppose $y$ is not rooted, and let $a \rint b$ be a $y$-interval. The point $a$ is not in every member of $x$, since otherwise $a \rint a$ would be a $y$-interval. So there are members $G_a$ and $G_b$ of $x$ that omit $a$ and $b$ respectively. Then $G = G_a \cap G_b$ is a member of $x$; it is convex, omits $a$ and $b$, and intersects $a \rint b$, so it is contained in $a \rint b$. By Consistency, $a \rint b \in x$. So $x = y$.
+
+    Suppose $y$ is rooted at $q$ and $x \neq y$. Then every member of $x$ contains $q$, and $q \rint q \notin x$. Applying Separation at $q$ to any member gives a member with $q$ as an end, say $q \rint e$ with $e \neq q$. Every member $I$ then contains the member $I \cap (q \rint e)$, which is $q \rint e'$ for some $e'$ on the side of $e$, with $e' \neq q$ because $q \rint q \notin x$. So $x$ is contained in the side filter of $q$ toward $e$. Conversely, let $I$ contain $q$ and a point $c \neq q$ on that side. Choose a member $q \rint e'$ as above and, by density, a point $c'$ strictly between $q$ and both $c$ and $e'$. Splitting $q \rint e'$ at $c'$, the part $c' \rint e'$ omits $q$ and is not a member, so $q \rint c'$ is, and it is contained in $I$. So $x$ is the side filter.
+\end{proof}
+
+On a dense line, then, Separation locates three kinds of things: the points, the gaps, and the two sides of each point. The properties Singular and Inward of \Dref{}, or the single property Closed here, discard the sides. The side filters are not a curiosity in the present setting. A line with endpoint $p$ leaves $p$ along one side, and Maudlin's definition of a neighborhood of $p$ asks for a set that contains a member of every side filter at $p$, over all lines through $p$. The sides are the directions out of a point.
+
+Comparing the two cases, the link filter of a discrete line and the side filter of a dense line are the same phenomenon, a prime filter that points at the place immediately next to a point. In a discrete line that place is shared with the neighboring point, and can be made into a point. In a dense line it is not a place at all.
+
+\section{Completing a dense line system}\label{sec:completion}
+
+Throughout this section $(S, \Lambda)$ is a dense line system. For a line $\lambda$, let $\overline{\lambda}$ be the set of relations on $\lambda$. The following is taken from \Dref{}: $\overline{\lambda}$ is a dense linear betweenness space, where $y$ is between $x$ and $z$ when every interval that is both an $x$-interval and a $z$-interval is a $y$-interval; the map $q \mapsto \qrel{q}$ preserves betweenness; $a \rint b$ is an $x$-interval exactly when $x$ is between $\qrel{a}$ and $\qrel{b}$; between two distinct relations there is a rooted one; and $\overline{\lambda}$ has the Tight Block property, which in ordered terms is the least upper bound property. A relation that is not rooted is a \textbf{gap} of $\lambda$.
+
+\subsection{Restriction to a segment}
+
+\begin{lemma}\label{lem:restriction}
+    Let $\lambda$ be a line and $\rho \subseteq \lambda$ a closed line. For a relation $x$ on $\lambda$ having $\rho$ as an $x$-interval, let $x|_\rho$ be the set of $x$-intervals contained in $\rho$. Then $x \mapsto x|_\rho$ is a bijection from the relations on $\lambda$ having $\rho$ as an interval to the relations on $\rho$. It preserves betweenness in both directions, and $x$ is rooted exactly when $x|_\rho$ is, at the same point.
+\end{lemma}
+
+\begin{proof}
+    The intervals of $\rho$ are the intervals of $\lambda$ contained in $\rho$, by Lemma~\ref{lem:unique-betweenness}.
+
+    \emph{$x|_\rho$ is a relation on $\rho$.} It contains $\rho$, it is closed under enlargement within $\rho$ and under intersection. If an interval $J \subseteq \rho$ intersects every member of $x|_\rho$, then for any $x$-interval $K$, the interval $K \cap \rho$ is in $x|_\rho$, so $J$ intersects $K$; hence $J \in x$ and $J \in x|_\rho$.
+
+    \emph{Bijection.} Let $y$ be a relation on $\rho$. As a set of intervals of $\lambda$, its members pairwise intersect, and no two points of $\lambda$ are in every member: this holds for two points of $\rho$, and a point outside $\rho$ is in no member. So $y$ is a bracketing family of $\lambda$ and is contained in exactly one relation $x$ on $\lambda$, which has $\rho$ as an interval. Then $x|_\rho$ is a relation on $\rho$ containing $y$, so it equals $y$ by maximality. And for a relation $x$ on $\lambda$ with $\rho \in x$, the relation on $\lambda$ containing $x|_\rho$ is $x$.
+
+    \emph{Betweenness.} Let $x, y, z$ have $\rho$ as an interval. If $y$ is between $x$ and $z$, an interval of $\rho$ in both $x|_\rho$ and $z|_\rho$ is in $y$, hence in $y|_\rho$. Conversely, suppose $y|_\rho$ is between $x|_\rho$ and $z|_\rho$, and let $I$ be an $x$-interval and a $z$-interval. Then $I \cap \rho$ is in $x|_\rho$ and $z|_\rho$, hence in $y|_\rho$, and $I$ is a $y$-interval by Consistency.
+
+    A singleton in $x$ is contained in $\rho$, because it intersects $\rho$.
+\end{proof}
+
+\subsection{Gaps and the completed space}
+
+A \textbf{pointed segment} is a pair $(\rho, y)$ of a closed line $\rho$ and a gap $y$ of $\rho$. Two pointed segments $(\rho, y)$ and $(\rho', y')$ are \textbf{equivalent} if there is a closed line $\tau \subseteq \rho \cap \rho'$ that is a $y$-interval and a $y'$-interval with $y|_\tau = y'|_\tau$. Note that $\tau$, being a line contained in $\rho$ and in $\rho'$, is a segment of both.
+
+\begin{lemma}
+    Equivalence of pointed segments is an equivalence relation.
+\end{lemma}
+
+\begin{proof}
+    Reflexivity and symmetry are clear. Let $(\rho, y)$ and $(\rho', y')$ be equivalent through $\tau$, and $(\rho', y')$ and $(\rho'', y'')$ through $\tau'$. Then $\tau \cap \tau'$ is a $y'$-interval. It is not a singleton, since $y'$ is not rooted, so it is a closed line. It is a member of $y'|_\tau = y|_\tau$ and of $y'|_{\tau'} = y''|_{\tau'}$, so it is a $y$-interval and a $y''$-interval, and the restrictions of $y$, $y'$, and $y''$ to it agree.
+\end{proof}
+
+A class of pointed segments is a \textbf{gap of the system}. Let $\cS$ be the disjoint union of $S$ and the set of gaps of the system. For a line $\lambda$, define $\inc{\lambda} \colon \overline{\lambda} \to \cS$ by sending $\qrel{q}$ to $q$ and a gap $x$ of $\lambda$ to the class of $(\rho, x|_\rho)$, where $\rho$ is any $x$-interval. Two $x$-intervals $\rho$ and $\rho'$ give equivalent pointed segments, through $\rho \cap \rho'$.
+
+\begin{lemma}\label{lem:injective}
+    Each $\inc{\lambda}$ is injective, and every point of $\cS$ is in the image of $\inc{\rho}$ for some closed line $\rho$.
+\end{lemma}
+
+\begin{proof}
+    Let $x$ and $x'$ be gaps of $\lambda$ with the same image, using $x$-interval $\rho$ and $x'$-interval $\rho'$. There is a closed line $\tau \subseteq \rho \cap \rho'$, a segment of $\lambda$, that is an interval of both, with $x|_\tau = x'|_\tau$. By Lemma~\ref{lem:restriction}, $x = x'$. The second statement holds because a point of $S$ is on some line, hence on a closed line, and a gap of the system is the image of $y$ under $\inc{\rho}$ for any of its pointed segments $(\rho, y)$.
+\end{proof}
+
+Let $\cL$ be the set of subsets of $\cS$ of the form $\inc{\lambda}(J)$, where $\lambda \in \Lambda$ and $J$ is a convex subset of $\overline{\lambda}$ with at least two points.
+
+\begin{lemma}[Common segment]\label{lem:common}
+    Let $\lambda$ and $\mu$ be lines, and let $u \neq v$ be relations on $\mu$ such that $\inc{\mu}(u)$ and $\inc{\mu}(v)$ are in $\inc{\lambda}(\overline{\lambda})$, and such that every point of $\mu$ strictly between $u$ and $v$ is in $\lambda$. Then there is a closed line $\tau$, a segment of both $\mu$ and $\lambda$, such that $u$ and $v$ have $\tau$ as an interval. For every relation $w$ on $\mu$ having $\tau$ as an interval, $\inc{\mu}(w) = \inc{\lambda}(w')$, where $w'$ is the relation on $\lambda$ with $w'|_\tau = w|_\tau$.
+\end{lemma}
+
+\begin{proof}
+    First a point $e_u$ of $\mu \cap \lambda$ is chosen such that $u$ is between $e_u$ and $v$ and every point of $\mu$ between $e_u$ and $u$ is in $\lambda$. If $u$ is rooted, at $p$, then $p = \inc{\mu}(u)$ is in $\lambda$, and $e_u = p$. If $u$ is a gap, then $\inc{\mu}(u) = \inc{\lambda}(u')$ for a gap $u'$ of $\lambda$, so there is a closed line $c \rint d$ contained in $\mu \cap \lambda$ that is a $u$-interval. Since $u$ is strictly between $c$ and $d$ in $\overline{\mu}$ and $v \neq u$, one of $c, d$ has $u$ between it and $v$; let $e_u$ be that one. A point between $e_u$ and $u$ is in $c \rint d$. Choose $e_v$ in the same way.
+
+    In $\overline{\mu}$, the four relations $e_u, u, v, e_v$ form a chain, so every point of $\mu$ in $e_u \rint e_v$ is between $e_u$ and $u$, or strictly between $u$ and $v$, or between $v$ and $e_v$. In each case it is in $\lambda$. Let $\tau = e_u \rint e_v$, an interval of $\mu$ with distinct ends. It is a line contained in $\lambda$, so it is a segment of $\lambda$, and $u$ and $v$ have it as an interval.
+
+    For $w$ as in the statement, let $w'$ be given by Lemma~\ref{lem:restriction}. If $w$ is rooted so is $w'$, at the same point. Otherwise the pointed segment $(\tau, w|_\tau)$ represents both $\inc{\mu}(w)$ and $\inc{\lambda}(w')$.
+\end{proof}
+
+\begin{theorem}[Completion along lines]\label{thm:completion}
+    Let $(S, \Lambda)$ be a dense line system.
+    \begin{enumerate}[label=(\alph*)]
+        \item $(\cS, \cL)$ is a line system. The betweenness of the line $\inc{\lambda}(J)$ is that of $J \subseteq \overline{\lambda}$ carried over by $\inc{\lambda}$.
+        \item Every line of $\cL$ is complete: it is dense, and every relation on it is rooted.
+        \item For $L \in \cL$, the set $L \cap S$ is a line of $\Lambda$, and every line of $\Lambda$ arises this way. Between any two points of $L$ there is a point of $L \cap S$.
+        \item Two lines $\lambda, \mu \in \Lambda$ with gaps $x$ and $y$ satisfy $\inc{\lambda}(x) = \inc{\mu}(y)$ if and only if there is a closed line, a segment of both, that is an $x$-interval and a $y$-interval on which $x$ and $y$ restrict to the same relation.
+        \item Completing again changes nothing: $(\cS, \cL)$ has no gaps.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    (d) is the definition of $\cS$ together with Lemma~\ref{lem:restriction}.
+
+    (a) Each member of $\cL$ has at least two points, since the maps $\inc{\lambda}$ are injective. Let $L = \inc{\lambda}(J)$ and $N = \inc{\mu}(K)$ be members of $\cL$ with $N \subseteq L$, and let $\theta = \inc{\lambda}^{-1} \circ \inc{\mu} \colon K \to J$, an injective map. It will be shown that $\theta$ preserves betweenness and that $\theta(K)$ is convex in $J$.
+
+    Let $u \neq v$ be in $K$. A point of $\mu$ strictly between $u$ and $v$ is in $K$, since $K$ is convex, so it is in $N \cap S \subseteq L \cap S \subseteq \lambda$. So Lemma~\ref{lem:common} applies and gives a common closed segment $\tau$. On the relations of $\mu$ having $\tau$ as an interval, $\theta$ is restriction to $\tau$ followed by the inverse of restriction from $\lambda$ to $\tau$, and both preserve betweenness by Lemma~\ref{lem:restriction}. If $w \in K$ is between $u$ and $v$, then $\tau$, being a $u$-interval and a $v$-interval, is a $w$-interval, so $\theta(w)$ is between $\theta(u)$ and $\theta(v)$. Since $u$ and $v$ were arbitrary, $\theta$ takes the middle of any three points of $K$ to the middle of their images. If $t' \in \overline{\lambda}$ is between $\theta(u)$ and $\theta(v)$, then $\tau$ is a $t'$-interval; the relation $t$ on $\mu$ with $t|_\tau = t'|_\tau$ is between $u$ and $v$, so it is in $K$, and $\theta(t) = t'$. So $\theta(K)$ is convex.
+
+    Taking $N = L$ shows that the betweenness carried over from $J$ and from $K$ agree, so the betweenness of a member of $\cL$ is well defined. In general it shows that a member of $\cL$ contained in $L$ is convex in $L$ with the restricted betweenness. Conversely a convex subset of $L$ with at least two points is $\inc{\lambda}(J')$ for a convex $J' \subseteq J$, so it is in $\cL$. This is (L2).
+
+    (b) A convex subset $J$ of $\overline{\lambda}$ with at least two points is dense, since $\overline{\lambda}$ is. A relation on $J$ is a family of pairwise intersecting intervals of $J$. These are intervals of $\overline{\lambda}$, and by the least upper bound property they have a common point, which lies in $J$. The singleton at that point intersects every member, so it is a member, and the relation is rooted.
+
+    (c) For $L = \inc{\lambda}(J)$, the set $L \cap S$ is the set of roots of the rooted relations in $J$, a convex subset of $\lambda$. Between two points of $J$ there is a rooted relation, which is in $J$, and repeating this shows that $L \cap S$ has at least two points and so is a line. A line $\lambda$ is $\inc{\lambda}(\overline{\lambda}) \cap S$.
+
+    (e) By (b) no line of $\cL$ has a gap, so there are no pointed segments, the completed set is $\cS$, and each $\inc{L}$ is the identity of $L$.
+\end{proof}
+
+The theorem says that the completion of \Dref{} is local and canonical along lines. Wherever a line passes through a place where a point is missing, the point is supplied, and it is supplied once for all the lines that run together through that place.
+
+For a single line (Example~\ref{ex:line}), $\cS$ is $\overline{Q}$ and $\cL$ is the set of its convex subsets with at least two points. For Example~\ref{ex:cut}, the completion is the set of reals other than $\sqrt{2}$, with the two half lines as maximal lines: no line passes through $\sqrt{2}$, so nothing is supplied there. This is correct for that space, which has no information connecting its two halves.
+
+\begin{question}
+    If $(S, \Lambda)$ satisfies Point-splicing (L3) and Completion (L4), does $(\cS, \cL)$? If not, is the line system they generate from $\cL$ still complete?
+\end{question}
+
+\section{What lines alone do not decide}\label{sec:limits}
+
+\subsection{Straight lines}
+
+\begin{proposition}\label{prop:straight}
+    For $\mathbb{Q}^n$ with the rational straight lines (Example~\ref{ex:straight}), the completed set $\cS$ is in bijection with the set of points of $\mathbb{R}^n$ that lie on at least one rational straight line, and the completed lines are the convex subsets of the real lines through two rational points.
+\end{proposition}
+
+\begin{proof}
+    A rational straight line $\ell$ is a copy of $\mathbb{Q}$, and its gaps correspond to the points of the real line $\ell_{\mathbb{R}}$ that are not rational. Two distinct rational straight lines have at most one point in common, so they share no segment, and by Theorem~\ref{thm:completion}(d) gaps of distinct lines are distinct in $\cS$. They are also distinct in $\mathbb{R}^n$: two distinct rational lines that meet in $\mathbb{R}^n$ meet in the solution of a system of linear equations with rational coefficients, which is a rational point. So sending a gap to the corresponding real point is a bijection from $\cS \setminus S$ to the set of real points that are not rational and lie on a rational line.
+\end{proof}
+
+In the terms of \Cref{}, where each point $u$ of $\mathbb{R}^n$ has a smallest rational flat $L(u)$, completion along straight lines supplies exactly the points with $\dim L(u) \leq 1$. In the plane, $(\sqrt{2}, 0)$ and $(\sqrt{2}, \sqrt{2})$ are supplied and $(\sqrt{2}, \sqrt{3})$ is not. No line of the system passes through the place where $(\sqrt{2}, \sqrt{3})$ should be, and the system is complete without it. Completion along lines fills every line and leaves the plane full of holes.
+
+More lines would help with this, and bring the opposite problem.
+
+\subsection{Crossings}
+
+In Example~\ref{ex:parabola} the axis and the parabola share no segment. By Theorem~\ref{thm:completion}(d), the gap of the axis at $\sqrt{2}$ and the gap of the parabola at $q = \sqrt{2}$ are different points of $\cS$. The completed space has two lines, a copy of the real line and another copy of the real line, and they do not meet. The picture in the plane says they cross twice.
+
+In general, call two gaps $x$ of $\lambda$ and $y$ of $\mu$ \textbf{crossing} if they ought to be the same point though the lines share no segment near them. The line system does not say which gaps are crossing. In Example~\ref{ex:parabola}, replacing the parabola by $\{(q, q^2 - 3)\}$ gives a line system isomorphic to the original one, by an isomorphism that is the identity on the axis, and now the parabola crosses the axis at $\pm\sqrt{3}$. The two systems have the same lines, with the same betweenness, meeting in the same way (not at all), and differ in where the crossings are. So no construction from the line system alone can identify crossing gaps correctly in both.
+
+A richer system could carry the information. If $\Lambda$ satisfied a form of splicing at gaps, the two sides of a gap of $\lambda$ and the two sides of a gap of $\mu$ could be recombined, and whether the left side of one together with the right side of the other is a line with a gap would be a test of whether the gaps coincide. To make this precise, define a \textbf{ray} to be a line with exactly one endpoint. A \textbf{tail} of a ray with endpoint $p$ is the set of its points $q$ such that $a$ is between $p$ and $q$, for some point $a$ of the ray. Two rays are equivalent if they have a tail in common, and an \textbf{end} is a class of rays. A gap $x$ of a line, with an $x$-interval $a \rint b$, determines two rays: the points of $a \rint b$ between $a$ and $x$, and those between $b$ and $x$. Their ends do not depend on the choice of $a \rint b$ and are the two \textbf{sides} of $x$. Say that two ends are \textbf{joined} if they are the two sides of a gap of some line.
+
+\begin{proposition}
+    Sending a gap of the system to the pair of its sides is a bijection from $\cS \setminus S$ to the set of joined pairs of ends.
+\end{proposition}
+
+\begin{proof}
+    If two pointed segments are equivalent, they share a closed segment around the gap, so the two sides agree as ends. Conversely, suppose gaps $x$ of $\lambda$ and $y$ of $\mu$ have the same pair of sides. Then $\lambda$ and $\mu$ share a ray $\kappa_1$ on one side of the gap and a ray $\kappa_2$ on the other, each a tail of the corresponding side in both lines. Let $a$ be the endpoint of $\kappa_1$ and $b$ that of $\kappa_2$. The interval $a \rint b$ of $\lambda$ is $\kappa_1 \cup \kappa_2$, and the same is true in $\mu$. So $a \rint b$ is a closed line contained in both, and on it $x$ and $y$ restrict to the relation whose intervals are those with one end in $\kappa_1$ and the other in $\kappa_2$.
+\end{proof}
+
+So the points supplied by Theorem~\ref{thm:completion} are the joined pairs of ends, and what is missing is a rule for when two joined pairs are the same point. A natural candidate is to identify $\{e_1, e_2\}$ and $\{f_1, f_2\}$ when $e_1$ is joined to $f_2$, or more generally to take the equivalence relation on ends generated by having a common partner. Whether this gives the right answer depends on how many lines there are, and it is not pursued here.
+
+\begin{question}
+    Formulate a splicing axiom at gaps under which the equivalence relation on ends generated by joining yields a completion $\cS$ in which crossing gaps are identified and the result is a line system satisfying (L3) and (L4).
+\end{question}
+
+\subsection{Ends that are not gaps}
+
+An end need not be joined to anything. In Example~\ref{ex:cut}, the rationals below $\sqrt{2}$ and the rationals above $\sqrt{2}$ are rays whose ends are not joined. In the line system of all arcs in the plane with the origin removed, a ray that runs into the origin and a ray that runs off to infinity both have ends that are joined to nothing. The inversion $v \mapsto v / |v|^2$ maps arcs to arcs and exchanges the two kinds of ray. So nothing in the line system distinguishes a hole from infinity, and any construction from the lines alone that supplied a point at the origin would supply one at infinity as well. Filling ends is compactification, not completion. A completion has to know which ends are near something, and for that it needs a distance or a uniform structure, as in \Mref{}.
+
+To summarize: a line system determines its completion along lines, and nothing more. Identifying crossing gaps, and filling holes that no line passes through, need a notion of when lines are near each other away from their common points. Containers supply it. For convex polytopes in $\mathbb{Q}^n$, which are determined by the straight lines, the bracketing families of \Cref{} produce every point of $\mathbb{R}^n$ exactly once, including those on no rational line. For balls in a metric space, the fine families of \Mref{} do the same.
+
+\section{Sets between points}\label{sec:between}
+
+On a line, a point $b$ is between $a$ and $c$ when it lies on the segment joining them. In a line system there may be many lines joining two points, and the natural extension is to sets. Say that a set $B \subseteq S$ is \textbf{between} $a$ and $c$ if $a, c \notin B$ and every closed line with endpoints $a$ and $c$ meets $B$. For a single line this says that $B$ contains a point strictly between $a$ and $c$.
+
+This suggests an inductive notion of dimension in the manner of Menger and Urysohn. Give a subset $B$ of $S$ the line system of those lines of $\Lambda$ that are contained in $B$. Say that $B$ has dimension at most $0$ if it contains no line, and that $S$ has dimension at most $n$ if for any two distinct points $a$ and $c$ that do not form a link there is a set between them of dimension at most $n - 1$. A single line has dimension $1$ under this definition. Two examples show that it cannot be right in general.
+
+\begin{proposition}
+    Under this definition, $\mathbb{Q}^n$ with the rational straight lines (Example~\ref{ex:straight}) has dimension $1$ for every $n \geq 1$, and the lattice $\mathbb{Z}^k$ (Example~\ref{ex:lattice}) has dimension $1$ for every $k \geq 1$.
+\end{proposition}
+
+\begin{proof}
+    In $\mathbb{Q}^n$ there is exactly one closed line with endpoints $a$ and $c$, and a single point strictly between them is a set between $a$ and $c$ that contains no line. In $\mathbb{Z}^k$, let $a$ and $c$ be distinct and not adjacent, and let $B$ be the set of the $2k$ lattice neighbors of $a$. A closed line from $a$ to $c$ is a path whose second vertex is a neighbor of $a$, so it meets $B$, and $c \notin B$. No two neighbors of $a$ are adjacent to each other, and a line containing two of them would contain a path between them through other vertices, which are not in $B$. So $B$ contains no line.
+\end{proof}
+
+The first failure is a lack of lines: with straight lines only, a point is a wall. The second is more instructive. In the lattice, the neighbors of a point separate it from everything else, and they are pairwise unrelated because the lattice has no triangles. The sphere of radius one about a point is a set of dimension zero in every $\mathbb{Z}^k$. Any definition of dimension for discrete line systems has to see the relations among the points of a separating set that pass through points outside it, and the induced line system on the set does not.
+
+These examples point to the same conclusion as Section~\ref{sec:limits}. Betweenness on a line is a relation among points. In a space of higher dimension, what lies between two points is a wall, and a wall has a structure of its own that is one dimension lower. In \Cref{} the walls are the rational hyperplanes of $\mathbb{Q}^n$, each an affine space in its own right, and a point of the completion is located by the family of walls on each side of it, with the possibility of lying on a wall treated by recursion. A line system by itself does not come with its walls.
+
+\begin{question}
+    Is there a class of line systems, including Maudlin's lattices and the system of all arcs in $\mathbb{R}^n$, with a notion of wall for which separation defines the expected dimension and for which a point of the completion is determined by the walls on either side of it?
+\end{question}
+
+\medskip
+
+\normalem %restoring normal emphasis in bibliography
+\printbibliography
+
+\end{document}

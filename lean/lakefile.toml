@@ -1,5 +1,6 @@
 name = "DedekindRelations"
-defaultTargets = ["DedekindRelations"]
+allowNonModules = true
+defaultTargets = ["DedekindRelations", "Oracles"]
 
 [leanOptions]
 autoImplicit = false
@@ -12,3 +13,7 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "DedekindRelations"
+allowNonModules = true
+
+[[lean_lib]]
+name = "Oracles"
