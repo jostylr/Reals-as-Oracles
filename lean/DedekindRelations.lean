@@ -13,3 +13,5 @@ import DedekindRelations.Arithmetic
 import DedekindRelations.RelationField
 import DedekindRelations.Dedekind
 import DedekindRelations.Isomorphism
+import DedekindRelations.ChangeBase
+import DedekindRelations.BaseDependence
