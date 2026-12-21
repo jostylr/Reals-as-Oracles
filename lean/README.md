@@ -4,6 +4,9 @@ This folder is a Lean 4 project that states and proves the results of
 *dedekind-relations.tex*. Everything in it compiles with no `sorry` and no added axioms
 (only Lean's standard `propext`, `Classical.choice`, `Quot.sound`).
 
+The library `Oracles` in the same project does the same for *oracles_short.tex*; see
+[`Oracles/README.md`](Oracles/README.md) for its findings and its map of statements.
+
 ## Building
 
     cd lean
