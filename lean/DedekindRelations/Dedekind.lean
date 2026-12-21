@@ -136,7 +136,7 @@ theorem mem_C_iff {c : F} : c ∈ C ↔ c ∉ A ∧ c ∉ B := by
     · exact h3
 
 omit h in
-/-- Uniqueness in Proposition 12.1: `B` and `C` are determined by `A`. -/
+/-- Uniqueness in Proposition 12.2: `B` and `C` are determined by `A`. -/
 theorem unique {A B C B' C' : Set F} (h : IsOrdCut A B C) (h' : IsOrdCut A B' C') :
     B = B' ∧ C = C' := by
   have hB : B = B' := by
@@ -265,7 +265,7 @@ theorem compl_infinite : Aᶜ.Infinite := by
   · intro n
     exact h.compl_upward hq (by simp)
 
-/-- Proposition 12.1: a lower cut `A` is `x_<` for a cut. -/
+/-- Proposition 12.2: a lower cut `A` is `x_<` for a cut. -/
 theorem exists_isOrdCut : ∃ B C, IsOrdCut A B C := by
   obtain ⟨q0, hq0⟩ : ∃ q, q ∉ A := by
     by_contra hc
@@ -304,7 +304,7 @@ theorem exists_isOrdCut : ∃ B C, IsOrdCut A B C := by
     obtain ⟨c', hc', hlt'⟩ := hC c hc
     exact ⟨c', hc', hlt'⟩
 
-/-- Proposition 12.1: the cut with `x_< = A` is unique. -/
+/-- Proposition 12.2: the cut with `x_< = A` is unique. -/
 theorem existsUnique_isOrdCut : ∃! BC : Set F × Set F, IsOrdCut A BC.1 BC.2 := by
   obtain ⟨B, C, hBC⟩ := h.exists_isOrdCut
   refine ⟨(B, C), hBC, ?_⟩

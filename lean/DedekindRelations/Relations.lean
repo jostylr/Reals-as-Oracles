@@ -49,7 +49,7 @@ def Singular (r : Q → Q → Prop) : Prop := ∀ c d, r c c → r d d → c = d
 `c ∣ₓ b`. -/
 def Inward (r : Q → Q → Prop) : Prop := ∀ a b, ¬ r a a → r a b → ∃ c, c ≠ a ∧ Bet a c b ∧ r c b
 
-/-- Closed (Proposition 4.2): a non-root is excluded by some `x`-interval. -/
+/-- Closed (Proposition 4.5): a non-root is excluded by some `x`-interval. -/
 def Closed (r : Q → Q → Prop) : Prop := ∀ a, ¬ r a a → ∃ c d, r c d ∧ a ∉ interval c d
 
 end Rel
@@ -177,7 +177,7 @@ theorem Rel.touching (hsym : Rel.Symm r) (hsep : Rel.Separation r) (hcons : Rel.
   · exact Rel.touch_le hsym hsep hcons h1 h2 h3 h4
   · exact Rel.touch_le hsym hsep hcons (hsym h2) (hsym h1) h3 h4
 
-/-- Proposition 4.1 (Intersection), first part: two `x`-intervals intersect in an `x`-interval.
+/-- Proposition 4.3 (Intersection), first part: two `x`-intervals intersect in an `x`-interval.
 Uses only Separation, Consistency and Singular. -/
 theorem Rel.intersection [DenseBetweenness Q] (hsym : Rel.Symm r) (hsep : Rel.Separation r)
     (hcons : Rel.Consistency r) (hsing : Rel.Singular r) {a b c d : Q} (hab : r a b)
@@ -197,7 +197,7 @@ theorem Rel.intersection [DenseBetweenness Q] (hsym : Rel.Symm r) (hsep : Rel.Se
   · obtain ⟨e, f, hr, he⟩ := key d c (hsym hcd) h2
     exact ⟨e, f, hr, by rw [he, interval_comm d c]⟩
 
-/-- Proposition 4.1 (Intersection), second part: if also `{a, c} ∣ {b, d}`, then `c ∣ₓ b` and
+/-- Proposition 4.3 (Intersection), second part: if also `{a, c} ∣ {b, d}`, then `c ∣ₓ b` and
 `a ∣ₓ d`. -/
 theorem Rel.intersection_cross [DenseBetweenness Q] (hsym : Rel.Symm r)
     (hsep : Rel.Separation r) (hcons : Rel.Consistency r) (hsing : Rel.Singular r)
@@ -223,7 +223,7 @@ theorem Rel.intersection_cross [DenseBetweenness Q] (hsym : Rel.Symm r)
       Rel.inter_sorted hsym hsep hcons hsing hab (hsym hcd) h1 h2
     refine ⟨Rel.mono_le hsym hcons hr hef ?_, Rel.mono_le hsym hcons hr hef ?_⟩ <;> grind
 
-/-- Proposition 4.2 (Closed), from Existence, Separation and Inward. -/
+/-- Proposition 4.5 (Closed), from Existence, Separation and Inward. -/
 theorem Rel.closed_of_inward (hsym : Rel.Symm r) (hex : Rel.Existence r)
     (hsep : Rel.Separation r) (hinw : Rel.Inward r) : Rel.Closed r := by
   intro a ha
@@ -249,7 +249,7 @@ theorem Rel.closed_of_inward (hsym : Rel.Symm r) (hex : Rel.Existence r)
   simp only [mem_interval, bet_iff_le] at hbet ⊢
   grind
 
-/-- Lemma 4.3, the other direction: Closed implies Inward, given Separation, Consistency and
+/-- Lemma 4.6, the other direction: Closed implies Inward, given Separation, Consistency and
 Singular. -/
 theorem Rel.inward_of_closed [DenseBetweenness Q] (hsym : Rel.Symm r)
     (hsep : Rel.Separation r) (hcons : Rel.Consistency r) (hsing : Rel.Singular r)
@@ -269,7 +269,7 @@ theorem Rel.inward_of_closed [DenseBetweenness Q] (hsym : Rel.Symm r)
   · exact ⟨e, hea, by grind, Rel.cons_le hsym hcons hef le_rfl h (by grind) (by grind)⟩
   · exact ⟨f, hfa, by grind, Rel.cons_le hsym hcons (hsym hef) le_rfl h (by grind) (by grind)⟩
 
-/-- Lemma 4.3: for a symmetric relation satisfying Existence, Separation, Consistency and
+/-- Lemma 4.6: for a symmetric relation satisfying Existence, Separation, Consistency and
 Singular, Closed and Inward are equivalent. -/
 theorem Rel.closed_iff_inward [DenseBetweenness Q] (hsym : Rel.Symm r) (hex : Rel.Existence r)
     (hsep : Rel.Separation r) (hcons : Rel.Consistency r) (hsing : Rel.Singular r) :
@@ -363,13 +363,13 @@ theorem touching {a p b : Q} (h1 : x.rel a p) (h2 : x.rel p b) (h : Bet a p b) :
 
 variable [DenseBetweenness Q]
 
-/-- Proposition 4.1 (Intersection): two `x`-intervals intersect in an `x`-interval. -/
+/-- Proposition 4.3 (Intersection): two `x`-intervals intersect in an `x`-interval. -/
 theorem intersection {a b c d : Q} (hab : x.rel a b) (hcd : x.rel c d) :
     ∃ e f, x.rel e f ∧ interval e f = interval a b ∩ interval c d :=
   Rel.intersection x.isBetRel.symm x.isBetRel.separation x.isBetRel.consistency
     x.isBetRel.singular hab hcd
 
-/-- Proposition 4.1, second part. -/
+/-- Proposition 4.3, second part. -/
 theorem intersection_cross {a b c d : Q} (hab : x.rel a b) (hcd : x.rel c d)
     (h : SetBet {a, c} {b, d}) : x.rel c b ∧ x.rel a d :=
   Rel.intersection_cross x.isBetRel.symm x.isBetRel.separation x.isBetRel.consistency
@@ -381,14 +381,14 @@ theorem inter_nonempty {a b c d : Q} (hab : x.rel a b) (hcd : x.rel c d) :
   obtain ⟨e, f, -, h⟩ := x.intersection hab hcd
   exact ⟨e, h ▸ left_mem_interval e f⟩
 
-/-- Corollary 4.1(a): the root lies in every `x`-interval. -/
+/-- Corollary 4.4(a): the root lies in every `x`-interval. -/
 theorem root_mem {q a b : Q} (hq : x.IsRoot q) (hab : x.rel a b) : Bet a q b := by
   obtain ⟨m, hm1, hm2⟩ := x.inter_nonempty hq hab
   rw [interval_self] at hm1
   rw [Set.mem_singleton_iff] at hm1
   exact hm1 ▸ hm2
 
-/-- Corollary 4.1(b): an interval disjoint from an `x`-interval is not an `x`-interval. -/
+/-- Corollary 4.4(b): an interval disjoint from an `x`-interval is not an `x`-interval. -/
 theorem not_rel_of_disjoint {a b c d : Q} (hab : x.rel a b)
     (h : Disjoint (interval c d) (interval a b)) : ¬ x.rel c d := by
   intro hcd
@@ -396,12 +396,12 @@ theorem not_rel_of_disjoint {a b c d : Q} (hab : x.rel a b)
   exact Set.disjoint_left.1 h hm1 hm2
 
 omit [DenseBetweenness Q] in
-/-- Proposition 4.2 (Closed): if `a` is not a root, some `x`-interval does not contain `a`. -/
+/-- Proposition 4.5 (Closed): if `a` is not a root, some `x`-interval does not contain `a`. -/
 theorem closed {a : Q} (ha : ¬ x.IsRoot a) : ∃ c d, x.rel c d ∧ a ∉ interval c d :=
   Rel.closed_of_inward x.isBetRel.symm x.isBetRel.existence x.isBetRel.separation
     x.isBetRel.inward a ha
 
-/-- Lemma 4.4: if `a ∣ b` is not an `x`-interval, some `x`-interval is disjoint from it. -/
+/-- Lemma 4.7: if `a ∣ b` is not an `x`-interval, some `x`-interval is disjoint from it. -/
 theorem exists_disjoint_of_not_rel {a b : Q} (h : ¬ x.rel a b) :
     ∃ c d, x.rel c d ∧ Disjoint (interval c d) (interval a b) := by
   have ha : ¬ x.IsRoot a := fun h' => h (x.rel_of_root h' (bet_left a b))
@@ -421,7 +421,7 @@ theorem exists_disjoint_of_not_rel {a b : Q} (h : ¬ x.rel a b) :
   simp only [mem_interval, bet_iff_le] at *
   grind
 
-/-- Proposition 4.3: an interval is an `x`-interval exactly when it intersects every
+/-- Proposition 4.8: an interval is an `x`-interval exactly when it intersects every
 `x`-interval. -/
 theorem rel_iff_forall_inter {a b : Q} :
     x.rel a b ↔ ∀ c d, x.rel c d → (interval a b ∩ interval c d).Nonempty := by
@@ -433,7 +433,7 @@ theorem rel_iff_forall_inter {a b : Q} :
     obtain ⟨m, hm1, hm2⟩ := h c d hcd
     exact Set.disjoint_left.1 hdis hm2 hm1
 
-/-- Proposition 4.4: different relations have disjoint intervals that tell them apart. -/
+/-- Proposition 4.9: different relations have disjoint intervals that tell them apart. -/
 theorem exists_disjoint_of_ne {x y : Relation Q} (h : x ≠ y) :
     ∃ a b c d, Disjoint (interval a b) (interval c d) ∧ x.rel a b ∧ ¬ y.rel a b ∧
       y.rel c d ∧ ¬ x.rel c d := by

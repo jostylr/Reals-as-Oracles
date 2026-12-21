@@ -246,7 +246,7 @@ theorem plt_of_disjoint {x y : Relation Q} (hxy : PLt (ofPoint o) (ofPoint i) x 
   rw [DedekindRelations.plt_iff_lt h]
   exact ((lt_iff_of_disjoint (I := (a, b)) (J := (c, d)) hx hy hdis hp hq).1).1 hxy
 
-/-- Corollary 8.1: if `x < y`, some `q̄` lies strictly between. -/
+/-- Corollary 8.3: if `x < y`, some `q̄` lies strictly between. -/
 theorem exists_ofPoint_plt {x y : Relation Q} (hxy : PLt (ofPoint o) (ofPoint i) x y) :
     ∃ q, PLt (ofPoint o) (ofPoint i) x (ofPoint q) ∧
       PLt (ofPoint o) (ofPoint i) (ofPoint q) y := by

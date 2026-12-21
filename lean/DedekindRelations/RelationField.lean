@@ -80,7 +80,7 @@ end Identities
 protected theorem inv_zero : (0 : Relation F)⁻¹ = 0 := by
   rw [zero_def, ofPoint_inv, inv_zero]
 
-/-- Corollary 11.1: `F̄` is a commutative ring. -/
+/-- Corollary 11.2: `F̄` is a commutative ring. -/
 noncomputable instance instCommRing : CommRing (Relation F) where
   add_assoc := Relation.add_assoc
   zero_add := Relation.zero_add
@@ -99,7 +99,7 @@ noncomputable instance instCommRing : CommRing (Relation F) where
   mul_one x := by rw [Relation.mul_comm]; exact Relation.one_mul x
   mul_comm := Relation.mul_comm
 
-/-- Corollary 11.1: `F̄` is a field. -/
+/-- Corollary 11.2: `F̄` is a field. -/
 noncomputable instance instField : Field (Relation F) where
   exists_pair_ne := ⟨0, 1, fun h => zero_ne_one (ofPoint_injective h)⟩
   mul_inv_cancel x hx := Relation.mul_inv_cancel x hx
@@ -109,7 +109,7 @@ noncomputable instance instField : Field (Relation F) where
   qsmul := _
   qsmul_def := fun _ _ => rfl
 
-/-- Corollary 11.1: `q ↦ q̄` is a field embedding. -/
+/-- Corollary 11.2: `q ↦ q̄` is a field embedding. -/
 noncomputable def ofPointHom : F →+* Relation F where
   toFun := ofPoint
   map_one' := rfl
@@ -169,11 +169,11 @@ instance instIsOrderedAddMonoid : IsOrderedAddMonoid (Relation F) where
 instance instZeroLEOneClass : ZeroLEOneClass (Relation F) :=
   ⟨ofPoint_le_ofPoint.2 zero_le_one⟩
 
-/-- Proposition 11.2: `F̄` is an ordered field. -/
+/-- Proposition 11.4: `F̄` is an ordered field. -/
 instance instIsStrictOrderedRing : IsStrictOrderedRing (Relation F) :=
   IsStrictOrderedRing.of_mul_pos fun _ _ => mul_pos'
 
-/-- Proposition 11.2: `F̄` is Archimedean. -/
+/-- Proposition 11.4: `F̄` is Archimedean. -/
 instance instArchimedean : Archimedean (Relation F) := by
   rw [archimedean_iff_nat_lt]
   intro x
@@ -182,11 +182,11 @@ instance instArchimedean : Archimedean (Relation F) := by
   have e : (n : Relation F) = ofPoint (n : F) := (map_natCast ofPointHom n).symm
   rw [e]; exact hn
 
-/-- Proposition 11.2: `F` is dense in `F̄`. -/
+/-- Proposition 11.4: `F` is dense in `F̄`. -/
 theorem exists_ofPoint_btwn {x y : Relation F} (h : x < y) :
     ∃ q : F, x < ofPoint q ∧ ofPoint q < y := exists_ofPoint_between h
 
-/-- Proposition 11.2: `F̄` is complete (least upper bounds exist). -/
+/-- Proposition 11.4: `F̄` is complete (least upper bounds exist). -/
 theorem exists_isLUB_of_bddAbove {S : Set (Relation F)} (hne : S.Nonempty) (hbdd : BddAbove S) :
     ∃ t, IsLUB S t := exists_isLUB' hne hbdd
 

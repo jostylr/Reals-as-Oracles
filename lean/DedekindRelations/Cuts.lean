@@ -126,7 +126,7 @@ theorem cutRel_iff_of_le [LinearOrder Q] [Oriented Q] {A B C : Set Q} (h : IsSym
   · rintro ⟨h1, h2⟩
     exact ⟨⟨a, bet_left a b, h1⟩, ⟨b, bet_right a b, h2⟩⟩
 
-/-- Proposition 7.1: the relation of a cut is a betweenness relation whose roots are exactly
+/-- Proposition 7.2: the relation of a cut is a betweenness relation whose roots are exactly
 the elements of `B`. -/
 theorem cutRel_isBetRel [DenseBetweenness Q] {A B C : Set Q} (h : IsSymCut A B C) :
     IsBetRel (cutRel A B C) ∧ ∀ q, cutRel A B C q q ↔ q ∈ B := by
@@ -387,7 +387,7 @@ theorem Relation.IsCutOf.sides {A B C : Set Q} (h : x.IsCutOf A B C) :
 
 end OrientedSides
 
-/-! ## Lemma 7.2: the two sides of a relation -/
+/-! ## Lemma 7.3: the two sides of a relation -/
 
 namespace Relation
 
@@ -438,7 +438,7 @@ theorem exists_isCutOf [Unblocked Q] (x : Relation Q) :
   obtain ⟨_, _⟩ := exists_oriented Q
   exact ⟨x.LSide, x.USide, x.isCutOf_sides x.lSide_nonempty x.uSide_nonempty⟩
 
-/-- Proposition 7.2: the two sides of a relation, with its roots, form a symmetric Dedekind
+/-- Proposition 7.4: the two sides of a relation, with its roots, form a symmetric Dedekind
 cut. -/
 theorem IsCutOf.isSymCut {A B C : Set Q} (h : x.IsCutOf A B C) : IsSymCut A B C := by
   obtain ⟨_, _⟩ := exists_oriented Q

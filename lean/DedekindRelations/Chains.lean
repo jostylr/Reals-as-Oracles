@@ -33,7 +33,7 @@ theorem right_mem_interval (a b : Q) : b ∈ interval a b := bet_right a b
 theorem interval_self (a : Q) : interval a a = {a} := by
   ext c; simp [bet_self_iff]
 
-/-- Lemma 2.2: if `a, b ∈ c ∣ d` then `a ∣ b ⊆ c ∣ d`. -/
+/-- Lemma 2.3: if `a, b ∈ c ∣ d` then `a ∣ b ⊆ c ∣ d`. -/
 theorem interval_subset_interval {a b c d : Q} (ha : a ∈ interval c d) (hb : b ∈ interval c d) :
     interval a b ⊆ interval c d := by
   obtain ⟨_, -, hB⟩ := exists_orientation Q
@@ -106,7 +106,7 @@ private theorem chain_pairwise_aux [LinearOrder Q]
       · exact hab
       · exact lt_trans ((List.pairwise_cons.1 p).1 y hy') hab
 
-/-- Proposition 2.1 (Finite chains), existence: every finite set is the set of entries of a
+/-- Proposition 2.2 (Finite chains), existence: every finite set is the set of entries of a
 strict chain. -/
 theorem exists_strictBetChain (S : Finset Q) :
     ∃ l : List Q, StrictBetChain l ∧ l.toFinset = S := by
@@ -124,7 +124,7 @@ theorem exists_strictBetChain (S : Finset Q) :
   rw [hB]
   grind
 
-/-- Proposition 2.1 (Finite chains), uniqueness: two strict chains with the same entries are
+/-- Proposition 2.2 (Finite chains), uniqueness: two strict chains with the same entries are
 equal or reverses of each other. -/
 theorem StrictBetChain.unique {l l' : List Q} (hl : StrictBetChain l) (hl' : StrictBetChain l')
     (h : l.toFinset = l'.toFinset) : l' = l ∨ l' = l.reverse := by

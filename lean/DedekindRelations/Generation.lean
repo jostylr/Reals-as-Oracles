@@ -263,7 +263,7 @@ theorem generate_unique {F : Set (Q × Q)} (hF : IsBracketing F) {y : Relation Q
   obtain ⟨m, hm1, hm2⟩ := (generate F hF).inter_nonempty hg' hg
   exact Set.disjoint_left.1 hdis hm1 hm2
 
-/-- Corollary 5.1(a), first half: a relation is a maximal bracketing family. -/
+/-- Corollary 5.2(a), first half: a relation is a maximal bracketing family. -/
 theorem Relation.family_maximal (x : Relation Q) {G : Set (Q × Q)} (hG : IsBracketing G)
     (h : x.family ⊆ G) : G = x.family := by
   have h1 : x = generate x.family x.isBracketing_family :=
@@ -273,12 +273,12 @@ theorem Relation.family_maximal (x : Relation Q) {G : Set (Q × Q)} (hG : IsBrac
   have h3 : x = generate G hG := h1.trans h2.symm
   exact Set.Subset.antisymm (by rw [h3]; exact subset_generate hG) h
 
-/-- Corollary 5.1(a), second half: a maximal bracketing family is a relation. -/
+/-- Corollary 5.2(a), second half: a maximal bracketing family is a relation. -/
 theorem exists_relation_of_maximal {M : Set (Q × Q)} (hM : IsBracketing M)
     (hmax : ∀ G, IsBracketing G → M ⊆ G → G = M) : ∃ x : Relation Q, x.family = M :=
   ⟨generate M hM, hmax _ (generate M hM).isBracketing_family (subset_generate hM)⟩
 
-/-- Corollary 5.1(b): if every member of `F` intersects every member of `G`, the two families
+/-- Corollary 5.2(b): if every member of `F` intersects every member of `G`, the two families
 generate the same relation. -/
 theorem generate_eq_of_meet {F G : Set (Q × Q)} (hF : IsBracketing F) (hG : IsBracketing G)
     (h : ∀ p ∈ F, ∀ q ∈ G, ∃ m, Bet p.1 m p.2 ∧ Bet q.1 m q.2) :
@@ -298,7 +298,7 @@ theorem generate_eq_of_meet {F G : Set (Q × Q)} (hF : IsBracketing F) (hG : IsB
   have h2 := generate_unique hG (Set.subset_union_right.trans (subset_generate hU))
   exact h1.symm.trans h2
 
-/-- Corollary 5.1(c): a bracketing subfamily generates the same relation. -/
+/-- Corollary 5.2(c): a bracketing subfamily generates the same relation. -/
 theorem generate_eq_of_subset {F G : Set (Q × Q)} (hF : IsBracketing F) (hG : IsBracketing G)
     (h : G ⊆ F) : generate G hG = generate F hF :=
   (generate_unique hG (h.trans (subset_generate hF))).symm
