@@ -1,1 +1,8 @@
-.DS_Store
+.DS_Store*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.run.xml
+/oracles_short.pdf
