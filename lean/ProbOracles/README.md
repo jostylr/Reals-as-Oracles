@@ -1,7 +1,8 @@
 # Lean check of `probabilistic_oracles.tex`
 
-The library `ProbOracles` checks *probabilistic_oracles.tex*. It uses only Mathlib, including
-its measure theory and its Hoeffding inequality. Everything compiles with no `sorry` and no
+The library `ProbOracles` checks *probabilistic_oracles.tex*. It uses Mathlib, including
+its measure theory and its Hoeffding inequality, and, for Proposition 3.4 only, the library
+`Oracles`. Everything compiles with no `sorry` and no
 added axioms (only Lean's standard `propext`, `Classical.choice`, `Quot.sound`).
 
 In the built PDF, definitions, propositions, lemmas, theorems and remarks share one counter
@@ -10,7 +11,7 @@ within each section.
 ## What was found
 
 One theorem needed an extra hypothesis, and one a small restriction. Both changes have been
-made in the `.tex` in this pull request.
+made in the `.tex`.
 
 1. **Theorem 3.6 (Oracle to generator), "no matter how the runs depend on each other".** The
    union bound needs no independence, but the bound on each run does. The interval asked
@@ -47,6 +48,10 @@ Smaller remarks, none of which affects a result:
 - `1/(1 + u²)` is Lipschitz with constant `1` on all of `u ≥ 0`, not only on `[0, 1]`
   (`arctan_integrand_lipschitz`).
 - Amplification uses independence only of the events "run `j` is bad".
+- The second round of checking (Proposition 3.4, the Section 8 probability bounds, Theorem 9.3
+  in full, the Kalman limit) found nothing to correct.
+- The median bound of Section 8.3 holds for any value with at least half of the readings on
+  each side, so `k` need not be odd (`median_bound`).
 
 ## How the paper is encoded
 
@@ -63,6 +68,20 @@ Smaller remarks, none of which affects a result:
   hypothesis that `F` returns intervals shorter than `ε` on inputs shorter than `t`.
 - The majority hull is characterised (`IsMajHull`: ends in `M`, contains `M`), shown to exist
   when `M` is not empty, and then chosen (`majHull`).
+- Proposition 3.4 is the exception to the first two points: it is stated with the definitions
+  of the library `Oracles`, where `x` is a relation over an ordered field and an oracle-type
+  gives the set of its possible outputs.
+- Hoeffding's inequality is derived in the form of Section 2.2 from Mathlib's sub-Gaussian
+  version (`hoeffding_upper`, `hoeffding_lower`, `hoeffding_average`).
+- In Section 8.1 the function is defined on the real line with a global Lipschitz bound, the
+  number of cells is any `n ≥ 1`, and the integral is Mathlib's. In Sections 8.2 and 8.3 the
+  errors have Mathlib's `gaussianReal` and `cauchyMeasure` laws.
+- In Theorem 9.3 the observations are independent random variables with values in a finite
+  type. The conclusion is that the true cell has posterior weight above `1 - p`; that the
+  credible interval then contains the cell is `mem_of_weight`, for any set of cells of
+  weight at least `1 - p`.
+- In Proposition 7.1 a record of runs with fresh randomness has as probability the product of
+  the probabilities of its outputs, which also covers inputs chosen from earlier outputs.
 - Sharpness and No certification are stated for an event of the right probability in any
   probability space, in place of a constructed coin.
 
@@ -71,9 +90,11 @@ Smaller remarks, none of which affects a result:
 | Paper | Lean |
 | --- | --- |
 | (F1), (F2), distance | `Basic.lean`: `RI.Has.meets`, `RI.Has.mono`, `RI.dist_le_len`, `RI.dist_le_abs` |
+| Section 2.2, Hoeffding | `Hoeffding.lean`: `hoeffding_upper`, `hoeffding_lower`, `hoeffding_average` |
 | Definitions 3.1, 3.2 | `IsGen`, `IsConfidentGen`, `Ans.Range`, `Ans.Good`, `Farther`, `IsOracle` |
+| Proposition 3.4 | `Certain.lean`: `GoodOut`, `pro_rel`, `isComplete_of_good`, `rel_of_good` |
 | Proposition 3.5 | `ofGen_range`, `ofGen_good`, `IsGen.isOracle_ofGen` |
-| Theorem 3.6 | `More.lean`: `bisectStep_len`, `bisectStep_has`, `bisection_budget` |
+| Theorem 3.6 | `More.lean`: `bisectStep_len`, `bisectStep_has`, `bisection_budget`; number of steps: `Records.lean`: `bisection_steps` |
 | Theorem 4.1 (a), (b), (c) | `IsGen.exists_both`, `IsGen.dist_lt`, `IsGen.abs_sub_le`, `IsGen.unique`, `IsConfidentGen.unique`, `IsOracle.not_far`, `IsOracle.abs_sub_le`, `IsOracle.unique` |
 | Theorem 4.1, sharpness | `twoPoint_isGen` |
 | Theorem 5.1 (Union bound) | `Combine.lean`: `unionOut_short`, `union_bound`; sums: `IsGen.add` |
@@ -81,21 +102,26 @@ Smaller remarks, none of which affects a result:
 | Proposition 5.2 | `probable_comparison` |
 | Lemma 6.2 | `Majority.lean`: `IsMajHull.len_le`, `IsMajHull.has`, `exists_isMajHull`, `majHull_len_lt`, `majHull_has` |
 | Theorem 6.3 (Amplification) | `amplification`, `runs_for_billionth`, `runs_for_billionth_sharp` |
-| Proposition 7.1 | `mix_isGen` |
+| Proposition 7.1 | `mix_isGen`; records: `Records.lean`: `records_iff` |
+| Section 8.1 (Monte Carlo) | `MonteCarlo.lean`: `cell_bound`, `midpoint_bound`, `monteCarlo` |
+| Section 8.2 (Gaussian noise) | `Noise.lean`: `hasSubgaussianMGF_of_gaussian`, `gaussian_sum_tail`, `gaussian_readings` |
+| Section 8.3 (Cauchy noise) | `Noise.lean`: `cauchy_Ioi`, `cauchy_Iic_neg`, `cauchy_Icc`, `count_tail`, `median_bound`, `cauchy_median` |
 | Section 8, the computations | `monteCarlo_samples`, `monteCarlo_length`, `arctan_integrand_range`, `arctan_integrand_lipschitz`, `gaussian_halfwidth`, `cauchy_exponent` |
 | Proposition 9.2 and the example after it | `calibration`, `uninformative_example` |
-| Theorem 9.3, the deterministic step and the exponent | `posterior_weight`, `bvm_exponent` |
-| Section 9.3 | `bounded_drift`, `kalman_fixed`, `kalman_fixed_pos`, `kalman_fixed_quantity` |
+| Theorem 9.3 | `Bayes.lean`: `posterior`, `llr`, `kl`, `posterior_gt`, `integral_obs`, `data_overwhelm_prior`, `mem_of_weight`; also `posterior_weight`, `bvm_exponent` |
+| Section 9.3 | `bounded_drift`, `kalman_fixed`, `kalman_fixed_pos`, `kalman_fixed_quantity`; `Bayes.lean`: `kalman_contract`, `kalman_tendsto` |
 
 ## Not formalized
 
-- Proposition 3.4 (a `(0, 0)`-oracle is a complete oracle), which needs the definitions of the
-  oracles paper, and the bound `2ℓ_0/ε + 1` on the number of steps in Theorem 3.6.
-- Products, reciprocals and functions as instances of Theorem 5.1 (sums are done).
-- Proposition 7.1, the statement that the two mixtures have the same possible records.
-- Section 8 as probability: the Lipschitz bound for the midpoint sum, and the Hoeffding,
-  Gaussian and Cauchy tail bounds. Only the arithmetic that turns those bounds into the
-  stated numbers of samples and half-widths is checked.
-- Theorem 9.3 as a whole (the probabilistic step is Hoeffding applied to the log-likelihood
-  ratios), the convergence of the Kalman variance to its fixed point, and the remarks on
-  refining grids.
+- Theorem 3.6 as one statement about a constructed random procedure. Its three ingredients
+  and the number of steps are checked separately, as listed above.
+- Products, reciprocals and functions as instances of Theorem 5.1 (sums are done). The
+  interval soundness they rest on, fact (F6), is checked in the library `Oracles`
+  (`rel_add`, `rel_mul`, `rel_inv` in `Oracles/Arith.lean`).
+- In Section 8.1, the passage from the integral to the relation generated by the Riemann
+  bounds of a function on the rationals, and the final scaling by `4` for `π`.
+- In Section 8.3, the statement that the average of `k` Cauchy errors is again Cauchy. It is
+  a classical fact, used only as motivation, and Mathlib does not have it.
+- In Section 9, the remarks on refining grids and on combining beliefs, and the Kalman
+  variance formula itself as a statement about Gaussian posteriors (the recursion, its fixed
+  point and its limit are checked as real-number facts).
