@@ -1,6 +1,6 @@
 name = "DedekindRelations"
 allowNonModules = true
-defaultTargets = ["DedekindRelations", "Oracles"]
+defaultTargets = ["DedekindRelations", "Oracles", "MetricBalls", "MedianConvex", "LinearStructures", "ProbOracles"]
 
 [leanOptions]
 autoImplicit = false
@@ -17,3 +17,15 @@ allowNonModules = true
 
 [[lean_lib]]
 name = "Oracles"
+
+[[lean_lib]]
+name = "MetricBalls"
+
+[[lean_lib]]
+name = "MedianConvex"
+
+[[lean_lib]]
+name = "LinearStructures"
+
+[[lean_lib]]
+name = "ProbOracles"

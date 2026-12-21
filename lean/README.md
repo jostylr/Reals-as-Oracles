@@ -7,6 +7,18 @@ This folder is a Lean 4 project that states and proves the results of
 The library `Oracles` in the same project does the same for *oracles_short.tex*; see
 [`Oracles/README.md`](Oracles/README.md) for its findings and its map of statements.
 
+Four further libraries check the later papers. Each uses only Mathlib and has its own README
+with findings, the encoding, a map of statements, and a list of what is not formalized:
+
+- [`MetricBalls/README.md`](MetricBalls/README.md) for *metric.tex* (all results).
+- [`MedianConvex/README.md`](MedianConvex/README.md) for *median_convex.tex* (Part I in full;
+  Part II from the quoted facts about polytopes).
+- [`LinearStructures/README.md`](LinearStructures/README.md) for *linear_structures.tex*
+  (Section 3 only).
+- [`ProbOracles/README.md`](ProbOracles/README.md) for *probabilistic_oracles.tex*.
+
+`lake build` builds all six libraries.
+
 ## Building
 
     cd lean
