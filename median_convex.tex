@@ -1,0 +1,380 @@
+\documentclass[12pt]{article}
+\usepackage{personal}
+\usepackage{realoracles}
+
+
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{question}{Question}
+
+\newcommand{\Dref}{\cite{taylor24dedekind}}        % the betweenness relations paper
+\newcommand{\Oref}{\cite{taylor24oraclerbr}}       % the oracles paper
+\newcommand{\Mref}{\cite{taylor23metric}}          % the metric paper
+\newcommand{\med}{m}                               % the median operation
+\newcommand{\gate}[1]{\pi_{#1}}                    % the gate map onto an interval
+\newcommand{\cM}{\overline{M}}                     % relations of a median algebra
+\newcommand{\Qspace}{\mathbb{Q}^n}
+\newcommand{\Rspace}{\mathbb{R}^n}
+\newcommand{\Aff}{\overline{\mathbb{Q}^n}}         % polytope relations
+
+\title{Betweenness Completions in Higher Dimensions: Median Algebras and Convex Sets}
+\jtauthor
+\date{\today}
+
+\begin{document}\maketitle
+\begin{abstract}
+The rational betweenness relations of \Dref{} complete a dense linear betweenness space by taking maximal families of pairwise intersecting intervals that narrow to a point. Two features of the line make this work: pairwise intersecting intervals have a common point, and a single point splits an interval in two. This paper explores two ways of leaving the line, each of which keeps one of the two features. In a median algebra the middle of three points need not be one of them; intervals become boxes, pairwise intersection is still enough, and the generation theorem of the linear case holds without change once the condition that a family narrows to a point is stated correctly. For a product of lines the completion is the product of the completions. In the affine space $\mathbb{Q}^n$ with its convex polytopes, pairwise intersection must be replaced by intersection $n+1$ at a time, and the wall that splits a polytope is a hyperplane. The same generation theorem holds, the relations are the points of $\mathbb{R}^n$, and the Separation property takes a recursive form: a hyperplane puts the point on one side, or on the other, or the point lies on the hyperplane, which is a space of the same kind and one dimension lower. Being rooted becomes the bottom of a scale, the dimension of the smallest rational flat containing the point. Several questions are left open and are stated as such.
+\end{abstract}
+
+\section{Introduction}
+
+In \Dref{}, a real number is a rational betweenness relation: a set $x$ of inclusive rational intervals, thought of as the intervals that contain the number. The theory needs very little of the rationals. It is carried out over a linear dense betweenness space $Q$, a set in which every three distinct points have a designated middle, subject to one condition on four points. The central result is the Generation Theorem: a \emph{bracketing family}, which is a nonempty set of pairwise intersecting intervals such that no two distinct points lie in every member, is contained in exactly one relation, namely the set of intervals that meet every member of the family. Relations are the maximal bracketing families. The property that does the computational work is Separation: a point $c$ strictly inside an $x$-interval $a \rint b$ splits it into $a \rint c$ and $c \rint b$, and exactly one of these is an $x$-interval unless $c$ is the root of $x$.
+
+Two facts about the line are behind this.
+\begin{enumerate}
+    \item[(H)] \emph{Pairwise intersection suffices.} Finitely many intervals that pairwise intersect have a common point. Intervals have Helly number $2$.
+    \item[(W)] \emph{A point is a wall.} Removing a point leaves two convex pieces.
+\end{enumerate}
+Neither holds in the plane with its usual convex sets. Three triangles can pairwise intersect without a common point, and a point separates nothing.
+
+This paper looks at two settings, each of which keeps one of the two facts and replaces the other.
+
+\emph{Median algebras} (Part~\ref{part:median}) keep (H). The middle assignment of \Dref{} is a median operation in which the median of three points is always one of them. Dropping that restriction gives median algebras, which include products of lines, trees, and distributive lattices. In $\Qspace$ with the coordinatewise median, intervals are boxes with sides parallel to the axes. Intervals in any median algebra have Helly number $2$. What fails is the condition for narrowing to a point: in the rational plane, the boxes $[0,1] \times [a,b]$ with $a < \sqrt{2} < b$ pairwise intersect and have no point in common at all, so trivially no two points in common, yet they describe a segment. The correct condition uses the projection of a member onto the interval spanned by two points (Section~\ref{sec:med-bracketing}). With it, the Generation Theorem holds in every median algebra, with the proof of the linear case in different clothes (Theorem~\ref{thm:med-generation}). The completion of a product of lines is the product of their completions (Theorem~\ref{thm:product}), so the completion of $\Qspace$ is $\Rspace$. Whether the completion of a general median algebra is again a median algebra is left open.
+
+\emph{Convex sets in affine space} (Part~\ref{part:convex}) keep (W) by changing what a wall is. In $\Qspace$ the containers are convex polytopes with rational vertices, and a wall is a rational hyperplane. Helly's theorem says that pairwise intersection must be replaced by intersection $n + 1$ at a time. The condition for narrowing to a point is that no two disjoint hyperplanes meet every member, which for $n = 1$ is the bracketing condition of \Dref{} word for word, since the hyperplanes of the line are its points. The Generation Theorem holds again (Theorem~\ref{thm:aff-generation}), and the relations are the points of $\Rspace$ (Theorem~\ref{thm:aff-points}). Separation becomes recursive (Theorem~\ref{thm:hyperplane}): a hyperplane $H$ cuts an $x$-polytope into two polytopes, and either exactly one of them is an $x$-polytope, or both are, and then $x$ lies on $H$ and is a relation of $H$, an affine space of dimension $n - 1$. In dimension $1$ the hyperplane is a point and lying on it means being rooted. In general a relation has a smallest rational flat, and its dimension, between $0$ and $n$, measures how irrational the point is (Theorem~\ref{thm:flat}).
+
+Section~\ref{sec:dimension} collects what these two settings say about dimension, and lists open questions. A companion paper \Mref{} treats metric spaces, where neither (H) nor (W) is available and the fineness of a family has to be an axiom.
+
+This is an exploratory paper. Part~\ref{part:median} relies on standard facts about median algebras, which are quoted with references, and Part~\ref{part:convex} relies on standard facts about polytopes over an ordered field. Everything stated as a theorem, proposition, or lemma is proved from those facts. Statements that are not proved are marked as questions.
+
+Throughout, the notation of \Dref{} is kept where it applies: $a \rint b$ is the interval with ends $a$ and $b$, inclusive, and $a \rint a$ is the singleton $\{a\}$.
+
+\part{Median Algebras}\label{part:median}
+
+\section{Median algebras}\label{sec:median}
+
+A \textbf{median algebra} is a set $M$ with a ternary operation $\med$ such that, for all $a, b, c, d, e \in M$,
+\begin{enumerate}
+    \item[(M1)] $\med(a, a, b) = a$,
+    \item[(M2)] $\med(a, b, c)$ is unchanged by permuting $a, b, c$,
+    \item[(M3)] $\med(\med(a, b, c), d, e) = \med(a, \med(b, d, e), \med(c, d, e))$.
+\end{enumerate}
+See Isbell \cite{isbell1980}, Bandelt and Hedl\'ikov\'a \cite{BandeltHedlikova1983}, Roller \cite{roller}, or Bowditch \cite{bowditch} for the general theory; the equivalence of the various axiom systems is discussed in \cite{BandeltHedlikova1983}. The examples to keep in mind are these.
+\begin{itemize}
+    \item \emph{Lines.} A linear betweenness space in the sense of \Dref{}, with $\med(a,b,c)$ the middle of $a, b, c$ when they are distinct and the repeated element otherwise. The Four-point condition of \Dref{} is what makes this a median algebra \cite{BirkhoffKiss1947, Sholander1954}. Here the median of three points is always one of the three. By \cite{CouceiroMarichalTeheux2016}, a median algebra with that property and at least five elements is a line.
+    \item \emph{Products.} If $M_1, \ldots, M_n$ are median algebras, so is $M_1 \times \cdots \times M_n$ with the median taken in each coordinate. In particular $\Qspace$ is a median algebra. The median of three points of $\mathbb{Q}^2$ is usually not one of them: $\med((0,0), (1,2), (2,1)) = (1,1)$.
+    \item \emph{Trees.} The vertices of a tree, with $\med(a,b,c)$ the point where the three paths joining $a$, $b$, $c$ meet.
+    \item \emph{Distributive lattices,} with $\med(a,b,c) = (a \wedge b) \vee (b \wedge c) \vee (a \wedge c)$.
+\end{itemize}
+
+The \textbf{interval} $a \rint b$ is the set of $c$ with $\med(a, c, b) = c$. Such a $c$ is \textbf{between} $a$ and $b$. By (M1) and (M2), $a \rint b = b \rint a$ contains $a$ and $b$, and $a \rint a = \{a\}$. In a line this is the inclusive interval of \Dref{}. In a product, $a \rint b$ is the product of the intervals $a_i \rint b_i$; in $\Qspace$ it is the box with opposite corners $a$ and $b$. Unlike in a line, an interval does not determine its ends: the unit square in $\mathbb{Q}^2$ is $(0,0) \rint (1,1)$ and also $(0,1) \rint (1,0)$.
+
+A set $C \subseteq M$ is \textbf{convex} if $a \rint b \subseteq C$ whenever $a, b \in C$. For an interval $I = a \rint b$, the \textbf{projection} onto $I$ is the map $\gate{I}(t) = \med(a, b, t)$. The following standard facts are used; proofs are in the references above.
+\begin{enumerate}[label=(F\arabic*), ref=(F\arabic*)]
+    \item\label{F:retract} $\gate{I}$ maps $M$ onto $I$ and fixes each point of $I$. It does not depend on the choice of ends of $I$.
+    \item\label{F:hom} $\gate{I}$ is a homomorphism: $\gate{I}(\med(r,s,t)) = \med(\gate{I}(r), \gate{I}(s), \gate{I}(t))$. This is (M3).
+    \item\label{F:convex} Intervals are convex.
+    \item\label{F:gate} For $t \in M$ and $i \in I$, the point $\gate{I}(t)$ is between $t$ and $i$, and it is the only point of $I$ that is between $t$ and every point of $I$. It is called the \textbf{gate} of $t$ in $I$.
+    \item\label{F:trans} If $c$ is between $p$ and $d$, and $d$ is between $p$ and $j$, then $d$ is between $c$ and $j$.
+    \item\label{F:helly} (Helly.) Finitely many convex sets that pairwise intersect have a common point. For three convex sets with $a \in C_1 \cap C_2$, $b \in C_2 \cap C_3$, and $c \in C_1 \cap C_3$, the point $\med(a,b,c)$ is in all three.
+\end{enumerate}
+
+Three consequences are needed, and since they are used constantly their short proofs are given.
+
+\begin{lemma}\label{lem:image}
+    Let $\varphi = \gate{c \rint d}$. For any interval $a \rint b$, the image $\varphi(a \rint b)$ is the interval $\varphi(a) \rint \varphi(b)$.
+\end{lemma}
+
+\begin{proof}
+    A point of $a \rint b$ has the form $\med(a,b,t)$ by \ref{F:retract}, and $\varphi(\med(a,b,t)) = \med(\varphi(a), \varphi(b), \varphi(t))$ by \ref{F:hom}, which is in $\varphi(a) \rint \varphi(b)$ by \ref{F:retract}. Conversely, let $y \in \varphi(a) \rint \varphi(b)$. Since $\varphi(a)$ and $\varphi(b)$ are in the convex set $c \rint d$, so is $y$, and $\varphi(y) = y$. Then $\varphi(\med(a,b,y)) = \med(\varphi(a), \varphi(b), y) = y$, so $y$ is the image of a point of $a \rint b$.
+\end{proof}
+
+\begin{lemma}\label{lem:intersect}
+    If two intervals $I$ and $J = c \rint d$ intersect, then $I \cap J$ is the interval $\gate{I}(c) \rint \gate{I}(d)$.
+\end{lemma}
+
+\begin{proof}
+    Let $p \in I \cap J$. For $t \in J$, the gate $\gate{I}(t)$ is between $t$ and $p$ by \ref{F:gate}, so it is in $J$ by convexity. Thus $\gate{I}(J) \subseteq I \cap J$, and since $\gate{I}$ fixes the points of $I \cap J$, $\gate{I}(J) = I \cap J$. By Lemma~\ref{lem:image}, $\gate{I}(J) = \gate{I}(c) \rint \gate{I}(d)$.
+\end{proof}
+
+\begin{lemma}\label{lem:mutual}
+    For any intervals $I$ and $J$ there are $c \in I$ and $d \in J$ with $\gate{I}(d) = c$ and $\gate{J}(c) = d$. If $I$ and $J$ are disjoint, then $c \neq d$.
+\end{lemma}
+
+\begin{proof}
+    Pick $p \in I$, and let $d = \gate{J}(p)$ and $c = \gate{I}(d)$. By \ref{F:gate}, $c$ is between $d$ and $p$. Let $j \in J$. By \ref{F:gate} again, $d$ is between $p$ and $j$. By \ref{F:trans}, $d$ is between $c$ and $j$. So $d$ is a point of $J$ between $c$ and every point of $J$, and $d = \gate{J}(c)$ by the uniqueness in \ref{F:gate}.
+\end{proof}
+
+\section{Bracketing families and generation}\label{sec:med-bracketing}
+
+Let $M$ be a median algebra. A family of intervals is \textbf{pairwise intersecting} if any two of its members have a common point. By \ref{F:helly} and Lemma~\ref{lem:intersect}, any finite number of members of such a family then intersect in an interval.
+
+In a line, a pairwise intersecting family narrows to a point when no two distinct points lie in every member. As the example in the Introduction shows, this is not the right condition in a product. The following is.
+
+A \textbf{bracketing family} of $M$ is a nonempty set $\mathcal{F}$ of intervals such that
+\begin{enumerate}
+    \item any two members of $\mathcal{F}$ intersect, and
+    \item for any two distinct points $c, d \in M$, some member $G$ of $\mathcal{F}$ has $\gate{c \rint d}(G) \neq c \rint d$.
+\end{enumerate}
+The second condition says that no interval with distinct ends is completely covered by the projections of all the members. For the boxes $[0,1] \times [a,b]$ of the Introduction, the projection of each member onto $(0,1) \rint (1,1)$ is everything, so that family is not bracketing.
+
+\begin{proposition}\label{prop:linear-case}
+    In a linear betweenness space, a set of intervals is a bracketing family in this sense if and only if it is a bracketing family in the sense of \Dref{}.
+\end{proposition}
+
+\begin{proof}
+    It suffices to show, for an interval $G$ and distinct points $c, d$, that $\gate{c \rint d}(G) = c \rint d$ exactly when $G$ contains both $c$ and $d$. Write $\varphi = \gate{c \rint d}$. If $c, d \in G$, then $\varphi(G)$ contains $\varphi(c) = c$ and $\varphi(d) = d$, and it is an interval by Lemma~\ref{lem:image}, so it is all of $c \rint d$. Suppose $c \notin G$. Since $G$ is convex and omits $c$, the point $c$ is not between two points of $G$. If $c$ is between $d$ and some point of $G$, then it is between $d$ and every point of $G$, by the chain properties of \Dref{}, and $\varphi$ sends all of $G$ to $c$. Otherwise $c$ is not between $d$ and any point of $G$, so $\varphi(t) \neq c$ for all $t \in G$. Either way $\varphi(G) \neq c \rint d$.
+\end{proof}
+
+\begin{theorem}[Generation]\label{thm:med-generation}
+    Let $\mathcal{F}$ be a bracketing family of a median algebra $M$, and let $x_{\mathcal{F}}$ be the set of intervals that intersect every member of $\mathcal{F}$. Then $x_{\mathcal{F}}$ is a bracketing family, it contains $\mathcal{F}$, and it contains every pairwise intersecting family of intervals that contains $\mathcal{F}$. In particular, it is the only maximal bracketing family that contains $\mathcal{F}$.
+\end{theorem}
+
+\begin{proof}
+    $\mathcal{F} \subseteq x_{\mathcal{F}}$ because the members of $\mathcal{F}$ intersect one another. If $\mathcal{G}$ is a pairwise intersecting family containing $\mathcal{F}$, then each member of $\mathcal{G}$ intersects each member of $\mathcal{F}$, so $\mathcal{G} \subseteq x_{\mathcal{F}}$. The second bracketing condition holds for $x_{\mathcal{F}}$ because it holds for the subfamily $\mathcal{F}$. What remains is that any two members $I$ and $J$ of $x_{\mathcal{F}}$ intersect.
+
+    Suppose $I$ and $J$ are disjoint. By Lemma~\ref{lem:mutual} there are $c \in I$ and $d \in J$, distinct, with $\gate{I}(d) = c$ and $\gate{J}(c) = d$. Let $\varphi = \gate{c \rint d}$. By the bracketing condition there is $G \in \mathcal{F}$ with $\varphi(G) \neq c \rint d$. Since $I$ and $J$ are in $x_{\mathcal{F}}$, there are points $g_1 \in G \cap I$ and $g_2 \in G \cap J$. By \ref{F:gate}, $c = \gate{I}(d)$ is between $d$ and $g_1$, which says $\varphi(g_1) = \med(c, d, g_1) = c$. Likewise $d = \gate{J}(c)$ is between $c$ and $g_2$, so $\varphi(g_2) = d$. So $\varphi(G)$ contains $c$ and $d$. It is an interval by Lemma~\ref{lem:image}, hence convex, hence contains $c \rint d$. This contradicts the choice of $G$.
+\end{proof}
+
+The argument is the one in \Dref{}: two disjoint intervals that both meet every member of the family are joined by a bridge from $c$ to $d$, and some member of the family, being narrow somewhere along the bridge, cannot reach both ends. In a line the bridge is the gap between the two intervals. Here it is the interval between a pair of mutually nearest points.
+
+\section{Relations}\label{sec:med-relations}
+
+A \textbf{relation} of $M$ is a maximal bracketing family. The set of relations of $M$ is denoted $\cM$. For a relation $x$, its members are the \textbf{$x$-intervals}, and one may write $a \xrel b$ when $a \rint b$ is an $x$-interval, as in \Dref{}. By Proposition~\ref{prop:linear-case} and the result of \Dref{} that the betweenness relations of a linear dense betweenness space are its maximal bracketing families, this agrees with \Dref{} when $M$ is such a space.
+
+By Theorem~\ref{thm:med-generation}, every bracketing family $\mathcal{F}$ is contained in exactly one relation, $x_{\mathcal{F}}$, and a relation $x$ satisfies $x = x_x$.
+
+\begin{proposition}\label{prop:med-properties}
+    Let $x$ be a relation of $M$.
+    \begin{enumerate}[label=(\alph*)]
+        \item Closed. An interval is an $x$-interval if and only if it intersects every $x$-interval.
+        \item Consistency. An interval that contains an $x$-interval is an $x$-interval.
+        \item Intersection. The intersection of two $x$-intervals is an $x$-interval.
+        \item Separation. If an $x$-interval $I$ is the union of two intervals $I'$ and $I''$, then at least one of them is an $x$-interval. If both are, then $I' \cap I''$ is an $x$-interval.
+        \item Roots. For $p \in M$, the set $\qrel{p}$ of all intervals containing $p$ is a relation. A relation $x$ contains the singleton $p \rint p$ if and only if $x = \qrel{p}$, and this holds if and only if $p$ is in every $x$-interval. A relation contains at most one singleton.
+        \item If $\mathcal{F}$ and $\mathcal{G}$ are bracketing families and every member of $\mathcal{F}$ intersects every member of $\mathcal{G}$, then $x_{\mathcal{F}} = x_{\mathcal{G}}$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    (a) is $x = x_x$, and (b) follows from (a).
+
+    (c) Let $I$ and $J$ be $x$-intervals. Then $I \cap J$ is an interval by Lemma~\ref{lem:intersect}. For any $x$-interval $K$, the three intervals $I$, $J$, $K$ pairwise intersect, so they have a common point by \ref{F:helly}. So $I \cap J$ intersects every $x$-interval and is an $x$-interval by (a).
+
+    (d) Suppose neither $I'$ nor $I''$ is an $x$-interval. By (a) there are $x$-intervals $G'$ and $G''$ with $G' \cap I' = \emptyset$ and $G'' \cap I'' = \emptyset$. By (c), $G' \cap G'' \cap I$ is an $x$-interval, so it is nonempty. But it is contained in $I = I' \cup I''$ and is disjoint from both $I'$ and $I''$. The second statement is (c).
+
+    (e) The family consisting of the one interval $p \rint p$ is bracketing: for $c \neq d$, its projection onto $c \rint d$ is a single point. The relation it generates is the set of intervals that intersect $p \rint p$, which is $\qrel{p}$. A relation containing $p \rint p$ is a maximal bracketing family containing the bracketing family $\{p \rint p\}$, so it is $\qrel{p}$. If $p$ is in every $x$-interval, then $p \rint p$ intersects every $x$-interval and is an $x$-interval by (a). Two singletons in $x$ intersect, so they are equal.
+
+    (f) $\mathcal{F} \cup \mathcal{G}$ is a bracketing family, and the relation it generates contains both $\mathcal{F}$ and $\mathcal{G}$. By uniqueness it is $x_{\mathcal{F}}$ and also $x_{\mathcal{G}}$.
+\end{proof}
+
+A relation with a singleton is \textbf{rooted}. The map $p \mapsto \qrel{p}$ embeds $M$ in $\cM$, and the relations that are not rooted are the \textbf{completion points}.
+
+Separation in the form (d) is the statement that a relation is a prime filter of intervals. In a line, the splittings of $a \rint b$ into two intervals are those at a point $c$, with $I' = a \rint c$ and $I'' = c \rint b$, and $I' \cap I''$ is the singleton $c \rint c$; so (d) is the Separation property of \Dref{}, with ``both'' meaning that $c$ is the root. In $\Qspace$, a box is split into two boxes by a rational hyperplane perpendicular to a coordinate axis, and the common part is a box of dimension one less. So in a product, the third alternative of Separation is no longer being rooted. It is lying in a wall. This is taken up for general hyperplanes in Part~\ref{part:convex}.
+
+A general median algebra may have intervals that cannot be split into two proper intervals at all, and then (d) says little. How much of a relation is determined by Separation depends on how many splittings there are.
+
+\section{Products}\label{sec:products}
+
+Let $M = M_1 \times \cdots \times M_n$ be a product of median algebras, each with at least two points. For relations $x_i$ of $M_i$, let $x_1 \times \cdots \times x_n$ denote the set of intervals $I_1 \times \cdots \times I_n$ of $M$ with each $I_i$ an $x_i$-interval.
+
+\begin{theorem}[Products]\label{thm:product}
+    The map $(x_1, \ldots, x_n) \mapsto x_1 \times \cdots \times x_n$ is a bijection from $\overline{M_1} \times \cdots \times \overline{M_n}$ to $\cM$. It sends $(\qrel{p_1}, \ldots, \qrel{p_n})$ to $\qrel{p}$.
+\end{theorem}
+
+\begin{proof}
+    Intervals of $M$ are products of intervals, and the projection onto $c \rint d$ is the product of the projections onto the $c_i \rint d_i$. Two product intervals intersect exactly when their factors do.
+
+    \emph{The product of relations is a relation.} Let $x = x_1 \times \cdots \times x_n$. Its members pairwise intersect. Let $c \neq d$ in $M$, and choose $i$ with $c_i \neq d_i$. There is an $x_i$-interval $I_i$ whose projection onto $c_i \rint d_i$ is not everything; with any $x_j$-intervals $I_j$ for $j \neq i$, the projection of $I_1 \times \cdots \times I_n$ onto $c \rint d$ is not everything. So $x$ is bracketing. If an interval $J_1 \times \cdots \times J_n$ intersects every member of $x$, then each $J_i$ intersects every $x_i$-interval, so $J_i$ is an $x_i$-interval by Proposition~\ref{prop:med-properties}(a). So $x_x = x$ and $x$ is a relation.
+
+    \emph{Every relation is a product.} Let $x$ be a relation of $M$, and let $\mathcal{F}_i$ be the set of $i$-th factors of the $x$-intervals. Its members pairwise intersect. Let $c_i \neq d_i$ in $M_i$. Fix points $p_j \in M_j$ for $j \neq i$, and let $c$ and $d$ have $i$-th coordinates $c_i$ and $d_i$ and $j$-th coordinates $p_j$. Some $x$-interval has projection onto $c \rint d$ not everything. That projection is the projection of its $i$-th factor onto $c_i \rint d_i$, times the single points $p_j$. So $\mathcal{F}_i$ is a bracketing family; let $x_i$ be the relation it generates. Every $x$-interval is a product of members of the $\mathcal{F}_i$, so $x \subseteq x_1 \times \cdots \times x_n$. The right side is a bracketing family by the first part, and $x$ is maximal, so they are equal.
+
+    \emph{The map is injective} because $x_i$ is recovered as the set of $i$-th factors. The statement about roots is clear.
+\end{proof}
+
+\begin{corollary}\label{cor:Qn}
+    Let $Q_1, \ldots, Q_n$ be linear dense betweenness spaces. The relations of $Q_1 \times \cdots \times Q_n$ are the products of betweenness relations of the $Q_i$. In particular, the relations of $\Qspace$ correspond to the points of $\Rspace$: the relation of $(x_1, \ldots, x_n)$ is the set of rational boxes $I_1 \times \cdots \times I_n$ with $x_i$ in the closed real interval spanned by $I_i$. Moreover $\overline{Q_1} \times \cdots \times \overline{Q_n}$ is a median algebra that is complete, in the sense that all of its relations are rooted.
+\end{corollary}
+
+\begin{proof}
+    The first two statements are the theorem and \Dref{}. For the last, each $\overline{Q_i}$ is a linear dense betweenness space with the Tight Block property, by the completion theorems of \Dref{}. In ordered terms this is the least upper bound property, so pairwise intersecting intervals of $\overline{Q_i}$ have a common point, the least upper bound of their lower ends. The singleton at that point intersects every member of the family. So every relation of $\overline{Q_i}$ contains a singleton and is rooted. The theorem applied to the product of the $\overline{Q_i}$ then shows that every relation of the product is a product of rooted relations, which is rooted.
+\end{proof}
+
+So the theory of \Dref{} extends to $\Qspace$ with boxes in place of intervals, and nothing new has to be proved: bracketing families of boxes generate points of $\Rspace$, two such families generate the same point exactly when their members all intersect, and a function is extended coordinate by coordinate.
+
+The \textbf{rank} of a median algebra is the largest $n$ such that the cube $\{0,1\}^n$, with the coordinatewise median, embeds in it. Lines have rank $1$, as do trees, and a product of $n$ lines has rank $n$ \cite{bowditch}. The rank is a notion of dimension stated entirely in terms of the median. Note that it does not show up in the Helly number, which is $2$ in every rank. It shows up in Separation: in $\Qspace$ there are $n$ independent directions in which a box can be split.
+
+\subsection{What is not known}
+
+Theorem~\ref{thm:med-generation} produces the set $\cM$ for any median algebra, but Theorem~\ref{thm:product} is the only case in which more has been shown here.
+
+\begin{question}\label{q:median}
+    For which median algebras $M$ does the median extend to $\cM$, making $\cM$ a median algebra containing $M$ in which every relation is rooted?
+\end{question}
+
+The natural definition follows \Dref{}: $\med(x,y,z)$ should be the relation generated by the intervals that contain $\med(I, J, K)$ for $x$-, $y$-, and $z$-intervals $I$, $J$, $K$. These intervals pairwise intersect. The difficulty is the bracketing condition. For a product of lines it holds by Corollary~\ref{cor:Qn}. In general there is reason for caution: a distributive lattice is a median algebra, its completion by cuts need not be distributive, by a classical example of Funayama \cite{funayama1944}, and a lattice that is not distributive is not a median algebra under the formula above. It seems likely that finite rank is the right hypothesis.
+
+\begin{question}
+    Let $T$ be a tree-like median algebra of rank $1$ that is dense, such as the points at rational distance from the center along the legs of a tripod. Is $\overline{T}$ the corresponding real tree?
+\end{question}
+
+Bracketing families are designed to narrow to a point, and they do not produce points at infinity. The ends of a tree, and more generally the points of the Roller boundary of a median algebra \cite{roller, fioravanti2020}, are limits of a different kind: they are consistent choices of a side for every wall, with no requirement that anything become small. The relation to the present construction is the relation of a compactification to a completion.
+
+\part{Convex Sets in Affine Space}\label{part:convex}
+
+\section{Polytopes and hyperplanes}\label{sec:polytopes}
+
+Let $n \geq 1$. The space is $\Qspace$, regarded as an affine space over $\mathbb{Q}$. The point $b$ is \textbf{between} $a$ and $c$ if $b = a + t(c - a)$ for some rational $0 \leq t \leq 1$. This betweenness is not a median: three points in general position have no middle.
+
+A \textbf{polytope} is the convex hull of a finite nonempty set of points of $\Qspace$, that is, the set of all $\sum t_i a_i$ with rational $t_i \geq 0$ and $\sum t_i = 1$. A single point is a polytope. A \textbf{hyperplane} is a set $H = \{p : \ell(p) = t\}$ where $\ell(p) = \ell_1 p_1 + \cdots + \ell_n p_n$ is a linear form with rational coefficients, not all zero, and $t \in \mathbb{Q}$. Its two \textbf{closed sides} are $H^- = \{\ell \leq t\}$ and $H^+ = \{\ell \geq t\}$. Two hyperplanes are disjoint exactly when they are distinct and parallel, that is, given by the same form with different values of $t$. A \textbf{flat} is a nonempty intersection of hyperplanes, or $\Qspace$ itself; a flat of dimension $k$ is an affine copy of $\mathbb{Q}^k$, and polytopes, hyperplanes, and betweenness in the flat are those inherited from $\Qspace$.
+
+For $n = 1$, the polytopes are the inclusive intervals of \Dref{}, a hyperplane is a point, and its closed sides are the two closed rays at that point.
+
+The following facts hold over any ordered field, with proofs by elimination of variables that never leave the field; see \cite{schrijver}.
+\begin{enumerate}[label=(P\arabic*), ref=(P\arabic*)]
+    \item\label{P:intersect} The intersection of two polytopes, or of a polytope with a closed side of a hyperplane or with a flat, is a polytope or is empty.
+    \item\label{P:side} A polytope that does not meet a hyperplane $\{\ell = t\}$ lies entirely in $\{\ell < t\}$ or entirely in $\{\ell > t\}$.
+    \item\label{P:separate} Two disjoint polytopes $P$ and $P'$ are strictly separated: there are a rational form $\ell$ and rationals $s < t$ with $\ell \leq s$ on $P$ and $\ell \geq t$ on $P'$.
+    \item\label{P:helly} (Helly \cite{helly1923, DanzerGrunbaumKlee}.) If every $n + 1$ members of a finite family of polytopes in $\Qspace$ have a common point, then the whole family has a common point.
+    \item\label{P:image} The image of a polytope under a rational linear form is an inclusive interval of $\mathbb{Q}$.
+\end{enumerate}
+The number $n + 1$ in \ref{P:helly} cannot be lowered: the $n + 1$ facets of a simplex intersect $n$ at a time and have no common point.
+
+\section{Bracketing families and generation}\label{sec:aff-bracketing}
+
+A family of polytopes is \textbf{centered} if every finite subfamily has a common point. By \ref{P:helly}, it is enough that every $n + 1$ members have a common point. For $n = 1$ this is pairwise intersection.
+
+A \textbf{bracketing family} of $\Qspace$ is a nonempty set $\mathcal{F}$ of polytopes such that
+\begin{enumerate}
+    \item $\mathcal{F}$ is centered, and
+    \item no two disjoint hyperplanes both meet every member of $\mathcal{F}$.
+\end{enumerate}
+For $n = 1$ the second condition says that no two distinct points lie in every member, and this is the definition of \Dref{}. In general it says that the family is not spread out in any direction: for each rational form $\ell$, the intervals $\ell(P)$, $P \in \mathcal{F}$, have at most one rational point in common. The family of boxes $[0,1] \times [a,b]$ with $a < \sqrt{2} < b$ fails it, because the vertical lines $p_1 = \frac{1}{3}$ and $p_1 = \frac{2}{3}$ meet every member.
+
+For a family $\mathcal{F}$, write $\mathcal{F}^{\cap}$ for the set of intersections of finitely many members of $\mathcal{F}$. If $\mathcal{F}$ is centered, these are polytopes by \ref{P:intersect}.
+
+\begin{theorem}[Generation]\label{thm:aff-generation}
+    Let $\mathcal{F}$ be a bracketing family of $\Qspace$, and let $x_{\mathcal{F}}$ be the set of polytopes that meet every member of $\mathcal{F}^{\cap}$. Then $x_{\mathcal{F}}$ is a bracketing family, it is closed under intersection of two members, it contains $\mathcal{F}$, and it contains every centered family of polytopes that contains $\mathcal{F}$. In particular, it is the only maximal bracketing family that contains $\mathcal{F}$.
+\end{theorem}
+
+\begin{proof}
+    Since $\mathcal{F}$ is centered, each member of $\mathcal{F}$ meets each member of $\mathcal{F}^{\cap}$, so $\mathcal{F} \subseteq x_{\mathcal{F}}$. If $\mathcal{G}$ is a centered family containing $\mathcal{F}$, each member of $\mathcal{G}$ meets every finite intersection of members of $\mathcal{G}$, and so of $\mathcal{F}$; thus $\mathcal{G} \subseteq x_{\mathcal{F}}$. The second bracketing condition passes from $\mathcal{F}$ to the larger family $x_{\mathcal{F}}$.
+
+    It remains to show that if $P$ and $P'$ are in $x_{\mathcal{F}}$, then so is $P \cap P'$; it follows that $x_{\mathcal{F}}$ is centered. Let $G \in \mathcal{F}^{\cap}$. It must be shown that $P \cap P' \cap G$ is nonempty. Let $A = P \cap G$ and $B = P' \cap G$, which are nonempty polytopes. Suppose they are disjoint. By \ref{P:separate} there are a form $\ell$ and rationals $s < t$ with $\ell \leq s$ on $A$ and $\ell \geq t$ on $B$. Choose rationals $s < s' < t' < t$. The hyperplanes $\{\ell = s'\}$ and $\{\ell = t'\}$ are disjoint, so some member $G'$ of $\mathcal{F}$ does not meet one of them. Let $G'' = G \cap G'$, a member of $\mathcal{F}^{\cap}$. By \ref{P:side}, $G''$ lies in $\{\ell > s'\}$, or in $\{\ell < s'\}$, or in $\{\ell > t'\}$, or in $\{\ell < t'\}$; so either $\ell > s$ on $G''$ or $\ell < t$ on $G''$. In the first case $G'' \cap P \subseteq A$ is empty, and in the second $G'' \cap P' \subseteq B$ is empty. Either contradicts $P, P' \in x_{\mathcal{F}}$.
+\end{proof}
+
+The proof has the same shape as before. Two members of $x_{\mathcal{F}}$ that failed to intersect inside $G$ would be separated by a slab, and some member of $\mathcal{F}$ is too narrow in that direction to cross the slab.
+
+A \textbf{relation} of $\Qspace$ is a maximal bracketing family of polytopes, and the set of relations is $\Aff$. The members of a relation $x$ are its \textbf{$x$-polytopes}. As in Proposition~\ref{prop:med-properties}, a relation $x$ satisfies:
+\begin{enumerate}[label=(\alph*)]
+    \item Closed. A polytope is an $x$-polytope if and only if it meets every $x$-polytope.
+    \item Consistency. A polytope that contains an $x$-polytope is an $x$-polytope.
+    \item Intersection. The intersection of two $x$-polytopes is an $x$-polytope.
+    \item Roots. The set $\qrel{p}$ of polytopes containing $p$ is a relation, and $x$ contains the single point $p$ as a polytope exactly when $x = \qrel{p}$.
+    \item Bracketing families $\mathcal{F}$ and $\mathcal{G}$ generate the same relation if and only if $\mathcal{F} \cup \mathcal{G}$ is centered.
+\end{enumerate}
+For (a): $x = x_x$ by the theorem, and since $x$ is closed under intersection, $x^{\cap} = x$. Then (b) and (c) follow from (a) and the theorem. For (d), the single polytope $\{p\}$ is a bracketing family, since two disjoint hyperplanes cannot both contain $p$, and the argument of Proposition~\ref{prop:med-properties}(e) applies. For (e), if $\mathcal{F} \cup \mathcal{G}$ is centered it is a bracketing family, and the relation it generates contains both; conversely both lie in one relation, which is centered.
+
+In (e), it is not enough that each member of $\mathcal{F}$ meet each member of $\mathcal{G}$ when $n \geq 2$. This is the first place where the Helly number is felt in practice: comparing two descriptions of a point of the plane requires looking at their members three at a time.
+
+\section{Relations are points of real space}\label{sec:aff-points}
+
+Let $\mathbb{R}$ be the set of rational betweenness relations of \Dref{}, a complete ordered field, and for a polytope $P$ let $P_{\mathbb{R}}$ be the convex hull in $\Rspace$ of the vertices of $P$. A \textbf{box} is a product $I_1 \times \cdots \times I_n$ of inclusive rational intervals; it is a polytope.
+
+\begin{theorem}\label{thm:aff-points}
+    For each $u = (u_1, \ldots, u_n) \in \Rspace$, the set $x_u$ of polytopes $P$ with $u \in P_{\mathbb{R}}$ is a relation of $\Qspace$, and $u \mapsto x_u$ is a bijection from $\Rspace$ to $\Aff$. The boxes in $x_u$ are the products of $u_i$-intervals, and they generate $x_u$.
+\end{theorem}
+
+\begin{proof}
+    Let $\mathcal{B}_u$ be the set of boxes $I_1 \times \cdots \times I_n$ with each $I_i$ a $u_i$-interval. Finitely many of them intersect in such a box, by the Intersection property of \Dref{} in each coordinate, so $\mathcal{B}_u$ is centered and $\mathcal{B}_u^{\cap} = \mathcal{B}_u$. Let $\{\ell = s\}$ and $\{\ell = t\}$ be disjoint hyperplanes. Since each $u_i$ has intervals of every positive length, there is a box in $\mathcal{B}_u$ on which $\ell$ varies by less than $|s - t|$, and that box does not meet both hyperplanes. So $\mathcal{B}_u$ is a bracketing family.
+
+    \emph{It generates $x_u$.} A polytope $P$ with $u \in P_{\mathbb{R}}$ meets every box $B \in \mathcal{B}_u$: if $P \cap B$ were empty, then by \ref{P:separate} a rational form would strictly separate $P$ from $B$, and it would also separate $P_{\mathbb{R}}$ from $B_{\mathbb{R}}$, which both contain $u$. Conversely, if $u \notin P_{\mathbb{R}}$, then a real linear form strictly separates $u$ from the finitely many vertices of $P$, and its coefficients can be moved slightly to rational values, giving a rational form $\ell$ and a rational $s$ with $\ell(u) < s < \ell(p)$ for all $p \in P$, and a small enough box in $\mathcal{B}_u$ lies in $\{\ell < s\}$ and misses $P$. So $x_u$ is the set of polytopes that meet every member of $\mathcal{B}_u$, which is the relation generated by $\mathcal{B}_u$.
+
+    \emph{Injective.} If $u \neq v$, they differ in some coordinate, and disjoint intervals in that coordinate give disjoint boxes in $x_u$ and $x_v$.
+
+    \emph{Surjective.} Let $x$ be a relation. For each $i$, the intervals $\pi_i(P)$, the images of the $x$-polytopes under the $i$-th coordinate form \ref{P:image}, pairwise intersect, and no two rationals $s \neq t$ lie in all of them, since the hyperplanes $\{p_i = s\}$ and $\{p_i = t\}$ do not both meet every $x$-polytope. So they form a bracketing family of $\mathbb{Q}$; let $u_i$ be the real number it generates and $u = (u_1, \ldots, u_n)$. It suffices to show $\mathcal{B}_u \subseteq x$, for then $x = x_u$ by the uniqueness in Theorem~\ref{thm:aff-generation}. Let $I_1 \times \cdots \times I_n \in \mathcal{B}_u$ and let $G$ be an $x$-polytope. Let $S_i$ be the set of points whose $i$-th coordinate is in $I_i$, an intersection of two closed sides of hyperplanes. Then $G \cap S_i$ is an $x$-polytope: otherwise, by Closed and Intersection, there is an $x$-polytope $G' \subseteq G$ disjoint from $S_i$, so that $\pi_i(G')$ is disjoint from $I_i$, which is impossible because $I_i$ is a $u_i$-interval and $u_i$ is generated by a family containing $\pi_i(G')$. By Intersection, $G \cap S_1 \cap \cdots \cap S_n$ is an $x$-polytope, and it is contained in the box. So the box is an $x$-polytope by Consistency.
+\end{proof}
+
+\begin{corollary}
+    Each relation of $\Qspace$ as an affine space contains exactly one relation of $\Qspace$ as a median algebra, namely the set of its boxes, and this is a bijection between the two completions.
+\end{corollary}
+
+\begin{proof}
+    Theorem~\ref{thm:aff-points} and Corollary~\ref{cor:Qn}.
+\end{proof}
+
+So the two structures on $\Qspace$ lead to the same set of new points. The polytope relation carries more: it records the position of the point with respect to every rational hyperplane, where the box relation records it for the coordinate hyperplanes only. The two cannot be told apart by which points exist. They are told apart by Separation.
+
+\section{Separation and the flat of a relation}\label{sec:hyperplane}
+
+A relation $x$ of $\Qspace$ \textbf{lies on} a flat $L$ if some $x$-polytope is contained in $L$.
+
+\begin{theorem}[Hyperplane Separation]\label{thm:hyperplane}
+    Let $x$ be a relation of $\Qspace$, $H$ a hyperplane, and $P$ an $x$-polytope. Then exactly one of the following holds.
+    \begin{enumerate}
+        \item $P \cap H^-$ is an $x$-polytope and $P \cap H^+$ is not.
+        \item $P \cap H^+$ is an $x$-polytope and $P \cap H^-$ is not.
+        \item $P \cap H$ is an $x$-polytope.
+    \end{enumerate}
+    Which one holds does not depend on $P$. In the third case $x$ lies on $H$, and the set of $x$-polytopes contained in $H$ is a relation of the affine space $H$, of dimension $n - 1$.
+\end{theorem}
+
+\begin{proof}
+    Here a set that is empty is not an $x$-polytope. Suppose neither $P \cap H^-$ nor $P \cap H^+$ is an $x$-polytope. By Closed, there are $x$-polytopes $G^-$ and $G^+$ that do not meet $P \cap H^-$ and $P \cap H^+$ respectively. Then $G^- \cap G^+ \cap P$ is an $x$-polytope by Intersection, so it is nonempty; but it lies in $P = (P \cap H^-) \cup (P \cap H^+)$ and misses both parts. So at least one is an $x$-polytope. If both are, their intersection $P \cap H$ is an $x$-polytope by Intersection, and conversely if $P \cap H$ is an $x$-polytope then so are both by Consistency. So exactly one of the three cases holds.
+
+    If $P'$ is another $x$-polytope, then so is $P \cap P'$. If $P \cap H$ is an $x$-polytope, then so is $P \cap P' \cap H$ by Intersection, and conversely by Consistency; so $P$ is in the third case exactly when $P \cap P'$ is. Otherwise, the one part of $P \cap P'$ that is an $x$-polytope is contained in the corresponding part of $P$, which is then an $x$-polytope by Consistency. So $P$ and $P \cap P'$ fall in the same case, and likewise $P'$ and $P \cap P'$.
+
+    Now suppose $x$ lies on $H$, and let $x|_H$ be the set of $x$-polytopes contained in $H$. It is nonempty and centered. Let $K_1$ and $K_2$ be disjoint hyperplanes of the affine space $H$. They are $H \cap H_1$ and $H \cap H_2$ for disjoint hyperplanes $H_1$, $H_2$ of $\Qspace$, obtained by extending the form that defines them on $H$. Some $x$-polytope $G$ misses $H_1$ or $H_2$, and its intersection with a member of $x|_H$ is a member of $x|_H$ that misses $K_1$ or $K_2$. So $x|_H$ is a bracketing family of $H$. For maximality, let $R \subseteq H$ be a polytope that meets every member of $x|_H$, and let $G$ be any $x$-polytope. With $P_0 \in x|_H$, the polytope $G \cap P_0$ is in $x|_H$, so $R$ meets it and hence meets $G$. So $R$ is an $x$-polytope by Closed.
+\end{proof}
+
+For $n = 1$, a hyperplane is a point $c$, the two parts of $a \rint b$ are $a \rint c$ and $c \rint b$, and the third case says that $c \rint c$ is an $x$-interval. So Theorem~\ref{thm:hyperplane} for $n = 1$ is the Separation property of \Dref{}, and the theorem says what Separation is in general. A wall either puts the point strictly on one of its sides, or the point is on the wall, and then the same question can be asked inside the wall with one dimension fewer. Being rooted is what remains of ``being on the wall'' when the wall has dimension $0$.
+
+In terms of Theorem~\ref{thm:aff-points}, the three cases for $H = \{\ell = t\}$ and $x = x_u$ are $\ell(u) < t$, $\ell(u) > t$, and $\ell(u) = t$. This can be seen directly: a small box around $u$ lies strictly on one side unless $\ell(u) = t$, and if $\ell(u) = t$ then $u$ is in $(P \cap H)_{\mathbb{R}}$ for every $x$-polytope $P$.
+
+\begin{theorem}[The flat of a relation]\label{thm:flat}
+    Each relation $x$ of $\Qspace$ lies on a smallest flat $L(x)$, and the $x$-polytopes contained in $L(x)$ form a relation of $L(x)$ that lies on no proper flat of $L(x)$. For $x = x_u$, the dimension of $L(x)$ is one less than the dimension of the vector space over $\mathbb{Q}$ spanned by the real numbers $1, u_1, \ldots, u_n$. It is $0$ exactly when $x$ is rooted, and it is $n$ exactly when $x$ lies on no hyperplane.
+\end{theorem}
+
+\begin{proof}
+    If $x$ lies on flats $L$ and $L'$, with $x$-polytopes $P \subseteq L$ and $P' \subseteq L'$, then $P \cap P'$ is an $x$-polytope in $L \cap L'$. So among the flats on which $x$ lies, one of least dimension is contained in all the others. Repeated use of Theorem~\ref{thm:hyperplane} shows that the $x$-polytopes in $L(x)$ form a relation of $L(x)$, and if that relation lay on a proper flat of $L(x)$ so would $x$.
+
+    A relation $x_u$ lies on $\{\ell = t\}$ exactly when $\ell_1 u_1 + \cdots + \ell_n u_n = t$. So $L(x_u)$ is the set of rational points satisfying all the rational affine equations that $u$ satisfies. These equations form a vector space over $\mathbb{Q}$ of dimension $n + 1 - k$, where $k$ is the dimension of the span of $1, u_1, \ldots, u_n$, and the flat they define has dimension $n - (n + 1 - k) = k - 1$. A flat of dimension $0$ is a point, and a relation lying on a point is rooted there.
+\end{proof}
+
+In the plane, $(\sqrt{2}, 0)$ and $(\sqrt{2}, \sqrt{2})$ and $(\sqrt{2}, 1 - \sqrt{2})$ each lie on exactly one rational line and are completion points of that line. The point $(\sqrt{2}, \sqrt{3})$ lies on no rational line. The point $(\frac{1}{2}, \frac{1}{3})$ is rooted. So where the line has two kinds of points, rooted and not, $\Qspace$ has $n + 1$ kinds, indexed by the dimension of $L(x)$.
+
+This scale is also the scale of what cannot be decided. For a real number given by a procedure, whether it equals a given rational is not decidable in general; this is the subject of \Oref{}, where it is handled by giving each question a tolerance. For a point of $\Rspace$, the corresponding question is whether it lies on a given rational hyperplane, that is, whether its coordinates satisfy a given rational affine relation. A procedure can answer the question ``on which side of $H$'' with a tolerance, by answering for a slab around $H$, and the third case of Theorem~\ref{thm:hyperplane} is the one that no finite computation confirms.
+
+\section{Dimension}\label{sec:dimension}
+
+The line is a place where several notions of dimension agree and are invisible. The two settings of this paper pull them apart.
+
+\emph{How many members must be tested.} The Helly number is the least $h$ such that a finite family of containers has a common point as soon as every $h$ members do. For intervals in a median algebra it is $2$ in every rank. For polytopes in $\Qspace$ it is $n + 1$. It governs the definition of a bracketing family and the comparison of two families, and it is a property of the containers, not of the set of points: boxes and polytopes complete $\Qspace$ to the same set. The Helly number is one of several invariants of an abstract convexity that behave like a dimension; see van de Vel \cite{vandevel1993}.
+
+\emph{How a container is split.} In both settings a relation is a prime filter: when a member is the union of two containers, one of them is a member. On the line every point gives a splitting. In $\Qspace$ with boxes, the splittings are along the $n$ coordinate directions, and the rank counts them. In $\Qspace$ with polytopes, every rational hyperplane gives a splitting. The more splittings there are, the more a relation is forced to say about where its point is.
+
+\emph{What the wall is.} The wall of a splitting, the common part of the two pieces, is a space of the same kind and of dimension one less. On the line it is a point, and the theory of the wall is trivial. This gives an inductive description of dimension in terms of betweenness alone: a line is a space whose walls are points, a plane is a space whose walls are lines, and so on. Theorem~\ref{thm:flat} is the corresponding description of a point: the dimension of $L(x)$ is the number of times one can fail to place $x$ on a wall.
+
+\emph{Betweenness for walls.} The disjoint hyperplanes given by one rational form $\ell$ are linearly ordered by their values, and they form a copy of $\mathbb{Q}$ as a linear betweenness space. Theorem~\ref{thm:hyperplane} says that a relation $x$ of $\Qspace$ determines, for each $\ell$, a betweenness relation in the sense of \Dref{} on this family of parallel walls, namely the real number $\ell(u)$. The second bracketing condition says precisely that it is a single real number. So a point of $\Rspace$ can be regarded as a compatible system of betweenness relations, one for each direction, on objects that are themselves spaces of dimension $n - 1$. This is one precise sense in which a higher dimensional space is understood through betweenness on other objects.
+
+\begin{question}
+    Characterize, without reference to $\Rspace$, the assignments of a side or ``on'' to every rational hyperplane of $\Qspace$ that come from a relation. This would be the generalization of the symmetric Dedekind cuts of \Dref{}, which are the case $n = 1$.
+\end{question}
+
+\begin{question}
+    Is there a common setting for Parts~\ref{part:median} and~\ref{part:convex}? Both use a family of containers closed under intersection, a Helly number, and a condition that no pair of disjoint walls meets every member. An abstract convexity with these properties might support the Generation Theorem by a single proof.
+\end{question}
+
+\begin{question}
+    Develop oracles for $\Qspace$ in the sense of \Oref{}, in which a question is a polytope together with a tolerance, and the answer is justified by a polytope. The coarse oracles of \Oref{} should correspond to bracketing conditions that hold only for hyperplanes at least a fixed distance apart.
+\end{question}
+
+\medskip
+
+\normalem %restoring normal emphasis in bibliography
+\printbibliography
+
+\end{document}

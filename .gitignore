@@ -8,3 +8,6 @@
 *.run.xml
 /oracles_short.pdf
 /probabilistic_oracles.pdf
+/metric.pdf
+/median_convex.pdf
+/linear_structures.pdf
