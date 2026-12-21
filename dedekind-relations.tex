@@ -26,7 +26,7 @@
 %\sloppy%\openup-.1\jot
 \begin{document}\maketitle
 \begin{abstract}
-How well known a real number is can be specified by a rational interval that contains the real number. Flipping this leads to defining a real number by a rational betweenness relation. Specifically, two rational numbers are $x$-related if $x$ ought to be, inclusively, between them. These betweenness relations tap into the long history of using rational intervals to define real numbers. The distinction here is the simple properties that characterize such relations. The key property is the Separation property which states that given two rationals in relation, then any number in between is either $x$-related to exactly one of the two endpoints or is $x$-related to itself. Most of the development is carried out over a general dense linear betweenness space, so that the completion is described with betweenness rather than order. After establishing the customary ordered field structures, a canonical field isomorphism is established with Dedekind cuts. 
+How well known a real number is can be specified by a rational interval that contains the real number. Flipping this leads to defining a real number by a rational betweenness relation. Specifically, two rational numbers are $x$-related if $x$ ought to be, inclusively, between them. These betweenness relations tap into the long history of using rational intervals to define real numbers. The distinction here is the simple properties that characterize such relations. The key property is the Separation property which states that given two rationals in relation, then any number in between is either $x$-related to exactly one of the two endpoints or is $x$-related to itself. Most of the development is carried out over a general dense linear betweenness space, so that the completion is described with betweenness rather than order. Order is then introduced from betweenness and two marked points. The Archimedean property is shown to be exactly what makes every relation contain arbitrarily short intervals, functions on the completion that can be computed from the base space are characterized, and the field structure is obtained directly from interval arithmetic, with one theorem giving all of the field identities. A canonical isomorphism with Dedekind cuts is then established. 
 \end{abstract}
 
 \section{Introduction}
@@ -43,7 +43,7 @@ The approach of using closed intervals to represent real numbers is done so that
 Much of this paper will be written for a more generic betweenness space rather than limited to just the rationals. This allows, for example, to restrict to finite decimal spaces and use the same betweenness completion process to lead into the reals, as shown in later sections. It is perfectly fine to simply have the rationals in mind. 
 
 Throughout this paper and generally without further explicit comment, the letters $a, b, c, d$ will always be elements of the original space and often take the role of endpoints of intervals. The letters $m, n, p, q, r, s$ will also be in the original space and often take the role of elements in an interval. The symbols $\varepsilon$ and $\delta$ will be in the context of the original space having arithmetic and being positive elements of that space. The letters $x, y, z, \alpha, \beta$ will notionally represent elements of the completion space. 
-The paper is organized as follows. Section~\ref{sec:betweenness} sets up linear betweenness spaces, first with betweenness alone and then with Density and the absence of endpoints. Section~\ref{sec:relations} defines the betweenness relations, gives examples, and shows that the five defining properties are independent. Section~\ref{sec:basic} develops their basic structure, and Section~\ref{sec:bracketing} shows that every bracketing family, such as the family of tail intervals of a Cauchy sequence, generates exactly one relation. Section~\ref{sec:completion} shows that the relations complete the base space, and Section~\ref{sec:cuts} uses that completeness to give a canonical bijection with symmetric Dedekind cuts, without any order. Sections~\ref{sec:order} through~\ref{sec:arithmetic} add the order and arithmetic in the case of the rationals, and Section~\ref{sec:dedekind} connects these with the ordered cuts of Rudin. The paper ends with a comparison to related constructions.
+The paper is organized as follows. Section~\ref{sec:betweenness} sets up linear betweenness spaces, first with betweenness alone and then with Density and the absence of endpoints. Section~\ref{sec:relations} defines the betweenness relations, gives examples, and shows that the five defining properties are independent. Section~\ref{sec:basic} develops their basic structure, and Section~\ref{sec:bracketing} shows that every bracketing family, such as the family of tail intervals of a Cauchy sequence, generates exactly one relation. Section~\ref{sec:completion} shows that the relations complete the base space, and Section~\ref{sec:cuts} uses that completeness to give a canonical bijection with symmetric Dedekind cuts, without any order. Section~\ref{sec:order} defines the order from betweenness and two marked points $0$ and $1$ and derives the least upper bound property. Section~\ref{sec:archimedean} shows that the Archimedean property is equivalent to every relation being fine, which is the bisection algorithm. Section~\ref{sec:functions} characterizes the functions on the completion that are determined by the base space, and shows that the base space can be replaced by any dense part of it, such as the finite decimals. Section~\ref{sec:arithmetic} gives the arithmetic and shows that the relations form a complete ordered field, and Section~\ref{sec:dedekind} shows that the canonical bijection with the ordered cuts of Rudin is a field isomorphism. The paper ends with a comparison to related constructions.
 
 \section{Betweenness}\label{sec:betweenness}
 
@@ -378,23 +378,7 @@ As will be established, each $\mathcal{Q}$-betweenness relation is a maximal bra
     Any two $x$-intervals intersect by Proposition~\ref{br--intersect}. Given distinct $c$ and $d$, Singular says at least one of them, say $c$, is not a root, and Proposition~\ref{br--closed} gives an $x$-interval that does not contain $c$.
 \end{proof}
 
-A \textbf{maximal bracketing family} is one that is not properly contained in another bracketing family. In the rationals, Proposition~\ref{br--rel-bracketing} can be made quantitative, and this is where the computational content of Separation shows.
-
-\begin{proposition}[Bisection]\label{br--prop--bisection}
-    Let $Q = \mathbb{Q}$. Given rational $\varepsilon >0$ and a $\mathbb{Q}$-betweenness relation $\xrel$, there exists $a \rint b$ such that $|a-b| < \varepsilon$ and $a \xrel b$. 
-\end{proposition}
-
-This is the bisection algorithm as used, for example, in some proofs of the Intermediate Value Theorem. It applies to any set of intervals that satisfy Existence and Separation. 
-
-\begin{proof}
-    Let $a_1\rint b_1$ be an $x$-interval; this exists by the Existence property.
-    
-    Assume $a_i\rint b_i$ is defined. Let $m_i = \frac{a_i + b_i}{2}$. By Separation, using $m_i$ as the Separation point in $a_i \rint b_i$, either 1) $a_i \xrel m_i$, 2) $b_i \xrel m_i$, or 3) $m_i \xrel m_i$. If it is 3), then $m_i\rint m_i$ satisfies the requirements as its length is 0. Otherwise, for 1), let $a_{i+1}= a_i$, $b_{i+1} = m_i$ and for 2) let $a_{i+1} = m_i$, $b_{i+1} = b_i$. Then $|a_{i+1} - b_{i+1}| = 2^{-1} |a_i-b_i|= 2^{-i} |a_1-b_1|$. 
-
-    Since there exists an $N$ such that $2^{-N} |a_1-b_1| < \varepsilon$, this process will finish in at most $N$ steps. 
-\end{proof}
-
-Intersection and Bisection establish that each $\mathbb{Q}$-betweenness relation is a fine family.
+A \textbf{maximal bracketing family} is one that is not properly contained in another bracketing family. In the rationals, Proposition~\ref{br--rel-bracketing} can be made quantitative: every relation is a fine family. This is the bisection algorithm, Proposition~\ref{br--prop--bisection}, which is where the computational content of Separation shows. It is taken up in Section~\ref{sec:archimedean}, where it is shown to be equivalent to the Archimedean property.
 
 
 
@@ -617,44 +601,272 @@ The cut sets recover the tight blocks of Section~\ref{sec:completion}. For a cut
 
 \section{Order}\label{sec:order}
 
-% Author's plan: betweenness comes first, and order is defined later from betweenness with 0 and 1.
-% Something like x <= y if one of the following holds: x : y : 0 : 1, x : 0 : {1, y}, 0 : x : y : 1, or 0 : {x, 1} : y.
+Everything so far has been symmetric: betweenness cannot tell a chain from its reverse. An order comes from choosing a direction, and naming two distinct points fixes a direction. Throughout this section, $\mathcal{Q}$ is a linear betweenness space with two distinct elements labeled $0$ and $1$. Density is not needed until the order is carried to the relations.
 
-From this section on, the base space is the rationals, and the relations are the $\mathbb{Q}$-betweenness relations, also called rational betweenness relations. The order defined here uses the order of the rationals; it can also be recovered from the betweenness of Section~\ref{sec:completion} together with the points $0$ and $1$.
+Any three entries of a strict chain, taken in list order, satisfy betweenness, so deleting entries from a strict chain leaves a strict chain. By the uniqueness in Proposition~\ref{prop:finite-chains}, the strict chain of a finite set $S$ is obtained from the strict chain of any finite superset of $S$ by deleting the entries that are not in $S$.
 
-Two relations $x$ and $y$ are different if there exists at least one interval $a \rint b$ such that either $a \xrel b$ with \sout{$a \xrel[y] b$} or $a \xrel[y] b$ with \sout{$a \xrel b$}. By Proposition~\ref{br--different}, for two different relations each relation must contain an interval disjoint from an interval in the other relation. Since disjoint intervals can be ordered by their nearest endpoints, this forms a natural ordering on the relations with equality occurring only when they are truly identical. 
+For $x, y \in Q$, say that $x < y$ if $x \neq y$ and, in the strict chain of $\{0, 1, x, y\}$ read in the direction in which $0$ comes before $1$, the entry $x$ comes before $y$. Write $x \leq y$ if $x < y$ or $x = y$. Unpacked, $x < y$ says that the chain of the four points is one of
+\[
+x \rint y \rint 0 \rint 1, \qquad x \rint 0 \rint \{1, y\}, \qquad 0 \rint x \rint y \rint 1, \qquad 0 \rint \{x, 1\} \rint y,
+\]
+where $x \neq y$, coincidences of $x$ or $y$ with $0$ or $1$ are allowed, and $\{1, y\}$ stands for either arrangement of the two.
 
-A relation $x$ is less than a relation $y$ exactly when there exist intervals $a \xrel b$ and $c \yrel d$ such that $a \rint b \betneq c \rint d$ and $b < c$. Equality occurs when there are no disjoint intervals which is the same as saying that they are exactly the same relations. Since two intervals of the same relation always intersect (Proposition~\ref{br--intersect}), the ordering of the relations is independent of the representative intervals chosen to exemplify it. It is also the case that if $a \xrel b$, then $\xrel[a] \leq \xrel \leq \xrel[b]$. Inward establishes that with equality happening only if one of the endpoints is a root. 
-
-\begin{lemma}[Transitivity]
-For relations $x$, $y$, and $z$, if $x < y$ and $y < z$, then $x < z$.
-\end{lemma}
+\begin{proposition}[Orientation]\label{prop:orientation}
+    \begin{enumerate}[label=\alph*., ref=\theproposition(\alph*)]
+        \item\label{prop:or-linear} The relation $<$ is a strict linear order on $Q$ with $0 < 1$.
+        \item\label{prop:or-compatible} For $a, b, c \in Q$, $a \rint b \rint c$ holds exactly when $a \leq b \leq c$ or $c \leq b \leq a$. In particular, for $a \leq b$ the interval $a \rint b$ is the set of $c$ with $a \leq c \leq b$.
+        \item\label{prop:or-reverse} If $p < q$, then the order obtained with $p$ and $q$ in place of $0$ and $1$ is the same order. In particular, exchanging $0$ and $1$ gives the reverse order.
+    \end{enumerate}
+\end{proposition}
 
 \begin{proof}
-    By assumption there exist intervals $a \xrel b$, $c \yrel d$, $m \yrel n$, and $u \xrel[z] v$ such that $a \leq b < c \leq d$, $m \leq n < u \leq v$. Since $c\rint d$ and $m \rint n$ are intervals in the same relation, they must intersect in a point $p$. By the known inequalities, $b < p < u$ and thus $a \rint b < u \rint v$ establishing the relation inequality. 
+    Let $S$ be a finite set containing $0$ and $1$, and read its strict chain in the direction in which $0$ comes before $1$. For $x, y \in S$, the chain of $\{0, 1, x, y\}$ is obtained by deleting entries, and the reading with $0$ before $1$ is the induced one. So $x < y$ exactly when $x$ comes before $y$ in the chain of $S$. On $S$, then, $<$ is the order of positions in a list, which is a strict linear order with $0 < 1$. Any three elements of $Q$ lie in such a finite $S$ together with $0$ and $1$, which gives (a). For (b), the case where two of $a, b, c$ coincide is Reflexive. For distinct $a, b, c$, the chain of $\{a, b, c\}$ is obtained from the chain of $S = \{0, 1, a, b, c\}$ by deletion, so $b$ is its middle exactly when $b$ is positioned between $a$ and $c$ in the chain of $S$. For (c), take $S$ to contain $p$ and $q$ as well. The reading of its chain with $p$ before $q$ is the reading with $0$ before $1$, so both pairs give the same positions.
 \end{proof}
 
-In practical work, a real number is often computed using means equivalent to generating fine families (Section~\ref{sec:bracketing}). Two fine families can be ordered if there are intervals found that are disjoint. Equality, however, cannot generally be established through finite computational means. A proof is often required to establish that the members of both families always overlap. 
+This is the first place in the paper where a direction is chosen. By (b) and (c), an order compatible with the betweenness is determined by which of two given points is smaller, so a linear betweenness space has exactly two such orders, the two readings of its chains. Blocks and sides have their familiar ordered meanings: by (b), $a$ is a block of $E$ exactly when $a$ is an upper bound or a lower bound of $E$.
 
-The rationals are dense in the relations. Given $\xrel < \yrel$, the task is to show that there is a rational between those two. The inequality implies there exists $a,b,c,d$ such that $a \xrel b$, $c \xrel[y] d$, and $a \rint b \betneq c\rint d$ with $b < c$. Let $m = \frac{b+c}{2}$ be the average of $b$ and $c$. This is a rational number and the relation $\xrel[m]$ satisfies $\xrel  \:<\: \xrel[m]  \:<\: \xrel[y]$ because $a \rint b < m\rint m < c\rint d$ due to $b < m < c$. Thus, the rooted relations are dense in the ordered set of relations. 
+\begin{theorem}[Least upper bound]\label{thm:lub}
+    Let $\mathcal{Q}$ have the Tight Block property. Then every nonempty set $S \subseteq Q$ that has an upper bound has a least upper bound, namely the tight block of $S$ on the side of an upper bound.
+\end{theorem}
+
+\begin{proof}
+    Upper bounds are blocks, and any two upper bounds $m$ and $m'$ are on the same side of $S$. Indeed, no element of $S$ lies strictly between $m$ and $m'$, as it would exceed one of them; neither $m$ nor $m'$ lies strictly between two elements of $S$; and if $S$ and $\{m, m'\}$ had two elements in common, they would be two elements of $S$ that are each at least the other. Let $m$ be an upper bound and $t$ the tight block of $S$ on the side of $m$. Then $s \rint t \rint m$ for every $s \in S$, and since $s \leq m$, Proposition~\ref{prop:or-compatible} gives $s \leq t$. So $t$ is an upper bound, every upper bound $m'$ is on the same side as $t$, and $s \rint t \rint m'$ with $s \leq m'$ gives $t \leq m'$.
+\end{proof}
+
+Now let $\mathcal{Q}$ be a linear dense betweenness space with distinct elements $0$ and $1$. By Theorem~\ref{thm:completion-betweenness}, $\overline{Q}$ is a linear dense betweenness space, and $\qrel{0} \neq \qrel{1}$, so $\qrel{0}$ and $\qrel{1}$ orient $\overline{Q}$. This is the order on the relations. Since $\overline{Q}$ has the Tight Block property by Theorem~\ref{prop:tight-block}, Theorem~\ref{thm:lub} applies to it, and the order on $\overline{Q}$ has the least upper bound property. For intervals $I$ and $J$ of $Q$, write $I < J$ if $p < q$ for all $p \in I$ and $q \in J$; for $I = a \rint b$ and $J = c \rint d$ with $a \leq b$ and $c \leq d$, this says $b < c$.
+
+\begin{proposition}\label{prop:rel-order}
+    \begin{enumerate}[label=\alph*., ref=\theproposition(\alph*)]
+        \item\label{prop:ro-embed} For $p, q \in Q$, $\qrel{p} < \qrel{q}$ exactly when $p < q$.
+        \item\label{prop:ro-interval} For $a \leq b$, the interval $a \rint b$ is an $x$-interval exactly when $\qrel{a} \leq x \leq \qrel{b}$.
+        \item\label{prop:ro-disjoint} For relations $x$ and $y$, $x < y$ exactly when there are an $x$-interval $I$ and a $y$-interval $J$ with $I < J$. When $x < y$, every $x$-interval $I$ and $y$-interval $J$ that are disjoint satisfy $I < J$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    (a) By Theorem~\ref{thm:cb-embed}, $q \mapsto \qrel{q}$ preserves betweenness, so it carries the strict chain of $\{0, 1, p, q\}$ to that of $\{\qrel{0}, \qrel{1}, \qrel{p}, \qrel{q}\}$. (b) By Theorem~\ref{thm:cb-embed}, $a \rint b$ is an $x$-interval exactly when $\qrel{a} \rint x \rint \qrel{b}$, which by Proposition~\ref{prop:or-compatible} and (a) means $\qrel{a} \leq x \leq \qrel{b}$. (c) If $I = a \rint b$ and $J = c \rint d$ with $a \leq b < c \leq d$, then $x \leq \qrel{b} < \qrel{c} \leq y$ by (a) and (b). Conversely, let $x < y$, and let $I = a \rint b$ and $J = c \rint d$ be disjoint, with $a \leq b$ and $c \leq d$; Lemma~\ref{lem:separating} provides such intervals. Disjoint intervals of a linear order satisfy $b < c$ or $d < a$. If $d < a$, the first part would give $y < x$, so $b < c$ and $I < J$.
+\end{proof}
+
+Thus the order of the relations is read off from disjoint intervals. Since two intervals of the same relation always intersect (Proposition~\ref{br--intersect}), the outcome does not depend on which intervals are used: there cannot be an $x$-interval below a $y$-interval and another $y$-interval below another $x$-interval. Two different relations always have disjoint intervals by Proposition~\ref{br--different}, so the comparison always succeeds for distinct relations, and equality is the case where no disjoint intervals exist. Also, $a \xrel b$ with $a \leq b$ gives $\qrel{a} \leq x \leq \qrel{b}$, with equality only when that end is the root of $x$.
 
 \begin{corollary}\label{cor:rationals-dense}
-    The set of rooted rational betweenness relations is dense in the set of rational betweenness relations.
+    If $x < y$, there is $q \in Q$ with $x < \qrel{q} < y$. In particular, the rooted rational betweenness relations are dense in the ordered set of rational betweenness relations.
 \end{corollary}
- 
+
+\begin{proof}
+    This is Theorem~\ref{thm:cb-dense} combined with Proposition~\ref{prop:or-compatible}.
+\end{proof}
+
+In the rationals the rooted relation can be written down. If $a \rint b$ is an $x$-interval and $c \rint d$ is a $y$-interval with $a \leq b < c \leq d$, then $m = \frac{b+c}{2}$ satisfies $x \leq \qrel{b} < \qrel{m} < \qrel{c} \leq y$.
+
+For a nonempty set $S$ of relations with an upper bound, Proposition~\ref{prop:ro-interval} describes the intervals of the least upper bound $\alpha$. For $a \leq b$, the interval $a \rint b$ is an $\alpha$-interval exactly when $\qrel{b}$ is an upper bound of $S$ and no upper bound of $S$ is less than $\qrel{a}$.
+
 \section{Archimedean Property}\label{sec:archimedean}
 
-% TODO: to be written.
+From here on, the base space $Q$ is an ordered field, such as the rationals. Its betweenness is $a \rint b \rint c$ when $a \leq b \leq c$ or $c \leq b \leq a$, and its order is the orientation given by the field's own $0$ and $1$. An ordered field is dense, since the average of two elements lies strictly between them, and unblocked, since $a - 1 \betneq a \betneq a + 1$. The \textbf{length} of the interval $a \rint b$ is $|a - b|$. The field $Q$ is \textbf{Archimedean} if for every positive $\varepsilon$ and every $a$ there is a natural number $n$ with $n \varepsilon > a$. The rationals are Archimedean.
+
+A relation is \textbf{fine} if it contains intervals of every positive length, that is, if it is a fine family in the sense of Section~\ref{sec:bracketing}. The Archimedean property is exactly what makes every relation fine, and the proof is the bisection algorithm.
+
+\begin{proposition}[Bisection]\label{br--prop--bisection}
+    Let $Q$ be Archimedean. Given $\varepsilon >0$ and a relation $\xrel$, there exists $a \rint b$ such that $|a-b| < \varepsilon$ and $a \xrel b$. 
+\end{proposition}
+
+This is the bisection algorithm as used, for example, in some proofs of the Intermediate Value Theorem. It applies to any set of intervals that satisfy Existence and Separation. 
+
+\begin{proof}
+    Let $a_1\rint b_1$ be an $x$-interval; this exists by the Existence property.
+    
+    Assume $a_i\rint b_i$ is defined. Let $m_i = \frac{a_i + b_i}{2}$. By Separation, using $m_i$ as the Separation point in $a_i \rint b_i$, either 1) $a_i \xrel m_i$, 2) $b_i \xrel m_i$, or 3) $m_i \xrel m_i$. If it is 3), then $m_i\rint m_i$ satisfies the requirements as its length is 0. Otherwise, for 1), let $a_{i+1}= a_i$, $b_{i+1} = m_i$ and for 2) let $a_{i+1} = m_i$, $b_{i+1} = b_i$. Then $|a_{i+1} - b_{i+1}| = 2^{-1} |a_i-b_i|= 2^{-i} |a_1-b_1|$. 
+
+    By the Archimedean property there is an $N$ with $N \varepsilon > |a_1-b_1|$, and since $2^{N} \geq N$, also $2^{-N} |a_1-b_1| < \varepsilon$. So the process finishes in at most $N + 1$ steps. 
+\end{proof}
+
+The proof is an algorithm. Given a way to decide whether an interval is an $x$-interval, each step asks at most two questions, and after a number of steps fixed in advance by $\varepsilon$ and the first interval, it either finds the root or returns an $x$-interval shorter than $\varepsilon$. Intersection and Bisection establish that each relation of an Archimedean field is a fine family.
+
+\begin{proposition}\label{prop:arch-equiv}
+    An ordered field $Q$ is Archimedean exactly when every $Q$-betweenness relation is fine.
+\end{proposition}
+
+\begin{proof}
+    One direction is Bisection. Suppose $Q$ is not Archimedean, so there are $\varepsilon > 0$ and $u$ with $n \varepsilon \leq u$ for every natural number $n$. Let $A$ be the set of $q$ with $q < n\varepsilon$ for some $n$, and let $C$ be its complement, the set of $q$ with $q \geq n \varepsilon$ for all $n$. Then $0 \in A$ and $u \in C$, every element of $A$ is less than every element of $C$, $A$ has no greatest element since $q < n\varepsilon$ gives $q < n\varepsilon$ with $n\varepsilon \in A$, and $C$ has no least element since $c \in C$ gives $c - \varepsilon \in C$. So $(A, \emptyset, C)$ is a symmetric Dedekind cut, and by Theorem~\ref{thm:cuts} its relation $x$ has as intervals those that meet both $A$ and $C$. Such an interval contains some $a < n\varepsilon$ in $A$ and some $c \geq (n+1)\varepsilon$ in $C$, so its length exceeds $\varepsilon$. Thus $x$ is not fine.
+\end{proof}
+
+A bracketing family need not be fine, even in the rationals, as the example $-1 \rint \frac{1}{n}$ and $-\frac{1}{n} \rint 1$ of Section~\ref{sec:bracketing} shows. In an Archimedean field, though, it is only one step away from a fine family.
+
+\begin{proposition}\label{prop:two-members}
+    Let $Q$ be Archimedean and $\mathcal{F}$ a bracketing family. The intersections $G \cap G'$ of two members of $\mathcal{F}$ form a fine family that generates $x_{\mathcal{F}}$.
+\end{proposition}
+
+\begin{proof}
+    Write $x = x_{\mathcal{F}}$. Each $G \cap G'$ is an $x$-interval by Proposition~\ref{br--intersect}, so any two of them intersect. Let $\varepsilon > 0$. By Bisection there is an $x$-interval $a \rint b$ with $a \leq b$ and $b - a < \varepsilon/3$; let $p = a - \varepsilon/3$ and $q = b + \varepsilon/3$, so that $\qrel{p} < x < \qrel{q}$ by Proposition~\ref{prop:ro-interval}. A root of $x$ lies in every member of $\mathcal{F}$, by the proof of Theorem~\ref{thm:generation}, and $p$ is not a root, so some member $G$ does not contain $p$. Since $G$ is an $x$-interval, Proposition~\ref{prop:ro-interval} puts its lower end at most $x$ and its upper end at least $x$, so $p$ is less than every element of $G$. Likewise some member $G'$ has every element less than $q$, and $G \cap G'$ is contained in the exclusive interval $p \betneq\betneq q$, whose length is less than $\varepsilon$. So the family is fine, hence bracketing, and as it is contained in $x$, it generates $x$ by Theorem~\ref{thm:generation}.
+\end{proof}
+
+When $Q$ is Archimedean, so is the order of $\overline{Q}$, in the sense that every relation is below some $\qrel{n}$ with $n$ a natural number. Indeed, if $a \rint b$ is an $x$-interval with $a \leq b$, choose $n > b$; then $x \leq \qrel{b} < \qrel{n}$.
+
+In practical work, a real number is often computed using means equivalent to generating fine families. Two fine families can be ordered once intervals are found that are disjoint, and for different relations Bisection finds such intervals after finitely many steps. Equality, however, cannot generally be established through finite computational means. A proof is often required to establish that the members of both families always overlap. 
+
+\section{Compatible Functions}\label{sec:functions}
+
+A relation is known only through the intervals of the base space that it contains. A function on the completion that is to be computed must therefore produce intervals of its output from intervals of its input. This section makes that requirement precise, shows that it is the same as asking that images of bracketing families be bracketing families, and identifies the functions it allows. Arithmetic, in the next section, is the main example.
+
+Let $\mathcal{Q}_1, \ldots, \mathcal{Q}_n$ and $\mathcal{P}$ be linear dense betweenness spaces, and let $f \colon Q_1 \times \cdots \times Q_n \to P$. For a tuple $x = (x_1, \ldots, x_n)$ of relations, $x_i \in \overline{Q_i}$, an \textbf{$x$-box} is a product $I = I_1 \times \cdots \times I_n$ in which each $I_i$ is an $x_i$-interval. The \textbf{image family} $E_f[x]$ is the set of intervals of $P$ that contain $f(I)$ for some $x$-box $I$. The function $f$ is \textbf{compatible} at $x$ if $E_f[x]$ is a bracketing family, and then the \textbf{extension} of $f$ at $x$ is the relation $\overline{f}(x) = x_{E_f[x]}$ generated by it. For an $x$-box $I$, let $[I]$ denote the set of tuples $y$ of relations for which $I$ is a $y$-box.
+
+\begin{theorem}[Extension]\label{thm:extension}
+    \begin{enumerate}[label=\alph*., ref=\thetheorem(\alph*)]
+        \item\label{thm:ext-intersect} Any two members of $E_f[x]$ intersect. Thus $f$ is compatible at $x$ exactly when $f$ maps some $x$-box into an interval of $P$ and, for distinct $c, d \in P$, some member of $E_f[x]$ does not contain both.
+        \item\label{thm:ext-sub} If some bracketing family $\mathcal{G}$ is contained in $E_f[x]$, then $f$ is compatible at $x$ and $\mathcal{G}$ generates $\overline{f}(x)$.
+        \item\label{thm:ext-root} If each $x_i$ is rooted, at $q_i$, then $f$ is compatible at $x$ and $\overline{f}(x)$ is rooted at $f(q_1, \ldots, q_n)$.
+        \item\label{thm:ext-local} Let $f$ be compatible at $x$ and let $J$ be an $\overline{f}(x)$-interval whose ends are not roots of $\overline{f}(x)$. Then there is an $x$-box $I$ with $f(I) \subseteq J$. Consequently, $J$ is an $\overline{f}(y)$-interval for every $y \in [I]$ at which $f$ is compatible.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    (a) If $f(I) \subseteq G$ and $f(I') \subseteq G'$ for $x$-boxes $I$ and $I'$, then the componentwise intersection of $I$ and $I'$ is an $x$-box by Proposition~\ref{br--intersect}, and its image lies in $G \cap G'$.
+
+    (b) By (a), $E_f[x]$ is pairwise intersecting, and it contains the bracketing family $\mathcal{G}$, so it is a bracketing family. Then $\mathcal{G} \subseteq E_f[x] \subseteq \overline{f}(x)$, and by the uniqueness in Theorem~\ref{thm:generation}, $\mathcal{G}$ generates $\overline{f}(x)$.
+
+    (c) The singletons $q_i \rint q_i$ form an $x$-box whose image is $\{f(q_1, \ldots, q_n)\}$. Apply (b) to the singleton family.
+
+    (d) Write $z = \overline{f}(x)$ and $J = a \rint b$. A root of $z$ lies in every member of $E_f[x]$, so as $a$ is not a root, some member $G$ does not contain $a$, and likewise some member $G'$ does not contain $b$. Both are $z$-intervals, so $G \cap G'$ is a $z$-interval and meets $J$. It contains neither $a$ nor $b$, so it lies inside $J$: a point of $G \cap G'$ outside $J$ and a point inside would put $a$ or $b$ between them, and hence in $G \cap G'$, by Lemma~\ref{lem:interval-convex}. Choose $x$-boxes with images in $G$ and in $G'$, and let $I$ be their componentwise intersection. Then $f(I) \subseteq J$. If $y \in [I]$, then $J \in E_f[y]$, and so $J$ is an $\overline{f}(y)$-interval.
+\end{proof}
+
+Part (b) is the precise form of the idea that the image of a bracketing family is a bracketing family. If $\mathcal{F} \subseteq x$ is any bracketing family, for instance a fine family, and intervals enclosing the images $f(F)$, $F \in \mathcal{F}$, form a bracketing family, then $f$ is compatible at $x$ and those intervals generate $\overline{f}(x)$. So compatibility can be checked, and the extension computed, with whatever family is at hand. The reverse direction, through preimages, is the same information arranged differently. Call a pair $(I, J)$ with $f(I) \subseteq J$ a rectangle with base $I$ and wall $J$. Then $\overline{f}(x)$ is generated by the walls of the rectangles whose bases are $x$-boxes, and by (d), every interval of $\overline{f}(x)$ with non-root ends is such a wall.
+
+Part (d) says that $\overline{f}$ is continuous, in the following sense. Each set $[I]$ is a neighborhood of $x$, and (d) gives, for each interval $J$ of the output with non-root ends, a neighborhood that $\overline{f}$ maps into $[J]$. When $x$ has no roots, the sets $[I]$ are all the finite information about $x$ that exists. When every $x_i$ is rooted, the box of singletons is an $x$-box with $[I] = \{x\}$, and (d) says nothing. The extension can therefore jump at rooted points while being continuous at every point that is not rooted.
+
+This is forced by the requirement that the function be knowable from the base space. Suppose a rule $g$ produces, for each tuple $x$, a relation $g(x)$, and certifies an interval of $g(x)$ only after reading finitely many intervals of $x$. Whatever it certifies for $x$ after reading an $x$-box $I$, it must also certify for every $y \in [I]$, since $y$ supplies the same answers. That is the conclusion of (d). The next proposition shows that this requirement, together with the values on the base space, determines the function.
+
+\begin{proposition}\label{prop:ext-unique}
+    Let $\mathcal{P}$ be unblocked and let $f$ be compatible at $x$. Let $g$ assign to each tuple of relations a relation of $P$, with $g$ agreeing with $f$ at tuples of rooted relations. If for every $g(x)$-interval $J$ with non-root ends there is an $x$-box $I$ such that $J$ is a $g(y)$-interval for all $y \in [I]$, then $g(x) = \overline{f}(x)$.
+\end{proposition}
+
+\begin{proof}
+    Let $J$ be a $g(x)$-interval with non-root ends, and take $I$ as in the hypothesis. For $q \in I$, the tuple of rooted relations $\qrel{q_i}$ lies in $[I]$, so $J$ is an interval of the relation rooted at $f(q)$, that is, $f(q) \in J$. Thus $f(I) \subseteq J$ and $J \in E_f[x] \subseteq \overline{f}(x)$. The $g(x)$-intervals with non-root ends form a bracketing family. They intersect, and for distinct $c, d$, one of them, say $c$, is not a root, and Proposition~\ref{br--closed} gives an interval of $g(x)$ excluding $c$; if $g(x)$ has a root $r$, then $r \neq c$, and since $P$ is dense and unblocked, there are $u$ and $v$ with $v \betneq r \betneq u$ and $u$ strictly between $r$ and $c$, giving the interval $u \rint v$, which excludes $c$ and has non-root ends. This bracketing family lies in both $g(x)$ and $\overline{f}(x)$, so the two are equal by Theorem~\ref{thm:generation}.
+\end{proof}
+
+\subsection{Functions of the rationals}
+
+Take $Q_1 = P = \mathbb{Q}$ and $n = 1$. By Theorem~\ref{thm:ext-root}, every $f \colon \mathbb{Q} \to \mathbb{Q}$ is compatible at every rooted relation, with $\overline{f}(\qrel{q}) = \qrel{f(q)}$. At an unrooted $x$, the image family is closed under intersections of two members, since $G \cap G'$ contains the image of the intersection of the two boxes. By Proposition~\ref{prop:two-members}, $f$ is compatible at $x$ exactly when for every $\varepsilon > 0$ some $x$-interval $I$ has $f(I)$ inside an interval of length less than $\varepsilon$. In classical terms, $f$ is compatible at every relation exactly when $f(q)$ has a limit as $q$ tends to each irrational number through the rationals, and then $\overline{f}$ is $f$ on the rationals and that limit at the irrationals. Such an $\overline{f}$ is continuous at each irrational and may be discontinuous at rationals, in agreement with the discussion of part (d).
+
+\begin{itemize}
+    \item Thomae's function, $f(\frac{m}{k}) = \frac{1}{k}$ in lowest terms with $k > 0$, is compatible. Given $N$ and an unrooted $x$, an $x$-interval $I_0$ contains only finitely many fractions with denominator at most $N$, and each of them is excluded by some $x$-interval; the intersection $I$ of these intervals with $I_0$ is an $x$-interval with $f(I) \subseteq 0 \rint \frac{1}{N}$. So $\overline{f}(x) = \qrel{0}$, and $\overline{f}$ is the classical Thomae function, continuous exactly at the irrationals.
+    \item A step at a rational, $s(q) = 0$ for $q < 0$ and $s(q) = 1$ for $q \geq 0$, is compatible: an unrooted $x$ has an $x$-interval that excludes $0$, and $s$ is constant on it.
+    \item The reciprocal with $\frac{1}{0}$ set to $0$ is compatible: an unrooted $x$ has an $x$-interval excluding $0$, and there the length estimate of Lemma~\ref{lem:arith-fine} applies. Its extension is $\frac{1}{x}$ for $x \neq \qrel{0}$ and $\qrel{0}$ at $\qrel{0}$.
+    \item The function that is $0$ when $q^2 < 2$ and $1$ when $q^2 > 2$ is not compatible at the relation $x$ of $\sqrt{2}$, whose positive intervals $a \rint b$ have $a^2 < 2 < b^2$. Every member of $E_f[x]$ contains $0$ and $1$, so the image family is coarse. No finite amount of information about $x$ decides which side of the jump it is on.
+\end{itemize}
+
+Extensions compose where the inner value is unrooted. If $f$ is compatible at $x$, the relation $z = \overline{f}(x)$ is unrooted, and $g \colon P \to R$ is compatible at $z$, then $g \circ f$ is compatible at $x$ and $\overline{g \circ f}(x) = \overline{g}(z)$. Indeed, a member $K$ of $E_g[z]$ contains $g(L)$ for a $z$-interval $L$, whose ends are not roots, so Theorem~\ref{thm:ext-local} gives an $x$-box $I$ with $f(I) \subseteq L$, and $K$ contains $g(f(I))$. Thus $E_g[z] \subseteq E_{g \circ f}[x]$, and Theorem~\ref{thm:ext-sub} applies. At a rooted inner value this can fail: with $f(q) = q^2 - 2$ and the step $s$ above, $\overline{s}(\overline{f}(x)) = \overline{s}(\qrel{0}) = \qrel{1}$ for the relation $x$ of $\sqrt{2}$, while $s \circ f$ is the incompatible function of the last example.
+
+\subsection{Change of base}
+
+The completion does not depend on which dense part of the base space is used. Let $D \subseteq Q$ be dense in $Q$, in the sense of Section~\ref{subsec:density}, and assume every element of $Q$ lies in an interval of $Q$ whose ends are in $D$. Then $D$ is itself a linear dense betweenness space, and for $a, b \in D$ its interval $a \rint b$ is the interval of $Q$ intersected with $D$. Two intervals of $Q$ with ends in $D$ that meet share a point that is an end of one of them, so they meet in $Q$ exactly when they meet in $D$.
+
+\begin{theorem}[Change of base]\label{thm:change-base}
+    For a relation $x$ of $Q$, let $\rho(x)$ be the set of $x$-intervals with both ends in $D$. Then $\rho$ is a bijection from $\overline{Q}$ to $\overline{D}$ that preserves betweenness. Its inverse sends a relation $y$ of $D$ to the relation of $Q$ generated by the intervals of $y$, read as intervals of $Q$.
+\end{theorem}
+
+\begin{proof}
+    First, an $x$-interval $K$ and a point $c \notin K$ give an $x$-interval with ends in $D$ that contains $K$ and excludes $c$. Write $K = k \rint k'$ with $c \betneq k \rint k'$. By density of $D$, pick $e \in D$ strictly between $c$ and $k$. Let $u \rint v$ be an interval with ends in $D$ containing $k'$. Since $k'$ is between $u$ and $v$, they are not both strictly on the side of $k'$ facing $k$, so one of them, call it $w$, has $k \rint k' \rint w$. Then $c \betneq e \betneq k \rint k' \rint w$, so $e \rint w$ contains $K$, is an $x$-interval by Consistency, and excludes $c$. If $L$ is an interval disjoint from $K$, applying this with $c$ the end of $L$ adjacent to $K$ in the strict chain of the four ends gives an $x$-interval with ends in $D$ that is disjoint from $L$.
+
+    Next, $\rho(x)$ is a relation of $D$. It is nonempty by the first step, any two of its members meet, and for distinct $c, d \in D$, one of them, say $c$, is not a root of $x$, so Proposition~\ref{br--closed} and the first step give a member excluding $c$. So $\rho(x)$ is a bracketing family of $D$. If an interval $L$ with ends in $D$ meets every member of $\rho(x)$, it meets every $x$-interval by the first step, so $L$ is an $x$-interval by Proposition~\ref{br--something-outside} and lies in $\rho(x)$. Thus $\rho(x)$ is the relation it generates in $D$.
+
+    For a relation $y$ of $D$, its intervals form a bracketing family of $Q$. They meet in pairs, and for distinct $c, d \in Q$, pick $e \in D$ strictly between them. If $e$ is a root of $y$, the interval $e \rint e$ excludes $c$. Otherwise some $y$-interval excludes $e$, and as an interval of $Q$ it cannot contain both $c$ and $d$ by Lemma~\ref{lem:interval-convex}. Let $\sigma(y)$ be the relation of $Q$ it generates. Then $\rho(x) \subseteq x$ shows $\sigma(\rho(x)) = x$ by the uniqueness in Theorem~\ref{thm:generation}, and $y \subseteq \rho(\sigma(y))$ shows $\rho(\sigma(y)) = y$ by Corollary~\ref{cor:maximal} in $D$.
+
+    For betweenness, let $x$, $y$, $z$ be distinct relations of $Q$. Lemma~\ref{lem:separating} in $\overline{D}$ gives pairwise disjoint intervals of $\rho(x)$, $\rho(y)$, $\rho(z)$ with ends in $D$. They are disjoint as intervals of $Q$ and are intervals of $x$, $y$, $z$, so Theorem~\ref{thm:cb-transfer} decides betweenness in $\overline{Q}$ and in $\overline{D}$ by the same three points.
+\end{proof}
+
+A relation of $Q$ rooted at $q \in D$ corresponds to the relation of $D$ rooted at $q$, while one rooted at $q \notin D$ corresponds to an unrooted relation of $D$. For example, the finite decimals are dense in the rationals, and every rational lies between two of them, so the decimal relations are in canonical correspondence with the rational ones. The rational $\frac{1}{3}$ appears among the decimal relations as the unrooted relation of decimal intervals containing $\frac{1}{3}$. One can compute entirely with decimal endpoints and still describe every real number exactly.
+
+\subsection{Dependence on the base}
+
+The completion does not depend on the dense part chosen, but the functions that can be extended do. Choosing a base is choosing which points can be known exactly: a singleton $q \rint q$ is finite information about a relation only if $q$ is in the base. So a function extended from $D$ may jump only at points of $D$, and a smaller base permits fewer jumps.
+
+In what follows, $D \subseteq Q$ satisfies the hypotheses of Theorem~\ref{thm:change-base}, and $\overline{D}$ is identified with $\overline{Q}$ through $\rho$, so that an interval with ends in $D$ is an $x$-interval for $x \in \overline{Q}$ exactly when it is a $\rho(x)$-interval. A function $g \colon \overline{Q} \to \overline{P}$ is \textbf{knowable from $D$} if $g = \overline{f}$ for some $f \colon D \to P$ that is compatible at every relation of $D$. Say that $g$ is \textbf{continuous at $x$} if for every $g(x)$-interval $J$ with non-root ends there is an $x$-interval $I$ such that $J$ is a $g(y)$-interval for every relation $y$ having $I$ as an interval.
+
+\begin{proposition}\label{prop:base-dependence}
+    Let $\mathcal{P}$ be unblocked and $g \colon \overline{Q} \to \overline{P}$.
+    \begin{enumerate}[label=\alph*., ref=\theproposition(\alph*)]
+        \item\label{prop:bd-cont} If $g$ is knowable from $D$, then $g$ is continuous at every relation that is not rooted at an element of $D$.
+        \item\label{prop:bd-converse} If $g$ is continuous at every relation that is not rooted at an element of $D$, and $g(\qrel{d})$ is rooted, say at $f(d)$, for every $d \in D$, then $f$ is compatible and $g$ is knowable from $D$.
+        \item\label{prop:bd-free} Let $\mathcal{Q}$ be unblocked. If $g$ is knowable from $Q \setminus \{q\}$ for every $q \in Q$, then $g$ is continuous at every relation.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    (a) A relation not rooted at an element of $D$ corresponds to an unrooted relation of $D$, and Theorem~\ref{thm:ext-local} applies there; its $x$-box has ends in $D$.
+
+    (b) Let $x$ be a relation and $J$ a $g(x)$-interval with non-root ends. If $x$ is rooted at $d \in D$, then $J$ contains $f(d)$, and the singleton $d \rint d$ is an $x$-interval with $f(d \rint d) \subseteq J$. Otherwise continuity gives an $x$-interval $I$, which may be taken with ends in $D$ by the first step of the proof of Theorem~\ref{thm:change-base}. Each $d \in D \cap I$ has $I$ as a $\qrel{d}$-interval, so $J$ is a $g(\qrel{d})$-interval, that is, $f(d) \in J$. Either way $J \in E_f[x]$. As in the proof of Proposition~\ref{prop:ext-unique}, the $g(x)$-intervals with non-root ends form a bracketing family, so Theorem~\ref{thm:ext-sub} shows that $f$ is compatible at $x$ and $\overline{f}(x) = g(x)$.
+
+    (c) Since $\mathcal{Q}$ is dense and unblocked, $Q \setminus \{q\}$ satisfies the hypotheses of Theorem~\ref{thm:change-base}: between two distinct points there are infinitely many others, and an element lies strictly between two points, which can be moved off $q$ by Density. By (a), $g$ is continuous at every relation not rooted at an element of $Q \setminus \{q\}$, in particular at $\qrel{q}$. Unrooted relations are covered by any choice of $q$.
+\end{proof}
+
+By (b) and (c), the functions knowable from every base of this kind are exactly the functions that are continuous at every relation and send rooted relations to rooted relations. The functions that do not depend on the choice of base are, in this sense, the continuous ones. This matters in practice. Whether a computation uses decimal, binary, or rational endpoints is an arbitrary human choice, and a function that ought to describe something independent of that choice cannot jump. A jump is an artifact of declaring certain points exactly knowable.
+
+For example, $\mathbb{Q} \setminus \mathbb{Z}$ is dense in $\mathbb{Q}$, and every rational lies between two non-integers, so it is a base for the same completion. The floor function is compatible over $\mathbb{Q}$, since it jumps only at integers, which are base points there, and every unrooted relation has an interval on which the floor is constant. Over $\mathbb{Q} \setminus \mathbb{Z}$, the integers are no longer base points: every interval with non-integer ends around the integer $n$ contains points with floor $n - 1$ and points with floor $n$, so the image family at $\qrel{n}$ is coarse and the floor is not knowable from that base. The base $\mathbb{Q} \setminus \mathbb{Z}$ is not closed under multiplication and does not contain $1$, so arithmetic with it as base takes values in $\mathbb{Q}$, or goes through Theorem~\ref{thm:change-base}.
 
 \section{Arithmetic}\label{sec:arithmetic}
 
-The final aspect is to establish the arithmetic and its properties. Fine families make this easy as the constructivists have done before. Interval arithmetic is well established \cite{moore}. The arithmetic of two relations is the relation generated, through Theorem~\ref{thm:generation}, by the fine family of interval sums or products of their intervals.
+In this section $Q$ is an Archimedean ordered field, such as the rationals. Interval arithmetic is well established \cite{moore}, and fine families make the arithmetic of the relations direct, as the constructivists have shown \cite{bridger}. The question raised at the start of Section~\ref{sec:functions} is whether to verify each operation and each field axiom separately or to use a general result. The answer here is to do both: the operations are given explicitly by interval formulas, but a single theorem proves all of the field identities at once.
 
-% TODO (plan from the critique): with Corollary~\ref{cor:equality}, the field axioms become short native arguments.
-%  - Distributivity: I(J + K) is contained in IJ + IK, so the two generating families intersect.
-%  - Additive inverse: each I - I' contains 0, because I and I' meet.
-%  - Multiplicative inverse: each I * (1/I') contains 1, for the same reason.
-% The Dedekind bijection is then needed only for identifying this field with the standard one.
+For intervals $I = a \rint b$ and $J = c \rint d$ with $a \leq b$ and $c \leq d$, let
+\[
+I + J = (a + c) \rint (b + d), \qquad -I = (-b) \rint (-a), \qquad I \cdot J = \text{the hull of } \{ac, ad, bc, bd\},
+\]
+and, if $0 \notin I$, let $\frac{1}{I} = \frac{1}{b} \rint \frac{1}{a}$. Each of these contains every value of the operation on elements of the intervals. For sums, negatives, and reciprocals this is immediate from the order. For products, for fixed $q \in J$, the map $p \mapsto pq$ is monotonic, so $pq$ lies between $aq$ and $bq$, and $aq$ lies between $ac$ and $ad$, and $bq$ between $bc$ and $bd$. Each operation is also monotone under inclusion: if $I \subseteq I'$ and $J \subseteq J'$, the ends of $I$ and $J$ are elements of $I'$ and $J'$, so the values on them lie in the result for $I'$ and $J'$, which is an interval, and the result for $I$ and $J$, being the hull of such values, lies inside it.
+
+For relations $x$ and $y$, let $x + y$, $-x$, and $xy$ be the relations generated by the families of intervals $I + J$, $-I$, and $I \cdot J$, where $I$ ranges over $x$-intervals and $J$ over $y$-intervals. For $x \neq \qrel{0}$, let $\frac{1}{x}$ be generated by the intervals $\frac{1}{I}$ with $I$ an $x$-interval not containing $0$.
+
+\begin{lemma}\label{lem:arith-fine}
+    These families are fine families, so the operations are well defined. Each operation is the extension, in the sense of Section~\ref{sec:functions}, of the corresponding operation of $Q$ (for the reciprocal, with $\frac{1}{0}$ set to $0$), and on rooted relations it agrees with the operation of $Q$.
+\end{lemma}
+
+\begin{proof}
+    Two members of a family intersect because both contain the value of the operation at points of the intersections of the input intervals. For fineness, let $I_0$ be an $x$-interval and $J_0$ a $y$-interval, and let $M$ bound $|p|$ and $|q|$ for $p \in I_0$ and $q \in J_0$. For $I \subseteq I_0$ and $J \subseteq J_0$, the length of $I + J$ is the sum of the lengths, the length of $-I$ is that of $I$, and since $|pq - p'q'| \leq |p||q - q'| + |q'||p - p'|$, the length of $I \cdot J$ is at most $M$ times the sum of the lengths. For $x \neq \qrel{0}$, Proposition~\ref{br--closed} gives an $x$-interval $I_0$ excluding $0$; with $m$ the smaller of the absolute values of its ends, every element of $I_0$ has absolute value at least $m$, and for $I \subseteq I_0$ the length of $\frac{1}{I}$ is at most the length of $I$ divided by $m^2$. By Bisection, $x$ and $y$ have intervals of every positive length, and intersecting them with $I_0$ and $J_0$ keeps them intervals of the relations. So each family is fine. Since each member contains the image of the operation on a box, Theorem~\ref{thm:ext-sub} shows that the generated relation is the extension, and Theorem~\ref{thm:ext-root} gives the values on rooted relations.
+\end{proof}
+
+An \textbf{expression} is built from variables $v_1, \ldots, v_n$ and elements of $Q$ using $+$, $-$, $\cdot$, and reciprocals. It can be evaluated on elements of $Q$, on intervals by the formulas above, and on relations by the operations just defined, wherever no reciprocal of zero, of an interval containing $0$, or of $\qrel{0}$ is required.
+
+\begin{theorem}[Identities]\label{thm:identities}
+    Let $e_1$ and $e_2$ be expressions with $e_1(p) = e_2(p)$ for every $p \in Q^n$ at which both are defined. Then $e_1(x) = e_2(x)$ for every tuple $x$ of relations at which both are defined.
+\end{theorem}
+
+\begin{proof}
+    First, for an expression $e$ defined at $x$, there are $x_i$-intervals $I^0_i$ such that, for all $x_i$-intervals $I_i \subseteq I_i^0$, the interval evaluation $e(I)$ is defined, is monotone in $I$, contains $e(p)$ whenever each $p_i \in I_i$, and these intervals form a fine family that generates $e(x)$. This follows by induction on $e$. For a variable or a constant it is clear. For $e = e' + e''$, the intervals $e'(I)$ and $e''(I)$ are intervals of $e'(x)$ and $e''(x)$ by the induction hypothesis, so $e'(I) + e''(I)$ is a member of the family generating $e'(x) + e''(x)$. These intervals contain the values $e(p)$, and the length estimates in the proof of Lemma~\ref{lem:arith-fine}, applied after shrinking the $I_i$ so that $e'(I)$ and $e''(I)$ are both short, show they form a fine family. A fine family inside a relation generates it, by Theorem~\ref{thm:generation}. Products and negatives are the same. For $e = \frac{1}{e'}$, the relation $e'(x)$ is not $\qrel{0}$, so $0$ is not a root, and some member $e'(I^*)$ excludes $0$; replacing each $I^0_i$ by its intersection with $I^*_i$ keeps $0$ out of every $e'(I)$ by monotonicity, and the argument proceeds as before.
+
+    Now let $x$ be a tuple at which both expressions are defined, and choose the intervals $I^0_i$ to work for both. For $x_i$-intervals $I_i$ and $I'_i$ inside $I^0_i$, pick $p_i$ in $I_i \cap I'_i$. Then $e_1(I)$ contains $e_1(p)$ and $e_2(I')$ contains $e_2(p)$, and these are equal. So every member of the family generating $e_1(x)$ meets every member of the family generating $e_2(x)$, and Corollary~\ref{cor:equality} gives $e_1(x) = e_2(x)$.
+\end{proof}
+
+\begin{corollary}\label{cor:field}
+    With these operations, $\overline{Q}$ is a field, and $q \mapsto \qrel{q}$ is a field embedding of $Q$.
+\end{corollary}
+
+\begin{proof}
+    Commutativity, associativity, distributivity, and the identities $0 + v = v$, $1 \cdot v = v$, $v + (-v) = 0$, and $v \cdot \frac{1}{v} = 1$ hold in $Q$ wherever both sides are defined, so they hold for relations by Theorem~\ref{thm:identities}. The relations $\qrel{0}$ and $\qrel{1}$ are distinct. The embedding statement is the last part of Lemma~\ref{lem:arith-fine}.
+\end{proof}
+
+The theorem is the general result that shortens the work: the field axioms need no separate verification, because one shared point of the input intervals makes both sides of an identity meet. For distributivity, for example, $I(J + K)$ and $IJ + IK$ need not be equal, but both contain $p(q + r) = pq + pr$, and that is all that is needed.
+
+Reciprocals can also be obtained from multiplication alone, which matters when the base does not contain the reciprocals of its elements, as with the finite decimals.
+
+\begin{proposition}\label{prop:recip-mult}
+    Let $x \neq \qrel{0}$. An interval $J$ is a $\frac{1}{x}$-interval exactly when $1 \in I \cdot J$ for every $x$-interval $I$. If $D \subseteq Q$ is dense, closed under multiplication, contains $1$, and every element of $Q$ lies between two elements of $D$, then the same holds with $J$ and $I$ restricted to intervals with ends in $D$.
+\end{proposition}
+
+\begin{proof}
+    If $J$ is a $\frac{1}{x}$-interval and $I$ an $x$-interval, then $I \cdot J$ belongs to the family generating $x \cdot \frac{1}{x} = \qrel{1}$, so it is a $\qrel{1}$-interval and contains $1$. If $J = c \rint d$ is not a $\frac{1}{x}$-interval, Lemma~\ref{br-lem-witness} gives a $\frac{1}{x}$-interval disjoint from $J$, so $\qrel{c}$ and $\qrel{d}$ lie strictly on one side of $\frac{1}{x}$. Multiplying by $x$ is strictly monotonic on $\overline{Q}$, as $x \neq \qrel{0}$, so $\qrel{c} x$ and $\qrel{d} x$ lie strictly on one side of $\qrel{1}$. The relation $\qrel{c} x$ is generated by the intervals $c \cdot I$, and $1$ is not its root, so some $c \cdot I$ excludes $1$, and it lies on that side of $1$; likewise some $d \cdot I'$. With $I'' = I \cap I'$, both $c \cdot I''$ and $d \cdot I''$ lie on that side of $1$, and so does their hull $I'' \cdot J$, which therefore excludes $1$. For the base $D$, the same argument applies to intervals with ends in $D$: they suffice by Theorem~\ref{thm:change-base}, and their products have ends in $D$.
+\end{proof}
+
+Thus over the finite decimals, $\frac{1}{3}$ is the relation of decimal intervals $J$ such that $I \cdot J$ contains $1$ for every decimal interval $I$ containing $3$, and no division of decimals is needed. The same pattern defines any function given implicitly by an equation built from compatible operations.
+
+\begin{proposition}\label{prop:ordered-field}
+    The field $\overline{Q}$ with the order of Section~\ref{sec:order} is a complete ordered field containing $Q$ as a dense ordered subfield. It is Archimedean.
+\end{proposition}
+
+\begin{proof}
+    Let $x < y$. By Proposition~\ref{prop:ro-disjoint}, there are an $x$-interval $a \rint b$ and a $y$-interval $c \rint d$ with $a \leq b < c \leq d$. For any $z$, Bisection gives a $z$-interval $u \rint v$, $u \leq v$, with $v - u < c - b$. Then $b + v < c + u$, so $(a + u) \rint (b + v) < (c + u) \rint (d + v)$, and $x + z < y + z$ by Proposition~\ref{prop:ro-disjoint}. If $\qrel{0} < x$ and $\qrel{0} < y$, there are an $x$-interval and a $y$-interval of positive elements, and their product interval consists of positive elements, so $\qrel{0} < xy$. Completeness is Theorem~\ref{thm:lub} with Theorem~\ref{prop:tight-block}, density is Corollary~\ref{cor:rationals-dense}, and the Archimedean property was shown in Section~\ref{sec:archimedean}.
+\end{proof}
+
+The Archimedean property cannot be dropped. If $Q$ is not Archimedean, let $x$ be the relation built in the proof of Proposition~\ref{prop:arch-equiv}. Its intervals $a \rint b$, with $a \leq b$, have $a < n\varepsilon$ for some $n$ and $b \geq m\varepsilon$ for all $m$. For two such intervals $a \rint b$ and $a' \rint b'$, the interval $(a \rint b) + (-(a' \rint b'))$ is $(a - b') \rint (b - a')$, and $a - b' < -\varepsilon$ while $b - a' > \varepsilon$. So every member of the family that should generate $x + (-x)$ contains $-\varepsilon \rint \varepsilon$: the family is coarse, and addition is not compatible at $(x, -x)$. The Archimedean property is exactly what keeps the interval arithmetic of relations from producing coarse families.
 
 
 \section{Ordered Dedekind Cuts}\label{sec:dedekind}
@@ -731,91 +943,51 @@ From this point on, using $x$ in the relation notation $\xrel$ and the cut notat
 
 \subsection{Order and Completeness}
 
-Dedekind cuts are a complete ordered field as shown in, for example, \cite{rudin}. Rudin uses the lower cuts and this readily translates into this paper's version of Dedekind cuts due to Proposition \ref{br--lowcutdef}. To establish that  the betweenness relations are a complete ordered field, the path will be to show that the natural operations on the betweenness relations is mapped to those operations on their associated cuts. This subsection is on the order relations.  
+Dedekind cuts are a complete ordered field as shown in, for example, \cite{rudin}. Rudin uses the lower cuts and this readily translates into this paper's version of Dedekind cuts due to Proposition \ref{br--lowcutdef}. Sections~\ref{sec:order} through~\ref{sec:arithmetic} established the same for the relations directly. This subsection and the next show that the canonical bijection respects the order and the arithmetic, so that the two constructions are isomorphic and not merely both complete ordered fields.
 
-Given two intervals $a \rint b$ and $c\rint d$, the notion that $a \rint b < c\rint d$ is that given any $p$ and $q$ such that $a\rint p\rint b$ and $c\rint q\rint d$, it can be concluded that $p < q$. This includes the endpoints and can be determined by comparing endpoints. Indeed, if $a\leq b$ and $c \leq d$, then $a \rint b < c\rint d$ exactly when $b < c$. Transitivity of interval inequality can readily be shown to hold true. 
-
-From the rational betweenness relation perspective, $x < y$ occurs, by definition, exactly when there exists an $x$-interval $a \rint b$ and a $y$-interval $c\rint d$ such that $a \rint b < c\rint d$. By Proposition \ref{br--different}, given two distinct relations $\xrel$ and $\yrel$, there exists disjoint intervals $a \rint b$ and $c\rint d$ such that $a \xrel b$ and $c \yrel d$. Disjointness means that one of the intervals is wholly greater than the other. By Proposition \ref{br--intersect}, that order relation cannot be reversed. For example, if $a \xrel b$, $c \xrel[y] d$, $u \yrel v$, and $a \rint b < c\rint d$, then $u:v \nless a \rint b$ as $u\rint v \nless c\rint d$ as $u\rint v$ and $c\rint d$ intersect.  To emphasize it as a relation, the inequality may be denoted as $\xrel  \:<\: \yrel$. 
-
-If both relations happen to be  rooted with roots $p$ and $q$, respectively to the relations $\xrel$ and $\yrel$, then $x<y$ if and only if $p < q$ if and only if $p\rint p < q\rint q$. 
+By Proposition~\ref{prop:ro-disjoint}, $x < y$ for relations exactly when there exist an $x$-interval $a \rint b$ and a $y$-interval $c\rint d$ such that $a \rint b < c\rint d$, that is, $p < q$ for all $p$ in the first and $q$ in the second. For $a \leq b$ and $c \leq d$ this says $b < c$. To emphasize it as a relation, the inequality may be denoted as $\xrel  \:<\: \yrel$. If both relations are rooted, with roots $p$ and $q$, then $x<y$ if and only if $p < q$.
 
 For Dedekind cuts, $x < y$ occurs, by definition, exactly when $\qlt \subsetneq \qlt[y]$. This would imply that $\qgt[y] \subset \qgt$. For cuts representing rationals, the solitary elements of $\qeq$ and $\qeq[y]$ will have that ordering though there is no set relation that expresses it. To emphasize it as a cut, the inequality may be denoted as $\cut < \cut[y]$.
-
-The ordering definition of Dedekind cuts is well-established to obey all the desired properties. The task here is to show that the relation ordering and the Dedekind ordering correspond under the bijection which implies the relation ordering also has the same desired properties. 
 
 Assume that $\xrel  \:<\: \yrel$ which implies there exists an $x$-interval $a \rint b$, $a \leq b$,  and a $y$-interval $c\rint d$, $c \leq d$, such that $a \rint b < c\rint d$. Then $a \in \qleq$, $b \in \qgeq$, $c \in \qleq[y]$, $d \in \qgeq[y]$. Since $ b< c$, Lemma~\ref{lem:cuts} implies $b \in \qlt[y]$. Since all elements of $\qlt$ are less than $b$, $\qlt \subset \qlt[y]$. Because $b\notin \qlt$ while $b \in \qlt[y]$, it is that case that $\qlt \neq \qlt[y]$. Thus,  $\cut < \cut[y]$. 
 
 For the other direction, assume $\cut < \cut[y]$. By the meaning of the inequality, there exists $b \in \qlt[y]$ which is not in $\qlt$; this implies $b \in \qgeq$. Let $a \in \qlt$ and $d \in \qgt[y]$.  Because there is no greatest element of $\qlt[y]$, let $c\in \qlt[y]$ such that $b < c$. By the definition of the bijection,  $a \xrel b$ and $c \yrel d$. Because $a < b < c < d$, it is the case that $a \rint b < c\rint d$ so that $\xrel  \:<\: \yrel$, as was to be shown. 
 
-\begin{theorem}
+\begin{theorem}\label{thm:order-cuts}
 For relations $\xrel$ and $\yrel$, $\xrel  \:<\: \yrel$ if and only if $\cut < \cut[y]$.
 \end{theorem}
 
 
-With an ordering, the least upper bound of a set can be queried as to whether it exists or not. Lower cuts give an elegant way to define the least upper bound. Given a non-empty set $E$ of cuts that is bounded above by a cut $z$, then the least upper bound $\alpha$ of $E$ is defined by its lower cut $\qlt[\alpha] = \bigcup_{x \in E} \qlt$. It is straightforward to establish that this is a lower cut, that the cut $\alpha$ is an upper bound, and it is the least upper bound. This is done in detail in the previously cited Rudin \cite{rudin} and establishes that Dedekind cuts are complete. 
-
- For the relations, the bijection maps a bounded set of relations $\tilde{E}$ to a bounded set of cuts $E$. The least upper bound $\cut[\alpha]$ of $E$ maps to a relation $\xrel[\alpha]$. Because the bijection respects the ordering, the image will be the least upper bound relation of $\tilde{E}$. 
-
-\begin{corollary}
-    The set of rational betweenness relations with the interval ordering satisfies the least upper bound property. 
-\end{corollary}
+Since the bijection preserves order, it carries least upper bounds to least upper bounds. For cuts, the least upper bound of a nonempty set $E$ bounded above is the cut whose lower cut is the union of the lower cuts of the members of $E$ \cite{rudin}. For relations, Theorem~\ref{thm:lub} gives it as a tight block, and the two descriptions correspond under the bijection.
 
 By definition of the bijection, $a \xrel[\alpha] b$, $a \leq b$, exactly when $a \in \qleq [\alpha]$ and $b \in \qgeq[\alpha]$. In words, $b$ is a rational upper bound of $E$ while $a$ is a rational lower bound of the set of upper bounds of $E$. This is what one would expect of the least upper bound of the relations. 
 
 
 \subsection{The Arithmetic of Relations}
 
-Having established the canonical bijection between cuts and relations and that the ordered properties work, the final step to do is the arithmetic. As fully proving arithmetic can be a little bit complicated, this paper will take the shortcut of using Dedekind cut arithmetic.
+Rudin defines the arithmetic of cuts through lower cuts; for example, the lower cut of $x + y$ is the set of sums $a + c$ with $a \in \qlt$ and $c \in \qlt[y]$. The canonical bijection respects this arithmetic. Rather than compare each operation, the proof uses the fact that an order isomorphism that fixes the rationals respects anything defined by least upper bounds.
 
-\begin{theorem}
-The canonical bijection between cuts and rational betweenness relations is an isomorphism which establishes that the rational betweenness relations form a complete, ordered field with the rational numbers as a dense subset. 
+\begin{theorem}\label{thm:iso}
+The canonical bijection between cuts and rational betweenness relations is an isomorphism of ordered fields.
 \end{theorem}
 
-
-The approach will be that the field structure on rational betweenness relations is obtained by transporting the field structure on cuts across the canonical bijection.
-
-\begingroup
-
-\providecommand{\tuple}[2][n]{{}^{#1} #2}
-
-
- \noindent\textbf{Convention.} For this proof, if $E_i$ is an indexed expression, then $\tuple{E_i}$ denotes the ordered n-tuple whose $i$-th entry is $E_i$. For example, $\tuple{\qlt[x_i]}$ is a tuple of $n$ lower cuts.
-
 \begin{proof}
-    Let $O\cut[<]$ be an arithmetic operator on the space of lower cuts. By \cite{rudin}, pages 17-21, the usual arithmetic operators satisfy the properties of an ordered field. For $n$-ary operators, define $O\cut[](
-    \tuple{\cut[x_i]} ) = \overline{O\cut[<]( \tuple{\qlt[x_i]} )}$. In words, take the lower cut of the given cuts, operate on them, then use the completion to cuts via Proposition \ref{br--lowcutdef}. Since the completion to cuts is canonical, equality is preserved under this correspondence.
-
-    Define operators on relations via operators on cuts by using $\xrel[O](\tuple{\!\xrel[x_i]}) = \xrel[z]$ where 
-    $\cut[z] = O\cut[](\tuple{\cut[x_i]})$.  As the field properties hold on the arithmetic of the cuts, the properties transfer to the operators on the relations. For example, the commutativity of addition schematically comes from  
+    Let $\varphi$ map each relation to its cut. By Theorem~\ref{thm:order-cuts}, $\varphi$ is an order isomorphism, and it maps $\qrel{q}$ to the cut of $q$. Both sides are ordered fields in which the copy of $\mathbb{Q}$ is dense: for the relations by Proposition~\ref{prop:ordered-field}, for the cuts by \cite{rudin}. In such a field, for any $x$ and $y$,
     \[
-    \begin{aligned}
-     \xrel + \xrel[y] &\longrightarrow \cut + \cut[y] \\
-     &\longrightarrow \qlt + \qlt[y] \\ 
-     &= \qlt[y] + \qlt \\
-     &\longrightarrow \cut[y] + \cut \\
-     &\longrightarrow \xrel[y] + \xrel   
-    \end{aligned}
+    x + y = \sup \{a + c : a, c \in \mathbb{Q},\ a < x,\ c < y\},
     \]
-     where the equality is established by \cite{rudin}. To do this with the operator notation, let $O(x,y) = x + y$ and $P(x,y)= y + x$. Then the goal is to show $\xrel[O](\xrel, \xrel[y]) = \xrel[P](\xrel, \xrel[y])$ which will follow from $O\cut[<](\qlt[x],\qlt[y]) = P\cut[<] (\qlt[x], \qlt[y])$ as argued below. 
-        
-    In general, let $O$ and $P$ be two operators such that $O\cut[<](\tuple{\qlt[x_i]}) = P\cut[<](\tuple{\qlt[x_i]})$. Then the goal is to show $\xrel[O](\tuple{\!\xrel[x_i]}) = \xrel[P](\tuple{\!\xrel[x_i]})$ which will hold true, by definition, if and only if $O\cut[](\tuple{\cut[x_i]}) =P\cut[](\tuple{\cut[x_i]}) $, which, in turn, holds if and only if $\overline{O\cut[<](\tuple{\qlt[x_i]})} = \overline{P\cut[<](\tuple{\qlt[x_i]})}$. The last equality follows from  the starting assumption that  $O\cut[<](\tuple{\qlt[x_i]}) = P\cut[<](\tuple{\qlt[x_i]})$.
+    and for $x, y > 0$, $xy = \sup \{ac : a, c \in \mathbb{Q},\ 0 < a < x,\ 0 < c < y\}$. Indeed, every element of the first set is less than $x + y$, and if $r < x + y$, then with $\delta = x + y - r$, density gives rationals $a$ and $c$ with $x - \frac{\delta}{2} < a < x$ and $y - \frac{\delta}{2} < c < y$, so $a + c > r$. For the product, every element is less than $xy$, and for $0 < r < xy$, choose a rational $a$ with $\frac{r}{y} < a < x$ and $a > 0$, and then a rational $c$ with $\frac{r}{a} < c < y$, so $ac > r$.
 
-    In what follows, $\cdot$ will stand in generically for $+$ and $*$. The notation $x^{-1}$ for $\cdot$ will stand in for $-x$ and $\frac{1}{x}$ for $+$ and $*$, respectively. The number $1$ will represent the identity for the generic operator.
-    \begin{itemize}
-        \item Commutativity. $O(x,y) = x \cdot y$ and $P(x,y)= y \cdot x$
-        \item Associativity. $O(x,y,z)= (x\cdot y) \cdot z$ and $P(x,y,z)=x \cdot (y \cdot z)$
-        \item Distributive.  $O(x,y,z)= x*(y+x)$ and $P(x,y,z)= (x*y) + (x*z)$
-        \item Identity. $O(x) = 1 \cdot x$ and $P(x)= x$
-        \item Inverse. $O(x) = x \cdot x^{-1}$ and $P(x)= 1$.
-    \end{itemize}
-    
-    Apply the equality argument above to all of them noting that the lower cut equality for each of them has been established in Rudin. 
-
-    The rest of the theorem was established earlier. 
+    An order isomorphism preserves least upper bounds, and $\varphi$ fixes the rationals, so $a < x$ exactly when $a < \varphi(x)$ for rational $a$. Hence
+    \[
+    \varphi(x + y) = \sup \{a + c : a < \varphi(x),\ c < \varphi(y)\} = \varphi(x) + \varphi(y),
+    \]
+    and likewise $\varphi(xy) = \varphi(x)\varphi(y)$ for positive $x$ and $y$. Additivity gives $\varphi(-x) = -\varphi(x)$, and the sign rules then give $\varphi(xy) = \varphi(x)\varphi(y)$ for all $x$ and $y$.
 \end{proof}
-\endgroup
 
-While the above suffices, some exploration of what it means for intervals is useful. The arithmetic of the relations  can be described as doing the arithmetic on the endpoints of intervals. This creates a core of intervals which can then be expanded to the full relation. 
+This is a special case of the uniqueness of complete ordered fields; only the part needed here has been given. Together with Proposition~\ref{prop:ordered-field}, it establishes that the rational betweenness relations form a complete ordered field with the rational numbers as a dense subset, canonically isomorphic to the Dedekind cuts.
+
+It is also useful to see the correspondence explicitly. As in Section~\ref{sec:arithmetic}, the arithmetic of the relations is the arithmetic on the endpoints of intervals. This creates a core of intervals which generates the full relation. 
 
 To make the correspondence with Dedekind cuts easier, the intervals in the core of the arithmetic will be taken to be Spaced intervals. An $x$-\textbf{Spaced interval} is an $x$-related interval $a \rint b$ such that neither $a$ nor $b$ are roots of the relation. If the labeling is such that $a \leq b$, then it can be concluded that $a < b$, $a \in \qlt$ and $b \in \qgt$.
 
@@ -859,7 +1031,7 @@ In particular, imagine trying to get close to $\pi$ and let's say it is known th
 
 \section{Conclusion}
 
-Rational Betweenness Relations have been established to be a model of real numbers using Dedekind Cuts. The path in this paper is not the only way to establish this. In \cite{taylor24oraclerbr}, the approach is to define another kind of object, called an oracle, which answers Yes or No when given an interval; the intent is that Yes means the real number it represents is in the given interval. It has similar properties to the Rational Betweenness Relations, but allows for a fuzzier, more indeterminate nature. It is closer to numerical work and helps with the actual computational difficulties of dealing with real numbers and the inability to say when two real numbers are definitively equal. 
+Rational Betweenness Relations have been shown directly to form a complete ordered field, and the canonical bijection with Dedekind cuts has been shown to be an isomorphism. The functions that can be carried from the rationals to the relations are exactly those that are continuous at every point that is not rooted, which explains why such functions may jump at rationals but not at irrationals. The path in this paper is not the only way to establish these facts. In \cite{taylor24oraclerbr}, the approach is to define another kind of object, called an oracle, which answers Yes or No when given an interval; the intent is that Yes means the real number it represents is in the given interval. It has similar properties to the Rational Betweenness Relations, but allows for a fuzzier, more indeterminate nature. It is closer to numerical work and helps with the actual computational difficulties of dealing with real numbers and the inability to say when two real numbers are definitively equal. 
 
 Rational betweenness relations are a new way of perceiving the real numbers. They give a clear and accessible definition while also being able to help with computing out the number. They encourage precise thinking about the imprecision associated with a real number. The concept also has the promise of generalizations to many other spaces. They present a way for how finite beings can meaningfully claim knowledge of an inherently infinite real number. 
 
