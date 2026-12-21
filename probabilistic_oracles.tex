@@ -1,0 +1,453 @@
+\documentclass[12pt]{article}
+\usepackage{personal}
+\usepackage{realoracles}
+\usepackage{booktabs}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{rmk}[theorem]{Remark}
+
+% Notation used throughout this paper
+\newcommand{\Rel}{\overline{\mathbb{Q}}}           % the set of rational betweenness relations
+\newcommand{\dist}[2]{|#1 ; #2|}                   % distance between rationals or intervals
+\newcommand{\hull}{\operatorname{hull}}
+\newcommand{\Dref}{\cite{taylor24dedekind}}        % the betweenness relations paper
+\newcommand{\Oref}{\cite{taylor24oraclerbr}}       % the oracles paper
+\newcommand{\Prob}{\operatorname{Pr}}
+\newcommand{\Tar}{\mathcal{T}}                     % target set
+
+
+\title{Probabilistic Oracles for Real Numbers}
+
+\jtauthor
+\date{\today}
+
+
+\begin{document}\maketitle
+\begin{abstract}
+Many numerical methods produce intervals that contain the quantity sought only with high probability: Monte Carlo estimates, randomized algorithms, and statistical measurements. This paper adapts the oracle framework of the companion papers on rational betweenness relations and on oracles to such methods. The basic object is a $p$-generator for a real number $x$: a random procedure that, asked for an interval shorter than $\varepsilon$, returns an interval containing $x$ with probability at least $1 - p$. Three results organize the theory. If $p < 1/2$, a $p$-generator determines its real number uniquely, and the bound $1/2$ is sharp. Failure probabilities add under arithmetic and continuous functions, with no assumption of independence. With independent runs, a majority vote over intervals, called the majority hull, buys any desired confidence at a logarithmic cost. Confidence can be bought in this way but never confirmed: no finite record of runs certifies the number. A final part turns to the Bayesian reading, in which the quantity itself is unknown and may change over time. Bayesian confidence is an average over a prior rather than a guarantee for each value, and enough data turns it into the frequentist kind. A quantity that changes by random steps can be tracked only to a fixed resolution, so it is described by a coarse oracle and not by a graded one.
+\end{abstract}
+
+
+\section{Introduction}
+
+The companion paper \Dref{} defines a real number $x$ as a rational betweenness relation, the set of rational intervals that ought to contain $x$. The companion paper \Oref{} studies the procedures that produce such intervals, called oracles, and organizes them by how much they promise. Every promise there is certain. A coarse oracle may be imprecise, but what it says above its resolution is true.
+
+Much of numerical practice makes a different kind of promise. A Monte Carlo estimate of an integral comes with an interval that contains the integral with probability $0.99$. A measurement with Gaussian noise gives a $95\%$ confidence interval. A randomized algorithm is correct except with probability $2^{-40}$. Such an interval is not guaranteed to contain the quantity, and nothing in the output says whether it does. Yet these methods are used to compute quantities that are perfectly well defined, such as $\pi$ or the value of a given integral, and the results are trusted.
+
+This paper fits these methods into the oracle framework. The guiding choice is the frequentist one: the real number $x$ is fixed, and the randomness lives only in the runs of the procedure. A probability is then a statement about runs, exactly as a confidence level is a statement about how often a procedure for producing intervals covers the true value. Section~\ref{sec:bayes} takes up the Bayesian reading, in which the quantity is unknown, described by beliefs, and possibly changing.
+
+The basic object is a random version of the fine generators of \Oref{}.
+\begin{itemize}
+    \item A \textbf{$p$-generator} for $x$ returns, given $\varepsilon > 0$, an interval shorter than $\varepsilon$ that is an $x$-interval with probability at least $1 - p$ (Section~\ref{sec:defs}). Oracles are built from generators exactly as in the certain case.
+    \item \textbf{The one-half threshold.} If $p < 1/2$, a $p$-generator determines $x$ uniquely. For $p = 1/2$ this fails (Theorem~\ref{thm:threshold}).
+    \item \textbf{The union bound.} Failure probabilities add under arithmetic and functions with a modulus of continuity, with no assumption about how the randomness of different inputs is related (Theorem~\ref{thm:union}).
+    \item \textbf{Amplification.} With independent runs, the majority hull of $k$ runs fails with probability at most $e^{-2k(1/2 - p)^2}$, so confidence costs a logarithmic number of runs (Theorem~\ref{thm:amplification}).
+    \item \textbf{No certification.} Every finite record of runs is consistent with a generator for a different number (Proposition~\ref{prop:no-cert}). Confidence can be bought but not confirmed.
+\end{itemize}
+The union bound is used as the default rule for combining confidence because it never overstates it. Independence is a genuine extra assumption, often false when several estimates are computed from the same sample, and it is used here only for one job: repeating runs to buy confidence.
+
+Section~\ref{sec:examples} works through Monte Carlo integration, which turns out to be naturally both coarse and probabilistic, and measurements with Gaussian and with Cauchy noise; for the latter, averaging does not help at all, while the majority hull works. Section~\ref{sec:bayes} develops the Bayesian reading on a finite grid, shows that Bayesian confidence is an average over the prior, proves that enough data turns it into frequentist confidence, and treats quantities that change over time. Section~\ref{sec:ladder} adds a row on confidence to the summary of \Oref{} of where undecidability lives.
+
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Results used from the companion papers}
+
+The notation of \Dref{} and \Oref{} is used freely. Intervals are rational, inclusive, and nonempty, and written $a \rint b$ with $a \leq b$ when order matters. Letters $a$ through $w$ denote rationals, $x, y, z$ denote relations, and $\delta, \varepsilon, \eta$ denote positive rationals unless said otherwise. If $a \xrel b$, then $a \rint b$ is an $x$-interval. The length of $I = a \rint b$ is $|I| = b - a$, $\dist{I}{J}$ is the distance between intervals ($0$ if they meet), $\halo{I}$ is the exclusive $\delta$-halo and $\clhalo{I}$ the inclusive one, and $\hull$ is the smallest interval containing a bounded set of rationals.
+
+The following facts about relations are used. The first five are from \Dref{}; the last two are from \Oref{}.
+\begin{enumerate}[label=(F\arabic*), ref=(F\arabic*)]
+    \item\label{F:intersect} Any two $x$-intervals intersect, and their intersection is an $x$-interval. Hence the intersection of finitely many $x$-intervals is an $x$-interval.
+    \item\label{F:contain} An interval is an $x$-interval exactly when it meets every $x$-interval. In particular, an interval containing an $x$-interval is an $x$-interval.
+    \item\label{F:different} If $x \neq y$, there are an $x$-interval and a $y$-interval that are disjoint.
+    \item\label{F:generation} A fine family (a set of pairwise intersecting intervals containing intervals of every positive length) is contained in exactly one relation, the relation it generates.
+    \item\label{F:order} $\Rel$ is a complete ordered field containing $\mathbb{Q}$ as a dense subfield via $q \mapsto \qrel{q}$. For $a \leq b$, $a \rint b$ is an $x$-interval exactly when $\qrel{a} \leq x \leq \qrel{b}$.
+    \item\label{F:soundness} (Interval soundness, \Oref{}.) If $I$ is an $x$-interval and $J$ a $y$-interval, then $I + J$, $-I$, and $I \cdot J$ are intervals of $x + y$, $-x$, and $xy$, and if $0 \notin I$, then $1/I$ is a $1/x$-interval.
+    \item\label{F:functions} (Coarse functions, \Oref{}.) Let $F$ be an interval extension of a function $f$ on an interval $U$, with modulus $\omega$: $F(I) \supseteq f(I)$ and $|F(I)| \leq \omega(|I|)$ for every interval $I \subseteq U$. If $I \subseteq U$ is an $x$-interval, then $f$ is compatible at $x$ and $F(I)$ is an $\overline{f}(x)$-interval.
+\end{enumerate}
+
+For a relation $x$ and an interval $I$, say that $x$ is \textbf{farther than $\delta$ from $I$} if some $x$-interval $K$ has $\dist{K}{I} > \delta$. By \ref{F:order}, this holds exactly when $x$ lies outside the inclusive halo $\clhalo{I}$, so an $x$ that is not farther than $\delta$ from $I$ is either in $I$ or within $\delta$ of it.
+
+\subsection{Random procedures}
+
+A \textbf{random procedure} is a procedure whose output, for each input, follows a probability distribution. Outputs are rational intervals, possibly with a flag, so each distribution is on a countable set, and every event used below is a set of possible outputs. When the randomness comes from a finite string of random bits, as in an algorithm, all probabilities are rational, and no infinite object is involved. When it comes from nature, as in a measurement, the distribution is part of the model of the measurement, and the paper is explicit about where such a model is assumed.
+
+Several runs, of one procedure or of several, have a joint distribution whose marginals are the distributions of the individual runs. Nothing about the joint distribution is assumed unless said: runs may share randomness, as when two estimates are computed from the same sample. Runs are \textbf{independent} when their joint distribution is the product of the marginals. Independence is always stated as a hypothesis where it is used.
+
+The one inequality needed beyond finite additivity is Hoeffding's \cite{hoeffding1963}: if $S$ is the sum of $k$ independent random variables with values in an interval of length $c$, then for $s > 0$,
+\[
+\Prob\bigl(S - \mathbb{E} S \leq -s\bigr) \leq \exp\!\left(-\frac{2 s^2}{k c^2}\right),
+\]
+and the same bound holds for $\Prob(S - \mathbb{E} S \geq s)$.
+
+
+\section{Generators and Oracles}\label{sec:defs}
+
+\subsection{Definitions}
+
+\begin{defn}[$p$-generator]\label{def:generator}
+    Let $x$ be a relation, $0 \leq p < 1$, and $\eta \geq 0$ rational. A random procedure $G$ that, given a rational $\varepsilon > 0$ with $\varepsilon > \eta$, returns an interval shorter than $\varepsilon$, is an \textbf{$(\eta, p)$-generator for $x$} if for every such $\varepsilon$, a run of $G(\varepsilon)$ returns an $x$-interval with probability at least $1 - p$. A run that returns an $x$-interval is \textbf{good} for $x$, and $p$ is the \textbf{failure rate}. A $(0, p)$-generator is called a \textbf{$p$-generator}.
+
+    A \textbf{confident generator} for $x$ is a random procedure $G(\varepsilon, p)$ with an extra input $0 < p < 1$ such that for each $p$, the procedure $G(\cdot, p)$ is a $p$-generator for $x$.
+\end{defn}
+
+Two requirements of different kinds are combined here. The length of the output is a structural requirement and holds on every run, good or bad. Being an $x$-interval is the probabilistic requirement. Separating them is what makes the theory simple: whatever happens, the user receives an interval of the requested size, and the only question is whether it is right.
+
+A $0$-generator is a fine generator in the sense of \Oref{}: two outputs are both $x$-intervals and so intersect, and they come in every length. An $(\eta, 0)$-generator is a certain coarse procedure, and the resolution $\eta$ plays the role it plays for coarse oracles: requests below $\eta$ are not honored. A confident generator is the probabilistic counterpart of a graded oracle, with the confidence level as a second budget beside the resolution.
+
+Oracles are defined in the same spirit. An oracle-type $R$ in the sense of \Oref{} takes an interval $I$ and a tolerance $\delta$ and returns $(1, J)$, $(0, J)$, $(0)$, or $(-1)$, where $J$ is a prophecy, subject to the structural Range property: an output $(1, J)$ has $J$ meeting $I$ and $J \subseteq \halo{I}$, and an output $(0, J)$ has $J$ disjoint from $I$. Here the bare output $(0)$ is not used, since its Range condition refers to all prophecies and is not a property of a single run.
+
+\begin{defn}[Probabilistic oracle]\label{def:oracle}
+    Let $R$ be a random oracle-type, $x$ a relation, and $\eta \geq 0$, $0 \leq p < 1$. A run of $R(I, \delta)$ is \textbf{good} for $x$ if
+    \begin{enumerate}
+        \item any prophecy it returns is an $x$-interval;
+        \item if $I$ is an $x$-interval, it answers Yes;
+        \item if $x$ is farther than $\delta$ from $I$, it answers No.
+    \end{enumerate}
+    $R$ is an \textbf{$(\eta, p)$-oracle for $x$} if for every $I$ and every $\delta > \eta$, a run of $R(I, \delta)$ is good with probability at least $1 - p$. A \textbf{confident oracle} for $x$ is a random oracle-type $R(I, \delta; p)$ that is a $(0, p)$-oracle for $x$ for each $p$.
+\end{defn}
+
+When $x$ lies outside $I$ but within $\delta$ of it, either answer is good. This is the gray zone that the halo creates in \Oref{}, and it is what makes a finite test possible.
+
+\begin{defn}[Targets]
+    The \textbf{target set} $\Tar_{\eta, p}(G)$ of a random procedure $G$ is the set of relations $x$ for which $G$ is an $(\eta, p)$-generator (or oracle) for $x$. An \textbf{$(\eta, p)$-generator}, without ``for $x$'', is a random procedure with a nonempty target set, and likewise for oracles.
+\end{defn}
+
+The target set plays the role of the compatibility set of a coarse oracle in \Oref{}. A procedure can have several targets: a procedure that is a $0.1$-generator for $x$ is also a $0.1$-generator for any $y$ close enough that the good outputs for $x$ are usually $y$-intervals too. The next section shows that, for small failure rates, this is the only way it can happen.
+
+\subsection{The certain case and the passage between generators and oracles}
+
+\begin{proposition}\label{prop:certain}
+    Let $R$ be a $(0, 0)$-oracle for $x$ that never returns $(-1)$; that is, every run is good at every tolerance. Then $R$ is a complete oracle in the sense of \Oref{}, and its relation is $x$.
+\end{proposition}
+
+\begin{proof}
+    Every prophecy is an $x$-interval, so by \ref{F:generation} the relation of $R$ is $x$ once $R$ is shown to be a complete oracle. Existence: ask about any $x$-interval. Separation: if $a \rint b$ is a prophecy and $m \in a \rint b$, one of $a \rint m$ and $m \rint b$ is an $x$-interval by the Separation property of relations, and every run on it answers Yes. Disjointness: if $J$ is a prophecy, $I$ is disjoint from $J$, and $\delta < \dist{I}{J}$, then $x$ is farther than $\delta$ from $I$, witnessed by $J$, so every run answers No. Certainty is assumed. Consistency: an interval containing a prophecy is an $x$-interval by \ref{F:contain}, so every run answers Yes. Closed: if every halo $\halo{q}$ contains a prophecy, then $q$ lies in every $x$-interval, since an $x$-interval $K$ missing $q$ and a prophecy in $\halo{q}$ with $\delta < \dist{q}{K}$ would be disjoint $x$-intervals. So $q \rint q$, and hence $q \rint b$, is an $x$-interval, and every run on $q \rint b$ answers Yes.
+\end{proof}
+
+\begin{proposition}[Generator to oracle]\label{prop:gen-to-oracle}
+    Let $G$ be an $(\eta, p)$-generator for $x$. The random oracle-type $R_G$ that runs $J = G(\delta)$ and returns $(1, J)$ if $J$ meets $I$ and $(0, J)$ otherwise is an $(\eta, p)$-oracle for $x$. If $G$ is a confident generator, running $G(\delta, p)$ gives a confident oracle.
+\end{proposition}
+
+\begin{proof}
+    Range holds on every run: $|J| < \delta$, so if $J$ meets $I$, then $J \subseteq \halo{I}$. Suppose $\delta > \eta$ and the run of $G(\delta)$ is good, so $J$ is an $x$-interval. The prophecy is an $x$-interval. If $I$ is an $x$-interval, $J$ meets it by \ref{F:intersect} and the answer is Yes. If some $x$-interval $K$ has $\dist{K}{I} > \delta$, then $J$ meets $K$, and if $J$ also met $I$, the distance from $K$ to $I$ would be at most $|J| < \delta$; so $J$ misses $I$ and the answer is No. Thus a good run of $G$ gives a good run of $R_G$.
+\end{proof}
+
+The converse runs the Bisection Algorithm of \Oref{}, and it is where failure probabilities first have to be budgeted, since bisection makes unboundedly many runs.
+
+\begin{theorem}[Oracle to generator]\label{thm:oracle-to-gen}
+    Let $R$ be a confident oracle for $x$, and let $P_0$ be an $x$-interval. The following is a confident generator for $x$. Given $\varepsilon$ and $p$, set $P_0$ as the current interval. At step $i = 0, 1, 2, \ldots$, if the current interval $P_i = a_i \rint b_i$ has length $\ell_i < \varepsilon$, return it. Otherwise let $m_i$ be the midpoint and $\delta_i = \ell_i / 12$, run $R(a_i \rint m_i, \delta_i; p/2^{i+2})$ and $R(m_i \rint b_i, \delta_i; p/2^{i+2})$, and let $P_{i+1}$ be the prophecy of a Yes answer if there is one, and $a_i \rint m_i$ otherwise. The procedure stops after at most $2\ell_0/\varepsilon + 1$ steps, and for every $n$, the probability that $P_0, \ldots, P_n$ are all $x$-intervals is at least $1 - p$.
+\end{theorem}
+
+\begin{proof}
+    A Yes prophecy lies in the $\delta_i$-halo of a half of $P_i$, so its length is less than $\ell_i/2 + 2\delta_i = 2\ell_i/3$; the fallback $a_i \rint m_i$ has length $\ell_i/2$. So $\ell_{i+1} < 2\ell_i/3$ on every run, and the bound on the number of steps is that of \Oref{}. If $P_i$ is an $x$-interval and both runs at step $i$ are good, then one half of $P_i$ is an $x$-interval, by the Separation property of relations, so that run answers Yes, and every Yes prophecy is an $x$-interval; so $P_{i+1}$ is an $x$-interval. By the union bound, the probability that some run among the first $n$ steps is bad is at most $\sum_{i \geq 0} 2 p / 2^{i+2} = p$, no matter how the runs depend on each other. When no run is bad, every $P_i$ is an $x$-interval by induction.
+\end{proof}
+
+The geometric budget $p/2^{i+2}$ is the general device for unbounded processes. It also shows how the certain theory sits inside the probabilistic one: when all runs of the bisection are good, the prophecies $P_0, P_1, \ldots$ form a fine family that generates $x$, by \ref{F:generation}, and the theorem says that this happens, on every finite stretch, with probability at least $1 - p$.
+
+
+\section{The One-Half Threshold}\label{sec:threshold}
+
+A certain coarse oracle determines an interval of compatible values, and a proto-oracle determines a single relation. The probabilistic analogue of this is a threshold on the failure rate.
+
+\begin{theorem}[One-half threshold]\label{thm:threshold}
+    Let $p < 1/2$.
+    \begin{enumerate}[label=(\alph*)]
+        \item If $G$ is an $(\eta, p)$-generator for both $x$ and $y$, then every $x$-interval is within distance less than $\varepsilon$ of every $y$-interval, for every $\varepsilon > \eta$. Hence $|x - y| \leq \qrel{\eta}$.
+        \item If $G$ is a $p$-generator for both $x$ and $y$, then $x = y$. So a $p$-generator, and a confident generator, has exactly one target.
+        \item The same holds for $(\eta, p)$-oracles and $p$-oracles.
+    \end{enumerate}
+    The bound is sharp: for every $p \geq 1/2$ there are $p$-generators with two different targets.
+\end{theorem}
+
+\begin{proof}
+    (a) Fix $\varepsilon > \eta$. A run of $G(\varepsilon)$ is good for $x$ with probability at least $1 - p > 1/2$, and good for $y$ with probability at least $1 - p > 1/2$. The two events cannot be disjoint, so some possible output $J$ is both an $x$-interval and a $y$-interval, and $|J| < \varepsilon$. By \ref{F:intersect}, $J$ meets every $x$-interval $A$ and every $y$-interval $B$, so $\dist{A}{B} \leq |J| < \varepsilon$. For the bound on $|x - y|$, suppose $x < y$ and $y - x > \qrel{\eta}$. By density there are rationals $c < d$ with $x < \qrel{c}$, $\qrel{d} < y$, and $d - c > \eta$. By \ref{F:order} there is an $x$-interval below $c$ and a $y$-interval above $d$, at distance more than $\eta$, which contradicts the first part with $\varepsilon$ between $\eta$ and that distance.
+
+    (b) With $\eta = 0$, any $x$-interval and $y$-interval are at distance $0$, so they meet; by \ref{F:different}, $x = y$. A confident generator is a $p$-generator for $p = 1/4$.
+
+    (c) For an oracle, let $A$ be an $x$-interval and $B$ a $y$-interval with $\dist{A}{B} > \delta > \eta$. A run of $R(A, \delta)$ is good for $x$, and so answers Yes, with probability more than $1/2$; it is good for $y$, and so answers No, with probability more than $1/2$. No run does both, a contradiction. So any $x$-interval and $y$-interval are within $\eta$ of each other, and the rest is as in (a) and (b).
+
+    For sharpness, let $G(\varepsilon)$ return $0 \rint 0$ with probability $1/2$ and $1 \rint 1$ with probability $1/2$. It is a $1/2$-generator for both $\qrel{0}$ and $\qrel{1}$, and hence a $p$-generator for both for every $p \geq 1/2$.
+\end{proof}
+
+The proof uses no independence and nothing about the joint behavior of runs; it is about a single run. It is the probabilistic counterpart of Near Intersection in \Oref{}: there, two prophecies of a coarse oracle must be close because both are certain; here, two targets of a generator must be close because more than half of the probability backs each of them.
+
+The theorem says that the target is \emph{determined}, not that it can be \emph{found}. A $0.4$-generator gives a wrong interval on two runs out of five, and a single run says nothing about which kind it was. Finding the target with high confidence is the subject of Section~\ref{sec:amplify}, and it turns out to be possible under exactly the same threshold.
+
+
+\section{Combining Confidence}\label{sec:combine}
+
+\subsection{The union bound}
+
+Arithmetic on generators is interval arithmetic on their outputs, as in \Oref{}, and the only new question is the failure rate of the result. The answer used in this paper is the simplest one.
+
+\begin{theorem}[Union bound]\label{thm:union}
+    Let $G_1, \ldots, G_n$ be generators, $G_i$ a $p_i$-generator for $x_i$. Let $U_1, \ldots, U_n$ be intervals and $F$ a procedure assigning an interval to each tuple of intervals $I_i \subseteq U_i$, such that for some modulus $\omega$ and relation $z$:
+    \begin{itemize}
+        \item $|F(I_1, \ldots, I_n)| \leq \omega(\max_i |I_i|)$, and
+        \item if each $I_i$ is an $x_i$-interval, then $F(I_1, \ldots, I_n)$ is a $z$-interval.
+    \end{itemize}
+    Suppose $U_i \supseteq \clhalo[g]{K_i}$ for some $x_i$-interval $K_i$ and some $g > 0$. Given $\varepsilon$, choose $t \leq g$ with $\omega(t) < \varepsilon$, run $J_i = G_i(t)$ for each $i$, and return $F(J_1, \ldots, J_n)$ if every $J_i \subseteq U_i$, and $0 \rint 0$ otherwise. This is a $(p_1 + \cdots + p_n)$-generator for $z$, whatever the joint distribution of the runs.
+\end{theorem}
+
+\begin{proof}
+    The output is shorter than $\varepsilon$ on every run. If every $J_i$ is good, then $J_i$ meets $K_i$ by \ref{F:intersect} and is shorter than $g$, so $J_i \subseteq U_i$, and the output $F(J_1, \ldots, J_n)$ is a $z$-interval. So the output can fail to be a $z$-interval only if some $J_i$ is bad, and $\Prob(\text{some } J_i \text{ is bad}) \leq \sum_i \Prob(J_i \text{ is bad}) \leq \sum_i p_i$.
+\end{proof}
+
+The hypotheses are those that \Oref{} verifies for arithmetic and for functions.
+\begin{itemize}
+    \item \textbf{Sums and negatives.} $F(I, J) = I + J$ and $F(I) = -I$ satisfy the hypotheses for $z = x + y$ and $z = -x$ with $\omega(t) = 2t$ and $\omega(t) = t$ and any $U_i$, by \ref{F:soundness}.
+    \item \textbf{Products and reciprocals.} If every element of $U_1$ and $U_2$ is at most $M$ in absolute value, then $F(I, J) = I \cdot J$ works for $z = xy$ with $\omega(t) = 2Mt$. If every element of $U$ is at least $\mu > 0$ in absolute value, $F(I) = 1/I$ works for $z = 1/x$ with $\omega(t) = t/\mu^2$.
+    \item \textbf{Functions.} An interval extension $F$ of $f$ on $U$ with modulus $\omega$ works for $z = \overline{f}(x)$, by \ref{F:functions}.
+\end{itemize}
+Expressions are handled by composing these, adding the failure rates of all generator runs used. Only the inputs carry failure rates: the interval evaluation is deterministic.
+
+\subsection{Why the union bound}
+
+Three rules for combining failure rates are available, and they answer different questions.
+
+\begin{center}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.33\linewidth}p{0.36\linewidth}@{}}
+\toprule
+Rule & Failure rate & Requires \\
+\midrule
+Union bound & at most $p_1 + \cdots + p_n$ & Nothing. \\
+Independent product & at most $1 - (1 - p_1) \cdots (1 - p_n)$ & Independent runs of the inputs. \\
+Amplification & at most $e^{-2k(1/2 - p)^2}$ for $k$ runs & Independent runs of one generator with $p < 1/2$ (Section~\ref{sec:amplify}). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The union bound is the default for three reasons.
+
+First, it is the worst case over all dependence, and it is attained. Let a single uniform random number $u \in \{1, \ldots, N\}$ drive two generators, the first failing exactly when $u \leq p_1 N$ and the second exactly when $p_1 N < u \leq (p_1 + p_2) N$, each failure producing an interval far from its target. Then the sum fails with probability exactly $p_1 + p_2$. So the union bound never overstates confidence, and no better bound holds without assumptions. Dependence of this kind is common: two estimates computed from the same Monte Carlo sample, or two quantities read from the same instrument, are not independent.
+
+Second, it is additive. A computation can carry a confidence budget in the same way it carries a resolution budget: just as $\varepsilon$ is split into $\varepsilon/2 + \varepsilon/2$ for a sum, $p$ is split into $p/2 + p/2$. For an unbounded process the budget is spent geometrically, as in Theorem~\ref{thm:oracle-to-gen}.
+
+Third, little is lost. By inclusion and exclusion, the independent product $1 - \prod_i (1 - p_i)$ is at least $\sum_i p_i - \sum_{i < j} p_i p_j$, so for small failure rates the two rules differ only in second-order terms. Independence is a real assumption about the world, and the framework treats it as it treats other idealizations in \Oref{}: it is named where it enters. In this paper it enters only in amplification.
+
+\subsection{Comparison with confidence}
+
+The coarse comparison of \Oref{} carries over directly.
+
+\begin{proposition}[Probable comparison]\label{prop:compare}
+    Let $G$ be a $p$-generator for $x$ and $H$ a $q$-generator for $y$. Run $J = G(\varepsilon)$ and $K = H(\varepsilon)$, and report $x < y$ if $J$ lies entirely below $K$, $x > y$ if entirely above, and ``within $2\varepsilon$'' if they meet. With probability at least $1 - p - q$ the report is correct: in the third case, $\hull(J \cup K)$ is an interval of both $x$ and $y$ of length less than $2\varepsilon$.
+\end{proposition}
+
+\begin{proof}
+    With probability at least $1 - p - q$ both runs are good. Then the first two reports are correct by \ref{F:order}, and in the third, $\hull(J \cup K)$ contains $J$ and $K$, is an interval of both by \ref{F:contain}, and has length at most $|J| + |K| < 2\varepsilon$.
+\end{proof}
+
+At a fixed resolution and a fixed failure rate, comparison is a finite computation, as in the coarse case. The new feature is that even a report of $x < y$, which is final in the certain setting, now carries a failure rate.
+
+
+\section{Amplification}\label{sec:amplify}
+
+\subsection{The majority hull}
+
+To buy confidence one repeats runs and votes. For yes-or-no answers the vote is a majority; for intervals it is the following.
+
+\begin{defn}[Majority hull]
+    Let $J_1, \ldots, J_k$ be intervals, and let $M$ be the set of rationals lying in more than $k/2$ of them. The \textbf{majority hull} of $J_1, \ldots, J_k$ is $\hull(M)$ if $M$ is nonempty, and $J_1$ otherwise.
+\end{defn}
+
+\begin{lemma}[Majority hull]\label{lem:majority}
+    Let $H$ be the majority hull of $J_1, \ldots, J_k$.
+    \begin{enumerate}[label=(\alph*)]
+        \item $H$ is a rational interval, and $|H| \leq \max_j |J_j|$.
+        \item If more than $k/2$ of the $J_j$ are $x$-intervals, then $H$ is an $x$-interval.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    (a) $M$ is the union, over sets $S$ of more than $k/2$ indices, of the intersections $\bigcap_{j \in S} J_j$. Each of these is empty or an interval with ends among the ends of the $J_j$, so $M$ is a finite union of rational intervals and $H$ has ends $u \leq v$ in $M$. Each of $u$ and $v$ lies in more than $k/2$ of the $J_j$, so some $J_j$ contains both, and $v - u \leq |J_j|$. If $M$ is empty, $H = J_1$.
+
+    (b) Let $S$ be the set of indices of the $x$-intervals. By \ref{F:intersect}, $K = \bigcap_{j \in S} J_j$ is an $x$-interval, and every point of $K$ lies in $|S| > k/2$ of the intervals, so $K \subseteq M \subseteq H$. By \ref{F:contain}, $H$ is an $x$-interval.
+\end{proof}
+
+The lemma is deterministic. It says that the majority hull is right whenever more than half of its inputs are right, however the wrong ones are placed, and it never makes the interval longer. It is a median for intervals.
+
+\begin{theorem}[Amplification]\label{thm:amplification}
+    Let $G$ be a $p$-generator for $x$ with $p < 1/2$. For $k \geq 1$, let $G_k(\varepsilon)$ run $G(\varepsilon)$ $k$ times independently and return the majority hull. Then $G_k$ is a $p_k$-generator for $x$ with
+    \[
+    p_k \leq \exp\!\bigl(-2k(1/2 - p)^2\bigr).
+    \]
+    Consequently, $G(\varepsilon, p') = G_k(\varepsilon)$ with $k = \lceil \ln(1/p') / (2(1/2 - p)^2) \rceil$ is a confident generator for $x$.
+\end{theorem}
+
+\begin{proof}
+    Each output of $G_k(\varepsilon)$ is shorter than $\varepsilon$ by Lemma~\ref{lem:majority}(a). Let $S$ be the number of good runs, a sum of $k$ independent indicators each with mean at least $1 - p$. By Lemma~\ref{lem:majority}(b), the output is good unless $S \leq k/2$, which requires $S - \mathbb{E}S \leq -k(1/2 - p)$. By Hoeffding's inequality with $c = 1$, this has probability at most $\exp(-2k(1/2 - p)^2)$.
+\end{proof}
+
+With $p = 1/4$, about $8 \ln(1/p')$ runs suffice, so $p' = 10^{-9}$ costs $166$ runs. Confidence is cheap: each additional factor of $e$ in confidence costs a fixed number of runs.
+
+The threshold of Theorem~\ref{thm:threshold} and the threshold of amplification are the same, and not by coincidence. For $p \geq 1/2$, the two-point generator of Section~\ref{sec:threshold} has two targets, while a procedure with failure rate below $1/2$ can serve at most one of them. So no general method can turn runs of a $1/2$-generator into a generator for its target: the target is not determined.
+
+\subsection{Why the median and not the mean}
+
+The usual way to sharpen an estimate is to average readings. Averaging and the majority hull do different jobs. Averaging reduces the length of the interval when the errors have finite variance; the majority hull reduces the failure rate and never increases the length. When the errors have heavy tails, averaging can fail completely. Section~\ref{subsec:cauchy} gives an example in which the average of any number of readings is no better than one reading, while an interval around the median of the readings is a confident generator.
+
+The lemma also applies where there is no randomness at all. If $k$ laboratories each report an interval for a constant, and fewer than half of them are wrong, the majority hull is right, whatever the wrong ones report and even if they collude. Byzantine faults are tolerated as long as they are a minority.
+
+
+\section{No Certification}\label{sec:nocert}
+
+In the certain setting, the Certification Theorem of \Oref{} shows that a complete oracle settles every interval except those with the number itself as an end, and the open question is confined to the equality $x = \qrel{q}$. With probabilistic information the situation is different: nothing is ever settled.
+
+\begin{proposition}[No certification]\label{prop:no-cert}
+    Let $x \neq y$ have $0$-generators $A$ and $B$, and let $0 < p < 1/2$. Let $G_x$ run $A$ with probability $1 - p$ and $B$ with probability $p$, and let $G_y$ do the reverse. Then $G_x$ is a $p$-generator for $x$ and $G_y$ a $p$-generator for $y$, and every finite record of runs, of any inputs, has positive probability under $G_x$ if and only if it has positive probability under $G_y$.
+\end{proposition}
+
+\begin{proof}
+    A run of $G_x$ is good for $x$ whenever it runs $A$, which has probability $1 - p$. The possible outputs of $G_x(\varepsilon)$ and $G_y(\varepsilon)$ are the same, namely the possible outputs of $A(\varepsilon)$ and of $B(\varepsilon)$, each with positive probability under both, and this extends to finite records of independent runs and to any procedure applied to them.
+\end{proof}
+
+By Theorem~\ref{thm:threshold}, $G_x$ is not a $p$-generator for $y$, so the two procedures have different targets, yet no finite observation of them can tell which is which with certainty. Any test that looks at finitely many runs and reports the target, or reports that $x < \qrel{q}$, or reports any other property of the target, is wrong with positive probability on one of the two. What amplification does is make that probability as small as desired, at a logarithmic cost. Confidence can be bought, but not confirmed.
+
+This is a fourth kind of obstruction, beside the three of \Oref{}: resources (coarse versus graded), local tests (the $-1$ answer), and classification (equality with a rational). It is also the most pervasive, since it touches every conclusion and not one specific question.
+
+
+\section{Examples}\label{sec:examples}
+
+\subsection{Monte Carlo integration}
+
+Let $f$ be a function from the rationals in $0 \rint 1$ to the rationals in $0 \rint 1$ with $|f(u) - f(v)| \leq L|u - v|$, and let $x$ be the relation of $\int_0^1 f$, the relation generated by the intervals between lower and upper Riemann bounds. For $N \geq 1$, let $h = 2^{-N}$ and let $u$ be the midpoint of a cell $[jh, (j+1)h]$, with $j$ chosen uniformly from $2^N$ values using $N$ random bits. Then $\mathbb{E} f(u)$ is the midpoint sum $m_N$, and the Lipschitz bound gives $\qrel{m_N - Lh/4} \leq x \leq \qrel{m_N + Lh/4}$.
+
+Given $\varepsilon$ and $p$, choose $N$ with $Lh/4 < \varepsilon/8$, let $t = \varepsilon/8$ and $k \geq 32 \ln(2/p)/\varepsilon^2$, draw $k$ independent cells, and let $\bar f$ be the average of $f$ at their midpoints. By Hoeffding's inequality, $|\bar f - m_N| < t$ except with probability $2e^{-2kt^2} \leq p$, and then the interval $\clhalo[t + Lh/4]{\bar f}$, of length less than $\varepsilon/2$, is an $x$-interval by \ref{F:order}. So this is a confident generator for $x$. With $f(u) = 1/(1 + u^2)$, which has values in $\tfrac{1}{2} \rint 1$ and Lipschitz constant $1$, run at $\varepsilon/4$ and the output multiplied by $4$, it is a confident generator for $\pi$ by \ref{F:soundness}.
+
+Two features of this example recur. First, the procedure is both coarse and probabilistic: for fixed $N$, the bias $Lh/4$ is a deterministic resolution and the sampling error is probabilistic, so the fixed-$N$ procedure is an $(\eta, p)$-generator with $\eta$ about $Lh/2$. Letting $N$ grow with $1/\varepsilon$ removes the resolution. Second, the number of samples does not depend on the dimension: for a Lipschitz function on the $d$-dimensional cube, the same $k$ works, while a deterministic grid needs $2^{Nd}$ evaluations. This is the reason Monte Carlo methods are used, and the framework accounts for the price: a failure rate in place of a guarantee.
+
+\subsection{Measurement with Gaussian noise}
+
+A device measures a fixed quantity $x$ and returns readings $r_j = x + e_j$ rounded to a grid of spacing $h$, with the errors $e_j$ independent and normally distributed with mean $0$ and known standard deviation $\sigma$. This is a model of the device, and the conclusions are as good as the model. The average $\bar r$ of $k$ readings differs from the average of the unrounded readings by at most $h/2$, and the latter differs from $x$ by more than $s$ with probability at most $2e^{-ks^2/(2\sigma^2)}$. So the interval $\clhalo[s + h/2]{\bar r}$ is an $x$-interval except with that probability. With $s = \sigma\sqrt{2\ln(2/p)/k}$, rounded up to a rational, this is an $(h, p)$-generator for $x$, with $k$ chosen so that $2s + h < \varepsilon$. The grid spacing is a resolution that no number of readings removes, which is the measurement example of \Oref{} with probability added.
+
+\subsection{Measurement with Cauchy noise}\label{subsec:cauchy}
+
+Suppose instead the errors $e_j$ are independent with the Cauchy distribution of scale $c$, for which $\Prob(|e_j| \leq s) = \tfrac{2}{\pi}\arctan(s/c)$. The average of $k$ such errors has the same Cauchy distribution as a single error, so averaging $k$ readings gives exactly the information of one reading. No interval around the average of a fixed length shrinks its failure rate as $k$ grows.
+
+The median does better. Ignoring rounding, take $k$ odd and let $\tilde r$ be the median of the $k$ readings. For $s > 0$ let $q(s) = \tfrac{2}{\pi}\arctan(s/c)$, the probability that a reading lies within $s$ of $x$; each reading lies above $x + s$ with probability $(1 - q(s))/2$, and below $x - s$ with the same probability. The interval $\clhalo[s]{\tilde r}$, of length $2s$, fails to be an $x$-interval only if at least half the readings lie above $x + s$ or at least half lie below $x - s$. The number of readings above $x + s$ has mean $k(1 - q(s))/2$, so by Hoeffding's inequality it reaches $k/2$ with probability at most $\exp(-kq(s)^2/2)$, and likewise below. So $\clhalo[s]{\tilde r}$ is an $x$-interval except with probability at most $2e^{-kq(s)^2/2}$. For small $s$, $q(s) \approx 2s/(\pi c)$, so $k$ of order $(c/s)^2 \ln(1/p)$ readings give an interval of length $2s$ with failure rate $p$. This is the familiar $1/\sqrt{k}$ rate, recovered by the median where the mean gives nothing.
+
+\begin{rmk}
+    Theorem~\ref{thm:amplification} does not apply directly here, since for $s < c$ a single interval $\clhalo[s]{r_j}$ contains $x$ with probability $q(s) < 1/2$. The median succeeds because it needs less: not that most intervals around the readings are right, but that the wrong readings do not pile up on one side. This two-sided count is what lets readings that are individually unlikely to be close still determine $x$ to within $s$.
+\end{rmk}
+
+
+\section{The Bayesian Reading}\label{sec:bayes}
+
+So far the quantity $x$ has been fixed and known to exist, as $\pi$ or a given integral is, and the probability has belonged to the procedure. This is the right reading for a computation. For a quantity in the world, such as the mass of an object or the position of a moving one, the Bayesian reading is often more natural: $x$ is unknown, beliefs about it are described by probabilities, and data change the beliefs. When the quantity changes over time, there is no repeated experiment on the same value at all, and only the Bayesian reading makes sense. This section develops that reading as far as it goes without measure theory on $\Rel$, and compares it with the frequentist one.
+
+\subsection{Grid priors and credible generators}
+
+Let $a_0 < a_1 < \cdots < a_m$ be rationals and $C_i = a_{i-1} \rint a_i$ the \textbf{cells}. A \textbf{grid prior} assigns rational weights $w_1, \ldots, w_m \geq 0$ summing to $1$, read as the belief that $C_i$ is an $x$-interval. A \textbf{grid model} adds a finite set $D$ of possible data and, for each cell, a distribution $L(\cdot \mid i)$ on $D$, the likelihood: the probability of observing $d$ when $x$ is in cell $i$. The model is coarse by construction: it does not distinguish values within a cell, and data depend on the cell only. The posterior after observing $d$ is
+\[
+w_i(d) = \frac{w_i L(d \mid i)}{\sum_j w_j L(d \mid j)}.
+\]
+
+\begin{defn}[Credible generator]
+    Given data $d$ and $0 < p < 1/2$, the \textbf{credible interval} is the hull of the shortest run of consecutive cells whose posterior weights sum to at least $1 - p$ (the leftmost, if there are several). The procedure that observes $d$ and returns it is the \textbf{credible generator} of the model at level $p$.
+\end{defn}
+
+The probability that a credible generator is right can be computed in two different ways, and the difference between them is the difference between the two readings.
+
+\begin{proposition}[Calibration on average]\label{prop:calibration}
+    Suppose the cell $i$ is drawn with probability $w_i$, then $x$ is any relation for which $C_i$ is an $x$-interval, and then $d$ is drawn from $L(\cdot \mid i)$. Then the credible interval is an $x$-interval with probability at least $1 - p$.
+\end{proposition}
+
+\begin{proof}
+    Let $S(d)$ be the set of cells in the chosen run. The credible interval contains $C_i$ when $i \in S(d)$, and is then an $x$-interval by \ref{F:contain}. The probability that $i \in S(d)$ is $\sum_d \Prob(d) \sum_{i \in S(d)} w_i(d) \geq \sum_d \Prob(d)(1 - p) = 1 - p$, since $\Prob(d) w_i(d) = \Prob(i, d)$.
+\end{proof}
+
+This is a statement about $x$ drawn from the prior, not about a fixed $x$. For a fixed $x$ it can fail badly. Take two cells, $w_1 = 0.99$, $w_2 = 0.01$, and data that are uninformative, $L(d \mid 1) = L(d \mid 2)$ for all $d$. Then with $p = 0.05$ the credible interval is always $C_1$, and if $x$ is in the interior of $C_2$, it is never right. So a credible generator is a $p$-generator on average over the prior, not for each value. Bayesian confidence is a statement about beliefs and the frequentist one a statement about procedures, and Proposition~\ref{prop:calibration} is the only bridge between them without further assumptions.
+
+The second bridge is data. When the data can tell the cells apart and there are enough of them, the prior stops mattering, and the credible generator becomes a frequentist one for each value.
+
+\begin{theorem}[Data overwhelm the prior]\label{thm:bvm}
+    In a grid model, suppose $x$ is fixed and $C_i$ is an $x$-interval for a cell $i$ with $w_i > 0$, and observations $d_1, \ldots, d_k$ are independent with distribution $L(\cdot \mid i)$. Suppose every $L(d \mid j)$ is positive, let $B$ bound $|\ln(L(d \mid i)/L(d \mid j))|$, and for $j \neq i$ let $\kappa_j = \sum_d L(d \mid i)\ln(L(d \mid i)/L(d \mid j))$, the Kullback--Leibler divergence $D(L(\cdot \mid i) \,\|\, L(\cdot \mid j))$, and assume $\kappa_j > 0$. If $k\kappa_j \geq 2\ln(m w_j/(p w_i))$ for each $j \neq i$, then the credible interval at level $p$ after $k$ observations is an $x$-interval except with probability at most
+    \[
+    \sum_{j \neq i} \exp\!\left(-\frac{k \kappa_j^2}{8 B^2}\right).
+    \]
+\end{theorem}
+
+\begin{proof}
+    The ratio of posterior weights of $j$ and $i$ is $O_j = (w_j/w_i)\exp(-S_j)$, where $S_j = \sum_t \ln(L(d_t \mid i)/L(d_t \mid j))$ is a sum of $k$ independent terms in an interval of length $2B$ with mean $\kappa_j$ each. If $O_j < p/m$ for every $j \neq i$, then the posterior weight of $i$ is $1/(1 + \sum_j O_j) > 1 - p \geq 1/2$; every run of cells missing $i$ then has weight less than $p < 1 - p$, so the chosen run contains $C_i$ and the credible interval is an $x$-interval. Now $O_j \geq p/m$ means $S_j \leq \ln(m w_j/(p w_i)) \leq k\kappa_j/2$, that is, $S_j - \mathbb{E}S_j \leq -k\kappa_j/2$, which by Hoeffding has probability at most $\exp(-2(k\kappa_j/2)^2/(k(2B)^2)) = \exp(-k\kappa_j^2/(8B^2))$. Sum over $j$.
+\end{proof}
+
+This is a finite form of the Bernstein--von Mises phenomenon \cite{vandervaart1998}. The cost of a bad prior appears only through $\ln(w_j/w_i)$, so a prior that puts weight $10^{-6}$ on the true cell costs a few dozen extra observations, while a prior that puts weight $0$ on it can never be overcome. That is the Bayesian form of a familiar point: a prior must not rule out what is possible.
+
+The resolution of a grid model is its cell size: a credible interval is at least one cell long. Refining the grid while keeping the coarser cells' weights equal to the sums of the finer ones gives a sequence of grid priors that is consistent in the same sense as the grades of a graded oracle in \Oref{}. Such a sequence is a probability on $\Rel$ described at every finite resolution, and a credible generator that uses finer grids for smaller $\varepsilon$ is the Bayesian counterpart of a confident generator. Taking the limit as an actual probability measure on $\Rel$ is a step of a different kind, discussed in Section~\ref{sec:directions}.
+
+\subsection{Combining beliefs}
+
+The union bound applies to posterior probabilities without change, since a posterior is a probability. If credible intervals for $x_1, \ldots, x_n$ have posterior failure rates $p_1, \ldots, p_n$ under one joint posterior, then the interval evaluation of an expression on them, as in Theorem~\ref{thm:union}, is an interval for the value of the expression with posterior failure rate at most $p_1 + \cdots + p_n$. The Bayesian setting offers more: the joint posterior describes the dependence between the quantities exactly, and a credible interval for $x_1 + x_2$ computed from the joint posterior can be much shorter than the sum of the separate ones, for instance when the errors in $x_1$ and $x_2$ are negatively correlated. The union bound remains the safe rule when the joint posterior is not available.
+
+\subsection{Changing quantities}
+
+Suppose now that the quantity changes over time, $x_0, x_1, x_2, \ldots$, each $x_t$ a relation. A question asked at time $t$ is about $x_t$, and an answer obtained earlier is about an earlier value. Two kinds of change lead to two different pictures.
+
+\textbf{Bounded drift.} If $|x_{t+1} - x_t| \leq \qrel{d}$ for a known rational $d$, then an $x_s$-interval $J$ gives the $x_t$-interval $\clhalo[d|t - s|]{J}$, by \ref{F:order}. Information ages linearly: a certain answer about $x_s$ is a coarse answer about $x_t$ with a resolution that grows with its age. If a fresh certain measurement of half-width $e$ arrives at each step, the best interval at time $t$ is the intersection of the fresh interval with the aged previous one, and its length stays at most $2e$ but need not get smaller, since readings that are each correct to within $e$ may all be the same interval. The current value is described by a coarse oracle whose resolution is set by $d$ and $e$, not by a graded one.
+
+\textbf{Random drift.} The standard model of a quantity that changes unpredictably is a random walk observed with noise: $x_{t+1} = x_t + v_t$ and $r_t = x_t + e_t$, with independent Gaussian steps $v_t$ of variance $q$ and errors $e_t$ of variance $\rho$. Here the quantity itself is random, there is no repeated experiment on a fixed value, and the frequentist reading has nothing to hold on to. The Bayesian answer is the Kalman filter \cite{kalman1960}: if the belief about $x_{t-1}$ is Gaussian with variance $P_{t-1}$, the belief about $x_t$ after the step and the reading $r_t$ is Gaussian with variance
+\[
+P_t = \frac{(P_{t-1} + q)\rho}{P_{t-1} + q + \rho}.
+\]
+When $q > 0$, $P_t$ converges to the positive fixed point
+\[
+P^* = \frac{-q + \sqrt{q^2 + 4q\rho}}{2},
+\]
+which is about $\sqrt{q\rho}$ when $q$ is small compared to $\rho$. A credible interval for $x_t$ at level $p$ has half-width about $z_p\sqrt{P^*}$, where $z_p$ is the Gaussian quantile, rounded outward to rationals. However long the quantity is tracked, the interval does not shrink below this. So a randomly changing quantity is described, at each confidence level, by a coarse probabilistic oracle whose resolution is set by the process noise $q$ and the measurement noise $\rho$, and never by a graded one. When $q = 0$, the quantity is fixed, $P_t = \rho P_0/(\rho + tP_0)$ tends to $0$, and the credible generator is graded in time, which is the fixed-quantity setting of the earlier sections. If $k$ readings are taken per step, $\rho$ is replaced by $\rho/k$, and $P^*$ tends to $0$ as $k$ grows: a changing quantity can be pinned down only by measuring faster than it changes.
+
+This gives a clean answer to what happens to a real number that changes. At each time it is still a relation, but no procedure delivers it beyond a fixed resolution, and the resolution is a property of the process, not of the effort spent. The ideal of a graded oracle, refinement without limit, requires the quantity to stand still.
+
+
+\section{Where Uncertainty Lives}\label{sec:ladder}
+
+The table of \Oref{} summarizing the levels of oracles gains two rows.
+
+\begin{center}
+\begin{tabular}{@{}p{0.18\linewidth}p{0.37\linewidth}p{0.37\linewidth}@{}}
+\toprule
+Level & What is promised & What is determined \\
+\midrule
+$(\eta, p)$-generator & An interval of the requested size, right with probability $1 - p$, for sizes above $\eta$. & For $p < 1/2$, the target to within $\eta$ (Theorem~\ref{thm:threshold}). \\
+Confident generator & The same for every $p$, at a cost growing like $\ln(1/p)$. & For $p < 1/2$, a single relation (Theorem~\ref{thm:threshold}), found with any confidence (Theorem~\ref{thm:amplification}). \\
+Coarse & Reliable answers for tolerances at least $\eta$. & An interval of compatible values. \\
+Graded, proto, complete & Refinement without limit, with certainty. & A single relation. \\
+Relation & Every interval classified. & Whether $x = \qrel{q}$, for every $q$. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The probabilistic levels sit beside the coarse ones rather than below them: an $(\eta, 0)$-generator is a certain coarse procedure, and a $0$-generator is a fine generator. The new obstruction is \textbf{verification}: a probabilistic conclusion can never be checked by finitely many runs (Proposition~\ref{prop:no-cert}). Unlike the obstructions of \Oref{}, it is not confined to a step between levels or to one question. It is spread evenly over every conclusion, and it is managed rather than removed, by spending runs to make the failure rate small and by adding failure rates when conclusions are combined.
+
+In the Bayesian reading, a second distinction appears: whether the confidence is about the procedure or about the prior (Proposition~\ref{prop:calibration}), and enough informative data turns the second into the first (Theorem~\ref{thm:bvm}). For a quantity that changes at random, resolution itself is limited by the process, and the step from coarse to graded is unavailable.
+
+
+\section{Further Directions}\label{sec:directions}
+
+\textbf{Probability measures on $\Rel$.} A consistent sequence of grid priors describes a probability on $\Rel$ at every finite resolution, much as a graded oracle describes a relation at every grade. Passing to a measure on $\Rel$ is a limit of a different kind from the limit that produces a relation, and it would be worth locating exactly what it adds, in the manner of the certification step of \Oref{}.
+
+\textbf{Adversarial failure.} The majority hull is deterministic, so it already handles a minority of arbitrary, even coordinated, wrong answers. A theory of oracles some of whose runs are adversarial rather than random, with failure counted by the fraction of bad runs, would cover distributed and unreliable computation.
+
+\textbf{Dependence.} The union bound and full independence are the two extremes. Between them lie structured dependencies, such as estimates sharing part of a sample, for which sharper rules are available. Bringing them in would need a model of the shared randomness, which the protocol does not currently record.
+
+\textbf{Several variables and changing quantities.} Theorem~\ref{thm:union} already handles several inputs. For changing quantities, the natural object is an oracle for a path $t \mapsto x_t$, asked about an interval and a time; the bounded-drift and random-walk cases suggest that the right notion of resolution for such an oracle is a joint one in value and time.
+
+
+\section{Conclusion}
+
+The oracle framework of \Dref{} and \Oref{} was built to make each idealization in the passage from computation to real numbers explicit. Probabilistic methods add one more, and this paper has located it. A $p$-generator with $p < 1/2$ determines a real number as surely as a fine family does, and arithmetic and functions carry failure rates forward by simple addition. Confidence can be raised at a logarithmic cost, but it can never be confirmed. On the Bayesian side, confidence is an average over beliefs until data make it a guarantee, and a quantity that keeps changing can be known only to a resolution that its own changes impose.
+
+\medskip
+
+\normalem %restoring normal emphasis in bibliography
+
+\printbibliography
+
+\end{document}
