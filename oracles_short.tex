@@ -30,7 +30,7 @@
 
 \begin{document}\maketitle
 \begin{abstract}
-A real number is known when one can say which rational intervals contain it. The rational betweenness relations of \Dref{} make this idea into a definition. In practice, though, a real number is reached through a procedure that answers questions about intervals one at a time, with a little tolerance, and often with a limited budget. This paper defines such procedures, called oracles, and organizes them by how much they promise. Coarse oracles answer every question down to a fixed resolution and no further. Proto-oracles can refine without limit but may decline to answer some questions. Complete oracles answer every question. Rational betweenness relations go one step further and classify every interval. The passage from proto-oracles to complete oracles turns out to be constructive, and the passage from complete oracles to relations is exactly the problem of deciding whether a real number equals a given rational. The bulk of the paper develops coarse oracles: what reals a coarse oracle is compatible with, how two coarse oracles are compared, how arithmetic propagates resolution, and how proto-oracles arise as limits of coarse ones. The aim is a framework that fits numerical practice while keeping track of exactly where each idealization enters.
+A real number is known when one can say which rational intervals contain it. The rational betweenness relations of \Dref{} make this idea into a definition. In practice, though, a real number is reached through a procedure that answers questions about intervals one at a time, with a little tolerance, and often with a limited budget. This paper defines such procedures, called oracles, and organizes them by how much they promise. Coarse oracles answer every question down to a fixed resolution and no further. Proto-oracles can refine without limit but may decline to answer some questions. Complete oracles answer every question. Rational betweenness relations go one step further and classify every interval. The passage from proto-oracles to complete oracles turns out to be constructive, and the passage from complete oracles to relations is exactly the problem of deciding whether a real number equals a given rational. The bulk of the paper develops coarse oracles: what reals a coarse oracle is compatible with, how two coarse oracles are compared, how arithmetic and continuous functions propagate resolution, how everything can be done over a dense base such as the finite decimals or binary fractions, and how proto-oracles arise as limits of coarse ones. A final part shows that the numerical tolerance can be replaced by betweenness alone. The aim is a framework that fits numerical practice while keeping track of exactly where each idealization enters.
 \end{abstract}
 
 
@@ -49,7 +49,7 @@ This paper is about decidability and about the procedures that actually produce 
 \end{itemize}
 Two results locate the idealization steps between these levels. First, a proto-oracle can be turned into a complete oracle by a finite, explicit construction (Theorem~\ref{thm:completion}), so answering every question costs nothing in principle. Second, the step from a complete oracle to its relation is exactly the problem of deciding whether the number is equal to a given rational: an interval's status is settled by a finite search unless one of its ends is that rational, in which case no search can settle it (Theorem~\ref{thm:certification}). The step from coarse oracles to proto-oracles is a limit as the resolution goes to zero (Theorem~\ref{thm:graded}).
 
-Part~\ref{part:one} (Sections~\ref{sec:prelim} to~\ref{sec:proto}) carries out the descent from relations to proto-oracles briefly, relying on \Dref{} for the theory of relations, their order, and their arithmetic. Part~\ref{part:two} (Sections~\ref{sec:coarse} to~\ref{sec:coarse-examples}) develops coarse oracles, which are the most novel and the most practical part of the framework. Section~\ref{sec:ladder} summarizes where each kind of undecidability lives, and Section~\ref{sec:directions} lists further directions.
+Part~\ref{part:one} (Sections~\ref{sec:prelim} to~\ref{sec:proto}) carries out the descent from relations to proto-oracles briefly, relying on \Dref{} for the theory of relations, their order, and their arithmetic. Part~\ref{part:two} (Sections~\ref{sec:coarse} to~\ref{sec:decimal}) develops coarse oracles, which are the most novel and the most practical part of the framework, including functions with a modulus of continuity and computation over a dense base such as the finite decimals or binary fractions. Part~\ref{part:three} (Section~\ref{sec:guarded}) removes the distance: oracles whose tolerance is an enclosing interval rather than a number work over any unblocked linear dense betweenness space, including non-Archimedean fields. Section~\ref{sec:ladder} summarizes where each kind of undecidability lives, and Section~\ref{sec:directions} lists further directions.
 
 Intervals have been used to represent real numbers for a long time, from Bachmann's nested intervals \cite{ittay-2015} to the fine families of the constructivists \cite{bridger}, and interval arithmetic is a mature subject \cite{moore}. The contribution here is the oracle protocol, which mediates between interval families as completed objects and the procedures that produce them on demand, and the systematic treatment of coarse information.
 
@@ -72,6 +72,7 @@ A \textbf{rational betweenness relation}, or simply a \textbf{relation}, is a sy
     \item\label{D:bisection} (Bisection.) Every relation contains intervals of every positive length.
     \item\label{D:order} (Order.) $\Rel$ is a complete ordered field containing $\mathbb{Q}$, via $q \mapsto \qrel{q}$, as a dense subfield. For $a \leq b$, the interval $a \rint b$ is an $x$-interval exactly when $\qrel{a} \leq x \leq \qrel{b}$. For relations $x$ and $y$, $x < y$ exactly when some $x$-interval lies entirely below some $y$-interval.
     \item\label{D:arith} (Arithmetic.) With interval arithmetic $I + J$, $-I$, $I \cdot J$ (the hull of the four products of ends), and $1/I$ for $0 \notin I$, the relations $x + y$, $-x$, $xy$, and $1/x$ (for $x \neq \qrel{0}$) are generated by the families $I + J$, $-I$, $I \cdot J$, and $1/I$ with $I$ ranging over $x$-intervals (excluding $0$ for the reciprocal) and $J$ over $y$-intervals. These families are fine, and by Generation any fine subfamily generates the same relation. An identity between expressions that holds on $\mathbb{Q}$ holds on $\Rel$ (the Identities Theorem), so $\Rel$ is a field.
+    \item\label{D:extension} (Extension and change of base.) Compatible functions and the Extension Theorem are recalled in Section~\ref{subsec:coarse-functions}. By the Change of Base Theorem, if $D \subseteq \mathbb{Q}$ is dense and every rational lies between two elements of $D$, then sending a relation to its intervals with ends in $D$ is a bijection from $\Rel$ to the relations of $D$.
 \end{enumerate}
 
 One more fact is needed, and it follows quickly from these.
@@ -460,6 +461,34 @@ By induction on expressions, if $e$ is an expression built from $+$, $-$, $\cdot
 
 The resolution propagates as in interval arithmetic. With $P$ and $Q$ from Coarse Bisection, $|P' + Q'| = |P| + |Q| + \eta + \eta' < 5(\eta + \eta') + \varepsilon$, and if $M$ bounds the absolute values of the elements of $P'$ and $Q'$, then $|P' \cdot Q'| \leq M(|P'| + |Q'|)$. For the reciprocal, if $0 \notin P'$ and $\mu$ is the least absolute value of an element of $P'$, then $|1/P'| \leq |P'|/\mu^2$. Two practical points follow. First, padding is needed only at the inputs: once the padded intervals are formed, the evaluation is ordinary interval arithmetic and no further padding accumulates. Second, the reciprocal is available at finite resolution exactly when a padded prophecy excludes $0$, which is a finite check; when it fails, the coarse information is compatible with $0$ and no reciprocal can be promised.
 
+\subsection{Functions}\label{subsec:coarse-functions}
+
+The same pattern applies to any function that comes with a computable enclosure and a modulus of continuity. Let $U$ be an interval and $f$ a function from the rationals in $U$ to the rationals. A \textbf{modulus} is a nondecreasing function $\omega$ from nonnegative rationals to nonnegative rationals such that for every $\varepsilon > 0$ there is $t > 0$ with $\omega(t) < \varepsilon$. An \textbf{interval extension of $f$ with modulus $\omega$} is a procedure $F$ that assigns to each interval $I \subseteq U$ an interval $F(I)$ containing $f(p)$ for every $p \in I$, with $|F(I)| \leq \omega(|I|)$. For example, if $|f(p) - f(p')| \leq L|p - p'|$ on $U$, then $F(I) = \clhalo[L|I|/2]{f(c)}$, with $c$ the midpoint of $I$, is an interval extension with modulus $\omega(t) = Lt$. Polynomials on bounded intervals, evaluated by interval arithmetic, are another example.
+
+The relevant notion from \Dref{} is that of a compatible function. For a relation $x$, the image family $E_f[x]$ is the set of intervals containing $f(I)$ for some $x$-interval $I$, and $f$ is compatible at $x$ when $E_f[x]$ is a bracketing family; the relation it generates is the extension $\overline{f}(x)$. By the Extension Theorem of \Dref{}, any two members of $E_f[x]$ intersect, and if a bracketing family is contained in $E_f[x]$, then $f$ is compatible at $x$ and that family generates $\overline{f}(x)$.
+
+\begin{lemma}\label{lem:fn-compatible}
+    Let $F$ be an interval extension of $f$ with modulus $\omega$. If some $x$-interval lies in $U$, then $f$ is compatible at $x$, and $F(I)$ is an $\overline{f}(x)$-interval for every $x$-interval $I \subseteq U$.
+\end{lemma}
+
+\begin{proof}
+    Let $K \subseteq U$ be an $x$-interval. By \ref{D:bisection} and \ref{D:intersect}, there are $x$-intervals inside $K$ of every positive length. Their images under $F$ belong to $E_f[x]$, intersect pairwise, and are arbitrarily short, so they form a fine family inside $E_f[x]$. By the Extension Theorem, $f$ is compatible at $x$, and every member of $E_f[x]$, in particular $F(I)$ for any $x$-interval $I \subseteq U$, is an $\overline{f}(x)$-interval.
+\end{proof}
+
+\begin{theorem}[Coarse functions]\label{thm:coarse-fn}
+    Let $F$ be an interval extension of $f$ with modulus $\omega$ on $U$.
+    \begin{enumerate}[label=(\alph*)]
+        \item Let $R$ be $\eta$-coarse with a prophecy $P$ such that $P' = \clhalo[\eta/2]{P} \subseteq U$. Then $F(P')$ is an $\overline{f}(x)$-interval for every $x \in \mathcal{C}_\eta(R)$, and its length is at most $\omega(|P| + \eta)$. So for every $\eta'' > |F(P')|$, the oracle $S_{F(P')}$ is a certain $\eta''$-coarse oracle whose common set contains $\overline{f}(x)$ for every compatible $x$.
+        \item Let $R$ be a proto-oracle with a starting prophecy $P_0$ strictly inside $U$, at distance $g > 0$ from the ends of $U$, and let $G_x$ be its Bisection fine generator. Then $G_f(\varepsilon) = F(G_x(t))$, with $t \leq g$ chosen so that $\omega(t) < \varepsilon$, is a fine generator of $\overline{f}(x_R)$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    (a) $P'$ is an $x$-interval inside $U$, so Lemma~\ref{lem:fn-compatible} applies; the length bound is the modulus, and the rest is Proposition~\ref{prop:single}. (b) Outputs of $G_x(t)$ with $t \leq g$ meet $P_0$ and so lie in $U$. Two outputs of $G_f$ both contain $f(p)$ for a common point $p$ of the underlying prophecies, and they are shorter than $\varepsilon$. They are members of $E_f[x_R]$, so by the Extension Theorem they generate $\overline{f}(x_R)$.
+\end{proof}
+
+The resolution after applying $f$ is governed by the modulus, as it should be: a Lipschitz constant $L$ multiplies the resolution by about $L$. Where no modulus is available, coarse information does not propagate. The floor function near an integer $n$ is the basic example: a coarse oracle compatible with values on both sides of $n$ gives no interval for the floor shorter than $1$. This is the coarse face of the result in \Dref{} that extensions can jump only at rooted points: at a jump, the value of $\overline{f}$ depends on a question, whether $x = \qrel{n}$, that no finite resolution can answer.
+
 \section{Graded Oracles: Proto-Oracles as Limits}\label{sec:graded}
 
 A computation with adjustable precision gives a coarse oracle for each setting. When the outputs at different settings are consistent with each other, increasing the precision is a limit process that produces a proto-oracle.
@@ -508,6 +537,102 @@ Hence $S_J$ with $J = 0 \rint (2/N_0)$ is a certain $\eta$-coarse oracle for eve
 
 
 
+\section{Oracles over a Dense Base}\label{sec:decimal}
+
+Actual computation uses finite decimals or binary fractions rather than arbitrary rationals. Let $D \subseteq \mathbb{Q}$ be dense in $\mathbb{Q}$, with every rational lying between two elements of $D$. Examples are the finite decimals $\mathbb{D}_{10}$, the dyadic rationals $\mathbb{D}_2 = \{k/2^n\}$ used by binary floating point, the fractions with denominator a power of any fixed base $b \geq 2$, and also sets that are not closed under arithmetic, such as $\mathbb{Q} \setminus \{0\}$. By the Change of Base Theorem of \Dref{}, the relations of $D$ correspond exactly to those of $\mathbb{Q}$: a relation $x$ of $\mathbb{Q}$ corresponds to the set of its intervals with ends in $D$, and an interval with ends in $D$ is an $x$-interval exactly when it is an interval of the corresponding relation of $D$. So nothing is lost by asking and answering every question with ends in $D$.
+
+A \textbf{$D$-oracle} is an oracle-type whose input intervals and prophecies have ends in $D$; the tolerance $\delta$ remains any positive rational, since it only describes a region and is never an end of an interval that is asked about or returned. All the definitions of Sections~\ref{sec:complete} to~\ref{sec:graded} make sense for $D$-oracles, and the results hold with the same proofs, reading each interval as a rational interval, with one adjustment. In the Bisection Algorithm the split point must lie in $D$, so the midpoint is replaced by any element of $D$ in the middle third of the prophecy, which exists by density. The new prophecy then has length less than $2\ell_i/3 + 2\delta_i = 5\ell_i/6$ with $\delta_i = \ell_i/12$, and $|P_n| < \varepsilon$ once $n \geq 5|P_0|/\varepsilon$, using $(6/5)^n \geq 1 + n/5$. The relation of a $D$-proto-oracle is the relation of $\mathbb{Q}$ generated by its prophecies, which by Change of Base is also a relation of $D$.
+
+The choice of base shows up in which questions are posed.
+
+\begin{proposition}\label{prop:decimal-cert}
+    Let $R$ be a $D$-proto-oracle with relation $x$. The certification search stops for every interval with ends in $D$ if and only if $x$ is not rooted at an element of $D$.
+\end{proposition}
+
+\begin{proof}
+    By Theorem~\ref{thm:certification}, the search for an interval stops unless one of its ends is the root of $x$, and the ends lie in $D$. If $x$ is rooted at $d \in D$, the search for $d \rint d$ runs forever.
+\end{proof}
+
+So over the decimals, for $x = \qrel{1/3}$, every question that can be asked is settled by a finite search, while ``is $x = \qrel{1/3}$?'' is simply not among the questions. Over the dyadics the same holds for $\qrel{1/10}$.
+
+For arithmetic, the only tool needed is outward rounding. Given an interval $K$ and $\varepsilon > 0$, density and the assumption that every rational lies between two elements of $D$ give an interval $\lceil K \rceil_\varepsilon$ with ends in $D$ that contains $K$ and has length less than $|K| + 2\varepsilon$: take an element of $D$ within $\varepsilon$ beyond each end of $K$. If $K$ is an interval of a relation, so is $\lceil K \rceil_\varepsilon$, by Consistency of relations. When $D$ is closed under addition, negation, and multiplication, as $\mathbb{D}_{10}$ and $\mathbb{D}_2$ are, sums, negatives, and products of intervals with ends in $D$ already have ends in $D$, and Proposition~\ref{prop:proto-arith} applies unchanged except for reciprocals. In general, each generator of Proposition~\ref{prop:proto-arith} is run with target length $\varepsilon/2$ and its output is rounded outward with width $\varepsilon/4$, so the result is still shorter than $\varepsilon$. The reciprocal, for instance, becomes
+\[
+G_{1/x}(\varepsilon) = \left\lceil 1/\bigl(G_x(\varepsilon\mu^2/2) \cap P^*\bigr) \right\rceil_{\varepsilon/4}.
+\]
+Its outputs contain $1/K$ for an $x$-interval $K$, so they are $1/x$-intervals by Lemma~\ref{lem:soundness}; they are shorter than $\varepsilon$, and any two contain $1/p$ for a common point $p$. Alternatively, \Dref{} characterizes the $1/x$-intervals as the intervals $J$ with $1 \in I \cdot J$ for every $x$-interval $I$, which avoids division altogether.
+
+The same rounding gives coarse arithmetic over $D$. In Theorem~\ref{thm:coarse-arith}, the padded prophecies and the result $J$ may be replaced by outward roundings, at a cost in length of twice the rounding width each time. Over $\mathbb{D}_{10}$ with resolution $10^{-k}$ and rounding to $10^{-k'}$, this is exactly fixed point decimal interval arithmetic, and over $\mathbb{D}_2$ it is binary fixed point interval arithmetic; floating point is the same with a rounding grid that scales with the magnitude of the numbers. These computations now come with a statement of which real numbers they are about: every value compatible with the inputs. Grading by the number of digits gives graded oracles, and Theorem~\ref{thm:graded} says that letting the number of digits grow, consistently, produces the real number itself.
+
+\textbf{Choosing the base.} The elements of $D$ are the numbers that can be known exactly, and they are exactly where the trouble is. Proposition~\ref{prop:decimal-cert} says the certification search can stall only at roots in $D$, and \Dref{} shows that a function extended from $D$ can jump only at points of $D$. So the choice of base is a trade. A base with more exact points poses more equality questions, some of which may be undecidable, and allows more jumps. A base that avoids a point, say $D = \mathbb{Q} \setminus \{0\}$, never asks whether a number equals it: for a computed $x - y$, the question ``is $x - y = 0$?'' is replaced by questions such as ``does $x - y$ lie in $(-10^{-9}) \rint 10^{-9}$?'', each of which is settled by a finite search. The cost is that a function jumping at the avoided point, such as the sign function at $0$, can no longer be described, and that a base closed under arithmetic contains the integers, so avoiding them gives up exact arithmetic in favor of rounding. This reverses the usual picture, in which exactly nameable numbers are the easy ones. For computation with oracles, a number outside the base behaves like a generic irrational, with every posed question decidable, while the exactly nameable numbers are the only places where undecidability can occur.
+
+
+\part{Beyond the Halo}\label{part:three}
+
+\section{Oracles Without Distance}\label{sec:guarded}
+
+The halo uses a distance. Much of \Dref{} works over a general linear dense betweenness space, where there is betweenness but no distance, and this section shows that oracles can work there too. The idea is to replace the tolerance $\delta$, which allows a prophecy to stick out of $I$ by less than $\delta$, with an explicit interval that the prophecy must stay inside.
+
+Throughout this section, $\mathcal{Q}$ is a linear dense betweenness space in the sense of \Dref{} that is unblocked, meaning every element lies strictly between two others. The rationals, the decimals, and any ordered field, Archimedean or not, are examples. Results \ref{D:intersect} to \ref{D:generation} and Lemma~\ref{lem:strictly-inside} hold in this generality. A \textbf{guard} of an interval $I$ is an interval $G$ that contains $I$ and contains $I$ strictly inside it, in the sense that neither end of $G$ lies in $I$. Two facts follow from density and the absence of endpoints:
+\begin{enumerate}[label=(G\arabic*), ref=(G\arabic*)]
+    \item\label{G:exist} Every interval $I$ has guards. If $I$ lies strictly inside an interval $H$, then $I$ has a guard that lies strictly inside $H$.
+    \item\label{G:disjoint} If $I$ is disjoint from an interval $J$, then $I$ has a guard disjoint from $J$.
+\end{enumerate}
+For instance, for \ref{G:disjoint}, choose an orientation with $J$ beyond $I$; pick an element strictly between the end of $I$ facing $J$ and the nearest end of $J$, which exists by density, and an element beyond the other end of $I$, which exists since the space is unblocked. These are the ends of the required guard.
+
+A \textbf{guarded oracle-type} takes as core input an interval $I$ and a guard $G$ of $I$, and returns $(1, J)$, $(0, J)$, $(0)$, or $(-1)$, subject to the Range property: for $(1, J)$, $J$ meets $I$ and $J \subseteq G$; for $(0, J)$, $J$ is disjoint from $I$; and for $(0)$, there is a guard $G'$ of $I$ such that no prophecy both meets $I$ and lies in $G'$. The properties are the earlier ones with guards in place of tolerances:
+\begin{enumerate}
+    \item \textbf{Existence.} Some output has first entry $1$.
+    \item \textbf{Separation.} If $a \rint b$ is a prophecy, $m \in a \rint b$, and $G_1$ and $G_2$ are guards of $a \rint m$ and $m \rint b$, then $R(a \rint m, G_1) \equiv 1$ or $R(m \rint b, G_2) \equiv 1$.
+    \item \textbf{Disjointness.} If $J$ is a prophecy, $I$ is disjoint from $J$, and $G$ is a guard of $I$ disjoint from $J$, then $R(I, G) \equiv 0$.
+    \item \textbf{Certainty.} No output is $(-1)$.
+    \item \textbf{Consistency.} If $I$ contains a prophecy, no output of $R(I, G)$, for any guard $G$, has first entry $0$.
+    \item \textbf{Closed.} If every guard of $q \rint q$ contains a prophecy, then no output of $R(q \rint b, G)$, for any $b$ and $G$, has first entry $0$.
+\end{enumerate}
+Guarded proto-oracles and complete oracles are defined as before.
+
+\begin{theorem}[Guarded oracles]\label{thm:guarded}
+    Let $R$ be a guarded proto-oracle over $\mathcal{Q}$.
+    \begin{enumerate}[label=(\alph*)]
+        \item Any two prophecies of $R$ intersect.
+        \item The prophecies of $R$ form a bracketing family, so they generate a relation $x_R$ of $\mathcal{Q}$.
+        \item If $R$ is complete, its Yes intervals are exactly the $x_R$-intervals, and its roots are exactly the root of $x_R$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    Fix an orientation of $\mathcal{Q}$, as in \Dref{}, to describe positions; nothing stated depends on it.
+
+    (a) Suppose the prophecies $P$ and $Q = a \rint b$ are disjoint. By \ref{G:disjoint}, $Q$ has a guard $G$ disjoint from $P$, and $G$ is also a guard of $a \rint a$. Separation at $m = a$ with both guards equal to $G$ gives $R(a \rint a, G) \equiv 1$ or $R(a \rint b, G) \equiv 1$, while Disjointness gives $\equiv 0$ for both.
+
+    (b) Suppose $c < d$ lie in every prophecy, and let $Q = q \rint q'$ be a prophecy, so $q \leq c < d \leq q'$. By density pick $m$ with $c < m < d$. Then $q \rint m$ does not contain $d$, and it has a guard $G_1$ not containing $d$: its upper end strictly between $m$ and $d$, its lower end below $q$. Likewise $m \rint q'$ has a guard $G_2$ not containing $c$. By Separation, one of $R(q \rint m, G_1)$ and $R(m \rint q', G_2)$ returns some $(1, J)$, and then $J$ lies in $G_1$ or $G_2$ and misses $d$ or $c$. This contradicts the assumption. With (a), the prophecies form a bracketing family, and Generation \ref{D:generation} applies.
+
+    (c) If $I$ is not an $x_R$-interval, some prophecy $P$ is disjoint from $I$, and Disjointness with a guard from \ref{G:disjoint} makes $I$ a No interval.
+
+    Let $I = a \rint b$, $a \leq b$, be an $x_R$-interval with neither end the root. By Lemma~\ref{lem:strictly-inside}, there is an $x_R$-interval $K = k \rint k'$ with $a < k \leq k' < b$. Since $a$ is not the root, some prophecy $Q = q \rint q'$ does not contain $a$; otherwise $a \rint a$ would meet every prophecy and be an $x_R$-interval. As $Q$ meets $K$ by \ref{D:intersect}, $a < q \leq k'$. If $q' < b$, then $Q$ lies in $I$. Otherwise pick $m$ with $k' < m < b$. The interval $q \rint m$ lies strictly inside $I$, so by \ref{G:exist} it has a guard $G_1 \subseteq I$; and $m \rint q'$ has a guard $G_2$ disjoint from $K$, with lower end strictly between $k'$ and $m$. An output $(1, J)$ of $R(m \rint q', G_2)$ would give a prophecy disjoint from the $x_R$-interval $K$, which \ref{D:intersect} rules out. So by Separation, $R(q \rint m, G_1)$ returns a prophecy inside $G_1 \subseteq I$. In either case $I$ contains a prophecy, and Consistency and Certainty make it a Yes interval.
+
+    Now let $a$ be the root of $x_R$, and let $G = g \rint g'$ be a guard of $a \rint a$, so $g < a < g'$. Every prophecy contains $a$ by \ref{D:intersect}. Take a prophecy $Q = q \rint q'$. If $q' \geq g'$, pick $m$ with $a < m < g'$. A prophecy inside a guard of $m \rint q'$ that excludes $a$ is impossible, so Separation gives a prophecy $Q_1$ inside a guard of $q \rint m$ whose upper end is strictly between $m$ and $g'$; thus $Q_1$ has upper end below $g'$. Doing the same at the lower end, with a guard of the remaining half chosen strictly inside $G$ on the upper side, gives a prophecy inside $G$. So $a$ satisfies the hypothesis of Closed, and Closed and Certainty make every interval with end $a$ a Yes interval.
+
+    Finally, if every guard of $q \rint q$ contains a prophecy and some prophecy $P$ missed $q$, a guard of $q \rint q$ disjoint from $P$, from \ref{G:disjoint}, would contain a prophecy disjoint from $P$, against (a). So $q$ is in every prophecy and is the root of $x_R$.
+\end{proof}
+
+Over the rationals, guarded oracles and the oracles of Part~\ref{part:one} describe the same relations.
+
+\begin{proposition}\label{prop:guard-halo}
+    Let $\mathcal{Q} = \mathbb{Q}$.
+    \begin{enumerate}[label=(\alph*)]
+        \item If $R$ is a guarded proto-oracle, then $R'(I, \delta) = R(I, \clhalo[\delta/2]{I})$ is a proto-oracle with the same prophecies; if $R$ is complete, so is $R'$.
+        \item If $R$ is a proto-oracle with a starting prophecy and $G_x$ is its Bisection fine generator, then the procedure that, given $I$ and a guard $G$, lets $\delta$ be the smaller of the distances from the ends of $I$ to the ends of $G$, runs $J = G_x(\delta)$, and returns $(1, J)$ if $J$ meets $I$ and $(0, J)$ otherwise, is a complete guarded oracle equivalent to $R$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    (a) $\clhalo[\delta/2]{I}$ is a guard of $I$ inside $\halo{I}$, so Range for $(1, J)$ carries over. For $(0)$, a guard $G'$ of $I$ contains $\halo[\delta']{I}$ for small $\delta'$. Separation of $R'$ at tolerance $\delta$ is Separation of $R$ with the guards $\clhalo[\delta/2]{\cdot}$ of the two halves. For Disjointness, if $\delta < \dist{I}{J}$, then $\clhalo[\delta/2]{I}$ is disjoint from $J$. Certainty and Consistency carry over directly, and Closed does because every guard of $q \rint q$ contains $\halo{q}$ for small $\delta$.
+
+    (b) An output $J$ has length less than $\delta$, so if it meets $I$ it lies in $G$. Separation with independent guards holds by the argument in the proof of Theorem~\ref{thm:comp-gen}: an output for one half that misses $a \rint m$ and an output for the other half that misses $m \rint b$ would lie on opposite sides of $m$ and be disjoint, whatever tolerances produced them. The other properties follow as in that proof, since a guard disjoint from a prophecy $P$ forces $\delta < \dist{I}{P}$, and every guard of $q \rint q$ contains $\halo{q}$ for some $\delta$.
+\end{proof}
+
+Guarded oracles never use lengths, so they work over non-Archimedean ordered fields, where \Dref{} shows that some relations contain no short intervals at all. There the prophecies of a guarded proto-oracle form a bracketing family that need not be fine, exactly matching the Generation Theorem. Over an Archimedean field, \Dref{} shows that the pairwise intersections of members of a bracketing family form a fine family, so nothing is lost by insisting on fineness there. What guarded oracles do not provide is a notion of resolution, since a coarse oracle needs a scale to say which questions are too fine. In an ordered field the natural scales are the halos themselves, and over a bare betweenness space a scale would have to be supplied separately, for instance as a fixed grid of points that guards must reach.
+
 \section{Where Undecidability Lives}\label{sec:ladder}
 
 The levels of this paper, from the most concrete to the most idealized, are summarized below.
@@ -537,13 +662,11 @@ The first obstruction is practical and is handled by working at a fixed resoluti
 
 \section{Further Directions}\label{sec:directions}
 
-\textbf{A less numerical tolerance.} The halo needs a distance. A version based on betweenness alone would replace the tolerance $\delta$ by a guard interval $G$ that contains $I$ strictly inside it: a Yes answer must give a prophecy that meets $I$ and lies inside $G$, and Disjointness applies when the guard is disjoint from a prophecy. The $\delta$-halo is the special case $G = \halo{I}$. Over a general linear dense betweenness space this should lead to bracketing families in place of fine families, in line with the Generation Theorem of \Dref{}, and the Archimedean property, which \Dref{} shows is equivalent to every relation being fine, should be what lets the bisection algorithm terminate. A notion of resolution would still require some scale, perhaps a fixed family of guards.
+\textbf{Probabilistic oracles.} Many numerical methods give intervals that are correct only with high probability: randomized algorithms, Monte Carlo estimates, and statistical measurements. A version of coarse oracles whose properties hold with a stated probability would cover them. Combining such oracles raises questions, such as how confidence degrades under arithmetic and what a graded limit should mean, that differ in kind from the certain setting of this paper, and they are left for separate work.
 
-\textbf{Coarse functions.} The compatible functions of \Dref{} have a coarse counterpart: a function with a modulus of continuity maps a coarse oracle to a coarse oracle with a resolution given by the modulus. This would extend Theorem~\ref{thm:coarse-arith} beyond field operations.
+\textbf{Resolution without distance.} Section~\ref{sec:guarded} gives proto-oracles and complete oracles over a bare betweenness space, but coarse oracles there need a scale. Finding the right notion, for instance a grid or a family of admissible guards, would extend Part~\ref{part:two} to that setting.
 
-\textbf{Other bases.} \Dref{} shows that the finite decimals can replace the rationals as the base. Oracles over the decimals would match floating point and decimal arithmetic directly, with resolutions that are powers of ten.
-
-\textbf{Probabilistic oracles.} Many numerical methods give intervals that are correct with high probability. A version of coarse oracles whose properties hold with a stated probability would cover them.
+\textbf{Functions of several variables.} Theorem~\ref{thm:coarse-fn} is stated for one variable; the Extension Theorem of \Dref{} handles several, and the coarse version should follow with boxes in place of intervals.
 
 
 \section{Conclusion}
