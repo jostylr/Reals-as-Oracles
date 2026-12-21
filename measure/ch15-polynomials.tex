@@ -1,3 +1,202 @@
 \chapter{Real Roots of Polynomials}
 
-\emph{This chapter is planned; see the outline.}
+Square roots and $n$-th roots are roots of the simplest polynomials, $x^n - a$. This bonus chapter collects a toolkit for the roots of any polynomial with fraction coefficients: how to find out how many real roots there are, where they are, how to trap each one in an interval as narrow as you like, and what the trapped roots tell you about the polynomial itself. Everything is done with fractions, so every step can be checked exactly.
+
+Our main example is the cubic Newton himself used:
+\[
+  p(x) = x^3 - 2x - 5 .
+\]
+
+\section{A root is an oracle}
+
+Polynomials do not jump: if $p(a)$ and $p(b)$ have opposite signs, then $p$ has a root between $a$ and $b$. (This is the intermediate value property; for polynomials it can be proved with the interval methods of this book, and we take it as known.) For our cubic, $p(2) = -1$ and $p(3) = 16$, so there is a root in $\ival{2}{3}$.
+
+\begin{fact}[The sign test]
+Suppose $r$ is the only root of $p$ in $\ival{c}{d}$, and $p(c)$, $p(d)$ have opposite signs. Then for $c \le a \le b \le d$, $r$ is in $\ival{a}{b}$ exactly when $p(a)$ and $p(b)$ do not have the same strict sign, that is, when $p(a)\,p(b) \le 0$.
+\end{fact}
+
+So once a root is \emph{isolated}, alone in a known interval with a sign change, the sign test is its oracle, and bisection narrows it exactly as in Chapter~4. The work of this chapter is getting there: removing repeated roots, which hide from the sign test, and finding intervals that hold exactly one root each.
+
+\section{Dividing polynomials}
+
+Long division works for polynomials. Dividing by $x - a$ is especially easy, using a short table called \emph{synthetic division}: write the coefficients, bring down the first, then repeatedly multiply by $a$ and add to the next.
+
+\begin{example}
+Divide $p(x) = x^3 + 0x^2 - 2x - 5$ by $x - 2$:
+\begin{center}
+\begin{tabular}{r|rrrr}
+ & $1$ & $0$ & $-2$ & $-5$ \\
+$2$ & & $2$ & $4$ & $4$ \\
+\hline
+ & $1$ & $2$ & $2$ & $-1$
+\end{tabular}
+\end{center}
+The last number is the remainder and the others are the quotient: $x^3 - 2x - 5 = (x - 2)(x^2 + 2x + 2) - 1$.
+\end{example}
+
+\begin{fact}[Remainder]
+Dividing $p(x)$ by $x - a$ leaves the remainder $p(a)$. In particular $a$ is a root exactly when $x - a$ divides $p(x)$.
+\end{fact}
+
+Synthetic division is also the fastest way to evaluate $p(a)$ by hand (it is called Horner's method): one multiplication and one addition per coefficient.
+
+\section{Re-expanding at a point}
+
+Divide the quotient by $x - a$ again, and again, collecting the remainders. The result writes $p$ in powers of $x - a$ instead of powers of $x$:
+\[
+  p(x) = c_0 + c_1(x - a) + c_2(x - a)^2 + \cdots + c_n(x - a)^n .
+\]
+For our cubic at $a = 2$, three more rounds of synthetic division give
+\[
+  x^3 - 2x - 5 = -1 + 10(x - 2) + 6(x - 2)^2 + (x - 2)^3 .
+\]
+This is the polynomial as seen from $2$. Writing $h = x - 2$, near $h = 0$ the terms $6h^2 + h^3$ are small, so $p \approx -1 + 10h$, which is zero at $h = 0.1$. So the root is near $2.1$. That is Newton's method, read off the coefficients.
+
+The coefficient $c_1$ is the slope of $p$ at $a$: the \emph{derivative} $p'(a)$. For a polynomial it can be computed directly by the rule ``multiply each coefficient by its power and lower the power by one'':
+\[
+  p(x) = x^3 - 2x - 5, \qquad p'(x) = 3x^2 - 2, \qquad p'(2) = 10 .
+\]
+Newton's step from $a$ is $a - \tfrac{p(a)}{p'(a)}$. Appendix~A explains why the derivative is the slope.
+
+\section{Repeated roots}
+
+The polynomial $s(x) = x^3 - 3x + 2$ factors as $(x - 1)^2(x + 2)$. At $x = 1$ it touches zero without crossing, so the sign test cannot see this root: $s$ is positive on both sides. Newton's method also slows down at such a root, gaining one binary digit per step instead of doubling the digits.
+
+A repeated root of $p$ is also a root of $p'$, and the \emph{greatest common divisor} of $p$ and $p'$ collects exactly the repeated factors. It is found by Euclid's algorithm, just as for whole numbers: divide, keep the remainder, divide the divisor by the remainder, and stop at remainder zero.
+
+\begin{example}
+$s(x) = x^3 - 3x + 2$ and $s'(x) = 3x^2 - 3$.
+\begin{itemize}
+\item $x^3 - 3x + 2 = \tfrac{x}{3}(3x^2 - 3) + (-2x + 2)$.
+\item $3x^2 - 3 = \bigl(-\tfrac32 x - \tfrac32\bigr)(-2x + 2) + 0$.
+\end{itemize}
+The last nonzero remainder is $-2x + 2$, a multiple of $x - 1$. So $\gcd(s, s') = x - 1$, and dividing it out leaves $\tfrac{s(x)}{x - 1} = x^2 + x - 2 = (x - 1)(x + 2)$, which has the same roots as $s$, each only once.
+\end{example}
+
+\begin{keyidea}
+Divide $p$ by $\gcd(p, p')$. The result has the same roots, each simple, so every root shows up as a sign change.
+\end{keyidea}
+
+This must be done exactly, with fractions. A computer working with rounded decimals cannot tell a double root from two roots very close together, or from no roots at all, since a tiny change in a coefficient can turn any of these into another. This is Chapter~9's lesson again: exact equality is a question only exact arithmetic can answer.
+
+\section{Where the roots can be}
+
+\subsection*{A bound for all roots}
+
+If $p(x) = a_nx^n + \cdots + a_0$, every real root $r$ satisfies
+\[
+  |r| < 1 + \max\Bigl(\Bigl|\frac{a_0}{a_n}\Bigr|, \Bigl|\frac{a_1}{a_n}\Bigr|, \dots, \Bigl|\frac{a_{n-1}}{a_n}\Bigr|\Bigr) .
+\]
+For $x^3 - 2x - 5$ this says every root is in $\ival{-6}{6}$. (Why: for $|x|$ at least that large, the leading term outweighs all the others put together; see the problems.)
+
+\subsection*{A sharper upper bound from re-expansion}
+
+If every coefficient of the re-expansion at $a$ is positive (or zero), then for $x > a$ every term is positive (or zero), so $p(x) > 0$: there are no roots above $a$. For the cubic at $a = 3$:
+\[
+  x^3 - 2x - 5 = 16 + 25(x - 3) + 9(x - 3)^2 + (x - 3)^3 ,
+\]
+all positive, so every root is below $3$. Trying a few values of $a$ quickly gives a much better bound than the formula.
+
+\subsection*{Descartes' rule of signs}
+
+\begin{fact}[Descartes, 1637]
+The number of positive roots of $p$ (counted with repetition) is the number of sign changes in its list of coefficients, or less than that by an even number.
+\end{fact}
+
+For $x^3 - 2x - 5$ the signs are $+, -, -$: one change, so exactly one positive root. For negative roots, look at $p(-x) = -x^3 + 2x - 5$: signs $-, +, -$, two changes, so two negative roots or none. Since $p(x) = (x^3 - 2x) - 5$ and $x^3 - 2x \le \tfrac{4\sqrt2}{3\sqrt3} < 1.1$ for negative $x$ (its largest value on that side), $p$ is negative for all negative $x$. No negative roots.
+
+Applied to the re-expansion at $a$, Descartes' rule counts the roots \emph{above} $a$. The difference between the counts at $a$ and at $b$ bounds the number of roots between them (Budan's theorem). When the count is $0$ or $1$, it settles the question.
+
+\begin{example}
+$q(x) = x^4 - 3x + 1$ has signs $+, -, +$: two positive roots or none. $q(-x) = x^4 + 3x + 1$ has no changes: no negative roots. Now $q(0) = 1$, $q(1) = -1$, $q(2) = 11$, so there is a root in $\ival{0}{1}$ and another in $\ival{1}{2}$, and these are all the real roots. The other two roots are not real.
+\end{example}
+
+\section{Trapping each root}
+
+Once roots are isolated, there are two tools to narrow them.
+
+\emph{Bisection with the sign test} always works and gains one binary digit per step.
+
+\emph{Newton's method with a check} is much faster. Take a Newton step, then certify the result by testing signs a small distance on each side. For the cubic, starting at $2$:
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+step & $x$ & $p(x)$ \\
+\midrule
+$0$ & $2$ & $-1$ \\
+$1$ & $2.1$ & $0.061$ \\
+$2$ & $2.0945681\ldots$ & $0.000186$ \\
+$3$ & $2.0945514817\ldots$ & $1.7 \times 10^{-9}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+To certify: $p(2.09455) \approx -1.65 \times 10^{-5} < 0$ and $p(2.09456) \approx 9.51 \times 10^{-5} > 0$. So the root is in $\ival{2.09455}{2.09456}$, by the sign test.
+
+\begin{sidebar}
+\textbf{When to trust Newton.} If $p'$ and $p''$ keep the same sign on an isolating interval (the graph is steadily rising or falling and bends one way), Newton started at the end where $p$ has the same sign as $p''$ approaches the root from that side without overshooting, and the sign test at a nearby point gives the other side. Appendix~A explains this with pictures. In practice, it is simpler to step and then certify by signs, as above: a bad step is caught by the check.
+\end{sidebar}
+
+For $q(x) = x^4 - 3x + 1$, Newton from $0$ and from $1.5$ gives the roots $0.33766677\ldots$ and $1.30748610\ldots$, certified by $q(0.3376) > 0 > q(0.3377)$ and $q(1.3074) < 0 < q(1.3075)$.
+
+\section{Approximate factoring}
+
+A root $r$ gives a factor $x - r$. With only an interval for $r$, we choose a fraction $\tilde r$ in it and divide:
+\[
+  p(x) = (x - \tilde r)\,\tilde q(x) + p(\tilde r) .
+\]
+This is an exact identity. The remainder $p(\tilde r)$ is tiny because $\tilde r$ is close to a root, so $p(x) \approx (x - \tilde r)\,\tilde q(x)$, with a known, constant error.
+
+\begin{example}
+With $\tilde r = 2.094551$, synthetic division gives
+\[
+  x^3 - 2x - 5 = (x - 2.094551)(x^2 + 2.094551x + 2.387144) - 0.0000054 \quad\text{(rounded)}.
+\]
+The quadratic has discriminant $2.094551^2 - 4 \times 2.387144 \approx -5.16 < 0$, so it has no real roots. The cubic is, very nearly, a line times a quadratic that never crosses zero.
+\end{example}
+
+\begin{fact}
+Every polynomial with real coefficients is a product of linear factors $x - r$ (one for each real root) and quadratic factors $x^2 + bx + c$ with $b^2 < 4c$ (one for each pair of non-real roots).
+\end{fact}
+
+This is a consequence of the fundamental theorem of algebra, which is beyond this book. In practice, once all real roots are found and divided out, what is left has no real roots. If it is a quadratic, we are done. For a quartic such as what remains of $q$, the two real roots give the factor $x^2 - 1.645153x + 0.441495$ (sum and product of the roots), and dividing gives the other factor:
+\[
+  x^4 - 3x + 1 \approx (x^2 - 1.645153x + 0.441495)(x^2 + 1.645153x + 2.265033) .
+\]
+For higher degrees there are methods (such as Bairstow's) that find quadratic factors directly by a Newton-like iteration on $b$ and $c$; we leave those aside.
+
+\begin{keyidea}
+Each coefficient of an approximate factor is a real number trapped in an interval. ``Factoring'' a polynomial with irrational roots means producing these intervals, together with a bound on how far the product of the factors is from the original.
+\end{keyidea}
+
+Appendix~B uses approximate factors to break fractions like $\tfrac{1}{x^3 - 2x - 5}$ into simple pieces, which is the step in calculus that leads to logarithms and arctangents.
+
+\section{The toolkit in order}
+\begin{enumerate}
+\item Make the coefficients fractions (or whole numbers) and compute exactly.
+\item Divide by $\gcd(p, p')$ to remove repeated roots.
+\item Bound the roots: the formula, or re-expansion at a trial point.
+\item Count and isolate: Descartes' rule (at $0$, and at other points by re-expansion), plus sign checks at chosen points, until each interval holds one root with a sign change.
+\item Narrow each root: Newton with a sign check, or bisection when Newton misbehaves.
+\item Divide out the trapped roots to get approximate factors and their error.
+\end{enumerate}
+
+\teachingit
+
+Synthetic division is a good skill to practice by hand, since it does three jobs: evaluating, dividing, and re-expanding. Have students re-expand a cubic at several points and look for the first point where all coefficients are positive; it turns the abstract idea of a root bound into a search.
+
+The gcd step is worth a demonstration with a calculator that rounds: $(x - 1)^2$ with coefficients changed in the tenth decimal place has two roots, or none, and the calculator cannot tell. Exact arithmetic can.
+
+\inratmath
+
+RatMath evaluates polynomials exactly at fractions, which is all the sign test and Newton need. It does not yet divide polynomials or find their roots; those belong in its algebra library (see the wish list).
+\begin{rix}
+p(x) = x\^{}3 - 2x - 5 & defined\\
+p(2.09455) & -132289029/8000000000000\\
+p(2.09456) & 23212571/244140625000\\
+x = 2.1 & 21/10\\
+x - p(x)/(3x\^{}2-2) & 11761/5615\\
+p(2.09455:2.09456) & [-0.000036536128625, 0.000115078690816]
+\end{rix}
+The first two outputs certify the root, by sign. The last line evaluates $p$ on the whole interval with interval arithmetic: the result contains $0$, as it must, but it is wider than the true range of $p$ there because of the dependency problem of Chapter~8. For certifying a root, the sign test at the ends is sharper.
+
+\input{ch15-problems}

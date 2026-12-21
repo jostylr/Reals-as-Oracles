@@ -8,4 +8,4 @@ A self-study course on real numbers for high school through early college, built
 
 Build with `latexmk -pdf measure.tex` and `latexmk -pdf solutions.tex` (needs texlive-latex-extra and texlive-fonts-extra).
 
-Status: Chapters 1 to 6 and Appendix A are drafted. Chapters 7 to 15 and Appendix B are placeholders.
+Status: all fifteen chapters and Appendices A and B are drafted, each chapter with about 25 math problems and 10 applications. Not yet proofread end to end.

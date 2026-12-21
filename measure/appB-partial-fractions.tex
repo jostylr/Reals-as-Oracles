@@ -1,3 +1,87 @@
 \chapter{Partial Fractions with Approximate Factors}
 
-\emph{This appendix is planned; see the outline.}
+In calculus, a fraction of polynomials such as $\tfrac{1}{x^3 - 2x - 5}$ is integrated by breaking it into simple pieces, called \emph{partial fractions}. Textbooks choose examples whose denominators factor nicely. Real problems rarely do. This appendix shows how the approximate factors of Chapter~15 make the method work for any denominator, and how to keep track of the error.
+
+\section{The pieces and their integrals}
+
+The method rests on two integrals from calculus:
+\[
+  \int \frac{dx}{x - r} = \ln|x - r|, \qquad
+  \int \frac{dx}{(x + u)^2 + k^2} = \frac1k \arctan\frac{x + u}{k} .
+\]
+(Each can be checked by taking the derivative of the right side.) A linear factor in the denominator leads to a logarithm. A quadratic factor with no real roots, written by completing the square as $(x + u)^2 + k^2$, leads to a logarithm and an arctangent, since
+\[
+  \frac{Bx + C}{x^2 + bx + c} = \frac{B}{2}\cdot\frac{2x + b}{x^2 + bx + c} + \frac{C - Bb/2}{x^2 + bx + c},
+\]
+and the first part integrates to $\tfrac B2 \ln(x^2 + bx + c)$.
+
+\section{A first example: irrational coefficients}
+
+Even $\tfrac{1}{x^2 - 2}$ needs real numbers. Its denominator is $(x - \sqrt2)(x + \sqrt2)$, and
+\[
+  \frac{1}{x^2 - 2} = \frac{1}{2\sqrt2}\Bigl(\frac{1}{x - \sqrt2} - \frac{1}{x + \sqrt2}\Bigr),
+  \qquad
+  \int \frac{dx}{x^2 - 2} = \frac{1}{2\sqrt2}\ln\Bigl|\frac{x - \sqrt2}{x + \sqrt2}\Bigr| .
+\]
+The coefficient $\tfrac{1}{2\sqrt2} \approx 0.353553$ and the roots $\pm\sqrt2$ are real numbers trapped by intervals. Using $\sqrt2$ in $\ival{1.41421}{1.41422}$ and interval arithmetic, the integral from $2$ to $3$ comes out in a narrow interval around $0.261275$.
+
+\begin{fact}[Cover-up rule]
+If $r$ is a simple root of $p$, the coefficient of $\tfrac{1}{x - r}$ in the partial fractions of $\tfrac1{p(x)}$ is $\tfrac{1}{p'(r)}$.
+\end{fact}
+
+For $x^2 - 2$, $p'(x) = 2x$, so the coefficients are $\tfrac{1}{2\sqrt2}$ and $\tfrac{1}{-2\sqrt2}$, as above.
+
+\section{The cubic}
+
+From Chapter~15, $x^3 - 2x - 5 = (x - r)(x^2 + rx + c)$ with $r \approx 2.0945515$ and $c = r^2 - 2 \approx 2.3871459$, exactly, for the true root $r$. Write
+\[
+  \frac{1}{x^3 - 2x - 5} = \frac{A}{x - r} + \frac{Bx + C}{x^2 + rx + c}.
+\]
+The cover-up rule gives $A = \tfrac{1}{3r^2 - 2} \approx 0.0895942$. Comparing coefficients after clearing denominators gives $B = -A$ and $C = -2Ar \approx -0.3753193$. Completing the square, $x^2 + rx + c = \bigl(x + \tfrac r2\bigr)^2 + k^2$ with $k^2 = c - \tfrac{r^2}{4}$, so $k \approx 1.1359399$. Putting the pieces together,
+\[
+  \int \frac{dx}{x^3 - 2x - 5}
+  = A\ln|x - r| - \frac{A}{2}\ln(x^2 + rx + c) - \frac{3Ar}{2k}\arctan\frac{2x + r}{2k},
+\]
+with $\tfrac{3Ar}{2k} \approx 0.2478031$. From $3$ to $4$ this gives $0.0351131$, which agrees with a direct numerical integration to all digits shown.
+
+\begin{keyidea}
+Every number in the answer ($r$, $c$, $A$, $k$) is a real number known through intervals, computed from the root interval with the arithmetic of Chapter~8. Narrowing the root narrows everything.
+\end{keyidea}
+
+\section{How good is an approximate factorization?}
+
+In practice we use a fraction $\tilde r$ near $r$ and the exact identity of Chapter~15:
+\[
+  p(x) = (x - \tilde r)\,\tilde q(x) + p(\tilde r) .
+\]
+Write $\tilde p(x) = (x - \tilde r)\tilde q(x) = p(x) - p(\tilde r)$. We integrate $\tfrac{1}{\tilde p}$ exactly by partial fractions, with fraction coefficients. The difference from what we want is
+\[
+  \frac{1}{\tilde p(x)} - \frac{1}{p(x)} = \frac{p(\tilde r)}{p(x)\,\tilde p(x)} .
+\]
+On $\ival{3}{4}$, $p(x) \ge 16$ and $|p(\tilde r)| < 6 \times 10^{-6}$ for $\tilde r = 2.094551$, so this difference is less than $\tfrac{6 \times 10^{-6}}{16 \times 15.9} < 3 \times 10^{-8}$, and so is the error in the integral over an interval of length $1$. The bound is simple because the error in the factorization is a constant.
+
+Near a root of $p$ the bound fails, as it should: there $\tfrac1p$ is enormous and its integral across the root does not exist.
+
+\section{Repeated and nearly repeated factors}
+
+A repeated factor needs extra pieces: for $\tfrac{1}{(x - 1)^2(x + 2)}$,
+\[
+  \frac{1}{(x - 1)^2(x + 2)} = \frac{-1/9}{x - 1} + \frac{1/3}{(x - 1)^2} + \frac{1/9}{x + 2},
+\]
+and $\tfrac{1}{(x-1)^2}$ integrates to $-\tfrac{1}{x - 1}$, not to a logarithm.
+
+This is where Chapter~15's exact gcd step matters. Suppose rounding turned the double root into two roots $1$ and $1 + \varepsilon$. Then
+\[
+  \frac{1}{(x - 1)(x - 1 - \varepsilon)} = \frac{1}{\varepsilon}\Bigl(\frac{1}{x - 1 - \varepsilon} - \frac{1}{x - 1}\Bigr):
+\]
+two huge coefficients $\pm\tfrac1\varepsilon$ that nearly cancel. Any error in them is magnified by $\tfrac1\varepsilon$. Finding repeated factors exactly first, and only then approximating the simple roots, avoids this.
+
+\section{The recipe}
+
+\begin{enumerate}
+\item Remove repeated factors exactly with $\gcd(p, p')$ (Chapter~15); they give powers in the partial fractions.
+\item Trap each real root and divide it out; what remains splits into quadratics with no real roots.
+\item Find each coefficient: the cover-up rule $\tfrac{1}{p'(r)}$ for simple real roots, comparing coefficients for the rest.
+\item Integrate: logarithms for linear factors, a logarithm plus an arctangent for each quadratic.
+\item Bound the error with the exact identity $p = \tilde p + p(\tilde r)$, away from the roots.
+\end{enumerate}
