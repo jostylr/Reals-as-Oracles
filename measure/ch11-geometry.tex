@@ -1,3 +1,107 @@
 \chapter{Numbers from Geometry}
 
-\emph{This chapter is planned; see the outline.}
+Geometry gave us $\sqrt2$, the first number that is not a fraction. It gives many more: the diagonal of a pentagon, the side of a regular octagon, and above all $\pi$. This chapter builds oracles for them, using only the tools of the earlier chapters.
+
+\section{Pi, trapped between polygons}
+
+Take a circle of diameter $1$. Its circumference is, by definition, $\pi$. A regular polygon drawn inside the circle has a shorter perimeter, and one drawn around the circle has a longer one. So for each number of sides $n$,
+\[
+  \text{(inside perimeter)} \;\le\; \pi \;\le\; \text{(outside perimeter)}.
+\]
+Each pair of polygons gives a \Yes\ interval for $\pi$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+  \draw[mteal, thick] (0,0) circle (1);
+  \draw[mamber, thick] (0:1) \foreach \a in {60,120,...,360} { -- (\a:1) };
+  \draw[mtealdark, thick] (30:1.1547) \foreach \a in {90,150,...,390} { -- (\a:1.1547) };
+  \node[font=\small] at (0,-1.45) {inside and outside hexagons};
+\end{tikzpicture}
+\end{center}
+
+For hexagons the numbers are easy. The inside hexagon is made of six equilateral triangles with sides equal to the radius $\tfrac12$, so its perimeter is $3$. The outside hexagon has perimeter $2\sqrt3 \approx 3.464$. So $\pi$ is in $\ival{3}{2\sqrt3}$.
+
+Archimedes, around 250~BC, found how to double the number of sides. Write $a_n$ for the outside perimeter and $b_n$ for the inside perimeter with $n$ sides. Then
+\[
+  a_{2n} = \frac{2\,a_n b_n}{a_n + b_n}, \qquad b_{2n} = \sqrt{a_{2n}\, b_n}.
+\]
+The first formula is a weighted average of a kind called the harmonic mean; the second is a geometric mean, a square root of a product. (The solutions manual derives both from similar triangles.) Starting from hexagons:
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+sides $n$ & inside $b_n$ & outside $a_n$ & width \\
+\midrule
+$6$ & $3.0000$ & $3.4641$ & $0.46$ \\
+$12$ & $3.1058$ & $3.2154$ & $0.11$ \\
+$24$ & $3.1326$ & $3.1597$ & $0.027$ \\
+$48$ & $3.1393$ & $3.1461$ & $0.0068$ \\
+$96$ & $3.1410$ & $3.1428$ & $0.0017$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Archimedes stopped at $96$ sides and stated $3\tfrac{10}{71} < \pi < 3\tfrac17$, that is, $3.1408 < \pi < 3.1429$. The upper bound $\tfrac{22}{7}$ is still the most famous fraction for $\pi$.
+
+Each doubling cuts the width by about $4$. That is slow next to Newton's method, but it is completely reliable: every step gives a certified interval.
+
+\subsection*{Keeping it honest}
+
+The table shows decimals, but each square root in the recipe is itself only known as an interval. To keep the bounds certain, carry intervals through: compute $\sqrt{a_{2n} b_n}$ with the partner rule of Chapter~6, round the lower bound for $b_{2n}$ down and the upper bound for $a_{2n}$ up. The bounds stay correct, just slightly wider.
+
+\section{An oracle for pi}
+
+The polygons give an oracle:
+\begin{center}
+\emph{Answer \Yes\ for $\ival{c}{d}$ when, for some $n$, the interval $\ival{b_n}{a_n}$ lies inside $\ival{c}{d}$; answer \No\ when some $\ival{b_n}{a_n}$ lies outside it.}
+\end{center}
+Since $\pi$ is not a fraction (a fact proved by Lambert in 1761, harder than our proof for $\sqrt2$), it is never an endpoint, and every question is eventually settled. So $\pi$ is a real number in the sense of Chapter~7, defined by a procedure we can run.
+
+Faster procedures exist. The series of Chapter~13 and modern formulas such as the Chudnovsky formula, which produces about $14$ digits per term, are what computers use for records like the $314$ trillion digits of Chapter~10. All of them are strategies for the same oracle.
+
+\begin{keyidea}
+Pi is the oracle whose \Yes\ intervals include every interval from an inside polygon's perimeter to an outside polygon's perimeter, for a circle of diameter $1$.
+\end{keyidea}
+
+\section{Area of a circle}
+
+The same polygons trap the area of a circle of radius $1$. A regular polygon around the circle is made of triangles whose height is the radius $1$, so its area is half its perimeter times $1$. With radius $1$ the perimeters are twice those for diameter $1$, so the outside $n$-gon has area exactly $a_n$. The inside $n$-gon is a shrunken copy of the outside one, scaled by $\tfrac{b_n}{a_n}$, so its area is $a_n \bigl(\tfrac{b_n}{a_n}\bigr)^2 = \tfrac{b_n^2}{a_n}$. Hence the area of the unit circle is in $\ival{\tfrac{b_n^2}{a_n}}{a_n}$ for every $n$, and these intervals close in on $\pi$. Scaling by $r$ multiplies areas by $r^2$, which gives the familiar $\pi r^2$.
+
+\section{Square roots from straightedge and compass}
+
+Lengths built with a straightedge and compass from a unit length are called \emph{constructible}. The Pythagorean theorem gives square roots: from $1$ and $\sqrt2$, a right triangle gives $\sqrt3$, then $\sqrt4 = 2$, $\sqrt5$, and so on. Nested roots appear too.
+
+\begin{example}
+A regular octagon inscribed in a circle of radius $1$ has side $s = \sqrt{2 - \sqrt2}$. An oracle for $s$: for $0 < p < q$, answer \Yes\ when $p^2 \le 2 - \sqrt2 \le q^2$, that is, when $2 - q^2 \le \sqrt2 \le 2 - p^2$. The last condition is a question about $\sqrt2$, answered by squaring: is $\sqrt2$ in $\ival{2 - q^2}{2 - p^2}$? For $\ival{0.76}{0.77}$: $2 - 0.77^2 = 1.4071$ and $2 - 0.76^2 = 1.4224$, and $\sqrt2$ is in $\ival{1.4071}{1.4224}$. So $s$ is in $\ival{0.76}{0.77}$.
+\end{example}
+
+Every constructible length has an oracle of this kind: unwind the construction one square root at a time, turning each question into a question about an earlier length.
+
+\section{The golden ratio in the pentagon}
+
+In a regular pentagon with side $1$, each diagonal has length $\varphi$, and similar triangles inside the pentagon show
+\[
+  \varphi = 1 + \frac{1}{\varphi}, \quad\text{that is,}\quad \varphi^2 = \varphi + 1 .
+\]
+So $\varphi$ is the positive solution of $x^2 = x + 1$, namely $\tfrac{1 + \sqrt5}{2} \approx 1.618$. An oracle: for $0 < p < q$, \Yes\ when $p^2 - p - 1 \le 0 \le q^2 - q - 1$. Chapter~5 found the mediant path of $\varphi$ (all runs of length $1$, Fibonacci ratios), and Chapter~13 returns to it.
+
+\section{What compass and straightedge cannot do}
+
+Doubling a cube needs the cube root of $2$. Squaring the circle needs $\sqrt\pi$. Trisecting a $60^\circ$ angle needs a solution of a cubic equation. None of these is constructible; that was proved in the 1800s using algebra beyond this book. But all of them are real numbers with perfectly good oracles: the cube root of $2$ from Chapter~4, $\sqrt\pi$ by combining the oracle for $\pi$ with the square root test. ``Not constructible'' only means that one particular set of tools cannot reach them. Questions about intervals reach them all.
+
+\teachingit
+
+Have groups compute the hexagon and $12$-gon bounds by hand, with intervals for the square roots, and compare with Archimedes. It is satisfying to reproduce a 2{,}200-year-old result with the tools of this book.
+
+The octagon example shows how to turn a question about a nested root into a question about a simpler number. Students can build the oracle for $\sqrt{2 + \sqrt2}$ or $\sqrt{3 - \sqrt3}$ the same way.
+
+\inratmath
+
+The doubling recipe is two lines in RatMath, and RatMath carries the square roots as certified intervals.
+\begin{rix}
+a = 2 sqrt(3) & 3.46410161513775\ldots\\
+b = 3 & 3\\
+a = 2 a b/(a + b) & 3.21539030917347\ldots\\
+b = sqrt(a b) & 3.10582854123024\ldots
+\end{rix}
+Repeating the last two lines doubles the sides. Compare with \texttt{pi}.
+
+\input{ch11-problems}

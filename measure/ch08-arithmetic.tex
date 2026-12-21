@@ -1,3 +1,104 @@
 \chapter{Arithmetic with Oracles}
 
-\emph{This chapter is planned; see the outline.}
+If real numbers are oracles, what is $\sqrt2 + \sqrt3$? What is $\sqrt2 \times \sqrt2$? This chapter shows that arithmetic on real numbers comes down to arithmetic on intervals, and that every arithmetic question can be answered by asking each input finitely many questions.
+
+\section{Arithmetic on intervals}
+
+Chapter~1 trapped sums and products of measurements. Here are the rules in general. Write $\ival{a}{b}$ and $\ival{c}{d}$ with $a \le b$ and $c \le d$.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+operation & result \\
+\midrule
+sum & $\ival{a}{b} + \ival{c}{d} = \ival{a+c}{b+d}$ \\
+difference & $\ival{a}{b} - \ival{c}{d} = \ival{a-d}{b-c}$ \\
+product & from the smallest to the largest of $ac$, $ad$, $bc$, $bd$ \\
+reciprocal & $1/\ival{c}{d} = \ival{1/d}{1/c}$, only if $0$ is not in $\ival{c}{d}$ \\
+quotient & $\ival{a}{b} \times \bigl(1/\ival{c}{d}\bigr)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each rule gives exactly the set of all results you can get by choosing one number from each interval. For the product, the four corner products are needed because signs can flip the order: $\ival{-1}{2} \times \ival{3}{4}$ runs from $-1 \times 4 = -4$ to $2 \times 4 = 8$.
+
+\begin{example}
+$\ival{1.41}{1.42} + \ival{1.73}{1.74} = \ival{3.14}{3.16}$ and $\ival{1.41}{1.42} \times \ival{1.73}{1.74} = \ival{2.4393}{2.4708}$.
+\end{example}
+
+\section{Arithmetic on real numbers}
+
+Since $\sqrt2$ is in $\ival{1.41}{1.42}$ and $\sqrt3$ is in $\ival{1.73}{1.74}$, their sum must be in $\ival{3.14}{3.16}$. Narrower intervals for the inputs give narrower intervals for the sum. That suggests the definition.
+
+\begin{definition}[Sum of real numbers]
+The oracle of $x + y$ answers \Yes\ for $\ival{a}{b}$ exactly when $\ival{a}{b}$ overlaps $I + J$ for every \Yes\ interval $I$ of $x$ and every \Yes\ interval $J$ of $y$.
+\end{definition}
+
+Products, differences and quotients are defined the same way, using the interval rule for each operation. This is the ``overlaps every interval'' rule from Chapter~7: the sums $I + J$ all overlap one another, and they become as narrow as we like because the widths add. So $x + y$ is a real number.
+
+The definition is clean, but how do we \emph{use} it? In practice:
+\begin{itemize}
+  \item If we find \Yes\ intervals $I$ and $J$ with $I + J$ inside $\ival{a}{b}$, the answer is \Yes.
+  \item If we find \Yes\ intervals $I$ and $J$ with $I + J$ disjoint from $\ival{a}{b}$, the answer is \No.
+\end{itemize}
+Each of these is a finite computation. Narrowing the inputs and recomputing will settle the question, unless the sum lands exactly on $a$ or $b$. That one awkward case is the subject of Chapter~9.
+
+\begin{example}
+Is $\sqrt2 + \sqrt3$ in $\ival{3.14}{3.15}$? From $\ival{1.41}{1.42}$ and $\ival{1.73}{1.74}$ we get $\ival{3.14}{3.16}$, which overlaps but is not inside. Narrow: $\sqrt2$ is in $\ival{1.414}{1.415}$ and $\sqrt3$ in $\ival{1.732}{1.733}$, so the sum is in $\ival{3.146}{3.148}$, inside $\ival{3.14}{3.15}$. \Yes.
+\end{example}
+
+\section{When an irrational times itself is rational}
+
+Every \Yes\ interval for $\sqrt2$, squared, contains $2$. For instance $\ival{1.41}{1.42}^2 = \ival{1.9881}{2.0164}$ and $\ival{1.414}{1.415}^2 = \ival{1.999396}{2.002225}$. So by the definition, the oracle of $\sqrt2 \times \sqrt2$ says \Yes\ exactly to the intervals containing $2$. That is the oracle of the fraction $2$: $\sqrt2 \times \sqrt2 = 2$, as it should be.
+
+But notice what the practical method does with the question ``is $\sqrt2 \times \sqrt2$ in $\ival{2}{3}$?''. Every product interval straddles $2$, so it is never inside $\ival{2}{3}$ and never disjoint from it. The finite method never finishes, even though the answer (\Yes) is certain. Here we know the answer by algebra; in general we may not. Chapter~9 takes this seriously.
+
+\section{How much accuracy do the inputs need?}
+
+Uncertainty grows when we compute, so it pays to plan. Suppose $x$ is known to within $u$ (its interval has radius $u$) and $y$ to within $v$.
+\begin{itemize}
+  \item $x + y$ and $x - y$ are known to within $u + v$.
+  \item $x \times y$ is known to within about $|y|\,u + |x|\,v$, plus the small term $uv$.
+  \item $1/x$ is known to within about $u / x^2$, when $x$ is not near $0$.
+\end{itemize}
+
+\begin{example}
+To get $\sqrt2 \times \sqrt3$ to within $0.0005$, we need $1.73\,u + 1.41\,v + uv \le 0.0005$. Taking $u = v = 0.0001$ is enough. With $\sqrt2$ in $\ival{1.4142}{1.4143}$ and $\sqrt3$ in $\ival{1.7320}{1.7321}$, the product is in $\ival{2.44939}{2.44971}$, so $\sqrt6 \approx 2.449$, correct to three places.
+\end{example}
+
+\section{Why decimals are awkward}
+
+Try squaring $\tfrac19 = 0.111\ldots$ in decimals. Using two places, $0.11^2 = 0.0121$. Using three, $0.111^2 = 0.012321$. Using four, $0.012343\ldots$. The true answer is $\tfrac{1}{81} = 0.012345679012\ldots$, and each truncation changes digits we had already written down. You cannot write the decimal of the product from left to right, because a later digit of the inputs can carry into an earlier digit of the result.
+
+Intervals make the situation honest. From $\ival{0.111}{0.112}$ we get $\ival{0.012321}{0.012544}$: we know $0.012$ and not yet the next digit. And with fractions there is no problem at all: $\tfrac19 \times \tfrac19 = \tfrac{1}{81}$ exactly. This is one reason this book prefers fractions and intervals over long decimals.
+
+\section{The dependency problem}
+
+Interval arithmetic treats each appearance of a number as independent. For $x$ in $\ival{1}{2}$, it computes $x - x$ as $\ival{1}{2} - \ival{1}{2} = \ival{-1}{1}$, although $x - x = 0$. The answer is still correct (it contains $0$) but wasteful. Similarly $x(1 - x)$ with $x$ in $\ival{0}{1}$ gives $\ival{0}{1} \times \ival{0}{1} = \ival{0}{1}$, while the true range is $\ival{0}{\tfrac14}$.
+
+Two remedies: rewrite the expression so each uncertain number appears once ($x(1-x) = \tfrac14 - (x - \tfrac12)^2$), or split the input interval into pieces and combine the results. Either way, narrowing the inputs always narrows the output, so for real numbers (which have arbitrarily narrow \Yes\ intervals) the dependency problem costs work but never correctness.
+
+\section{The laws of arithmetic}
+
+Do real numbers obey the familiar laws, such as $x + y = y + x$ and $x(y + z) = xy + xz$? Each law holds for fractions, so it holds for the intervals that trap the real numbers, up to the dependency effect. For instance, every \Yes\ interval of $x(y+z)$ overlaps every \Yes\ interval of $xy + xz$, because both contain the fraction values $p(q + r) = pq + pr$ for any fractions $p, q, r$ in the input intervals. Two real numbers whose \Yes\ intervals always overlap are equal (Chapter~7). So the laws carry over.
+
+\begin{keyidea}
+To compute with real numbers, compute with \Yes\ intervals of the inputs. Narrower inputs give narrower outputs. A question about the result is answered once an output interval lands inside or outside the question's interval.
+\end{keyidea}
+
+\teachingit
+
+Have students compute $\sqrt2 + \sqrt3$ and $\sqrt2 \times \sqrt3$ with intervals at two levels of precision, and compare. Then hand out $\sqrt2 \times \sqrt2$ and ask whether $\ival{2}{3}$ is a \Yes\ interval. The discovery that the interval method never settles it, though the answer is obvious, is a perfect bridge to the next chapter.
+
+The $\tfrac19 \times \tfrac19$ example is good for a calculator discussion: what does a calculator do with digits it does not have?
+
+\inratmath
+
+RatMath does interval arithmetic exactly and carries real numbers as certified intervals.
+\begin{rix}
+1.41:1.42 * 1.73:1.74 & [2.4393, 2.4708]\\
+sqrt(2) * sqrt(3) & 2.44948974278317\ldots\\
+sqrt(2)\^{}2 & 2\\
+(1/9)\^{}2 & 1/81
+\end{rix}
+For $\sqrt2^2$, RatMath recognizes the exact answer by algebra, as discussed above; the intervals alone could not have settled it.
+
+\input{ch08-problems}

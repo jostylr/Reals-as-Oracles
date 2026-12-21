@@ -1,3 +1,149 @@
 \chapter{Other Definitions, and Limits, Seen as Oracles}
 
-\emph{This chapter is planned; see the outline.}
+Most textbooks define real numbers in one of three ways: as infinite decimals, as Dedekind cuts, or as Cauchy sequences. And most of calculus is written in the language of limits, with its $\varepsilon$ and $\delta$. This chapter translates each of these into the language of this book. The translations show that all the definitions describe the same numbers, and they show what each one asks of you in practice.
+
+\section{Infinite decimals}
+
+An infinite decimal such as $1.41421356\ldots$ is a list of digits. Each finite piece names an interval: knowing $1.4142$ means the number is in $\ival{1.4142}{1.4143}$. The pieces give a shrinking, overlapping family of intervals, each a tenth the width of the one before.
+
+\begin{definition}[Decimals as an oracle]
+A decimal $d_0.d_1d_2d_3\ldots$ answers \Yes\ to $\ival{a}{b}$ exactly when $\ival{a}{b}$ overlaps every interval $\ival{d_0.d_1\ldots d_k}{d_0.d_1\ldots d_k + 10^{-k}}$.
+\end{definition}
+
+So every decimal is an oracle. The other direction is harder than it looks. To write the decimal of a number, you must decide each digit, which means deciding which side of a cut like $1.4142$ or $1.4143$ the number falls. Chapter~9 showed that this can be impossible: for a number that might be exactly $1.4143$, no finite amount of work may tell you whether the next digit starts $1.4142\ldots9$ or $1.4143\ldots0$. Decimals hide this by assuming the digits are already given.
+
+Decimals also make arithmetic awkward. To add $0.333\ldots$ and $0.666\ldots$ you must start at the rightmost digit, and there is none. Intervals avoid both problems: you never need to know which side of a cut the number is on, only an interval that contains it.
+
+\begin{sidebar}
+Two decimals can name the same number: $0.999\ldots$ and $1.000\ldots$. Both give interval families that overlap each other, so as oracles they agree. The duplication is an artifact of the notation, not a feature of the number.
+\end{sidebar}
+
+\section{Dedekind cuts}
+
+Richard Dedekind (1872) defined a real number as a cut of the fractions into two groups: a lower group $L$ and an upper group $U$, with everything in $L$ below everything in $U$. For $\sqrt2$, $L$ holds the fractions whose square is less than $2$ (and all negatives) and $U$ holds the positive fractions whose square is more than $2$.
+
+The translation is short. Let $L$ be the fractions below the number and $U$ the fractions above it (a fraction equal to the number goes in neither).
+\begin{center}
+\begin{tabular}{p{0.42\textwidth}p{0.48\textwidth}}
+\toprule
+from a cut to an oracle & from an oracle to a cut \\
+\midrule
+$\ival{a}{b}$ (with $a \le b$) is \Yes\ exactly when $a$ is not in $U$ and $b$ is not in $L$. &
+$q$ is in $L$ exactly when some \Yes\ interval lies entirely above $q$; $q$ is in $U$ exactly when some \Yes\ interval lies entirely below $q$. \\
+\bottomrule
+\end{tabular}
+\end{center}
+The cut describes the number by answering infinitely many one-sided questions (is $q$ below?). The oracle answers two-sided questions (is it between $a$ and $b$?), and needs only one of them to be answered with a narrow interval to be useful. The cut also has the decimal's problem: to decide whether a fraction $q$ is in $L$ when the number might equal $q$ can be impossible. The oracle question ``is it in $\ival{q - \tfrac{1}{1000}}{q + \tfrac1{1000}}$?'' is the one you can actually settle, as long as you allow some slack.
+
+\section{Cauchy sequences}
+
+Augustin Cauchy's idea, made into a definition by Georg Cantor and Charles M\'eray around 1870, is that a real number is what a sequence of fractions settles down to. A sequence is \emph{Cauchy} if its terms eventually stay as close together as you like: for any tolerance, from some point on, all terms are within that tolerance of each other. Two such sequences name the same number when their terms eventually get as close as you like to each other.
+
+As Chapter~13 warned, a sequence by itself does not tell you where it ends up. A Cauchy sequence becomes an oracle when it comes with a \emph{rate}: a rule $N(k)$ saying how far to go so that all later terms are within $\tfrac1k$ of each other. Then every interval
+\[
+  \ival{x_{N(k)} - \tfrac1k}{x_{N(k)} + \tfrac1k}
+\]
+contains all the later terms, the intervals all overlap, and they shrink to zero width. By Chapter~7 they define a real number.
+
+\begin{keyidea}
+A sequence with a rate is an oracle. A sequence without a rate is a promise that an oracle exists, with no way to consult it.
+\end{keyidea}
+
+Going the other way is easy: given an oracle, bisect, and let $x_n$ be the midpoint of the $n$-th interval. The rate is $N(k) = $ any $n$ with width below $\tfrac1k$.
+
+\section{Nested intervals}
+
+Many textbooks use a fourth description: a sequence of closed intervals, each inside the one before, with widths shrinking to zero. This is the closest to our approach: every method in Part~II produced such a sequence, and the rule in Chapter~7 turns it into an oracle. The difference is that nested intervals are one fixed list, while an oracle answers questions about any interval you choose. Two different lists can describe the same number, and the oracle is what they have in common.
+
+\section{Limits of sequences}
+
+Here is the standard definition, followed by its translation.
+
+\begin{definition}[Limit, standard form]
+The sequence $x_1, x_2, \dots$ has limit $L$ if for every $\varepsilon > 0$ there is an $N$ such that $|x_n - L| < \varepsilon$ for all $n \ge N$.
+\end{definition}
+
+Read it as a game between a skeptic and a prover. The skeptic picks a tolerance $\varepsilon$, as small as they like. The prover must answer with a point $N$ in the sequence after which every term is within $\varepsilon$ of $L$. If the prover can always answer, the limit is $L$.
+\begin{center}
+\begin{tabular}{p{0.36\textwidth}p{0.54\textwidth}}
+\toprule
+standard language & in this book \\
+\midrule
+$\varepsilon$ & the precision the questioner asks for: an interval of half-width $\varepsilon$ around $L$ \\
+``there is an $N$'' & how long to wait before the sequence answers that question correctly \\
+``for every $\varepsilon$ there is $N$'' & every question about $L$, at any precision, is eventually answered by the terms \\
+a formula for $N$ in terms of $\varepsilon$ & a rate, which makes the sequence an oracle you can use \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}
+$\tfrac1n$ has limit $0$: given $\varepsilon$, take $N$ to be any whole number above $\tfrac1\varepsilon$. For $n \ge N$, $\tfrac1n \le \tfrac1N < \varepsilon$.
+\end{example}
+
+\begin{example}
+The Fibonacci ratios have limit $\varphi$: the ratio $\tfrac{F_{n+1}}{F_n}$ and the next one are Farey neighbours on opposite sides of $\varphi$ (Chapter~13), so $\tfrac{F_{n+1}}{F_n}$ is within $\tfrac{1}{F_{n+1}F_n}$ of $\varphi$. For $\varepsilon = 10^{-6}$ we need $F_{n+1}F_n > 10^6$. Since $987 \cdot 610 = 602{,}070$ is too small and $1597 \cdot 987 = 1{,}576{,}239$ is enough, every ratio from $\tfrac{1597}{987}$ on is within $10^{-6}$ of $\varphi$.
+\end{example}
+
+In the standard definition, $L$ must already be known. That is fine for checking a limit, but our usual situation is the reverse: we have the sequence and want the number. Then the Cauchy form (with a rate) is the one we use, and the limit is \emph{defined} as the number whose oracle the sequence provides.
+
+\subsection*{Infinite sums are limits}
+
+An infinite sum is the limit of its partial sums. A tail bound $T_n$ is exactly what the prover needs: given $\varepsilon$, choose $N$ with $T_N < \varepsilon$. Chapter~13's recipe is the limit definition with the prover's strategy written out.
+
+\section{Continuity and limits of functions}
+
+\begin{definition}[Continuity, standard form]
+A function $f$ is continuous at $x$ if for every $\varepsilon > 0$ there is a $\delta > 0$ such that $|f(y) - f(x)| < \varepsilon$ whenever $|y - x| < \delta$.
+\end{definition}
+
+Translated: whatever precision you want for the output, there is a precision for the input that guarantees it. This is exactly what interval arithmetic did in Chapter~8. To trap $\sqrt2 \cdot \sqrt2$ to within $0.001$, we asked how narrow the intervals for $\sqrt2$ must be. The answer was a $\delta$ for the $\varepsilon$.
+
+\begin{fact}[Continuity as interval control]
+$f$ is continuous at $x$ when, for every interval $J$ with $f(x)$ strictly inside, there is an interval $I$ with $x$ strictly inside such that $f$ takes $I$ into $J$.
+\end{fact}
+
+\begin{example}
+For $f(y) = y^2$ near $x = \sqrt2$: if $y$ is in $\ival{1.41421}{1.41422}$ then $y^2$ is in $\ival{1.9999899}{2.0000183}$. In general, if $|y - x| < \delta \le 1$ and $1 \le x \le 2$, then $|y^2 - x^2| = |y - x|\,|y + x| < 5\delta$, so $\delta = \tfrac{\varepsilon}{5}$ works.
+\end{example}
+
+A continuous function sends oracles to oracles: to answer ``is $f(x)$ in $J$?'', find a narrow \Yes\ interval $I$ for $x$, compute an interval for $f$ on $I$, and see whether it lands inside $J$, outside $J$, or neither (then narrow $I$). With a coarse oracle this becomes Chapter~10's three answers. Functions that jump, such as rounding at $\tfrac12$, are exactly the ones for which this can get stuck forever.
+
+The derivative, the central limit of calculus, is the limit of difference quotients $\tfrac{f(x + h) - f(x)}{h}$ as $h$ shrinks. Appendix~A uses it to explain Newton's method.
+
+\section{One number, many descriptions}
+
+\begin{center}
+\begin{tabular}{p{0.2\textwidth}p{0.3\textwidth}p{0.4\textwidth}}
+\toprule
+description & what you hold & how to answer ``is it in $\ival{a}{b}$?'' \\
+\midrule
+decimal & all the digits & compare a long enough prefix interval with $\ival{a}{b}$ \\
+Dedekind cut & a test for ``is $q$ below?'' & check $a$ is not above and $b$ is not below \\
+Cauchy sequence & terms and a rate & take $x_{N(k)} \pm \tfrac1k$ for larger $k$ until it fits inside or outside \\
+nested intervals & one shrinking list & check overlap with each interval \\
+oracle & the \Yes/\No\ test & ask \\
+\bottomrule
+\end{tabular}
+\end{center}
+All five can be turned into each other, and all describe the same collection of numbers with the same arithmetic. The oracle's advantage is that it is about the questions we actually ask: is the number in this interval? To what precision do we know it? How much work will the next digit cost?
+
+\teachingit
+
+Most students meet $\varepsilon$--$\delta$ as a ritual. Playing it as a game helps: one student is the skeptic and names a tolerance, the other must produce $N$ or $\delta$. When the prover has a formula, the game is won once and for all. Ask students to write the formula, not just to argue that one exists.
+
+A good discussion question: which definition of real numbers would you use to explain $\sqrt2$ to a twelve-year-old? To program a computer? To prove theorems? There is no single right answer, which is the point.
+
+\inratmath
+
+RatMath works with intervals directly, so the $\delta$ for an $\varepsilon$ can be found by trying:
+\begin{rix}
+g(x) = x\^{}2 & defined\\
+g(1.4142:1.4143) & [1.99996164, 2.00024449]\\
+g(1.41421:1.41422) & [1.9999899241, 2.0000182084]\\
+floor(sqrt(2)*10\^{}6) & 1414213\\
+0.\#9 & 1
+\end{rix}
+The first two outputs show the input precision needed for a given output precision. The fourth line is the decimal definition at work: the first six decimals of $\sqrt2$. The last line is $0.999\ldots = 1$, which RatMath reads as a repeating decimal.
+
+\input{ch14-problems}

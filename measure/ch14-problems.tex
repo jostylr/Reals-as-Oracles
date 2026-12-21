@@ -1,0 +1,243 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+Which interval does the decimal prefix $3.1415$ name? Does it answer \Yes\ to $\ival{3.14}{3.142}$?
+\end{problem}
+\begin{solution}
+$\ival{3.1415}{3.1416}$, which lies inside $\ival{3.14}{3.142}$, so \Yes.
+\end{solution}
+
+\begin{problem}
+Give the prefix intervals of $0.999\ldots$ and $1.000\ldots$ to three places, and check that each overlaps each.
+\end{problem}
+\begin{solution}
+$\ival{0.999}{1.000}$ and $\ival{1.000}{1.001}$ share the point $1$; the same happens at every length.
+\end{solution}
+
+\begin{problem}
+For the cut of $\sqrt3$, is $\tfrac{7}{4}$ in $L$ or $U$? Is $\tfrac{17}{10}$?
+\end{problem}
+\begin{solution}
+$\tfrac{49}{16} > 3$, so $\tfrac74$ is in $U$. $\tfrac{289}{100} < 3$, so $\tfrac{17}{10}$ is in $L$.
+\end{solution}
+
+\begin{problem}
+Using the cut for $\sqrt3$, decide whether $\ival{1.73}{1.74}$ is a \Yes\ interval.
+\end{problem}
+\begin{solution}
+$1.73^2 = 2.9929 < 3$, so $1.73$ is in $L$, not $U$. $1.74^2 = 3.0276 > 3$, so $1.74$ is in $U$, not $L$. \Yes.
+\end{solution}
+
+\begin{problem}
+For $x_n = \tfrac{n}{n+1}$, find $N$ for $\varepsilon = 0.01$ in the limit definition with limit $1$.
+\end{problem}
+\begin{solution}
+$1 - x_n = \tfrac{1}{n+1} < 0.01$ when $n > 99$, so $N = 100$.
+\end{solution}
+
+\begin{problem}
+For $x_n = \tfrac{1}{n^2}$ and limit $0$, give a formula for $N$ in terms of $\varepsilon$.
+\end{problem}
+\begin{solution}
+Any whole $N > \tfrac{1}{\sqrt\varepsilon}$; to stay with fractions, any $N > \tfrac1\varepsilon$ also works since $\tfrac1{n^2} \le \tfrac1n$.
+\end{solution}
+
+\begin{problem}
+For $f(y) = 3y + 1$, find $\delta$ for a given $\varepsilon$ at any point $x$.
+\end{problem}
+\begin{solution}
+$|f(y) - f(x)| = 3|y - x|$, so $\delta = \tfrac\varepsilon3$.
+\end{solution}
+
+\begin{problem}
+A sequence has rate $N(k) = k^2$ (terms after $x_{k^2}$ are within $\tfrac1k$ of each other). Which term gives an interval of width $0.02$, and what is the interval?
+\end{problem}
+\begin{solution}
+Width $\tfrac2k = 0.02$ needs $k = 100$, so use $x_{10000}$ and the interval $\ival{x_{10000} - 0.01}{x_{10000} + 0.01}$.
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}
+Explain why adding the decimals $0.1234\ldots$ and $0.8765\ldots$ (digits continuing unknown) cannot produce the first digit of the sum, but adding their intervals can produce a narrow interval.
+\end{problem}
+\begin{solution}
+The sum is in $\ival{0.1234 + 0.8765}{0.1235 + 0.8766} = \ival{0.9999}{1.0001}$. Whether the first digit is $0$ or $1$ depends on all the later digits; the interval of width $0.0002$ is known now.
+\end{solution}
+
+\begin{problem}
+Describe the Dedekind cut of the fraction $\tfrac12$ under the convention of the chapter. How does the oracle answer $\ival{\tfrac12}{\tfrac12}$?
+\end{problem}
+\begin{solution}
+$L$ is the fractions below $\tfrac12$, $U$ those above, and $\tfrac12$ is in neither. $\tfrac12$ is not in $U$ and not in $L$, so $\ival{\tfrac12}{\tfrac12}$ is \Yes: the number is rational.
+\end{solution}
+
+\begin{problem}
+Show that the chapter's rule ``$q$ is in $L$ exactly when some \Yes\ interval lies entirely above $q$'' gives $L = \{q : q < \sqrt2\}$ for the $\sqrt2$ oracle.
+\end{problem}
+\begin{solution}
+If a \Yes\ interval $\ival{a}{b}$ has $q < a$, then $q < a \le \sqrt2$. If $q < \sqrt2$, bisection produces \Yes\ intervals of width less than $\sqrt2 - q$ (in fact less than any fraction below it), and such an interval lies above $q$.
+\end{solution}
+
+\begin{problem}
+Give a Cauchy sequence with a rate for $\sqrt2$ using Newton's method (Chapter~6), and state the rate.
+\end{problem}
+\begin{solution}
+$x_1 = 2$, $x_{n+1} = \tfrac{x_n + 2/x_n}{2}$. The partner interval $\ival{2/x_n}{x_n}$ contains $\sqrt2$ and all later terms; its width at least squares down from step to step. A safe rate: the width after step $n$ is below $2^{-2^{n-2}}$ for $n \ge 2$, so $N(k)$ = the first $n$ with $2^{2^{n-2}} > k$.
+\end{solution}
+
+\begin{problem}
+Translate ``the sum of $\tfrac{1}{k^2}$ converges'' into a prover's strategy for the limit game.
+\end{problem}
+\begin{solution}
+Given $\varepsilon$, choose $N > \tfrac1\varepsilon$. The tail after $N$ is less than $\tfrac1N < \varepsilon$, so every partial sum from $S_N$ on is within $\varepsilon$ of the sum.
+\end{solution}
+
+\begin{problem}
+Show that $x_n = (-1)^n$ has no limit by giving the skeptic a winning $\varepsilon$.
+\end{problem}
+\begin{solution}
+$\varepsilon = \tfrac12$. Consecutive terms differ by $2$, so no number is within $\tfrac12$ of both, and there is no $N$ after which all terms are within $\tfrac12$ of a single $L$.
+\end{solution}
+
+\begin{problem}
+Find $\delta$ for $f(y) = \tfrac1y$ at $x = 2$, given $\varepsilon$. \emph{Hint:} keep $\delta \le 1$.
+\end{problem}
+\begin{solution}
+$|\tfrac1y - \tfrac12| = \tfrac{|y - 2|}{2y}$. If $|y - 2| < \delta \le 1$ then $y > 1$, so this is less than $\tfrac\delta2$. Take $\delta = \min(1, 2\varepsilon)$.
+\end{solution}
+
+\begin{problem}
+Rounding to the nearest whole number is not continuous at $\tfrac12$. Show how the oracle procedure for ``is $\mathrm{round}(x)$ in $\ival{0.9}{1.1}$?'' can get stuck when $x = \tfrac12$ is not known to be exactly $\tfrac12$.
+\end{problem}
+\begin{solution}
+Every \Yes\ interval for $x$ contains points rounding to $0$ and points rounding to $1$, so the interval for $\mathrm{round}(x)$ is never inside or outside $\ival{0.9}{1.1}$. With a number such as $\tfrac12 + \tfrac g2$ from Chapter~9, no amount of narrowing settles it.
+\end{solution}
+
+\begin{problem}
+Two nested-interval lists for $\sqrt2$ come from bisection and from mediants. Show that every interval of one overlaps every interval of the other.
+\end{problem}
+\begin{solution}
+Each contains $\sqrt2$, so any two share at least that point. (Without naming $\sqrt2$: each bisection interval and each mediant interval passes the direct test, so each has $p^2 \le 2 \le q^2$; if two such intervals were disjoint, one would be entirely below the other, giving $q^2 < p'^2$ with $q^2 \ge 2 \ge p'^2$, impossible.)
+\end{solution}
+
+\begin{problem}
+Explain why the rate matters: give two Cauchy sequences whose first million terms are equal but whose limits differ.
+\end{problem}
+\begin{solution}
+$x_n = 0$ for all $n$; $y_n = 0$ for $n \le 10^6$ and $y_n = 1$ after. Both are Cauchy, with limits $0$ and $1$. A rate for $y$ would have to wait past the millionth term before giving any interval narrower than $1$.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+Prove that if $x_n \to L$ and $y_n \to M$ (with rates), then $x_n + y_n \to L + M$, and give a rate.
+\end{problem}
+\begin{solution}
+Given $\varepsilon$, choose $N_1$ for $x$ with $\tfrac\varepsilon2$ and $N_2$ for $y$ with $\tfrac\varepsilon2$. For $n \ge \max(N_1, N_2)$, $|x_n + y_n - L - M| \le |x_n - L| + |y_n - M| < \varepsilon$. In interval language: interval widths add.
+\end{solution}
+
+\begin{problem}
+Prove that a sequence cannot have two different limits.
+\end{problem}
+\begin{solution}
+If $L < M$ are both limits, take $\varepsilon = \tfrac{M - L}{2}$. Eventually every term is within $\varepsilon$ of both, but the intervals $\ival{L - \varepsilon}{L + \varepsilon}$ and $\ival{M - \varepsilon}{M + \varepsilon}$ meet only at their shared endpoint, and the strict inequalities exclude it.
+\end{solution}
+
+\begin{problem}
+Show that the cut and oracle translations are inverse: starting from an oracle, building the cut, and building an oracle from that cut gives back the same \Yes\ answers.
+\end{problem}
+\begin{solution}
+See the full proof below.
+\end{solution}
+\begin{fullproof}{Cuts and oracles match}
+Let $x$ be the number of the oracle. By the Practice problem for $\sqrt2$ (whose argument works for any oracle), $L = \{q : q < x\}$ and $U = \{q : q > x\}$, where ``$q < x$'' means some \Yes\ interval lies above $q$. The oracle built from the cut says $\ival{a}{b}$ (with $a \le b$) is \Yes\ when $a \notin U$ and $b \notin L$, that is, when no \Yes\ interval lies below $a$ and none lies above $b$. If the original oracle says \Yes\ to $\ival{a}{b}$, then by Consistency every \Yes\ interval overlaps $\ival{a}{b}$, so none lies entirely below $a$ or above $b$. Conversely, if the original oracle says \No\ to $\ival{a}{b}$, bisect a \Yes\ interval until a \Yes\ interval is found that misses $\ival{a}{b}$ (this is possible by Separation and narrowing, as in Chapter~7); it lies entirely below $a$ or entirely above $b$, so the new oracle also says \No.
+\end{fullproof}
+
+\begin{problem}
+Show that a continuous function sends Cauchy sequences with rates to Cauchy sequences with rates, if its $\delta$ is given by a formula.
+\end{problem}
+\begin{solution}
+Given $\varepsilon$, let $\delta(\varepsilon)$ be the continuity formula and choose $N$ from the rate of $x_n$ for tolerance $\delta$. Then for $m, n \ge N$, $|x_m - x_n| < \delta$, so $|f(x_m) - f(x_n)| < \varepsilon$. This needs $\delta$ to work uniformly near the limit, which holds for the functions in this book on bounded intervals.
+\end{solution}
+
+\begin{problem}
+Translate ``$\lim_{h \to 0} \tfrac{(x + h)^2 - x^2}{h} = 2x$'' and find $\delta$ for $\varepsilon$.
+\end{problem}
+\begin{solution}
+The quotient is $2x + h$ (for $h \ne 0$), so it is within $\varepsilon$ of $2x$ when $|h| < \varepsilon$. $\delta = \varepsilon$.
+\end{solution}
+
+\begin{problem}
+The standard theory says an increasing sequence bounded above has a limit. Explain why this cannot be turned into an oracle procedure in general, using Goldbach's number from Chapter~9.
+\end{problem}
+\begin{solution}
+Let $x_n = 0$ if the first $n$ even numbers above $2$ pass Goldbach's test, and $x_n = 1$ from the first failure on. It is increasing and bounded by $1$, and its limit is $0$ or $1$. To answer ``is the limit in $\ival{-\tfrac12}{\tfrac12}$?'' would settle Goldbach's conjecture. The standard theorem asserts the limit exists; it gives no procedure.
+\end{solution}
+
+\begin{problem}
+Show that the decimal of $x$ can be computed from an oracle whenever $x$ is known not to be a fraction with a power of $10$ as denominator. Why is that condition not enough to make it fast?
+\end{problem}
+\begin{solution}
+To get each digit, bisect until a \Yes\ interval lies between two consecutive cut points $\tfrac{m}{10^k}$ and $\tfrac{m+1}{10^k}$. Since $x$ is not a cut point, it is strictly between two, and narrow enough intervals eventually fit. But if $x$ is very close to a cut point, the narrowing needed is very fine, and nothing bounds it in advance.
+\end{solution}
+
+\problemgroup{Applications}
+
+\begin{problem}
+A machinist must make a shaft whose cross-section area $\pi r^2$ is within $0.5$~mm$^2$ of $100$~mm$^2$. Find a tolerance $\delta$ for the radius.
+\end{problem}
+\begin{solution}
+$r = \sqrt{100/\pi} \approx 5.642$~mm. $|\pi r'^2 - \pi r^2| = \pi |r' + r||r' - r| \approx 35.5\,|r' - r|$ near $r$. So $\delta \approx \tfrac{0.5}{35.5} \approx 0.014$~mm; take $0.01$~mm to be safe.
+\end{solution}
+
+\begin{problem}
+A pharmacist measures a dose $d$ and the dose per kilogram is $\tfrac{d}{m}$ for patient mass $m = 70 \pm 1$~kg. To keep the dose per kilogram within $2\%$, how precisely must $d$ be measured?
+\end{problem}
+\begin{solution}
+Mass is uncertain by about $1.4\%$, leaving about $0.6\%$ for $d$. (Relative errors roughly add for quotients.)
+\end{solution}
+
+\begin{problem}
+A spreadsheet stores $0.1$ as a binary fraction close to, but not equal to, $\tfrac1{10}$. Explain, using decimals and intervals, why $0.1 + 0.2$ may show as $0.30000000000000004$.
+\end{problem}
+\begin{solution}
+$\tfrac1{10}$ has an infinite repeating binary expansion, so the stored value is a nearby fraction with a power of $2$ as denominator. The stored values for $0.1$ and $0.2$ are each slightly off, and their sum rounds to a binary number just above $0.3$. An interval answer would report a tiny interval around $0.3$ instead of one wrong point.
+\end{solution}
+
+\begin{problem}
+GPS position is computed from signal travel times. If times are known to $10$ nanoseconds, what is the position tolerance? (Light travels about $30$~cm per nanosecond.)
+\end{problem}
+\begin{solution}
+About $3$~m per satellite range: the $\delta$ in time ($10$~ns) gives an $\varepsilon$ in distance of $10 \times 0.3 = 3$~m.
+\end{solution}
+
+\begin{problem}
+A bridge design calls for a cable tension $T = \tfrac{w L^2}{8s}$ (load $w$, span $L$, sag $s$). With $L$ known to $0.1\%$ and $s$ to $1\%$, which measurement should be improved first to narrow $T$?
+\end{problem}
+\begin{solution}
+$L$ enters squared, contributing about $0.2\%$; $s$ contributes about $1\%$. Improve the sag measurement first.
+\end{solution}
+
+\begin{problem}
+A thermostat switches the heater on below $20^\circ$C and off above. Relate this to the rounding problem: why do thermostats use a gap (on below $19.5$, off above $20.5$)?
+\end{problem}
+\begin{solution}
+Near exactly $20^\circ$C, a sensor with noise would flip the switch rapidly, just as an oracle cannot settle which side of a cut a number is on. The gap is a margin, as in Chapter~9's margin comparisons: the decision is only made when the reading is clearly on one side.
+\end{solution}
+
+\begin{problem}
+A loan calculator shows monthly payments to the cent. To guarantee the cent is right, how precisely must the interest rate be known? Use the earlier loan problem ($P = 20000$, $60$ months) and the fact that changing the yearly rate by $0.01\%$ changes the payment by about $\$0.09$.
+\end{problem}
+\begin{solution}
+To keep the error below half a cent, the rate must be known to about $\tfrac{0.005}{0.09} \times 0.01\% \approx 0.0006\%$. Banks avoid this by fixing the rate as an exact fraction.
+\end{solution}
+
+\begin{problem}
+Climate models report a global temperature rise in a range, such as $2.5$ to $4^\circ$C, for a doubling of carbon dioxide. Is this a decimal, a cut, a sequence or an interval description? What would narrowing it require?
+\end{problem}
+\begin{solution}
+An interval. Narrowing it needs better inputs (cloud feedbacks, aerosols) and better models, exactly as narrowing an output interval needs narrower input intervals; extra digits of computation alone do not help.
+\end{solution}
