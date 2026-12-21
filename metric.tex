@@ -36,7 +36,7 @@ First, a ball is the pair of its center and its radius, not the set of points it
 
 Second, balls are closed, and radius $0$ is allowed. The ball $\ball{p}{0}$ plays the role of the singleton interval. A point $p$ of $E$ is represented by the family of all balls that contain it, and that family is recognized by containing $\ball{p}{0}$.
 
-Third, pairwise meeting is not enough in a metric space, and this is the main difference from the linear case. Three intervals that pairwise intersect have a common point, but three balls in the plane can pairwise meet without having one. So the requirement that a family contain arbitrarily small balls, which is a theorem in \Dref{} for the rationals, is an axiom here.
+Third, pairwise meeting is not enough in a metric space, and this is the main difference from the linear case. Three intervals that pairwise intersect have a common point, but three balls in the plane can pairwise meet without having one. So the requirement that a ball of the family can always be traded for a smaller one, by a fixed factor, which is a theorem in \Dref{} for the rationals, is an axiom here. Together with the existence of a ball it gives arbitrarily small balls.
 
 The resulting objects are called \textbf{locating families}. Section~\ref{sec:balls} sets up balls. Section~\ref{sec:locating} defines locating families by five properties and shows that each is determined by one function on $E$, the smallest admissible radius at each center. Section~\ref{sec:fine} shows that every fine family of balls generates exactly one locating family; fine families are the working tool, and a Cauchy sequence is one way to produce one. Section~\ref{sec:completion} puts a distance on the set $\cE$ of locating families and shows that $E$ sits in it isometrically and densely, and that a ball is in a locating family exactly when it contains the corresponding point of $\cE$. Section~\ref{sec:complete} proves that $\cE$ is complete in the sense that its own locating families are all rooted, and compares this with Cauchy completeness; the comparison is the only place sequences and a choice principle appear. Section~\ref{sec:maps} extends Lipschitz maps and proves that the completion is unique. Section~\ref{sec:contraction} proves the contraction mapping theorem. Section~\ref{sec:covering} gives the analog of the Separation property of \Dref{}, which requires that balls can be covered by finitely many small balls, and describes the oracles that query a locating family with a tolerance. Section~\ref{sec:related} compares with other constructions.
 
@@ -71,12 +71,24 @@ A \textbf{locating family} of $E$ is a set $x$ of balls of $E$ with the followin
     \item Existence. There is an $x$-ball.
     \item Consistency. If $B$ is an $x$-ball and $A$ encloses $B$, then $A$ is an $x$-ball.
     \item Meeting. Any two $x$-balls meet.
-    \item Fine. For every $\varepsilon > 0$, there is an $x$-ball of radius less than $\varepsilon$.
+    \item Shrinking. There is a number $s$ with $0 < s < 1$ such that for every $x$-ball of radius $r$ there is an $x$-ball of radius at most $s r$.
     \item Closed. If $\ball{c}{r'}$ is an $x$-ball for every $r' > r$, then $\ball{c}{r}$ is an $x$-ball.
 \end{enumerate}
 The set of locating families of $E$ is denoted $\cE$. The intent is that $x$ is a possibly new point and that the $x$-balls are the balls that contain it. Theorem~\ref{thm:balls-are-balls} makes this literally true.
 
-For $p \in E$, let $\qrel{p}$ be the set of all balls that contain $p$. It is a locating family. Existence and Fine hold because $\ball{p}{0}$ is a member. Consistency holds because a ball enclosing a ball that contains $p$ also contains $p$. Meeting holds because two balls with the common point $p$ meet. Closed holds because $d(c,p) \leq r'$ for all $r' > r$ gives $d(c,p) \leq r$. A locating family $x$ is \textbf{rooted} at $p$ if $\ball{p}{0}$ is an $x$-ball, and $p$ is then the \textbf{root} of $x$.
+Shrinking says that an $x$-ball can always be traded for a smaller one, by a definite factor. It does not say that any ball exists; that is the role of Existence. The factor $s$ is the same for all $x$-balls, and its value does not matter: applying the property $n$ times gives it with $s^n$ in place of $s$, so if it holds for one $s$ it holds for every $s$ in $(0,1)$, and one may take $s = \frac{1}{2}$. An $x$-ball of radius $0$ satisfies the requirement by itself. For an $x$-ball of radius $r > 0$ one may equally ask for an $x$-ball of radius less than $s r$, since a ball of radius at most $s^2 r$ is one.
+
+\begin{lemma}[Fine]\label{lem:fine}
+    Let $x$ be a set of balls. Then $x$ satisfies Existence and Shrinking if and only if for every $\varepsilon > 0$ there is an $x$-ball of radius less than $\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+    Let $x$ satisfy Existence and Shrinking with factor $s$, and let $\ball{c}{r}$ be an $x$-ball. Applying Shrinking $n$ times gives an $x$-ball of radius at most $s^n r$, and $s^n r < \varepsilon$ for large $n$. Conversely, suppose there are $x$-balls of radius less than any $\varepsilon > 0$. Then there is an $x$-ball. Given an $x$-ball of radius $r$, if $r = 0$ it is itself an $x$-ball of radius at most $\frac{1}{2} r$, and if $r > 0$ there is an $x$-ball of radius less than $\frac{1}{2} r$. So Shrinking holds with $s = \frac{1}{2}$.
+\end{proof}
+
+The conclusion of the lemma is called the \textbf{Fine} property, and it is in this form that Existence and Shrinking are used below. A weaker form of Shrinking, asking only for an $x$-ball of radius less than $r$ when $r > 0$, would not do: the radii could decrease to a positive limit. An example is given in Section~\ref{sec:independence}.
+
+For $p \in E$, let $\qrel{p}$ be the set of all balls that contain $p$. It is a locating family. Existence and Shrinking hold because $\ball{p}{0}$ is a member, and it has radius $0$. Consistency holds because a ball enclosing a ball that contains $p$ also contains $p$. Meeting holds because two balls with the common point $p$ meet. Closed holds because $d(c,p) \leq r'$ for all $r' > r$ gives $d(c,p) \leq r$. A locating family $x$ is \textbf{rooted} at $p$ if $\ball{p}{0}$ is an $x$-ball, and $p$ is then the \textbf{root} of $x$.
 
 \begin{proposition}\label{prop:rooted}
     A locating family $x$ is rooted at $p$ if and only if $x = \qrel{p}$, and this holds if and only if $p$ is in every $x$-ball. A locating family has at most one root.
@@ -119,26 +131,29 @@ The number $\rad(c)$ ought to be the distance from $c$ to the point that $x$ rep
 \end{proposition}
 
 \begin{proof}
-    Existence and Closed are immediate. For Consistency, if $A$ encloses $B$ and $r_B \geq \rho(c_B)$, then by (a), $\rho(c_A) \leq d(c_A, c_B) + \rho(c_B) \leq d(c_A, c_B) + r_B \leq r_A$. For Meeting, (b) gives $d(c,c') \leq \rho(c) + \rho(c') \leq r + r'$. For Fine, (c) gives $c$ with $\rho(c) < \varepsilon$, and $\ball{c}{\rho(c)}$ is a member. The radius function of this family is $\rho$ by construction, and Lemma~\ref{lem:radius} shows that a locating family is recovered from its radius function.
+    Existence and Closed are immediate. For Consistency, if $A$ encloses $B$ and $r_B \geq \rho(c_B)$, then by (a), $\rho(c_A) \leq d(c_A, c_B) + \rho(c_B) \leq d(c_A, c_B) + r_B \leq r_A$. For Meeting, (b) gives $d(c,c') \leq \rho(c) + \rho(c') \leq r + r'$. For Fine, which gives Shrinking by Lemma~\ref{lem:fine}, (c) gives $c$ with $\rho(c) < \varepsilon$, and $\ball{c}{\rho(c)}$ is a member. The radius function of this family is $\rho$ by construction, and Lemma~\ref{lem:radius} shows that a locating family is recovered from its radius function.
 \end{proof}
 
 Functions satisfying (a), (b), and (c) are the \emph{locations} of Richman \cite{richman2008}, who uses them to define the completion of a metric space in a constructive setting. Locating families are locations presented as sets of balls. The presentation by balls is what connects to the interval families of \Dref{}, and it is what makes fine families, the subject of the next section, the natural way to produce points.
 
-\subsection{Independence of the properties}
+\subsection{Independence of the properties}\label{sec:independence}
 
-Existence follows from Fine, which asks for an $x$-ball of radius less than $\varepsilon$ and so for an $x$-ball. It is listed for the parallel with \Dref{}, where it is needed. The other four properties are independent. Let $E$ have at least two points and fix $p \in E$. Each of the following sets of balls fails the property named and satisfies the other four.
+The five properties are independent. Let $E$ have at least two points and fix $p \in E$. Each of the following sets of balls fails the property named and satisfies the other four.
 \begin{enumerate}
-    \item Consistency. The set of balls $\ball{p}{r}$, $r \geq 0$, with center $p$ satisfies Existence, Meeting, Fine, and Closed. For $q \neq p$, the ball $\ball{q}{d(p,q)}$ encloses $\ball{p}{0}$ and is not a member.
+    \item Existence. The empty set of balls satisfies the other four, each of which is a statement about its members.
+    \item Consistency. The set of balls $\ball{p}{r}$, $r \geq 0$, with center $p$ satisfies Existence, Meeting, Shrinking, and Closed. For $q \neq p$, the ball $\ball{q}{d(p,q)}$ encloses $\ball{p}{0}$ and is not a member.
     \item Meeting. The set of all balls satisfies the other four, and for $q \neq p$ the balls $\ball{p}{0}$ and $\ball{q}{0}$ do not meet.
-    \item Fine. The set of balls $\ball{c}{r}$ with $r \geq d(c,p) + 1$ satisfies the other four; this follows as in the proof of Proposition~\ref{prop:location}, with $\rho(c) = d(c,p) + 1$, where only Fine used condition (c). No member has radius less than $1$.
-    \item Closed. The set of balls $\ball{c}{r}$ with $r > d(c,p)$ satisfies Existence, Consistency, Meeting, and Fine. The balls $\ball{p}{r'}$ with $r' > 0$ are members and $\ball{p}{0}$ is not.
+    \item Shrinking. The set of balls $\ball{c}{r}$ with $r \geq d(c,p) + 1$ satisfies the other four; this follows as in the proof of Proposition~\ref{prop:location}, with $\rho(c) = d(c,p) + 1$, where only Fine used condition (c). The ball $\ball{p}{1}$ is a member and no member has radius less than $1$.
+    \item Closed. The set of balls $\ball{c}{r}$ with $r > d(c,p)$ satisfies Existence, Consistency, and Meeting, and it satisfies Shrinking because $\ball{p}{r/2}$ is a member when $r > 0$. The balls $\ball{p}{r'}$ with $r' > 0$ are members and $\ball{p}{0}$ is not.
 \end{enumerate}
 
-The example for Fine describes the ball of radius $1$ about $p$ rather than a point, in the way that a coarse family of intervals in \Dref{} describes an interval. A more interesting failure of Fine is the following. Let $E$ consist of two points $p$ and $q$ at distance $1$, and let $x$ be the set of balls of radius at least $\frac{1}{2}$. It satisfies every property but Fine, and for the two points of $E$ it contains a ball that does not contain both. It describes a midpoint of $p$ and $q$. Midpoints are not part of a completion, and $E$, being finite, is already complete. So the condition of \Dref{} that no two points survive in every member, which defines bracketing families there, cannot replace Fine in a metric space.\footnote{Functions satisfying (a) and (b) without (c) include the points of the injective envelope of Isbell \cite{isbell1964}, which adds midpoints and much else.}
+The example for Shrinking describes the ball of radius $1$ about $p$ rather than a point, in the way that a coarse family of intervals in \Dref{} describes an interval. A more interesting failure of Shrinking is the following. Let $E$ consist of two points $p$ and $q$ at distance $1$, and let $x$ be the set of balls of radius at least $\frac{1}{2}$. It satisfies every property but Shrinking, and for the two points of $E$ it contains a ball that does not contain both. It describes a midpoint of $p$ and $q$. Midpoints are not part of a completion, and $E$, being finite, is already complete. So the condition of \Dref{} that no two points survive in every member, which defines bracketing families there, cannot replace Shrinking in a metric space.\footnote{Functions satisfying (a) and (b) without (c) include the points of the injective envelope of Isbell \cite{isbell1964}, which adds midpoints and much else.}
+
+The factor in Shrinking cannot be dropped. Let $E = \mathbb{Q}$ and let $x$ be the set of balls $\ball{c}{r}$ with $r \geq |c - \sqrt{2}| + 1$. As in the example for Shrinking above, $x$ satisfies Existence, Consistency, Meeting, and Closed. For an $x$-ball $\ball{c}{r}$, choose a rational $c'$ with $|c' - \sqrt{2}| < |c - \sqrt{2}|$, which is possible because $c \neq \sqrt{2}$. Then $\ball{c'}{|c' - \sqrt{2}| + 1}$ is an $x$-ball of radius less than $r$. So every $x$-ball can be traded for a strictly smaller one, and yet every $x$-ball has radius greater than $1$. The radii decrease toward $1$ and the family describes the ball of radius $1$ about $\sqrt{2}$, not a point. A fixed factor $s < 1$ rules this out.
 
 \section{Fine Families and Generation}\label{sec:fine}
 
-A \textbf{fine family} of $E$ is a nonempty set $\mathcal{F}$ of balls of $E$ such that any two members meet and, for every $\varepsilon > 0$, some member has radius less than $\varepsilon$. A locating family is a fine family. So is the single ball $\ball{p}{0}$.
+A \textbf{fine family} of $E$ is a nonempty set $\mathcal{F}$ of balls of $E$ such that any two members meet and, for every $\varepsilon > 0$, some member has radius less than $\varepsilon$. A locating family is a fine family, by Lemma~\ref{lem:fine}. So is the single ball $\ball{p}{0}$, and so is any nonempty set of pairwise meeting balls that satisfies Shrinking.
 
 \begin{theorem}[Generation]\label{thm:generation}
     Let $\mathcal{F}$ be a fine family, and let $x_{\mathcal{F}}$ be the set of balls that meet every member of $\mathcal{F}$. Then $x_{\mathcal{F}}$ is a locating family, and it is the only locating family that contains $\mathcal{F}$. Its radius function is
@@ -362,7 +377,7 @@ The radius $\frac{m_p}{1-k}$ is the familiar a posteriori error bound: a point t
 
 \section{Covering and Queries}\label{sec:covering}
 
-In \Dref{}, the Separation property says that a point strictly inside an $x$-interval splits it into two intervals, of which exactly one is an $x$-interval unless the point is the root. Existence and Separation together produce short intervals by bisection, so Fine is a consequence there and not an axiom. A point does not split a ball. What replaces Separation is covering a ball by finitely many smaller ones.
+In \Dref{}, the Separation property says that a point strictly inside an $x$-interval splits it into two intervals, of which exactly one is an $x$-interval unless the point is the root. Applied to the midpoint, it trades an $x$-interval for one of half the length, so Shrinking with $s = \frac{1}{2}$ is a consequence there and not an axiom. A point does not split a ball, and Shrinking keeps only the conclusion: there is a smaller $x$-ball, with no indication of where to look for it. What restores the search is covering a ball by finitely many smaller ones.
 
 A finite set $a_1, \ldots, a_n$ of points of $E$ is an \textbf{$\varepsilon$-net} for a ball $A$ if every point in $A$ is within distance $\varepsilon$ of some $a_i$.
 
@@ -383,10 +398,10 @@ A metric space has \textbf{finitely covered balls} if every ball has an $\vareps
 \end{corollary}
 
 \begin{proof}
-    A locating family has the property. Conversely, an $x$-ball $\ball{c}{r}$ exists, $\ball{c}{r+1}$ has an $\varepsilon$-net, and the property gives an $x$-ball of radius $\varepsilon$. So $x$ is fine.
+    A locating family has the property. Conversely, an $x$-ball $\ball{c}{r}$ exists, $\ball{c}{r+1}$ has an $\varepsilon$-net, and the property gives an $x$-ball of radius $\varepsilon$. So $x$ has the Fine property, and Shrinking follows by Lemma~\ref{lem:fine}.
 \end{proof}
 
-So in such spaces Fine may be replaced by a statement of the same form as Separation: when an $x$-ball is covered by finitely many small balls, one of them is an $x$-ball.
+So in such spaces Shrinking may be replaced by a statement of the same form as Separation: when an $x$-ball is covered by finitely many small balls, one of them is an $x$-ball.
 
 \subsection{Oracles}
 
@@ -419,9 +434,9 @@ So in a space with finitely covered balls and computable nets, an oracle and one
 
 \emph{Filters.} Bourbaki \cite{bourbaki} completes a uniform space with minimal Cauchy filters. A locating family is not a filter of subsets of $E$, since its members are balls as data, but it plays the same role: a canonical, maximal object in place of an equivalence class. Maximality here is Corollary~\ref{cor:generation}(b).
 
-\emph{Relations.} For $E = \mathbb{Q}$, a locating family restricted to balls of rational radius is a rational betweenness relation of \Dref{}, and every relation arises this way. The two theories differ in what is assumed. In the linear case, Separation is an axiom and fineness is the theorem that bisection works in an Archimedean field. In the metric case, Fine is an axiom and the Covering property is the theorem. The linear theory also allows bracketing families that are not fine, because pairwise intersecting intervals behave better than pairwise meeting balls.
+\emph{Relations.} For $E = \mathbb{Q}$, a locating family restricted to balls of rational radius is a rational betweenness relation of \Dref{}, and every relation arises this way. The two theories differ in what is assumed. In the linear case, Separation is an axiom and fineness is the theorem that bisection works in an Archimedean field. In the metric case, Shrinking is an axiom and the Covering property is the theorem. The linear theory also allows bracketing families that are not fine, because pairwise intersecting intervals behave better than pairwise meeting balls.
 
-Several directions are left open. Locating families without Fine describe objects larger than points; with a bound on the radii they are the natural form of information at a fixed resolution, which is the subject of the coarse oracles of \Oref{}. Replacing the distance by a uniform structure requires replacing radii by entourages, and it is not clear what replaces the Closed property. Compactifications add points that no small ball contains, and need a different notion of small.
+Several directions are left open. Locating families without Shrinking describe objects larger than points; with a bound on the radii they are the natural form of information at a fixed resolution, which is the subject of the coarse oracles of \Oref{}. Replacing the distance by a uniform structure requires replacing radii by entourages, and it is not clear what replaces the Closed property. Compactifications add points that no small ball contains, and need a different notion of small.
 
 \medskip
 
