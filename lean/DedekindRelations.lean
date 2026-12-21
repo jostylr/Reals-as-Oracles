@@ -1,1 +1,3 @@
-import DedekindRelations.Prelude
+import DedekindRelations.Betweenness
+import DedekindRelations.Orientation
+import DedekindRelations.Chains

@@ -114,6 +114,36 @@ theorem exists_orientation :
   obtain ⟨L, -, h⟩ := exists_orientation_of_ne huv
   exact ⟨L, h⟩
 
+/-- A linear order on a betweenness space is an *orientation* when its betweenness is the
+given one.  Used as a proof device. -/
+class Oriented (Q : Type*) [LinearBetweenness Q] [LinearOrder Q] : Prop where
+  sbet_iff : ∀ a b c : Q, SBet a b c ↔ (a < b ∧ b < c) ∨ (c < b ∧ b < a)
+  bet_iff : ∀ a b c : Q, Bet a b c ↔ (a ≤ b ∧ b ≤ c) ∨ (c ≤ b ∧ b ≤ a)
+
+variable (Q) in
+theorem exists_oriented : ∃ _ : LinearOrder Q, Oriented Q := by
+  obtain ⟨L, h1, h2⟩ := exists_orientation Q
+  exact ⟨L, ⟨h1, h2⟩⟩
+
+theorem exists_oriented_of_ne {u v : Q} (huv : u ≠ v) :
+    ∃ _ : LinearOrder Q, Oriented Q ∧ u < v := by
+  obtain ⟨L, h0, h1, h2⟩ := exists_orientation_of_ne huv
+  exact ⟨L, ⟨h1, h2⟩, h0⟩
+
+/-- An orientation can be chosen with `a ≤ b` for any given `a` and `b`. -/
+theorem exists_oriented_le (a b : Q) : ∃ _ : LinearOrder Q, Oriented Q ∧ a ≤ b := by
+  by_cases h : a = b
+  · obtain ⟨L, hL⟩ := exists_oriented Q
+    exact ⟨L, hL, h.le⟩
+  · obtain ⟨L, hL, hlt⟩ := exists_oriented_of_ne h
+    exact ⟨L, hL, hlt.le⟩
+
+theorem sbet_iff_lt [LinearOrder Q] [Oriented Q] {a b c : Q} :
+    SBet a b c ↔ (a < b ∧ b < c) ∨ (c < b ∧ b < a) := Oriented.sbet_iff a b c
+
+theorem bet_iff_le [LinearOrder Q] [Oriented Q] {a b c : Q} :
+    Bet a b c ↔ (a ≤ b ∧ b ≤ c) ∨ (c ≤ b ∧ b ≤ a) := Oriented.bet_iff a b c
+
 /-! ## Building betweenness spaces from orders -/
 
 section ofRep
