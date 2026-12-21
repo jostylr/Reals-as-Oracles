@@ -17,3 +17,5 @@ import DedekindRelations.ChangeBase
 import DedekindRelations.BaseDependence
 import DedekindRelations.YSide
 import DedekindRelations.IntervalArithmetic
+import DedekindRelations.Examples
+import DedekindRelations.IVTExample
