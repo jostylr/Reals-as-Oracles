@@ -21,3 +21,4 @@ import DedekindRelations.Examples
 import DedekindRelations.IVTExample
 import DedekindRelations.RudinCuts
 import DedekindRelations.FunctionExamples
+import DedekindRelations.FamilyExamples
