@@ -1,0 +1,14 @@
+name = "DedekindRelations"
+defaultTargets = ["DedekindRelations"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "DedekindRelations"
