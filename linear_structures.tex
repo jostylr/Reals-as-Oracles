@@ -216,11 +216,11 @@ A \textbf{pointed segment} is a pair $(\rho, y)$ of a closed line $\rho$ and a g
 A class of pointed segments is a \textbf{gap of the system}. Let $\cS$ be the disjoint union of $S$ and the set of gaps of the system. For a line $\lambda$, define $\inc{\lambda} \colon \overline{\lambda} \to \cS$ by sending $\qrel{q}$ to $q$ and a gap $x$ of $\lambda$ to the class of $(\rho, x|_\rho)$, where $\rho$ is any $x$-interval. Two $x$-intervals $\rho$ and $\rho'$ give equivalent pointed segments, through $\rho \cap \rho'$.
 
 \begin{lemma}\label{lem:injective}
-    Each $\inc{\lambda}$ is injective, and every point of $\cS$ is in the image of $\inc{\rho}$ for some closed line $\rho$.
+    Each $\inc{\lambda}$ is injective. Every gap of the system, and every point of $S$ that is on some line, is in the image of $\inc{\rho}$ for some closed line $\rho$.
 \end{lemma}
 
 \begin{proof}
-    Let $x$ and $x'$ be gaps of $\lambda$ with the same image, using $x$-interval $\rho$ and $x'$-interval $\rho'$. There is a closed line $\tau \subseteq \rho \cap \rho'$, a segment of $\lambda$, that is an interval of both, with $x|_\tau = x'|_\tau$. By Lemma~\ref{lem:restriction}, $x = x'$. The second statement holds because a point of $S$ is on some line, hence on a closed line, and a gap of the system is the image of $y$ under $\inc{\rho}$ for any of its pointed segments $(\rho, y)$.
+    Let $x$ and $x'$ be gaps of $\lambda$ with the same image, using $x$-interval $\rho$ and $x'$-interval $\rho'$. There is a closed line $\tau \subseteq \rho \cap \rho'$, a segment of $\lambda$, that is an interval of both, with $x|_\tau = x'|_\tau$. By Lemma~\ref{lem:restriction}, $x = x'$. The second statement holds because a point of $S$ on a line is on a closed line, and a gap of the system is the image of $y$ under $\inc{\rho}$ for any of its pointed segments $(\rho, y)$.
 \end{proof}
 
 Let $\cL$ be the set of subsets of $\cS$ of the form $\inc{\lambda}(J)$, where $\lambda \in \Lambda$ and $J$ is a convex subset of $\overline{\lambda}$ with at least two points.

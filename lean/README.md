@@ -14,7 +14,7 @@ with findings, the encoding, a map of statements, and a list of what is not form
 - [`MedianConvex/README.md`](MedianConvex/README.md) for *median_convex.tex* (Part I in full;
   Part II from the quoted facts about polytopes).
 - [`LinearStructures/README.md`](LinearStructures/README.md) for *linear_structures.tex*
-  (Section 3 only).
+  (Sections 2 to 4, with the theorem on completion along lines).
 - [`ProbOracles/README.md`](ProbOracles/README.md) for *probabilistic_oracles.tex*.
 
 `lake build` builds all six libraries.
