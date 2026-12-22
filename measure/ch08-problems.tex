@@ -1,0 +1,254 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+Compute: (a) $\ival{1}{2} + \ival{3}{5}$; (b) $\ival{1}{2} - \ival{3}{5}$; (c) $\ival{1}{2} \times \ival{3}{5}$; (d) $\ival{3}{5} / \ival{1}{2}$.
+\end{problem}
+\begin{solution}
+(a) $\ival{4}{7}$. (b) $\ival{-4}{-1}$. (c) $\ival{3}{10}$. (d) $\ival{3}{5} \times \ival{\tfrac12}{1} = \ival{\tfrac32}{5}$.
+\end{solution}
+
+\begin{problem}
+Compute $\ival{-2}{3} \times \ival{-1}{4}$ by checking all four corner products.
+\end{problem}
+\begin{solution}
+$2, -8, -3, 12$. Result $\ival{-8}{12}$.
+\end{solution}
+
+\begin{problem}
+Why is $1 / \ival{-1}{2}$ not defined as an interval?
+\end{problem}
+\begin{solution}
+The interval contains $0$, where $\tfrac1x$ is undefined, and near $0$ the values $\tfrac1x$ are unboundedly large in both directions.
+\end{solution}
+
+\begin{problem}
+Using $\sqrt2$ in $\ival{1.41}{1.42}$ and $\sqrt5$ in $\ival{2.23}{2.24}$, trap $\sqrt2 + \sqrt5$ and $\sqrt5 - \sqrt2$.
+\end{problem}
+\begin{solution}
+$\ival{3.64}{3.66}$ and $\ival{0.81}{0.83}$.
+\end{solution}
+
+\begin{problem}
+Trap $\sqrt2 \times \sqrt5$ with the same intervals, and compare with a direct trap of $\sqrt{10}$ from Chapter~4.
+\end{problem}
+\begin{solution}
+$\ival{3.1443}{3.1808}$. Directly, $\sqrt{10}$ is in $\ival{3.16}{3.17}$, which is inside, as it must be.
+\end{solution}
+
+\begin{problem}
+Find the width of $\ival{2}{2.1} \times \ival{3}{3.1}$ and compare with $2 \times 0.1 + 3 \times 0.1$.
+\end{problem}
+\begin{solution}
+$\ival{6}{6.51}$, width $0.51$. The estimate $|y|u + |x|v$ with widths gives $3 \cdot 0.1 + 2 \cdot 0.1 = 0.5$; the extra $0.01$ is the product of the widths.
+\end{solution}
+
+\begin{problem}
+Is $\sqrt2 + \sqrt3$ in $\ival{3.1}{3.2}$? Decide using $\ival{1.41}{1.42}$ and $\ival{1.73}{1.74}$.
+\end{problem}
+\begin{solution}
+The sum is in $\ival{3.14}{3.16}$, inside $\ival{3.1}{3.2}$. \Yes.
+\end{solution}
+
+\begin{problem}
+Is $\sqrt2 \times \sqrt3$ in $\ival{2.5}{3}$? Decide with the intervals from the chapter.
+\end{problem}
+\begin{solution}
+The product is in $\ival{2.4393}{2.4708}$, disjoint from $\ival{2.5}{3}$. \No.
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}
+How narrow must the intervals for $x$ and $y$ be (equal radius $r$) to know $x + y$ to within $10^{-6}$?
+\end{problem}
+\begin{solution}
+$2r \le 10^{-6}$, so $r \le 5 \times 10^{-7}$.
+\end{solution}
+
+\begin{problem}
+Plan the precision needed for $\sqrt3 \times \sqrt5$ to within $0.001$, then carry it out.
+\end{problem}
+\begin{solution}
+Need $2.24u + 1.74v + uv \le 0.001$; $u = v = 0.0002$ works. $\sqrt3$ in $\ival{1.7320}{1.7321}$, $\sqrt5$ in $\ival{2.2360}{2.2361}$; product in $\ival{3.87275}{3.87315}$. So $\sqrt{15} \approx 3.873$.
+\end{solution}
+
+\begin{problem}
+Using $\ival{1.414}{1.415}$ for $\sqrt2$, trap $\tfrac{1}{\sqrt2}$ and compare with the trap of $\tfrac{\sqrt2}{2}$.
+\end{problem}
+\begin{solution}
+$\ival{\tfrac{1}{1.415}}{\tfrac{1}{1.414}} \approx \ival{0.70671}{0.70722}$. $\tfrac{\sqrt2}{2}$ gives $\ival{0.707}{0.7075}$. Both have width about $0.0005$: halving divides the width by $2$, and the reciprocal multiplies it by about $\tfrac{1}{x^2} = \tfrac12$. The two intervals overlap, as two traps of the same number must.
+\end{solution}
+
+\begin{problem}
+Trap $x^2 - 2x$ for $x$ in $\ival{1}{3}$ by plain interval arithmetic, then by rewriting as $(x-1)^2 - 1$. Which is tighter, and what is the true range?
+\end{problem}
+\begin{solution}
+Plain: $\ival{1}{9} - \ival{2}{6} = \ival{-5}{7}$. Rewritten: $(x-1)$ in $\ival{0}{2}$, squared $\ival{0}{4}$, minus $1$: $\ival{-1}{3}$, which is the true range.
+\end{solution}
+
+\begin{problem}
+Explain why every \Yes\ interval of $\sqrt3 \times \sqrt3$ contains $3$, and conclude that $\sqrt3 \times \sqrt3 = 3$.
+\end{problem}
+\begin{solution}
+A \Yes\ interval of $\sqrt3$ is $\ival{a}{b}$ with $a^2 \le 3 \le b^2$ (for positive ends), and the product interval is $\ival{a^2}{b^2}$, which contains $3$. The oracle of the product says \Yes\ exactly to intervals containing $3$, the oracle of $3$.
+\end{solution}
+
+\begin{problem}
+Using the decimal search intervals $\ival{1.4}{1.5}$, $\ival{1.41}{1.42}$, $\ival{1.414}{1.415}$ for $\sqrt2$, compute the squares. Does any of them decide whether $\sqrt2 \cdot \sqrt2$ is in $\ival{1.9}{2}$?
+\end{problem}
+\begin{solution}
+$\ival{1.96}{2.25}$, $\ival{1.9881}{2.0164}$, $\ival{1.999396}{2.002225}$. None is inside $\ival{1.9}{2}$ and none is disjoint, so none decides. The answer is \Yes\ (the product is $2$), known by algebra.
+\end{solution}
+
+\begin{problem}
+Square $\tfrac13 = 0.333\ldots$ using two, three and four decimal places, and compare with $\tfrac19$.
+\end{problem}
+\begin{solution}
+$0.1089$, $0.110889$, $0.11108889$; $\tfrac19 = 0.1111\ldots$. Each step corrects earlier digits.
+\end{solution}
+
+\begin{problem}
+Show that interval addition is commutative and associative, and that interval multiplication of positive intervals distributes over addition only as an inclusion: $I(J + K) \subseteq IJ + IK$.
+\end{problem}
+\begin{solution}
+Sums of endpoints commute and associate. For positive intervals, $I(J+K)$ uses the same number from $I$ for both terms, while $IJ + IK$ may use different ones, so the second is at least as wide. Example: $\ival{1}{2}(\ival{1}{1} + \ival{1}{1}) = \ival{2}{4}$ while $\ival{1}{2} + \ival{1}{2} = \ival{2}{4}$ (equal here); with $I = \ival{-1}{1}$, $J = \ival11$, $K = \ival{-1}{-1}$: $I(J+K) = \ival00$ but $IJ + IK = \ival{-2}{2}$.
+\end{solution}
+
+\begin{problem}
+Trap $\tfrac{\sqrt2}{\sqrt3}$ using $\ival{1.41}{1.42}$ and $\ival{1.73}{1.74}$.
+\end{problem}
+\begin{solution}
+$\ival{1.41}{1.42} \times \ival{\tfrac{1}{1.74}}{\tfrac{1}{1.73}} \approx \ival{0.8103}{0.8209}$.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+Prove that the sums $I + J$ (with $I$ a \Yes\ interval of $x$ and $J$ of $y$) all overlap one another, and that they can be made as narrow as we like. Conclude that $x + y$ is a real number.
+\end{problem}
+\begin{solution}
+Given $I_1 + J_1$ and $I_2 + J_2$: $I_1$ and $I_2$ overlap at some fraction $p$ (both are \Yes\ for $x$, and the overlap of two \Yes\ intervals is \Yes, so contains fractions), and $J_1, J_2$ at some $q$; then $p + q$ is in both sums. Widths add, and each input has arbitrarily narrow \Yes\ intervals. By Problem~\ref{p:family-real} of Chapter~7, the ``overlaps every'' rule then defines a real number.
+\end{solution}
+
+\begin{problem}
+Show that if $x$ is a real number other than $0$, then $x$ has a \Yes\ interval not containing $0$. Why does this matter for $\tfrac1x$?
+\end{problem}
+\begin{solution}
+The oracle of $0$ says \Yes\ exactly to intervals containing $0$. Since $x \ne 0$, the two oracles differ, and by the disagreement fact of Chapter~7 they have disjoint \Yes\ intervals; $x$'s is one that misses $0$. Only such intervals have a reciprocal interval, so $\tfrac1x$ can be computed from them.
+\end{solution}
+
+\begin{problem}
+For $x$ with \Yes\ interval $\ival{a}{b}$, $0 < a$, find the width of $1/\ival{a}{b}$ and explain why the reciprocal is badly behaved when $a$ is close to $0$.
+\end{problem}
+\begin{solution}
+Width $\tfrac1a - \tfrac1b = \tfrac{b-a}{ab}$. When $a$ is small, $\tfrac{1}{ab}$ is large, magnifying the input width.
+\end{solution}
+
+\begin{problem}
+Prove that $\sqrt2 + \sqrt8 = \sqrt{18}$ using oracles: show every sum of \Yes\ intervals overlaps every \Yes\ interval of $\sqrt{18}$. (Hint: $\sqrt8 = 2\sqrt2$ and $\sqrt{18} = 3\sqrt2$.)
+\end{problem}
+\begin{solution}
+If $\ival{a}{b}$ traps $\sqrt2$ then $\ival{2a}{2b}$ traps $\sqrt8$ (squares $4a^2 \le 8 \le 4b^2$) and $\ival{3a}{3b}$ traps $\sqrt{18}$. The sum $\ival{a}{b} + \ival{2a}{2b} = \ival{3a}{3b}$. Any \Yes\ interval of $\sqrt8$ overlaps $\ival{2a}{2b}$, and so on; every sum interval contains $3$ times a common point of the $\sqrt2$ intervals, so all overlap, and the two oracles agree.
+\end{solution}
+
+\begin{problem}
+Find the true range of $x(1-x)$ for $x$ in $\ival{0.2}{0.4}$, and compare with the plain interval product. Split the interval into $\ival{0.2}{0.3}$ and $\ival{0.3}{0.4}$ and combine: how close does splitting get?
+\end{problem}
+\begin{solution}
+True range $\ival{0.16}{0.24}$ (the function increases on this interval). Plain: $\ival{0.2}{0.4} \times \ival{0.6}{0.8} = \ival{0.12}{0.32}$. Split: $\ival{0.12}{0.24}$ and $\ival{0.18}{0.28}$, combined $\ival{0.12}{0.28}$. Better, and finer splits approach the true range.
+\end{solution}
+
+\begin{problem}
+A number is computed as $x = \sqrt2 \times \sqrt2 - 2$. Explain why interval arithmetic can never certify $x \ge 0$, nor $x \le 0$, but can certify $|x| < 10^{-k}$ for every $k$.
+\end{problem}
+\begin{solution}
+Every interval for $x$ straddles $0$ (it contains $0$ and is not a single point), so neither side is ever certified. But the widths shrink to zero, so for any $k$, narrow enough inputs give an interval inside $\ival{-10^{-k}}{10^{-k}}$.
+\end{solution}
+
+\begin{problem}
+Show that for intervals of radius $u$ around $x$ and $v$ around $y$, the product interval has radius at most $|x|v + |y|u + uv$.
+\end{problem}
+\begin{solution}
+For $x + s$ and $y + t$ with $|s| \le u$, $|t| \le v$: $(x+s)(y+t) - xy = xt + ys + st$, of absolute value at most $|x|v + |y|u + uv$. So all products lie within that radius of $xy$.
+\end{solution}
+
+\begin{problem}
+Explain why the decimal digits of $\tfrac{1}{81}$ cannot in general be produced left to right from the digits of $\tfrac19$, but the digits of $\tfrac19 + \tfrac19$ almost can. When can a carry spoil a sum's digits?
+\end{problem}
+\begin{solution}
+In a product, many digit pairs feed each position, so far-right digits can carry far to the left. In a sum, only the digits in the same position and a single carry matter; a carry propagates only through runs of $9$'s. So $0.111\ldots + 0.111\ldots = 0.222\ldots$ is safe, but $0.4999\ldots + 0.5000\ldots$ cannot decide its first digit until the run ends, possibly never.
+\end{solution}
+
+\problemgroup{Applications}
+
+\begin{problem}
+A rectangle is $\ival{3.2}{3.3}$~m by $\ival{4.1}{4.2}$~m. Trap its diagonal using $\sqrt{}$ of the interval for $\ell^2 + w^2$.
+\end{problem}
+\begin{solution}
+$\ell^2 + w^2$ in $\ival{27.05}{28.53}$. $5.2^2 = 27.04$, $5.35^2 = 28.6225$, so the diagonal is in about $\ival{5.2}{5.35}$~m. (Tighter: $5.201^2 \approx 27.05$, $5.342^2 \approx 28.53$.)
+\end{solution}
+
+\begin{problem}
+A resistor of $\ival{98}{102}$ ohms carries a current of $\ival{0.49}{0.51}$ amperes. Trap the voltage $V = IR$ and the power $P = I^2 R$.
+\end{problem}
+\begin{solution}
+$V$ in $\ival{48.02}{52.02}$ volts. $P$ in $\ival{0.2401 \cdot 98}{0.2601 \cdot 102} \approx \ival{23.53}{26.53}$ watts.
+\end{solution}
+
+\begin{problem}
+Two resistors $R_1 = \ival{99}{101}$ and $R_2 = \ival{199}{201}$ in parallel give $R = \tfrac{R_1R_2}{R_1 + R_2}$. Compute with plain interval arithmetic and with the equivalent form $\tfrac{1}{1/R_1 + 1/R_2}$. Which is tighter, and why?
+\end{problem}
+\begin{solution}
+Plain: $\tfrac{\ival{19701}{20301}}{\ival{298}{302}} \approx \ival{65.24}{68.12}$. Rewritten: $\tfrac1{R_1} + \tfrac1{R_2}$ in $\ival{0.014876}{0.015127}$, reciprocal $\approx \ival{66.11}{67.22}$. The second is tighter because each resistance appears once.
+\end{solution}
+
+\begin{problem}
+A car travels $\ival{119}{121}$~km in $\ival{1.45}{1.55}$~hours. Trap its average speed.
+\end{problem}
+\begin{solution}
+$\ival{119/1.55}{121/1.45} \approx \ival{76.8}{83.4}$~km/h.
+\end{solution}
+
+\begin{problem}
+A recipe scaled by $\tfrac32$ needs $\ival{240}{260}$~g of flour times $\tfrac32$. Trap the new amount. Why is scaling by an exact fraction harmless?
+\end{problem}
+\begin{solution}
+$\ival{360}{390}$~g. Multiplying by an exact number scales the width by the same factor, adding no new uncertainty.
+\end{solution}
+
+\begin{problem}
+A loan's monthly interest rate is $\ival{0.004}{0.0045}$. Trap the growth factor over $12$ months, $(1 + r)^{12}$.
+\end{problem}
+\begin{solution}
+$(1.004)^{12} \approx 1.04907$ and $(1.0045)^{12} \approx 1.05535$. So $\ival{1.0490}{1.0554}$.
+\end{solution}
+
+\begin{problem}
+A satellite dish's area is $\pi r^2$ with $r$ in $\ival{0.59}{0.61}$~m and $\pi$ in $\ival{3.1415}{3.1416}$. Trap the area. Which input contributes most to the width?
+\end{problem}
+\begin{solution}
+$r^2$ in $\ival{0.3481}{0.3721}$; area in about $\ival{1.0936}{1.1690}$~m$^2$. The radius dominates: its relative uncertainty is about $1.7\%$, the $\pi$ interval's about $0.003\%$.
+\end{solution}
+
+\begin{problem}
+\label{p:cancel}A spreadsheet computes a total as $a - b$ where $a$ and $b$ are large and close, each known to $\pm 0.5$: $a = 1{,}000{,}000$, $b = 999{,}990$. Trap $a - b$ and its relative uncertainty.
+\end{problem}
+\begin{solution}
+$\ival{9}{11}$, a relative uncertainty of about $10\%$, though each input was known to $0.00005\%$. Subtracting nearly equal numbers loses relative precision.
+\end{solution}
+
+\begin{problem}
+A pharmacist mixes $\ival{49.5}{50.5}$~mL of a $\ival{1.98}{2.02}$~mg/mL solution with $\ival{99}{101}$~mL of water. Trap the concentration of the mixture.
+\end{problem}
+\begin{solution}
+Drug $\ival{98.01}{102.01}$~mg; volume $\ival{148.5}{151.5}$~mL. Concentration in $\ival{98.01/151.5}{102.01/148.5} \approx \ival{0.6469}{0.6869}$~mg/mL. (Volume appears twice, so this is slightly wide.)
+\end{solution}
+
+\begin{problem}
+Engineers state a beam's load capacity with a safety factor: capacity $\ival{9.5}{10.5}$~kN divided by load $\ival{4}{5}$~kN. Trap the safety factor and say whether it is certainly above $1.8$.
+\end{problem}
+\begin{solution}
+$\ival{9.5/5}{10.5/4} = \ival{1.9}{2.625}$. Yes, certainly above $1.8$.
+\end{solution}
