@@ -23,20 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install TeX
+      # TeX Live comes ready-made in the official TeX Live image, so nothing is installed here.
+      - name: Get TeX Live
         timeout-minutes: 15
-        run: |
-          # GitHub's default Ubuntu mirror is sometimes very slow and TeX is a large download,
-          # so use the main Ubuntu server. See github.com/actions/runner-images/issues/14823
-          sudo sed -i 's|azure\.archive\.ubuntu\.com|archive.ubuntu.com|g' \
-            $(ls /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true)
-          sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends latexmk biber \
-            texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra \
-            texlive-plain-generic texlive-science texlive-bibtex-extra
+        run: docker pull --quiet texlive/texlive:latest
 
       - name: Build PDFs
-        run: ./build-pdfs.sh
+        run: docker run --rm -v "$PWD:/work" -w /work texlive/texlive:latest ./build-pdfs.sh
 
       - name: Create release
         env:
