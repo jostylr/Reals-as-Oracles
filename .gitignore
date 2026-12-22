@@ -6,11 +6,12 @@
 *.log
 *.out
 *.run.xml
-/oracles_short.pdf
-/probabilistic_oracles.pdf
-/metric.pdf
-/median_convex.pdf
-/linear_structures.pdf
-
-# Built PDFs are not committed (existing articles stay tracked; use git add -f to update one)
+# Built PDFs are not committed; they are attached to releases (the old ones in articles/ stay tracked)
 *.pdf
+*.fls
+*.fdb_latexmk
+*.toc
+*.nav
+*.snm
+*.vrb
+/pdfs/

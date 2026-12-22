@@ -3,25 +3,25 @@ This is a project exploring a new definition of real numbers, namely, viewing a 
 
 ## Current papers
 
-These are the active drafts. The links go to the LaTeX sources; see [Building the PDFs](#building-the-pdfs).
+These are the active drafts. The title links to the PDF in the latest [release](https://github.com/jostylr/Reals-as-Oracles/releases/latest); the LaTeX source, which may be newer, is linked beside it.
 
-* [Real Numbers, Rational Betweenness Relations, and Dedekind Cuts](dedekind-relations.tex) is the foundation. A real number is defined by which pairs of rationals it lies between. The paper develops the completion using betweenness rather than order, then adds order, functions, and arithmetic, and shows that the result matches Dedekind cuts.
-* [Oracles for Real Numbers: From Coarse Computation to Rational Betweenness Relations](oracles_short.tex) builds on the first paper. It is about the procedures, called oracles, that produce intervals for a real number, organized by how much they promise. Most of it is about coarse oracles, which work down to a fixed resolution, as actual computations do.
-* [Probabilistic Oracles for Real Numbers](probabilistic_oracles.tex) treats procedures that are right only with high probability, such as Monte Carlo estimates and measurements.
+* [Real Numbers, Rational Betweenness Relations, and Dedekind Cuts](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/dedekind-relations.pdf) ([source](papers/dedekind-relations.tex)) is the foundation. A real number is defined by which pairs of rationals it lies between. The paper develops the completion using betweenness rather than order, then adds order, functions, and arithmetic, and shows that the result matches Dedekind cuts.
+* [Oracles for Real Numbers: From Coarse Computation to Rational Betweenness Relations](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/oracles_short.pdf) ([source](papers/oracles_short.tex)) builds on the first paper. It is about the procedures, called oracles, that produce intervals for a real number, organized by how much they promise. Most of it is about coarse oracles, which work down to a fixed resolution, as actual computations do.
+* [Probabilistic Oracles for Real Numbers](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/probabilistic_oracles.pdf) ([source](papers/probabilistic_oracles.tex)) treats procedures that are right only with high probability, such as Monte Carlo estimates and measurements.
 
 Three papers take the ideas beyond the number line:
 
-* [Completing Metric Spaces with Families of Balls](metric.tex) uses balls in place of intervals, with no Cauchy sequences.
-* [Betweenness Completions in Higher Dimensions: Median Algebras and Convex Sets](median_convex.tex) uses boxes and convex polytopes in place of intervals.
-* [Linear Structures and Betweenness Relations: Completing Along Lines](linear_structures.tex) applies the completion to Tim Maudlin's Theory of Linear Structures, in which lines rather than open sets carry the geometry.
+* [Completing Metric Spaces with Families of Balls](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/metric.pdf) ([source](papers/metric.tex)) uses balls in place of intervals, with no Cauchy sequences.
+* [Betweenness Completions in Higher Dimensions: Median Algebras and Convex Sets](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/median_convex.pdf) ([source](papers/median_convex.tex)) uses boxes and convex polytopes in place of intervals.
+* [Linear Structures and Betweenness Relations: Completing Along Lines](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/linear_structures.pdf) ([source](papers/linear_structures.tex)) applies the completion to Tim Maudlin's Theory of Linear Structures, in which lines rather than open sets carry the geometry.
 
 ## Book
 
-[Taking the Measure of Real Numbers](measure/) is a self-study course for high school through early college, with a separate solutions manual. It is being written; its README says which chapters are drafted.
+[Taking the Measure of Real Numbers](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure.pdf) ([source](measure/)) is a self-study course for high school through early college, with a separate [solutions manual](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure-solutions.pdf). All chapters are drafted.
 
 ## Lean check
 
-The [lean](lean/) folder states and proves the results of the first two papers in Lean 4. The [relations README](lean/README.md) and the [oracles README](lean/Oracles/README.md) match each statement in the papers to its Lean name and say what was found and what is not covered.
+The [lean](lean/) folder states and proves results of all six papers in Lean 4. Its [README](lean/README.md) leads to the notes for each paper, which match the statements to their Lean names and say what was found and what is not covered.
 
 ## Earlier versions
 
@@ -39,21 +39,31 @@ The original papers, from 2023. The arXiv versions are a little older than the P
 * [Rationally Querying the Reals](articles/reals-as-oracles-teaser.pdf), a very short teaser. [arXiv](https://arxiv.org/abs/2305.00981)
 * [Defining Real Numbers as Oracles, an Overview](articles/reals-as-oracles-overview.pdf). [arXiv](https://arxiv.org/abs/2305.04935v1)
 * [Defining Real Numbers as Oracles](articles/reals-as-oracles-main.pdf), the long paper with full proofs. It also covers mediants and continued fractions as a way to get better interval approximations. [arXiv](https://arxiv.org/abs/2305.04935)
-* [Defining Real Numbers as Oracles, v2 alpha](articles/Reals_as_Oracles_v2_alpha.pdf) (March 2024), a revision of the long paper. A third version, [Defining Real Numbers With Rational Intervals](main.tex), is an unfinished draft.
+* [Defining Real Numbers as Oracles, v2 alpha](articles/Reals_as_Oracles_v2_alpha.pdf) (March 2024), a revision of the long paper. A third version, [Defining Real Numbers With Rational Intervals](drafts/main.tex), is an unfinished draft.
 * [Introduction to Oracles](articles/reals-as-oracles-slides-intro.pdf), slides.
 
 Partial drafts on topics the current papers do not take up:
 
-* [Elementary Analysis with Function Oracles](articles/reals-as-oracles-functions.pdf) applies oracles to functions, using rational rectangles that bound the function over an interval. The resulting functions are continuous on the irrationals and may be discontinuous on the rationals. There is a later [source](funora.tex).
+* [Elementary Analysis with Function Oracles](articles/reals-as-oracles-functions.pdf) applies oracles to functions, using rational rectangles that bound the function over an interval. The resulting functions are continuous on the irrationals and may be discontinuous on the rationals. There is a later [source](drafts/funora.tex).
 * [Rational Mathematics Education](articles/reals-as-oracles-education.pdf) is a proposal for teaching real numbers from this point of view.
+
+## Folders
+
+* `papers/` has the current papers, with the shared bibliography and style files.
+* `measure/` is the book.
+* `lean/` is the Lean check.
+* `drafts/` has unfinished and exploratory work.
+* `articles/` has the PDFs of the earlier versions.
+* `archive/` has the sources of earlier papers, the slides, and an early start on a book.
 
 ## Building the PDFs
 
-PDFs of the current papers are not kept in the repository. With a TeX distribution that includes `latexmk` and `biber`, run this from the top folder:
+PDFs of the current papers and the book are attached to releases rather than kept in the repository. A new release is made only on request, by running the "Release PDFs" workflow from the Actions page or by pushing a tag that starts with `papers-`.
 
+To build them on your own computer, with a TeX distribution that includes `latexmk` and `biber`, run `./build-pdfs.sh`, which puts them in `pdfs/`. For a single paper:
+
+    cd papers
     latexmk -pdf dedekind-relations.tex
-
-and likewise for the other papers. The book builds from inside its own folder.
 
 ## Why
 
