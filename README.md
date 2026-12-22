@@ -60,7 +60,11 @@ Partial drafts on topics the current papers do not take up:
 
 PDFs of the current papers and the book are attached to releases rather than kept in the repository. A new release is made only on request, by running the "Release PDFs" workflow from the Actions page or by pushing a tag that starts with `papers-`.
 
-To build them on your own computer, with a TeX distribution that includes `latexmk` and `biber`, run `./build-pdfs.sh`, which puts them in `pdfs/`. For a single paper:
+To build them on your own computer, with a TeX distribution that includes `latexmk` and `biber`, run `./build-pdfs.sh`, which puts them in `pdfs/`. With Docker instead of a TeX distribution, this does the same:
+
+    docker run --rm -v "$PWD:/work" -w /work texlive/texlive:latest ./build-pdfs.sh
+
+For a single paper:
 
     cd papers
     latexmk -pdf dedekind-relations.tex
