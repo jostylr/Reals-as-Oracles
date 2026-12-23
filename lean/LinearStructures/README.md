@@ -153,9 +153,16 @@ the examples after Theorem 1 use it.
 
 ## Not formalized
 
-Every numbered statement and example is covered. What is left is prose:
+Every numbered statement and example of Sections 2 to 10 is covered. `Topology.lean` has the
+neighborhoods and open sets of Section 2: they form a topology (`lineTopology`), which is the
+order topology on a dense line (`isLineOpen_iff_isOpen`), an open set of a discrete space is
+closed under adjacency (`IsLineOpen.mem_of_links`), and unique convergence implies unique point
+extendibility (`uniquelyPointExtendible`, Section 6.4). What is left is prose:
 
-- Neighborhoods and open sets in Section 2, and the remarks comparing the paper with Maudlin's book.
+- The remarks comparing the paper with Maudlin's book.
 - The remarks on rank, dimension and "ends that are not gaps", and the open questions.
 - Comparisons with the other papers that are stated in passing. The statements they rest on are
   in the other libraries.
+- Section 11 (a draft), except the subdivision of the lattice by its walls: `Cells.lean` has the
+  cells (`cells`, `cellEquiv`, `cell_old`, `cell_sides`), the union of the steps
+  (`dyadic_union`) and its completion (`dyadic_completion`).

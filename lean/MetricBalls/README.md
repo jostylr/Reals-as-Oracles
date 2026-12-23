@@ -81,5 +81,7 @@ Smaller remarks, none of which affects a result:
 
 ## Not formalized
 
-The remark on uniformly continuous maps after Theorem 6, and the comparisons of Section 10 with
-constructions other than relations and Cauchy sequences.
+`Uniform.lean` has the remark on uniformly continuous maps after Theorem 6 (`extendU`,
+`uniformContinuous_extendU`, `extendU_unique`) and the comparisons with formal balls
+(`formal_balls`) and with minimal Cauchy filters (`completion_filters`). The other comparisons of
+Section 10 are prose.

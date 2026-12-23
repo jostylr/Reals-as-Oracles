@@ -67,7 +67,10 @@ Remarks, none of which affects a result:
 | Side assignments (wall labels) | `labels_iff` |
 | The triangle after Proposition 7.1 | `triangle` |
 
+Examples: `Examples.lean` has distributive lattices (`latticeMedianAlgebra`), the median on
+`Bool`, and the rank: a product of `n` lines has rank `n` (`hasRank_pi`). `Trees.lean` has the
+median of a tree (`treeMedianAlgebra`, `tree_med_iff`) and its rank (`hasRank_tree`).
+
 ## Not formalized
 
-- The examples of median algebras other than lines and products, the rank, and the questions of
-  Section 10.
+- The questions of Section 10.

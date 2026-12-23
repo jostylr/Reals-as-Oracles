@@ -41,3 +41,4 @@ import LinearStructures.Ends
 import LinearStructures.CircleCompletion
 import LinearStructures.MetricExamples
 import LinearStructures.Cells
+import LinearStructures.Topology

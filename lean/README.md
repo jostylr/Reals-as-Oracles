@@ -158,5 +158,7 @@ The original formalization led to four changes of wording. These notes record th
 
 - Prose remarks that are not stated as results, the comparison table of Section 13, and
   Sections 1, 13 and 14.
-- The classical reading in Section 10.1 ("`f(q)` has a limit as `q` tends to each irrational").
-  The `ε` form of it is `compatible_iff_approx`.
+
+The classical reading in Section 10.1 ("`f(q)` has a limit as `q` tends to each irrational") is
+`compatible_everywhere_iff_limits` in `DedekindRelations/Limits.lean`, and the extension is that
+limit (`realIso_ext_unrooted`).

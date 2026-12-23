@@ -117,10 +117,13 @@ Smaller remarks, none of which affects a result:
 | Theorem 11.1 Guarded oracles | `IsProto.pairwiseMeet`, `IsProto.isBracketing`, `GuardedType.rel`, `IsComplete.isYesIvl_iff`, `IsProto.isRoot_iff` |
 | Proposition 11.1 | `GuardHalo.lean`: (a) `haloOracle`, `IsProto.haloOracle`, `IsComplete.haloOracle`, `haloOracle_rel`, `lopsided_counterexample`; (b) `FineGen.guarded`, `guarded_isComplete`, `guarded_rel`, `OracleType.exists_guarded` |
 
+Remarks: Newton's method and the series for `e` are in `Newton.lean`; the measuring device, the
+Collatz upper bounds and the other claims added in December 2026 are in `Revision.lean`.
+`Leftovers.lean` has interval libraries, with `π` as the instance (`libraryGen`,
+`realIso_piLibrary`), the floor near an integer (`floor_coarse`), a complete guarded oracle for
+every relation over any linear dense unblocked space (`knowing_isComplete`, `knowing_rel`), and
+one over a non-Archimedean field without any short prophecy (`exists_guarded_without_short`).
+
 ## Not formalized
 
 - Prose: Sections 1, 12, 13, 14, and the discussion paragraphs.
-- The remark on the floor function, and Section 4.4 on interval libraries for `π`. (Newton's
-  method and the series for `e` are in `Newton.lean`; the measuring device, the Collatz upper
-  bounds and the other claims added in December 2026 are in `Revision.lean`.)
-- The remarks of Section 11 on non-Archimedean fields.
