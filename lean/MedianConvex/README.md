@@ -1,7 +1,7 @@
 # Lean check of `median_convex.tex`
 
 The library models Part I and the abstract container arguments of Part II.
-The new proof of Proposition 7.1 awaits a pinned build.
+
 
 Statement numbers are those of the built PDF: theorems are numbered 1 to 6 through the paper;
 propositions, lemmas and corollaries each have their own counter within a section.

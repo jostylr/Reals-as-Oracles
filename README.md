@@ -21,7 +21,7 @@ Three papers take the ideas beyond the number line:
 
 ## Lean check
 
-The [lean](lean/) folder contains selected Lean 4 formalizations for all six papers. The latest additions require a fresh build. Its [README](lean/README.md) leads to the notes for each paper, which match the statements to their Lean names and say what was found and what is not covered.
+The [lean](lean/) folder contains selected Lean 4 formalizations for all six papers. They build without `sorry` and use only Lean's standard axioms. Its [README](lean/README.md) leads to the notes for each paper, which match the statements to their Lean names and say what was found and what is not covered.
 
 ## Earlier versions
 

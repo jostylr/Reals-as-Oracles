@@ -6,10 +6,6 @@ the corresponding statements, leaving the order-free arguments in the paper to b
 on their own. The characterization of roots via the real isomorphism also leaves the
 book's direct five-rule verification as a separate proof.
 
-The additions on crosswise intersection, repeated completion and wall refinement await
-a fresh build with the pinned toolchain. Run the commands below to check the
-libraries and report the axiom dependencies of these new proofs.
-
 The library `Oracles` treats *Real Numbers from Oracles*. See
 [`Oracles/README.md`](Oracles/README.md) for its findings and its map of statements.
 
@@ -20,7 +16,7 @@ with findings, the encoding, a map of statements, and a list of what is not form
 - [`MedianConvex/README.md`](MedianConvex/README.md) for *median_convex.tex* (Part I in full;
   Part II from the quoted facts about polytopes).
 - [`LinearStructures/README.md`](LinearStructures/README.md) for *linear_structures.tex*
-  (selected results from Sections 2 to 4 and 8).
+  (completion along lines, and Theorems 3 to 12 on walls and metrics).
 - [`ProbOracles/README.md`](ProbOracles/README.md) for *probabilistic_oracles.tex*.
 
 `lake build` builds all six libraries.
@@ -30,7 +26,7 @@ with findings, the encoding, a map of statements, and a list of what is not form
     cd lean
     lake exe cache get   # downloads prebuilt Mathlib, about 5 minutes
     lake build
-    lake env lean Audit.lean
+    lake env lean Audit.lean   # checks that every theorem uses only the standard axioms
 
 Lean `v4.37.1` and Mathlib `v4.37.1` are pinned in `lean-toolchain` and `lake-manifest.json`.
 Mathlib is fetched into `lean/.lake/`, which is ignored by git. Nothing external is committed.
