@@ -120,7 +120,7 @@ Smaller remarks, none of which affects a result:
 ## Not formalized
 
 - Prose: Sections 1, 12, 13, 14, and the discussion paragraphs.
-- Newton's method and the series for `e` (Section 4.4), the Collatz example (Section 9), and
-  the remark on the floor function. These are particular fine generators or coarse oracles; the
-  general statements they illustrate are proved.
+- The remark on the floor function, and Section 4.4 on interval libraries for `π`. (Newton's
+  method and the series for `e` are in `Newton.lean`; the measuring device, the Collatz upper
+  bounds and the other claims added in December 2026 are in `Revision.lean`.)
 - The remarks of Section 11 on non-Archimedean fields.

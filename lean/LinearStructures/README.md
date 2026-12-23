@@ -1,8 +1,7 @@
 # Lean check of `linear_structures.tex`
 
-This library covers the one-line theory, completion along lines (Theorem 1), and nearly all of
-Sections 8 to 10 on walls: Theorems 3 to 12 are all checked. The last section lists what is
-not covered.
+This library covers every numbered statement of the paper, Theorems 1 to 12 among them, and the
+worked examples. The last section lists the prose that is not covered.
 
 Statement numbers are those of the built PDF: theorems are numbered through the paper, and
 lemmas, propositions and corollaries share one counter within a section.
@@ -18,8 +17,15 @@ lemmas, propositions and corollaries share one counter within a section.
   throughout. Parts (a), (d), the point bijection of (e) of Theorem 1 and the rooted half of (b) are proved for every
   line system. The proof of line membership in (e) uses (c) on the completed system and hence density, as does the dense half of (b). Lemmas 4.1 to 4.4
   do not use it either.
-- **Sections 8 to 10.** No error was found in Theorems 3 to 12 or in the results leading to
-  them. Three remarks. In Lemma 10.2 the counts are within `2^-j` of the reading, slightly
+- **Corollary 8.10, the traces.** The corollary said that the completed lines recover exactly the
+  old lines by their traces. That needs one more hypothesis: each carrier contains every old point
+  in the closure of one of its closed intervals. Take the horizontal axis without the origin as a
+  carrier in the rational plane. The closure of its segment from `-1` to `1` contains the origin,
+  an old point that is not on the carrier, so the trace is too large (`trace_fails`). The paper now
+  states the hypothesis. Theorem 9 is not affected, since its carriers hold all the surviving
+  points of a line.
+- **Proposition 6.3** does not need density.
+- **Sections 8 to 10.** No other error was found. Three remarks. In Lemma 10.2 the counts are within `2^-j` of the reading, slightly
   better than stated. The proof of Theorem 6 does not need the compactness of the doubled
   order, only that of the closed box. Corollary 9.6 on the two limits holds for every cut of
   the old points of a line into a lower and an upper part, a gap or not.
@@ -116,12 +122,40 @@ lemmas, propositions and corollaries share one counter within a section.
 | Theorem 12 (extending a map) | `Walls.extends_iff`, `extension_unique` |
 | Corollary 10.5 (comparing wall systems) | `Walls.homeo_iff`, `forget_walls` |
 
+| Example 2.1, (L3) and (L4); Example 2.4 | `L3_L4_line`, `cut_example` |
+| Example 2.2, (L3) fails for `n ≥ 2` | `not_L3_straight` |
+| Example 2.3 and Section 5.2 (the crossings are not determined by the lines) | `isLineSystem_curveLines`, `crossings_undetermined` |
+| Example 2.5 | `isLineSystem_pathLines` |
+| The two examples after Theorem 1 | `completion_line`, `completion_cut` |
+| Proposition 3.3 (subdivision and the dense limit) | `Iter.dense_union`, `Iter.exists_union` |
+| Proposition 4.5 (the rational circle) | `completion_circle`, `arcs_L3`, `arcs_L4`, `not_L3_circle`, `not_L4_circle`; `real_circle` for the remark after Proposition 4.6 |
+| Proposition 4.6 (adding the required lines) | `exists_enlargement`, `complete_L4`, `Joint.fits` |
+| Proposition 5.1 (straight lines) | `completion_straight`; `sqrt_two_three_not_on_line` |
+| Proposition 5.2 (gaps are joined pairs of ends) | `gaps_are_joined_pairs`, `sides_eq_of_inc`, `common_of_rayEq` |
+| Lemma 6.1, Proposition 6.2 | `IsLineSystem.closed_convex`, `between_eq_of_straight`; `HullRel.mem_iff`, `superset`, `hpt_hullRel`, `eq_hpt_iff`, `unique_point`, `exists_hullRel` |
+| Theorem 2 (hull relations) | `hullRel_line_iff`, `hullRel_rat_iff` |
+| Proposition 6.3 (sharing a side) | `IsLineSystem.gap_centered`, `share_side_iff` |
+| Proposition 6.4 (point extensions) | `IsLineSystem.point_extension_iff` |
+| Propositions 6.5, 6.6 | `inseparable`, `meets_iff`, `maximal_meets_iff` |
+| Proposition 7.1 (sets between points) | `dimOne_rat`, `dimOne_lattice` |
+| Corollary 8.9 (comparing the two completions) | `Walls.exists_compare_iff`, `IsCompare.unique`, `IsCompare.eq_iff`, `IsCompare.range_eq` |
+| Corollary 8.10 (completed lines) | `Walls.abstract_lines`, `abstract_traces`; `trace_fails` for the hypothesis added |
+| Proposition 8.12, the count of steps | `Walls.lattice_steps` |
+| Example 9.1 (turning the cut) | `Walls.turning_triangle`, `turning_quadrilateral` |
+| Corollary 10.4 (lengths of split gaps) | `Walls.gap_lengths` |
+| Examples 10.1, 10.2, 10.3 | `closure_arctan`, `arctan_nat_tendsto`; `jump_dist`, `closure_jump`, `jump_no_resolution`; `opposite_directions` |
+| Examples 10.4, 10.5 | `Walls.coordinate_guards`, `two_lines` |
+| The uncountable set of walls, end of Section 10 | `Walls.no_compatible_metric` |
+
+`Recognize.lean` (`Completes`) is not in the paper. It is a list of conditions under which a given
+line system is the completion along lines of a smaller one. Propositions 4.5 and 5.1 and
+the examples after Theorem 1 use it.
+
 ## Not formalized
 
-- Example 2.5, the axioms (L3) and (L4), and neighborhoods in Section 2.
-- Proposition 3.3 (subdivision of a discrete line and the dense limit).
-- The two examples after Theorem 1 (a single line, and the line cut at the square root of 2).
-- Propositions 4.5 and 4.6 on (L3) and (L4).
-- Sections 5 to 7 on crossings, hulls, point extensions and sets between points.
-- Corollaries 8.9 and 8.10, and in Proposition 8.12 the count of steps to a lattice point.
-- Example 9.1 (turning the cut), Corollary 10.4, the examples of Section 10, and the remarks on `ω₁`.
+Every numbered statement and example is covered. What is left is prose:
+
+- Neighborhoods and open sets in Section 2, and the remarks comparing the paper with Maudlin's book.
+- The remarks on rank, dimension and "ends that are not gaps", and the open questions.
+- Comparisons with the other papers that are stated in passing. The statements they rest on are
+  in the other libraries.

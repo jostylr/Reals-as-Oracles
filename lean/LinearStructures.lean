@@ -36,6 +36,7 @@ import LinearStructures.WallRim
 import LinearStructures.Recognize
 import LinearStructures.StraightCompletion
 import LinearStructures.StraightExamples
+import LinearStructures.CutLine
 import LinearStructures.Ends
 import LinearStructures.CircleCompletion
 import LinearStructures.MetricExamples

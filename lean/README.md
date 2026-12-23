@@ -13,10 +13,10 @@ Four further libraries check the later papers. Each uses only Mathlib and has it
 with findings, the encoding, a map of statements, and a list of what is not formalized:
 
 - [`MetricBalls/README.md`](MetricBalls/README.md) for *metric.tex* (including Lipschitz extension).
-- [`MedianConvex/README.md`](MedianConvex/README.md) for *median_convex.tex* (Part I in full;
-  Part II from the quoted facts about polytopes).
+- [`MedianConvex/README.md`](MedianConvex/README.md) for *median_convex.tex* (both parts,
+  with the quoted facts about polytopes proved for `ℚⁿ`).
 - [`LinearStructures/README.md`](LinearStructures/README.md) for *linear_structures.tex*
-  (completion along lines, and Theorems 3 to 12 on walls and metrics).
+  (every numbered statement and the worked examples).
 - [`ProbOracles/README.md`](ProbOracles/README.md) for *probabilistic_oracles.tex*.
 
 `lake build` builds all six libraries.
@@ -122,6 +122,7 @@ The original formalization led to four changes of wording. These notes record th
 | Cor 11.2 | `Relation.instField`, `Relation.ofPointHom` |
 | Prop 11.3 | `Relation.instIsStrictOrderedRing`, `Relation.instArchimedean`, `Relation.exists_isLUB_of_bddAbove` |
 | Prop 11.4 Reciprocals by multiplication | `Relation.inv_rel_iff`, and `Relation.inv_rel_iff_base` over a base `D` |
+| Section 3, other ways to divide the rules; the remark on mixed tuples after Theorem 6 | `Variants.lean` |
 | Section 11, decimal `1/3` | `third_rel_iff` |
 | Section 11, Archimedean needed | `isCoarse_add_gapRelation`, `not_compatible_add_gapRelation` |
 | Lemma 12.1 | `IsOrdCut.disjoint`, `IsOrdCut.mem_lt_of_lt`, `IsOrdCut.mem_gt_of_lt`, `IsOrdCut.mem_le_of_le`, `IsOrdCut.mem_ge_of_le`, `IsOrdCut.eq_of_subset`, `IsOrdCut.isLowerCut`, `IsLowerCut.compl_eq_upperBounds`, `IsLowerCut.compl_upward`, `IsLowerCut.compl_infinite` |

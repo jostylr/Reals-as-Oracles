@@ -8,7 +8,7 @@ import Oracles.Bases
 * The Goldbach constant: a fine family whose relation is rooted at `0` exactly when a given set
   of numbers is empty.
 
-Newton's method, the series for `e` and the Collatz example of Section 9 are not formalized.
+Newton's method and the series for `e` are in `Newton.lean`, the Collatz bounds in `Revision.lean`.
 -/
 
 namespace Oracles

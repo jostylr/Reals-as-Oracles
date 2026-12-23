@@ -74,10 +74,12 @@ Smaller remarks, none of which affects a result:
 | Proposition 9.1 (Covering) | `covering` |
 | Corollary 9.1 | `fine_of_covering` |
 | Section 9.1, Proposition 9.2 | `IsOracle`, `oracle_answer_allowed`, `oracle_search` |
+| The example after Corollary 9.1 (a net for the trace is not enough) | `Rational.lean`: `trace_net_example` |
+| Spaces with and without finitely covered balls | `finitelyCovered_of_proper`, `not_finitelyCovered` |
+| Section 10, Relations: `E = ℚ` | `exists_relation`, `exists_locatingFamily` |
+| Section 10, Cauchy sequences | `isometric_completion` |
 
 ## Not formalized
 
-The remark that for `E = ℚ` balls are the intervals of the relations paper, the remark on
-uniformly continuous maps after Theorem 6, the statement that the Cauchy completion is
-isometric to `Ē` (it follows from Theorems 5 and 7), the examples of spaces with finitely
-covered balls, and Section 10 (comparison with other constructions).
+The remark on uniformly continuous maps after Theorem 6, and the comparisons of Section 10 with
+constructions other than relations and Cauchy sequences.
