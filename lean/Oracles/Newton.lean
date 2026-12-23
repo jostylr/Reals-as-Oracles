@@ -107,4 +107,41 @@ theorem newton (hx : 0 < x) {a₀ : ℝ} (h0 : 0 < a₀) :
   rw [h4] at h3
   exact h3
 
+/-! ### The series for `e` -/
+
+/-- The partial sums `s_N = ∑_{k ≤ N} 1/k!`. -/
+noncomputable def eSum (N : ℕ) : ℝ := ∑ k ∈ Finset.range (N + 1), 1 / (k.factorial : ℝ)
+
+/-- `e` lies strictly inside the interval `s_N ∣ s_N + 1/(N!·N)`. -/
+theorem e_mem {N : ℕ} (hN : 1 ≤ N) :
+    eSum N < Real.exp 1 ∧ Real.exp 1 < eSum N + 1 / (N.factorial * N) := by
+  have hN' : (1 : ℝ) ≤ N := by exact_mod_cast hN
+  have hf : (0 : ℝ) < N.factorial := by exact_mod_cast N.factorial_pos
+  have hf' : (0 : ℝ) < (N + 1).factorial := by exact_mod_cast (N + 1).factorial_pos
+  constructor
+  · have h := Real.sum_le_exp_of_nonneg (zero_le_one (α := ℝ)) (N + 2)
+    simp only [one_pow] at h
+    rw [Finset.sum_range_succ] at h
+    have : 0 < 1 / ((N + 1).factorial : ℝ) := by positivity
+    unfold eSum
+    linarith
+  · have h := Real.exp_bound' (zero_le_one (α := ℝ)) le_rfl (n := N + 1) N.succ_pos
+    simp only [one_pow, one_mul] at h
+    refine h.trans_lt ?_
+    unfold eSum
+    refine add_lt_add_right ?_ _
+    rw [Nat.factorial_succ]
+    push_cast
+    rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+    nlinarith
+
+/-- The intervals become as short as one likes. -/
+theorem e_width : Tendsto (fun N : ℕ => 1 / ((N.factorial : ℝ) * N)) atTop (𝓝 0) := by
+  refine squeeze_zero (fun N => by positivity) (fun N => ?_) tendsto_one_div_atTop_nhds_zero_nat
+  rcases N.eq_zero_or_pos with rfl | hN
+  · simp
+  · have h1 : (1 : ℝ) ≤ N.factorial := by exact_mod_cast N.factorial_pos
+    have h2 : (0 : ℝ) < N := by exact_mod_cast hN
+    exact one_div_le_one_div_of_le h2 (by nlinarith)
+
 end Oracles.Newton

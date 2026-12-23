@@ -33,4 +33,9 @@ import LinearStructures.WallCoord
 import LinearStructures.WallCrossing
 import LinearStructures.WallOmega
 import LinearStructures.WallRim
+import LinearStructures.Recognize
+import LinearStructures.StraightCompletion
+import LinearStructures.StraightExamples
+import LinearStructures.Ends
+import LinearStructures.CircleCompletion
 import LinearStructures.MetricExamples
