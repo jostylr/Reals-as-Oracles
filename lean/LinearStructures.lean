@@ -17,3 +17,5 @@ import LinearStructures.WallDensity
 import LinearStructures.WallHoles
 import LinearStructures.WallCompare
 import LinearStructures.WallSplit
+import LinearStructures.WallLattice
+import LinearStructures.WallReach
