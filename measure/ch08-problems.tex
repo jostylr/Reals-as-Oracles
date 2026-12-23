@@ -92,7 +92,7 @@ Plain: $\ival{1}{9} - \ival{2}{6} = \ival{-5}{7}$. Rewritten: $(x-1)$ in $\ival{
 Explain why every \Yes\ interval of $\sqrt3 \times \sqrt3$ contains $3$, and conclude that $\sqrt3 \times \sqrt3 = 3$.
 \end{problem}
 \begin{solution}
-A \Yes\ interval of $\sqrt3$ is $\ival{a}{b}$ with $a^2 \le 3 \le b^2$ (for positive ends), and the product interval is $\ival{a^2}{b^2}$, which contains $3$. The oracle of the product says \Yes\ exactly to intervals containing $3$, the oracle of $3$.
+Two \Yes\ intervals of $\sqrt3$ overlap in a \Yes\ interval $\ival{a}{b}$, and $a^2 \le 3 \le b^2$ (for positive ends). Their product contains $\ival{a^2}{b^2}$, so it contains $3$. These products also become as narrow as we like. So the oracle of the product says \Yes\ exactly to intervals containing $3$, which is the oracle of $3$.
 \end{solution}
 
 \begin{problem}
@@ -110,10 +110,10 @@ $0.1089$, $0.110889$, $0.11108889$; $\tfrac19 = 0.1111\ldots$. Each step correct
 \end{solution}
 
 \begin{problem}
-Show that interval addition is commutative and associative, and that interval multiplication of positive intervals distributes over addition only as an inclusion: $I(J + K) \subseteq IJ + IK$.
+Show that interval addition is commutative and associative, and that interval multiplication distributes over addition only as an inclusion: $I(J + K) \subseteq IJ + IK$. Show that the two sides are equal when all three intervals are positive, and give an example where they differ.
 \end{problem}
 \begin{solution}
-Sums of endpoints commute and associate. For positive intervals, $I(J+K)$ uses the same number from $I$ for both terms, while $IJ + IK$ may use different ones, so the second is at least as wide. Example: $\ival{1}{2}(\ival{1}{1} + \ival{1}{1}) = \ival{2}{4}$ while $\ival{1}{2} + \ival{1}{2} = \ival{2}{4}$ (equal here); with $I = \ival{-1}{1}$, $J = \ival11$, $K = \ival{-1}{-1}$: $I(J+K) = \ival00$ but $IJ + IK = \ival{-2}{2}$.
+Sums of endpoints commute and associate. A product in $I(J+K)$ uses the same number from $I$ for both terms, while $IJ + IK$ may use different ones, so the second contains the first. For positive intervals $\ival{a}{b}$, $\ival{c}{d}$, $\ival{e}{f}$ both sides are $\ival{a(c+e)}{b(d+f)}$. With mixed signs they can differ: for $I = \ival{-1}{1}$, $J = \ival11$, $K = \ival{-1}{-1}$: $I(J+K) = \ival00$ but $IJ + IK = \ival{-2}{2}$.
 \end{solution}
 
 \begin{problem}
@@ -157,7 +157,7 @@ If $\ival{a}{b}$ traps $\sqrt2$ then $\ival{2a}{2b}$ traps $\sqrt8$ (squares $4a
 Find the true range of $x(1-x)$ for $x$ in $\ival{0.2}{0.4}$, and compare with the plain interval product. Split the interval into $\ival{0.2}{0.3}$ and $\ival{0.3}{0.4}$ and combine: how close does splitting get?
 \end{problem}
 \begin{solution}
-True range $\ival{0.16}{0.24}$ (the function increases on this interval). Plain: $\ival{0.2}{0.4} \times \ival{0.6}{0.8} = \ival{0.12}{0.32}$. Split: $\ival{0.12}{0.24}$ and $\ival{0.18}{0.28}$, combined $\ival{0.12}{0.28}$. Better, and finer splits approach the true range.
+True range $\ival{0.16}{0.24}$ (the function increases on this interval). Plain: $\ival{0.2}{0.4} \times \ival{0.6}{0.8} = \ival{0.12}{0.32}$. Split: $\ival{0.14}{0.24}$ and $\ival{0.18}{0.28}$, combined $\ival{0.14}{0.28}$. Better, and finer splits approach the true range.
 \end{solution}
 
 \begin{problem}
@@ -187,7 +187,7 @@ In a product, many digit pairs feed each position, so far-right digits can carry
 A rectangle is $\ival{3.2}{3.3}$~m by $\ival{4.1}{4.2}$~m. Trap its diagonal using $\sqrt{}$ of the interval for $\ell^2 + w^2$.
 \end{problem}
 \begin{solution}
-$\ell^2 + w^2$ in $\ival{27.05}{28.53}$. $5.2^2 = 27.04$, $5.35^2 = 28.6225$, so the diagonal is in about $\ival{5.2}{5.35}$~m. (Tighter: $5.201^2 \approx 27.05$, $5.342^2 \approx 28.53$.)
+$\ell^2 + w^2$ in $\ival{27.05}{28.53}$. $5.2^2 = 27.04$, $5.35^2 = 28.6225$, so the diagonal is in about $\ival{5.2}{5.35}$~m. (Tighter: $5.2009^2 < 27.05$ and $5.342^2 > 28.53$, so $\ival{5.2009}{5.342}$.)
 \end{solution}
 
 \begin{problem}
@@ -229,7 +229,7 @@ $(1.004)^{12} \approx 1.04907$ and $(1.0045)^{12} \approx 1.05535$. So $\ival{1.
 A satellite dish's area is $\pi r^2$ with $r$ in $\ival{0.59}{0.61}$~m and $\pi$ in $\ival{3.1415}{3.1416}$. Trap the area. Which input contributes most to the width?
 \end{problem}
 \begin{solution}
-$r^2$ in $\ival{0.3481}{0.3721}$; area in about $\ival{1.0936}{1.1690}$~m$^2$. The radius dominates: its relative uncertainty is about $1.7\%$, the $\pi$ interval's about $0.003\%$.
+$r^2$ in $\ival{0.3481}{0.3721}$; area in about $\ival{1.0936}{1.1690}$~m$^2$. The radius dominates: its relative uncertainty is about $1.7\%$, the $\pi$ interval's about $0.002\%$.
 \end{solution}
 
 \begin{problem}

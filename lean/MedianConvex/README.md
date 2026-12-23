@@ -1,7 +1,7 @@
 # Lean check of `median_convex.tex`
 
-The library models Part I and the abstract container arguments of Part II.
-The new proof of Proposition 7.1 awaits a pinned build.
+The library covers Part I, the abstract container arguments of Part II, and Part II for the
+polytopes of `ℚⁿ`.
 
 Statement numbers are those of the built PDF: theorems are numbered 1 to 6 through the paper;
 propositions, lemmas and corollaries each have their own counter within a section.
@@ -32,7 +32,8 @@ Remarks, none of which affects a result:
   is the set `seg a b`; a family of intervals is a set of sets, each required to be an
   interval. This matches the paper, where an interval does not determine its ends.
 - A relation is a maximal bracketing family, as in the paper.
-- Products are done for two factors; `n` factors follow by repeating.
+- Products are done for two factors (`Products.lean`) and for any family of factors
+  (`Boxes.lean`).
 - For Proposition 3.1 a line is a linear order with the middle of three points as median.
   The comparison is with the definition of a bracketing family of the relations paper
   (pairwise intersecting, no two distinct points in every member), stated directly.
@@ -56,17 +57,20 @@ Remarks, none of which affects a result:
 | Proposition 7.1 | `ContainerSpace.gen_eq_iff_cross` (P1–P3 and densely ordered levels) |
 | Theorem 5 (Hyperplane Separation), first two paragraphs | `IsRelation.side_mem`, `both_sides_iff`, `lower_indep`, `upper_indep` |
 
+| Theorem 2, any number of factors | `Boxes.lean`: `piRel_isRelation`, `exists_piRel`, `piRel_injective`, `piRel_point` |
+| Corollary 5.1 | `box_relation_iff`, `boxesAt_eq_piRel`, `line_rooted`, `product_complete` |
+| (P1) to (P4) for `ℚⁿ` | `Polytopes.lean`: `ratSpace`, `exists_common` |
+| Theorem 4 | `isRelation_polysAt`, `polysAt_eq_gen`, `isRelation_iff` |
+| Corollary 8.1 (the two completions of `ℚⁿ`) | `boxesAt_eq`; `Boxes.lean`: `unique_box_relation`, `boxes_bijOn` |
+| Theorem 5, last paragraph | `Flats.lean`: `IsRelation.restrict` |
+| Theorem 6 (the flat of a relation) | `flat_isLeast`, `finrank_flat`, `finrank_eq_zero_iff`, `finrank_eq_card_iff` |
+| Side assignments (wall labels) | `labels_iff` |
+| The triangle after Proposition 7.1 | `triangle` |
+
+Examples: `Examples.lean` has distributive lattices (`latticeMedianAlgebra`), the median on
+`Bool`, and the rank: a product of `n` lines has rank `n` (`hasRank_pi`). `Trees.lean` has the
+median of a tree (`treeMedianAlgebra`, `tree_med_iff`) and its rank (`hasRank_tree`).
+
 ## Not formalized
 
-- The new wall-label characterization and the coordinate comparison proof.
-
-- That the rational polytopes of `ℚⁿ` satisfy (P1), (P2), (P3). So Theorem 3 and the part of
-  Theorem 5 above are checked as consequences of those facts, not for `ℚⁿ` itself.
-- Corollary 5.1 (relations of `ℚⁿ` with boxes are the points of `ℝⁿ`, and the product of the
-  completed lines is complete). The first statement combines Theorem 2 with the relations
-  paper.
-- Theorem 4 (relations of `ℚⁿ` are the points of `ℝⁿ`), Corollary 8.1, the last paragraph of
-  the proof of Theorem 5 (the relation induced on the hyperplane), and Theorem 6 (the flat of
-  a relation). These need polytopes in `ℚⁿ` and `ℝⁿ`. The dimension count in Theorem 6 and its
-  examples were checked by hand only.
-- The examples of median algebras other than lines and products, the rank, and Section 10.
+- The questions of Section 10.

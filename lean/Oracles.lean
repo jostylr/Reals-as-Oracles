@@ -10,3 +10,6 @@ import Oracles.Guarded
 import Oracles.GuardHalo
 import Oracles.Bases
 import Oracles.Examples
+import Oracles.Revision
+import Oracles.Newton
+import Oracles.Leftovers

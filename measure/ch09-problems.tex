@@ -48,7 +48,7 @@ $g \le \tfrac1{100}$ unless a counterexample $n$ has $2^{-n} > \tfrac{1}{100}$, 
 With $\varepsilon=10^{-12}$ compare access to an exact oracle and access to refinements alone. Can you decide $x=3$? What can you certify about $|x-3|$?
 \end{problem}
 \begin{solution}
-Ask the exact oracle about $\ival{3}{3}$ or $\ival{3-\varepsilon}{3+\varepsilon}$. With refinements alone, either query can stall at an endpoint. Instead use the overlapping alternatives in the chapter. Missing the inner interval proves distance greater than $\varepsilon/2$, which still allows $x=3+3\varepsilon/4$.
+Ask the exact oracle about $\ival{3}{3}$ or $\ival{3-\varepsilon}{3+\varepsilon}$. With refinements alone, either query can stall at an endpoint. Instead use the overlapping alternatives in the chapter. An enclosure that misses $\ival{3-\varepsilon/2}{3+\varepsilon/2}$ proves distance greater than $\varepsilon/2$, which still allows $x=3+3\varepsilon/4$.
 \end{solution}
 
 \begin{problem}

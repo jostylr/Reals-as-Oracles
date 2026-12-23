@@ -17,3 +17,8 @@ and Bun installed. The script reads the typeset inputs and answers, checks the
 polygon and factorial tables with rational bounds, and replays each tagged expression
 through the sibling RatCalc CLI. For a separate checkout, pass the path to
 `apps/calc/index.js` as the first argument.
+
+Run `python3 measure/check_arithmetic.py` (no other tools needed) to recompute every
+purely numerical statement in the text, problems and solutions, such as
+`$1.41^2 = 1.9881$`. It reports the file and line of each one that fails. It does not
+read words or formulas with letters, so it cannot judge a proof or a Yes or No answer.

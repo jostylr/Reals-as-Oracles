@@ -13,7 +13,8 @@ Here is a simple model. An instrument has a \emph{resolution} $\eta$, a positive
   \item \emph{can't tell} otherwise.
 \end{itemize}
 We call this a \emph{coarse oracle}. It follows versions of the five rules with a margin of $\eta$: \Yes\ intervals have width at least $2\eta$, any two of them overlap by at least $2\eta$, and so on. The research version of this idea, with more careful rules, is developed in the companion paper on coarse oracles.
-This idealized \emph{coarse oracle} accepts intervals containing a common bracket of radius $\eta$. A real instrument can instead supply a certified enclosure, answering by containment or disjointness and declining whenever neither applies.
+
+This model is itself idealized: its \Yes\ intervals all contain one bracket of radius $\eta$ around the true value. A real instrument can instead supply a certified enclosure, answering by containment or disjointness and declining whenever neither applies.
 \begin{keyidea}
 A deterministic error bound gives a guarantee under stated assumptions. A statistical uncertainty calls for a probability model. The companion paper on probabilistic oracles studies what happens when there is a chance of failure.
 \end{keyidea}

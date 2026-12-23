@@ -8,3 +8,10 @@ import ProbOracles.MonteCarlo
 import ProbOracles.Noise
 import ProbOracles.Certain
 import ProbOracles.Records
+import ProbOracles.Rounded
+import ProbOracles.Revision
+import ProbOracles.Procedure
+import ProbOracles.Functions
+import ProbOracles.CauchyAverage
+import ProbOracles.Posterior
+import ProbOracles.Integral
