@@ -12,3 +12,6 @@ import LinearStructures.WallLine
 import LinearStructures.WallCompact
 import LinearStructures.WallCauchy
 import LinearStructures.WallMetric
+import LinearStructures.WallAffine
+import LinearStructures.WallDensity
+import LinearStructures.WallHoles
