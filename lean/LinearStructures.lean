@@ -25,3 +25,5 @@ import LinearStructures.PointExtension
 import LinearStructures.Subdivision
 import LinearStructures.Dimension
 import LinearStructures.Splicing
+import LinearStructures.WallLengths
+import LinearStructures.MetricExamples
