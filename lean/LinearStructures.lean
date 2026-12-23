@@ -47,3 +47,4 @@ import LinearStructures.Gluing
 import LinearStructures.Cones
 import LinearStructures.LocalCones
 import LinearStructures.ConeExamples
+import LinearStructures.Locations

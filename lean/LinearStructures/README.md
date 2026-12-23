@@ -1,6 +1,6 @@
 # Lean check of `linear_structures.tex`
 
-This library covers every numbered statement of the paper, Theorems 1 to 12 among them, and the
+This library covers every numbered statement of the paper, Theorems 1 to 15 among them, and the
 worked examples. The last section lists the prose that is not covered.
 
 Statement numbers are those of the built PDF: theorems are numbered through the paper, and
@@ -25,6 +25,9 @@ lemmas, propositions and corollaries share one counter within a section.
   states the hypothesis. Theorem 9 is not affected, since its carriers hold all the surviving
   points of a line.
 - **Proposition 6.3** does not need density.
+- **Section 11.** No error was found. The first draft assumed that the space-time is Hausdorff, which
+  follows from (C1) and (C3). Identifying points that are surrounded by the same sets replaced a longer
+  definition and proof in Theorem 15.
 - **Sections 8 to 10.** No other error was found. Three remarks. In Lemma 10.2 the counts are within `2^-j` of the reading, slightly
   better than stated. The proof of Theorem 6 does not need the compactness of the doubled
   order, only that of the closed box. Corollary 9.6 on the two limits holds for every cut of
@@ -53,6 +56,11 @@ lemmas, propositions and corollaries share one counter within a section.
 - **Carriers** (`Carriers.lean`). A carrier is a set of real parameters with an injective map to
   the space. If two carriers share at most one point, their convex pieces form a line system.
   This gives Examples 2.2 to 2.4 and the completed lines of Theorem 9.
+- **Light cones** (`Cones.lean`). `Causal M` is a topological space with two relations and the
+  facts (C1) to (C4). A cone wall is labelled by an event and a direction of time. That `M` is Hausdorff
+  is proved (`Causal.t2`).
+- **Gluing** (`Gluing.lean`). `Patches S I` is a cover of `S` by walled spaces. `tr i x` is the filter
+  of subsets of `S` that surround `x`, and the glued space is the set of these filters.
 - **Walls** (`Walls.lean`, `WallSpace.lean`). A `Cut` is a pair of closed sides that together are
   the whole space. A `Space` is a set of cuts closed under reversal with a predicate for the
   bounded sets that passes to subsets. A box is a nonempty bounded finite intersection of
@@ -147,13 +155,35 @@ lemmas, propositions and corollaries share one counter within a section.
 | Examples 10.4, 10.5 | `Walls.coordinate_guards`, `two_lines` |
 | The uncountable set of walls, end of Section 10 | `Walls.no_compatible_metric` |
 
+### Section 11
+
+| Statement | Lean |
+|---|---|
+| Proposition 11.1 (locations on a line) | `Locations.discrete`, `dense`, `dense_cases`, `exists_location`; `rays` for the remark after it |
+| Example 11.1 (two missing origins again) | `Locations.origin_not_location`, `axis_location`, `no_location`, `affine_wallLocation` |
+| Proposition 11.2 (locations tested by walls) | `Locations.WallLocation.existsUnique`, `exists_wallLocation`, `exists_wallLocation_of_countable` |
+| No three lattice points mutually adjacent | `Locations.no_triangle` |
+| Proposition 11.3 (cells), Theorem 13 (from the lattice to `R^k`) | `cells`, `cellEquiv`, `cell_old`, `cell_sides`; `dyadic_union`, `dyadic_completion` |
+| Specified guards | `Guarded.Space`, `Guarded.Space.loc_ofWalls`; the results of Sections 8.2 to 8.4 again in `Guarded.lean` |
+| Cones are walls | `Guarded.Causal.convex` |
+| Theorem 14 (completion by light cones) | `Guarded.Causal.completion`; `F_rejects` for the two guards, `F_mem_U` for the open sets |
+| Flat space-time satisfies (C1) to (C4) | `Guarded.flat`, `flat_completion` |
+| Example 11.2 (why the guards are specified) | `Guarded.cylinder_cover`, `cylinder_guard` |
+| Boxes for one dimension of space | `Guarded.bounded_of_lines` |
+| Example 11.3 (bounded on every line) | `Guarded.NullInfinity.pt_mem`, `not_bounded`, `bounded_on_lines` |
+| A circle has no walls | `Guarded.circle_convex`, `no_wall_on_circle` |
+| Theorem 15 (gluing) | `Guarded.Patches.Agree.isOpenEmbedding_ι`, `old_injective`, `denseRange_old`, `locallyCompact`, `locallyHausdorff`, `t2_iff` |
+| Proposition 11.4 (when patches come from a space) | `Guarded.Patches.Inside.agree`, `Inside.homeo` |
+| Corollary 11.5 (local light cones) | `Guarded.local_cones`; `Causal.good` for the hypotheses of Section 8.4 |
+| Example 11.4 (a line that forks) | `Guarded.Fork.agree`, `origins_ne`, `not_t2` |
+
 `Recognize.lean` (`Completes`) is not in the paper. It is a list of conditions under which a given
 line system is the completion along lines of a smaller one. Propositions 4.5 and 5.1 and
 the examples after Theorem 1 use it.
 
 ## Not formalized
 
-Every numbered statement and example of Sections 2 to 10 is covered. `Topology.lean` has the
+Every numbered statement and example of Sections 2 to 11 is covered. `Topology.lean` has the
 neighborhoods and open sets of Section 2: they form a topology (`lineTopology`), which is the
 order topology on a dense line (`isLineOpen_iff_isOpen`), an open set of a discrete space is
 closed under adjacency (`IsLineOpen.mem_of_links`), and unique convergence implies unique point
@@ -163,6 +193,8 @@ extendibility (`uniquelyPointExtendible`, Section 6.4). What is left is prose:
 - The remarks on rank, dimension and "ends that are not gaps", and the open questions.
 - Comparisons with the other papers that are stated in passing. The statements they rest on are
   in the other libraries.
-- Section 11 (a draft), except the subdivision of the lattice by its walls: `Cells.lean` has the
-  cells (`cells`, `cellEquiv`, `cell_old`, `cell_sides`), the union of the steps
-  (`dyadic_union`) and its completion (`dyadic_completion`).
+- In Section 11, that a globally hyperbolic space-time satisfies the facts (C1) to (C4), and that
+  every event of a space-time has a globally hyperbolic neighborhood. Mathlib has no
+  Lorentzian geometry, so these are the hypotheses `Causal`. They are proved for flat space-time over
+  any finite-dimensional space, and for the flat cylinder.
+- The remarks on de Sitter space, periodic time, Misner's space-time and the deleted segment.
