@@ -26,4 +26,9 @@ import LinearStructures.Subdivision
 import LinearStructures.Dimension
 import LinearStructures.Splicing
 import LinearStructures.WallLengths
+import LinearStructures.WallGapMap
+import LinearStructures.WallCarriers
+import LinearStructures.WallTrace
+import LinearStructures.WallCoord
+import LinearStructures.WallCrossing
 import LinearStructures.MetricExamples

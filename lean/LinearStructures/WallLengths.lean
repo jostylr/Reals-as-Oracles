@@ -69,10 +69,10 @@ theorem gap_lengths [DenselyOrdered I] [BoundedOrder I] [TopologicalSpace I] [Or
     rw [closure_prod_eq] at this
     exact this (show (x, y) ∈ R ×ˢ R from ⟨hx, hy⟩)
   have hRc : IsCompact R := by
-    obtain ⟨K, hK, h⟩ := hφ.box
+    obtain ⟨K, hK, h⟩ := hφ.box ⊥ ⊤
     refine (h𝒮.isCompact_hat K).of_isClosed_subset isClosed_closure ?_
     rw [← h𝒮.closure_old hK]
-    exact closure_mono (range_subset_iff.2 fun i => ⟨φ i, h i, rfl⟩)
+    exact closure_mono (range_subset_iff.2 fun i => ⟨φ i, h i bot_le le_top, rfl⟩)
   have hTc : IsClosed T := (hRc.image hfc).isClosed
   have hTsub : T ⊆ Icc 0 D := by
     rintro _ ⟨x, hx, rfl⟩

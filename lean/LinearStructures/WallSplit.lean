@@ -201,10 +201,10 @@ theorem upp_decided {A : LowerSet I} (hA : ((A : Set I)ᶜ).Nonempty) {P : Set I
   obtain ⟨e, _, hce, heP⟩ := h2 c hc
   exact hcP (hP.out heP hbP ⟨hce, hbc⟩)
 
-/-- A line in a box whose points are cut convexly by the walls. -/
+/-- A line whose closed segments are in boxes and whose points are cut convexly by the walls. -/
 structure SegIn (𝒮 : Space S) (φ : I → S) : Prop where
   inj : Function.Injective φ
-  box : ∃ K ∈ 𝒮.Box, ∀ i, φ i ∈ K
+  box : ∀ a b, ∃ K ∈ 𝒮.Box, ∀ i, a ≤ i → i ≤ b → φ i ∈ K
   conv : ∀ C ∈ 𝒮.W, (φ ⁻¹' C.oppᶜ).OrdConnected
   conv' : ∀ C ∈ 𝒮.W, (φ ⁻¹' C.opp).OrdConnected
 
@@ -232,15 +232,21 @@ structure IsGap (A : LowerSet I) : Prop where
   no_max : ∀ a ∈ A, ∃ b ∈ A, a < b
   no_min : ∀ a, a ∉ A → ∃ b, b ∉ A ∧ b < a
 
-/-- Proposition 8.8 for a gap of a line inside a box: each side has a unique limit. -/
+/-- Proposition 8.8 for a gap of a line with closed segments in boxes: each side has a unique limit. -/
 theorem SegIn.exists_limits (h𝒮 : Good 𝒮) (hφ : SegIn 𝒮 φ) {A : LowerSet I} (hA : IsGap A) :
     (∃! x, Tendsto (fun i => h𝒮.old (φ i)) (low A) (𝓝 x)) ∧
       ∃! x, Tendsto (fun i => h𝒮.old (φ i)) (upp A) (𝓝 x) := by
-  obtain ⟨K, hK, h⟩ := hφ.box
+  obtain ⟨a, ha⟩ := hA.lower
+  obtain ⟨b, hb⟩ := hA.upper
+  obtain ⟨K, hK, h⟩ := hφ.box a b
+  have hle : ∀ {x y : I}, x ∈ A → y ∉ A → x ≤ y := fun hx hy =>
+    le_of_not_ge fun h => hy (A.lower h hx)
   have := low_neBot hA.lower
   have := upp_neBot hA.upper
-  exact ⟨h𝒮.exists_limit_of_decided (hφ.low_decided hA.lower) hK (eventually_map.2 (.of_forall h)),
-    h𝒮.exists_limit_of_decided (hφ.upp_decided hA.upper) hK (eventually_map.2 (.of_forall h))⟩
+  exact ⟨h𝒮.exists_limit_of_decided (hφ.low_decided hA.lower) hK (eventually_map.2
+      ((ev_low ⟨a, ha⟩).2 ⟨a, ha, fun x hx h1 => h x h1 (hle hx hb)⟩)),
+    h𝒮.exists_limit_of_decided (hφ.upp_decided hA.upper) hK (eventually_map.2
+      ((ev_upp ⟨b, hb⟩).2 ⟨b, hb, fun x hx h1 => h x (hle ha hx) h1⟩))⟩
 
 /-- A gap splits when a guard puts a tail on one side in `D` and a tail on the other in the side
 opposite to `C`. -/
@@ -352,11 +358,21 @@ theorem Doubled.fil_decided (hφ : SegIn 𝒮 φ) (j : Doubled 𝒮 φ) : Decide
   · exact hφ.upp_decided (j.upp_nonempty h)
   · exact hφ.low_decided j.lw_nonempty
 
+theorem Doubled.exists_segment (j : Doubled 𝒮 φ) : ∃ a b, ∀ᶠ x in j.fil, a ≤ x ∧ x ≤ b := by
+  obtain ⟨a, ha⟩ := j.lw_nonempty
+  rcases j.2 with ⟨h1, ⟨i, h⟩ | h⟩ | ⟨_, h, _⟩
+  · have e : j = Doubled.old 𝒮 φ i := Subtype.ext (congrArg toLex (Prod.ext h h1))
+    exact ⟨i, i, by rw [e, Doubled.fil_old]; exact ⟨le_rfl, le_rfl⟩⟩
+  · obtain ⟨b, hb⟩ := h.upper; exact ⟨a, b, (j.ge ha).and (j.le hb)⟩
+  · obtain ⟨b, hb⟩ := h.upper; exact ⟨a, b, (j.ge ha).and (j.le hb)⟩
+
 theorem Doubled.exists_lim (h𝒮 : Good 𝒮) (hφ : SegIn 𝒮 φ) (j : Doubled 𝒮 φ) :
     ∃! x, Tendsto (fun i => h𝒮.old (φ i)) j.fil (𝓝 x) := by
-  obtain ⟨K, hK, h⟩ := hφ.box
+  obtain ⟨a, b, hab⟩ := j.exists_segment
+  obtain ⟨K, hK, h⟩ := hφ.box a b
   have := j.fil_neBot
-  exact h𝒮.exists_limit_of_decided (j.fil_decided hφ) hK (eventually_map.2 (.of_forall h))
+  exact h𝒮.exists_limit_of_decided (j.fil_decided hφ) hK
+    (eventually_map.2 (hab.mono fun x hx => h x hx.1 hx.2))
 
 /-- The family of a point of the doubled completion. -/
 noncomputable def Doubled.lim (h𝒮 : Good 𝒮) (hφ : SegIn 𝒮 φ) (j : Doubled 𝒮 φ) : Fam 𝒮 :=
@@ -448,22 +464,32 @@ theorem Doubled.between_V {j m k : Doubled 𝒮 φ} (h1 : j < m) (h2 : m ≤ k) 
   filter_upwards [hx', hy'] with z h4 h5
   exact (E.cover _).resolve_right ((hφ.conv E hE).out hx hy ⟨h4, h5⟩)
 
-/-- Every point of the closure of the line is a point of the doubled completion. -/
-theorem Doubled.lim_range [DenselyOrdered I] [BoundedOrder I] [TopologicalSpace I]
+/-- The points of the doubled completion are the points of the closures of the closed segments of
+the line. -/
+theorem Doubled.lim_range_segments [DenselyOrdered I] [TopologicalSpace I]
     [OrderTopology I] (hopen : ∀ C ∈ 𝒮.W, IsOpen (φ ⁻¹' C.oppᶜ)) :
-    range (Doubled.lim h𝒮 hφ) = closure (range fun i => h𝒮.old (φ i)) := by
+    range (Doubled.lim h𝒮 hφ) = ⋃ a, ⋃ b, closure ((fun i => h𝒮.old (φ i)) '' Icc a b) := by
   have := h𝒮.t2
   apply Subset.antisymm
   · rintro _ ⟨j, rfl⟩
     have := j.fil_neBot
-    exact mem_closure_of_tendsto (j.tendsto_lim h𝒮 hφ) (.of_forall fun i => ⟨i, rfl⟩)
+    obtain ⟨a, b, hab⟩ := j.exists_segment
+    exact mem_iUnion₂.2 ⟨a, b, mem_closure_of_tendsto (j.tendsto_lim h𝒮 hφ)
+      (hab.mono fun i hi => ⟨i, hi, rfl⟩)⟩
   · intro y hy
+    obtain ⟨s, t, hy⟩ := mem_iUnion₂.1 hy
     obtain ⟨u, hu, huy⟩ := mem_closure_iff_ultrafilter.1 hy
-    have hnb : (comap (fun i => h𝒮.old (φ i)) (u : Filter (Fam 𝒮))).NeBot :=
-      comap_neBot_iff_frequently.2 (Eventually.frequently hu)
-    let v : Ultrafilter I := Ultrafilter.of (comap (fun i => h𝒮.old (φ i)) (u : Filter (Fam 𝒮)))
+    have hnb : (comap (fun i => h𝒮.old (φ i)) (u : Filter (Fam 𝒮)) ⊓ 𝓟 (Icc s t)).NeBot := by
+      rw [inf_principal_neBot_iff]
+      rintro P ⟨Q, hQ, hQP⟩
+      obtain ⟨_, h1, p, hp, rfl⟩ := u.nonempty_of_mem (u.inter_mem hQ hu)
+      exact ⟨p, hQP h1, hp⟩
+    let v : Ultrafilter I :=
+      Ultrafilter.of (comap (fun i => h𝒮.old (φ i)) (u : Filter (Fam 𝒮)) ⊓ 𝓟 (Icc s t))
+    have hvle : (v : Filter I) ≤ _ := Ultrafilter.of_le _
     have hv : Tendsto (fun i => h𝒮.old (φ i)) v (𝓝 y) :=
-      (tendsto_comap.mono_left (Ultrafilter.of_le _)).trans huy
+      (tendsto_comap.mono_left (hvle.trans inf_le_left)).trans huy
+    have hvst : ∀ᶠ k in (v : Filter I), k ∈ Icc s t := hvle.trans inf_le_right (mem_principal_self _)
     -- converging to an old point in the order
     have hold : ∀ m : I, (∀ a < m, ∀ᶠ k in (v : Filter I), a < k) →
         (∀ b > m, ∀ᶠ k in (v : Filter I), k < b) → y = h𝒮.old (φ m) := by
@@ -478,7 +504,7 @@ theorem Doubled.lim_range [DenselyOrdered I] [BoundedOrder I] [TopologicalSpace 
     have hA' : ∀ {i}, i ∉ A → ∀ᶠ k in (v : Filter I), k < i := fun {i} hi => by
       have := Ultrafilter.eventually_not.2 hi
       exact this.mono fun k hk => not_le.1 hk
-    have hbot : ⊥ ∈ A := .of_forall fun _ => bot_le
+    have hbot : s ∈ A := hvst.mono fun _ h => h.1
     by_cases hmax : ∃ m ∈ A, ∀ a ∈ A, a ≤ m
     · obtain ⟨m, hm, h⟩ := hmax
       refine ⟨Doubled.old 𝒮 φ m, ?_⟩
@@ -489,8 +515,9 @@ theorem Doubled.lim_range [DenselyOrdered I] [BoundedOrder I] [TopologicalSpace 
     have hcompl : ((A : Set I)ᶜ).Nonempty := by
       by_contra h
       rw [not_nonempty_iff_eq_empty, compl_empty_iff] at h
-      obtain ⟨a, _, ha⟩ := hmax ⊤ (h ▸ mem_univ (⊤ : I) : (⊤ : I) ∈ (A : Set I))
-      exact ha.not_ge le_top
+      obtain ⟨a, haA, ha⟩ := hmax t (h ▸ mem_univ t : t ∈ (A : Set I))
+      obtain ⟨k, hk, hk'⟩ := ((hA.1 haA).and hvst).exists
+      exact (ha.trans_le hk).not_ge hk'.2
     by_cases hmin : ∃ m, m ∉ A ∧ ∀ a, a ∉ A → m ≤ a
     · obtain ⟨m, hm, h⟩ := hmin
       refine ⟨Doubled.old 𝒮 φ m, ?_⟩
@@ -501,7 +528,7 @@ theorem Doubled.lim_range [DenselyOrdered I] [BoundedOrder I] [TopologicalSpace 
         exact (hA.1 hb).mono fun k hk => hab.trans_le hk
       · exact (hA' hm).mono fun k hk => hk.trans hb
     push Not at hmin
-    have hgap : IsGap A := ⟨⟨⊥, hbot⟩, hcompl, hmax, hmin⟩
+    have hgap : IsGap A := ⟨⟨s, hbot⟩, hcompl, hmax, hmin⟩
     by_cases hvA : ∀ᶠ k in (v : Filter I), k ∈ A
     · refine ⟨Doubled.below hgap, Doubled.lim_unique h𝒮 hφ _ ?_⟩
       -- the ultrafilter refines the lower approach
@@ -531,6 +558,16 @@ theorem Doubled.lim_range [DenselyOrdered I] [BoundedOrder I] [TopologicalSpace 
         rw [h2] at h1
         exact hs ((h𝒮.limits_ne_iff (l := map φ (low A)) (l' := map φ (upp A)) h1 h3).1 hne)
 
+/-- Every point of the closure of a closed line is a point of the doubled completion. -/
+theorem Doubled.lim_range [DenselyOrdered I] [BoundedOrder I] [TopologicalSpace I]
+    [OrderTopology I] (hopen : ∀ C ∈ 𝒮.W, IsOpen (φ ⁻¹' C.oppᶜ)) :
+    range (Doubled.lim h𝒮 hφ) = closure (range fun i => h𝒮.old (φ i)) := by
+  rw [Doubled.lim_range_segments h𝒮 hφ hopen]
+  apply Subset.antisymm
+  · exact iUnion₂_subset fun a b => closure_mono (image_subset_range _ _)
+  · refine fun y hy => mem_iUnion₂.2 ⟨⊥, ⊤, ?_⟩
+    rwa [Icc_bot_top, image_univ]
+
 /-- Theorem 6: the closure of a dense closed line in a box is the ordinary order completion with
 every split gap doubled, lower approach first, in its order topology.  The homeomorphism fixes
 the old points and sends each other point to the limit of its approach. -/
@@ -547,11 +584,11 @@ theorem closure_of_segment [DenselyOrdered I] [BoundedOrder I] [TopologicalSpace
         obtain ⟨j, hj⟩ : y.1 ∈ range (Doubled.lim h𝒮 hφ) := by rw [hr]; exact y.2
         exact ⟨j, Subtype.ext hj⟩⟩
   have hcomp : CompactSpace (closure (range fun i => h𝒮.old (φ i))) := by
-    obtain ⟨K, hK, h⟩ := hφ.box
+    obtain ⟨K, hK, h⟩ := hφ.box ⊥ ⊤
     refine isCompact_iff_compactSpace.1 ((h𝒮.isCompact_hat K).of_isClosed_subset isClosed_closure ?_)
     refine closure_minimal ?_ (h𝒮.isClosed_hat hK)
     rintro _ ⟨i, rfl⟩
-    exact (h𝒮.old_mem_hat hK).2 (h i)
+    exact (h𝒮.old_mem_hat hK).2 (h i bot_le le_top)
   have hcont : Continuous e.symm := by
     refine continuous_generateFrom_iff.2 ?_
     rintro s ⟨k, rfl | rfl⟩
