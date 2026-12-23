@@ -36,9 +36,9 @@ Now remove a closed disc. A chord still has just one gap between its two pieces.
 
 Maudlin \cite[Chapters~2, 4 and~6]{maudlin} takes lines as primitive and recovers neighborhoods and open sets from them. We work with undirected lines, using the betweenness induced by either orientation. The relations of \Dref{} complete an individual dense line using just that information. Our first construction glues these completions along the segments the old lines share. The common-segment lemma is the key. It ensures that even a subline with two new endpoints inherits the same betweenness from every line containing it.
 
-Sections~\ref{sec:systems}--\ref{sec:completion} distinguish adding points from closing a collection of lines under Maudlin's axioms. Sections~\ref{sec:limits}--\ref{sec:between} ask how much further the lines and their finite convex hulls take us. A shared side can give two gaps a common hull relation, though three such pairwise agreements need not hold together. Section~\ref{sec:walls} introduces a choice of walls. With the rational affine walls we can recover points on no rational line, identify crossing approaches and distinguish the two ends of a deleted chord. Section~\ref{sec:affine-walls} compares the resulting points with the convex polytopes of \Cref{}. Section~\ref{sec:wall-metrics} connects the construction to completion by metric balls in \Mref{}. We give a Cauchy test using only boxes and guards, build distances from the walls, and ask when a change of measurements changes the missing points. Section~\ref{sec:locations} compares locating families with Maudlin's locations, subdivides a lattice by its walls until it completes to $\mathbb R^k$, uses light cones as walls, and glues spaces whose walls are given only locally.
+Sections~\ref{sec:systems}--\ref{sec:completion} distinguish adding points from closing a collection of lines under Maudlin's axioms. Sections~\ref{sec:limits}--\ref{sec:between} ask how much further the lines and their finite convex hulls take us. A shared side can give two gaps a common hull relation, though three such pairwise agreements need not hold together. Section~\ref{sec:walls} introduces a choice of walls. With the rational affine walls we can recover points on no rational line, identify crossing approaches and distinguish the two ends of a deleted chord. Section~\ref{sec:affine-walls} compares the resulting points with the convex polytopes of \Cref{}. Section~\ref{sec:wall-metrics} connects the construction to completion by metric balls in \Mref{}. We give a Cauchy test using only boxes and guards, build distances from the walls, and ask when a change of measurements changes the missing points. Section~\ref{sec:locations} compares locating families with Maudlin's locations, subdivides a lattice by its walls until it completes to $\mathbb R^k$, uses light cones as walls, and glues spaces whose walls are given only locally. It ends with conditions on walls that give coordinates and a differentiable structure.
 
-\paragraph{Formalization.} The accompanying Lean development covers all the numbered statements of Sections~\ref{sec:systems}--\ref{sec:locations} and their worked examples. For light cones it starts from the facts \ref{C:order}--\ref{C:small} about a space-time, which it proves for flat space-time and the flat cylinder. The notes with the development match the statements to their formal versions and list the remarks that are not covered.
+\paragraph{Formalization.} The accompanying Lean development covers the numbered statements of Sections~\ref{sec:systems}--\ref{sec:locations} and their worked examples. For light cones it starts from the facts \ref{C:order}--\ref{C:small} about a space-time, which it proves for flat space-time and the flat cylinder. Theorem~\ref{thm:curvature} rests on a theorem of Berestovskii and Nikolaev. Here only the passage from the old points to the completion is formalized, and the example on great circles is not. The notes with the development match the statements to their formal versions and list the remarks that are not covered.
 
 \section{Line systems}\label{sec:systems}
 
@@ -1159,7 +1159,7 @@ We can now return to the puncture and the chord. Across a puncture no fixed affi
 
 \section{Locations, lattices, light cones and local walls}\label{sec:locations}
 
-Maudlin has his own way of saying that something is as small as a point without being one. This section compares it with locating families. We then follow the walls of a lattice down to $\mathbb R^k$, take walls from the order of time, and end with spaces that have walls only locally.
+Maudlin has his own way of saying that something is as small as a point without being one. This section compares it with locating families. We then follow the walls of a lattice down to $\mathbb R^k$, take walls from the order of time, and glue spaces that have walls only locally. The last three subsections ask when the result is a manifold and what makes it a smooth one.
 
 \subsection{Locations}
 
@@ -1372,7 +1372,199 @@ Relativity has examples too. The two standard extensions of Misner's space-time 
 What the old points and the patches decide is whether something missing is a hole. Delete a closed spacelike segment from the flat plane. Patches that reach across it, with the order of the full plane, supply it once. If the patches avoid it, with the order given by curves that miss it, then nothing is supplied.
 
 \begin{question}
-Which local orders on a set arise from the events of a space-time? Agreement gives a locally compact space, but we have no condition on the guards that makes it a manifold with cones varying continuously. For a discrete set of events with only the order given, is there a subdivision by cones like that of Section~\ref{sec:lattice-iteration}?
+Which local orders on a set arise from the events of a space-time? Agreement gives a locally compact space, and Section~\ref{sec:grids} tells when it is a manifold. We have no condition on the order alone that supplies the grids used there. For a discrete set of events with only the order given, is there a subdivision by cones like that of Section~\ref{sec:lattice-iteration}?
+\end{question}
+
+\subsection{Coordinates from chains of walls}\label{sec:grids}
+
+When is a completed space, or a glued one, a manifold? Coordinates can be read off the walls, with no mention of differentiability. One coordinate is a nested family of walls.
+
+Let $S$ satisfy the hypotheses of Section~\ref{sec:compact-walls}, with space of locating families $X$. A \textbf{chain} is a family of closed sides $C(t)$, one for each $t$ in a dense set of real labels, such that $C(s)\prec C(t)$ is a guard whenever $s<t$. For now only the order of the labels matters. A countable dense order without ends is a copy of $\mathbb Q$, so any such family of nested walls can be labeled this way. Suppose that every box lies between two levels, that is, in $C(a)^*\cap C(b)$ for some labels $a,b$. The \textbf{level} of $x\in X$ is
+\[
+      \ell(x)=\inf\{t:\text{some member of }x\text{ lies in }C(t)\}.
+\]
+It is finite. The set $\{\ell<r\}$ is the union of the $U_{C(t)}$ for $t<r$, and $\{\ell>r\}$ is the union of the $U_{C(t)^*}$ for $t>r$. So $\ell$ is continuous.
+
+Take $n$ chains $C_1,\dots,C_n$ with levels $\ell_1,\dots,\ell_n$, each with every box between two levels. They form a \textbf{grid} if the following hold.
+\begin{enumerate}[label=(G\arabic*), ref=(G\arabic*)]
+\item\label{G:bound} \emph{Bounding.} Each closed rectangle $\bigcap_i C_i(a_i)^*\cap C_i(b_i)$ is empty or lies in a box.
+\item\label{G:resolve} \emph{Resolution.} For each box $K$ and each guard there is a finite list of guards $C_i(s)\prec C_i(t)$ of the chains such that, if the guard separates two points of $K$, then some guard on the list separates them.
+\item\label{G:fill} \emph{Filling.} Each open rectangle, the set of points strictly between the levels $a_i<b_i$ for all $i$, contains an old point.
+\end{enumerate}
+All three speak only of old points and walls.
+
+\begin{theorem}[Coordinates from a grid]\label{thm:grid}
+The map $\ell=(\ell_1,\dots,\ell_n)\colon X\to\mathbb R^n$ is a homeomorphism exactly when the chains form a grid. If only \ref{G:bound} and \ref{G:resolve} hold, it is a homeomorphism onto a closed subset.
+\end{theorem}
+\begin{proof}
+Assume \ref{G:bound} and \ref{G:resolve}. If $x\neq y$ then some guard separates the old points near $x$ from those near $y$. Take a box containing the old points near both, and the finite list for it. If $x$ and $y$ had the same levels, then no guard $C_i(s)\prec C_i(t)$ on the list would separate old points close to $x$ from old points close to $y$. Indeed either $\ell_i(x)<t$, and then none of these points is in $C_i(t)^*$, or $\ell_i(x)>s$, and none is in $C_i(s)$. So $\ell$ is injective. A bounded part of $\mathbb R^n$ is inside an open rectangle. The old points with levels in the rectangle are in a box $K$, so by density its preimage is in the compact set $[K]$. Hence preimages of compact sets are compact and $\ell$ is a closed map. This proves the last statement. With \ref{G:fill} the image is also dense.
+
+Conversely let $\ell$ be a homeomorphism. The preimage of a closed rectangle is compact, so it lies in some $[K]$. This is \ref{G:bound}. For a guard $D\prec C$ and a box $K$, the pairs in $[K]^2$ with one point in $\overline D$ and the other in $\overline{C^*}$ form a compact set. For each such pair some $\ell_i$ differs, and two labels between its values give a guard of the chain that separates all nearby pairs of old points. Finitely many suffice, which is \ref{G:resolve}. An open rectangle has a nonempty open preimage, which contains an old point.
+\end{proof}
+
+The number $n$ does not depend on the grid, by invariance of domain. Two grids on one patch are related by a homeomorphism, and nothing makes it smooth.
+
+\begin{corollary}[Manifolds]\label{cor:manifold}
+If patches agree and each has a grid of $n$ chains, every point of the glued space has a neighborhood homeomorphic to $\mathbb R^n$. Conversely every Hausdorff space with this property is glued from patches with grids, and any dense subset can serve as the set of old points.
+\end{corollary}
+\begin{proof}
+The first statement combines Theorems~\ref{thm:gluing} and~\ref{thm:grid}. For the second cover the space by open sets with homeomorphisms $\varphi_i$ to $\mathbb R^n$. On the old points of each take the coordinate walls of $\varphi_i$ at rational levels, with pairs of levels of one coordinate as guards and with the bounded nonempty rectangles as boxes. As lines take the traces of lines parallel to the axes that have at least two old points. The three conditions are immediate, and the levels are the coordinates of $\varphi_i$. Now apply Proposition~\ref{prop:gluing-converse}.
+\end{proof}
+
+So being a topological manifold is a condition on the walls of the patches. Here is what happens when a condition fails.
+
+\begin{example}[Lines that cross]
+Return to the two lines of Example~\ref{ex:wall-crossing}. The levels of $f$ and $g$ form two chains. With the walls of $f$ and $g$ alone they satisfy \ref{G:bound} and \ref{G:resolve}, so the completion is a closed subset of the plane, a pair of crossing lines. Filling fails. Add the walls of $h$. The two points over the crossing have the same levels for $f$ and $g$, so now \ref{G:resolve} fails for these two chains. With $h$ as a third chain it holds again, and the completion is a closed subset of $\mathbb R^3$.
+\end{example}
+
+\begin{example}[What observers can locate]\label{ex:observers}
+In flat space-time let an observer stay at the place $a$, with old events dense on the path. The events outside $I^+(t,a)$ form a closed side, and these sides form a chain as $t$ increases. The level of the event $(\tau,z)$ is
+\[
+           \tau-\|z-a\|,
+\]
+the time at which light must leave the observer to reach the event. In the same way the past cones have levels $\tau+\|z-a\|$, the times at which light from the event arrives.
+
+Let space have one dimension. The two chains of a single observer do not form a grid. They give the distance to an event but not the side it is on, so \ref{G:resolve} fails. Now take the first chain for each of two observers, at $-1$ and at $1$. For $|z|\leq1$ the levels are $\tau-z-1$ and $\tau+z-1$. They determine the event, and they are the coordinates given by light rays. For $z\geq1$ the second level is always the first plus $2$. All events beyond the second observer land on one line, and neither \ref{G:resolve} nor \ref{G:fill} holds there. So a grid is a local matter. On the events with $|\tau|+|z|<1$, with the walls cut out by these cones, the two chains form a grid, once the labels in $(-2,0)$ are spread over $\mathbb R$.
+\end{example}
+
+With $1+d$ observers this is the idea of the emission coordinates used to describe satellite positioning \cite{coll06emission}.
+
+\subsection{A differentiable structure from rulers}\label{sec:rulers}
+
+Stretching the labels of a chain by an increasing homeomorphism changes nothing in the last subsection. So a grid knows what is continuous and not what is differentiable. Something has to be added, and we add numbers. A chain is \textbf{ruled} if its labels are to be taken as numbers and not only as an order. The labels are then dense in an open interval. A ruled chain may be given on just a part of the space, such as a patch.
+
+Let $\Lambda$ be a family of ruled chains on a completed or glued space $X$. The level function $\lambda$ of each is continuous on an open subset of $X$. We say that $\ell=(\ell_1,\dots,\ell_n)$ are \textbf{coordinates} on an open set $V$ if the $\ell_i$ are level functions from $\Lambda$ and $\ell$ is a homeomorphism from $V$ to an open subset of $\mathbb R^n$. Theorem~\ref{thm:grid} finds such sets.
+
+Let $\lambda$ be a level function and $x$ a point where $\lambda$ and the coordinates $\ell$ are defined. Then $\lambda$ \textbf{passes the test} against $\ell$ at $x$ if for each $\varepsilon>0$ there are numbers $c_1,\dots,c_n$ and a neighborhood $N$ of $x$ such that
+\begin{equation}\label{eq:ruler-test}
+ \Big|\lambda(p)-\lambda(q)-\sum_i c_i\big(\ell_i(p)-\ell_i(q)\big)\Big|
+ \ \leq\ \varepsilon\,\max_i|\ell_i(p)-\ell_i(q)|
+ \qquad\text{for all old }p,q\in N .
+\end{equation}
+We compare readings of rulers at pairs of old points. At a fine enough scale the reading of one ruler is, up to a small part of the whole, a fixed linear combination of the others. No limit has to exist in advance and no difference quotients along coordinate lines are needed. There may be no two old points on a common coordinate line.
+
+\begin{theorem}[The test on old points]\label{thm:ruler-test}
+Let $\ell$ be coordinates on $V$ and let $\lambda$ be a level function defined on $V$. Then $\lambda$ passes the test against $\ell$ at every point of $V$ exactly when $\lambda$ is a continuously differentiable function of $\ell_1,\dots,\ell_n$ on $V$.
+\end{theorem}
+\begin{proof}
+Write $\lambda=F\circ\ell$ with $F$ continuous on the open set $\ell(V)$. If $F$ is $C^1$, its strict differentiability gives the test, with the partial derivatives at $\ell(x)$ as the $c_i$.
+
+Conversely both sides of \eqref{eq:ruler-test} are continuous in $p$ and $q$, so the inequality holds for all points of an open $N$. Let $c$ and $c'$ belong to $\varepsilon$ and $\varepsilon'$. On the intersection of the neighborhoods the two linear functions differ by at most $(\varepsilon+\varepsilon')\max_i|v_i|$ at every small vector $v$, hence at every vector. So the $c$ converge as $\varepsilon\to0$, and the limit is a strict derivative of $F$ at $\ell(x)$. It is within $\varepsilon$ of $c$ in the operator norm. The same $c$ serve for the points near $x$, whose derivatives are therefore also within $\varepsilon$ of $c$. So the derivative is continuous.
+\end{proof}
+
+Call coordinates $\ell$ from $\Lambda$ a \textbf{smooth grid} if every member of $\Lambda$ passes the test against $\ell$ wherever both are defined.
+
+\begin{theorem}[A manifold from rulers]\label{thm:rulers}
+Suppose each point of $X$ is in the domain of a smooth grid. Then the smooth grids are the charts of an atlas that makes $X$ a $C^1$ manifold, and all level functions from $\Lambda$ are $C^1$. This is the only $C^1$ structure on $X$ for which the level functions from $\Lambda$ are $C^1$ and some of them are coordinates of a chart near each point.
+\end{theorem}
+\begin{proof}
+Let $\ell$ and $\ell'$ be smooth grids. The components of $\ell'$ are level functions from $\Lambda$, so by Theorem~\ref{thm:ruler-test} they are $C^1$ functions of $\ell$ where both are defined. The same holds in the other direction. So the charts are compatible, and the level functions are $C^1$ by the same theorem.
+
+Take any structure as in the last statement. Coordinates from $\Lambda$ that are a chart of it form a smooth grid by Theorem~\ref{thm:ruler-test}. By assumption such charts cover $X$. A map is a chart of a $C^1$ structure exactly when it is compatible with each chart in some cover, so the structure is the one given by the smooth grids.
+\end{proof}
+
+The walls and their rulers come first here, and the charts are derived. No chart is preferred, and a smooth grid is recognized by the test. It is also no loss to stop at $C^1$. If $X$ is Hausdorff with a countable base, each $C^1$ structure contains a $C^\infty$ structure, and any two of these are diffeomorphic. This is a theorem of Whitney \cite[Chapter~2]{hirsch}. On the other hand there are compact topological manifolds without any differentiable structure \cite{kervaire60}. By Corollary~\ref{cor:manifold} they are glued from patches with grids. However rulers are chosen on them, some point has no smooth grid.
+
+In the language of \cite{michor94smooth} one can start from an algebra of functions and ask when it consists of the smooth functions on a manifold. Here the functions are the readings of walls and the question is put to pairs of old points.
+
+\begin{example}[Two rulers on one line]
+Give the point walls of $\mathbb Q$ the labels $x$, and as a second ruler give the same walls the labels $x^3$. The second passes the test against the first. The first does not pass against the second at $0$, since $x$ is not nearly a multiple of $x^3$ there. So with both rulers $x$ is a smooth grid near $0$ and $x^3$ is not. The ruler $x^3$ by itself gives the line another differentiable structure.
+
+Now let the second ruler change its unit at $0$, with labels $x$ for $x\leq0$ and $2x$ for $x\geq0$. Neither ruler passes against the other at $0$. Each alone makes the line a manifold. The two together do not, and no $C^1$ structure has both as $C^1$ functions and one of them as a chart.
+\end{example}
+
+\begin{example}[Clocks]\label{ex:clocks}
+In flat space-time with two dimensions of space let an observer with a clock rest at each rational place $a$. The clock labels the chain of Example~\ref{ex:observers}. Use its level
+\[
+          \lambda_a(\tau,z)=\tau-\|z-a\|
+\]
+only for events off the observer's own path. On the path the reading has a kink, like the last ruler. The differential of $\lambda_a$ at an event is $d\tau-u_a\cdot dz$, where $u_a$ is the unit vector from $a$ toward $z$. Three of these are independent when the three points $u_a$ of the circle are not on a line, and three different points of a circle never are. So the clocks of three observers form a smooth grid near an event exactly when light from them arrives from three different directions. Each event has three such observers with rational places. By Theorem~\ref{thm:rulers} the readings of the clocks determine a differentiable structure, and it is the usual one. In three dimensions of space one needs four observers whose directions are not on a common circle, as is known for satellites \cite{coll06emission}.
+\end{example}
+
+In principle the clocks are not needed for this. When a space-time has more than two dimensions and satisfies a mild causality condition, the time order alone determines its differentiable structure, by theorems of Hawking, King, McCarthy and Malament. See \cite{parrikar11causal}. With one dimension of space this fails, since any increasing changes of the two light ray coordinates preserve the order.
+
+\subsection{A differentiable structure from curvature}\label{sec:curvature}
+
+A second route starts from a metric on the old points, such as those in Section~\ref{sec:wall-metrics}. Bounds on curvature in the sense of Alexandrov are conditions on the six distances between four points \cite{alexander17invitation}. We can test them on old points.
+
+Let $d$ be a metric on $S$ that is compatible with the wall completion, and let closed bounded subsets of $X$ be compact for the extended metric. Theorem~\ref{thm:guard-metric} gives such metrics. Consider two conditions.
+\begin{enumerate}[label=(M\arabic*), ref=(M\arabic*)]
+\item\label{M:mid} For old $p,q$ and $\varepsilon>0$ there is an old $m$ with $d(p,m)$ and $d(m,q)$ at most $\frac12d(p,q)+\varepsilon$.
+\item\label{M:ext} There is $\rho>0$ such that for old $p\neq q$ and $\varepsilon>0$ there is an old $r$ with $\rho\leq d(q,r)\leq2\rho$ and $d(p,r)\geq d(p,q)+d(q,r)-\varepsilon$.
+\end{enumerate}
+The first says that there are nearly midpoints. The second says that segments can nearly be extended by a fixed amount.
+
+We begin with the flat case, where the answer is complete. Say that four points are \textbf{flat} if there are four points in a Euclidean space with the same six distances.
+
+\begin{theorem}[Flat spaces]\label{thm:flat}
+The completion $X$ with the metric $d$ is isometric to $\mathbb R^n$ for some $n$ exactly when \ref{M:mid} and \ref{M:ext} hold and any four old points are flat.
+\end{theorem}
+\begin{proof}
+In $\mathbb R^n$ any dense set has these properties. Conversely assume them.
+
+\emph{Passing to $X$.} By compactness any $x,y\in X$ have a midpoint, a point at distance $\frac12d(x,y)$ from both. In the same way, for $x\neq y$ in $X$ there is $r$ with $d(y,r)\geq\rho/2$ and $d(x,r)=d(x,y)+d(y,r)$. If $m$ is a midpoint of $x,y$ then
+\begin{equation}\label{eq:median}
+ 2d(z,m)^2=d(z,x)^2+d(z,y)^2-\tfrac12d(x,y)^2
+ \qquad\text{for all }z\in X.
+\end{equation}
+In a Euclidean space the two sides differ by at most a quantity that is continuous in the six distances and vanishes when $m$ is a midpoint. This estimate holds for old points and by continuity for all points of $X$.
+
+\emph{Embedding.} Fix $o\in X$ and put $G(x,y)=\frac12\big(d(o,x)^2+d(o,y)^2-d(x,y)^2\big)$. By \eqref{eq:median}, used for $z$ and for $o$, a midpoint $m$ of $x,y$ satisfies $G(m,z)=\frac12G(x,z)+\frac12G(y,z)$. Also $G(o,z)=0$. Consider the functions of $z$ of the form
+\[
+             2^k\big(G(b,z)-G(b',z)\big),\qquad b,b'\in X,\ k\geq0.
+\]
+Passing to the midpoints of $o$ with $b$ and $b'$ raises $k$ by one, and then midpoints show that sums of such functions have the same form. So every combination $\sum_xk_xG(x,\cdot)$ with integer coefficients has this form. It follows that
+\[
+ \sum_{x,y}k_xk_yG(x,y)=4^k\big(G(b,b)-2G(b,b')+G(b',b')\big)=4^kd(b,b')^2\geq0 .
+\]
+By division and limits the same sum is nonnegative for real coefficients. Hence $G$ is the inner product of vectors $\varphi(x)$ in a Hilbert space, and $\|\varphi(x)-\varphi(y)\|^2=G(x,x)-2G(x,y)+G(y,y)=d(x,y)^2$.
+
+\emph{The image.} It is closed, contains $0=\varphi(o)$, and is closed under midpoints, so it is convex. Extending a segment again and again by at least $\rho/2$ shows that it contains the line through any two of its points. So it is a linear subspace. It is locally compact, hence of finite dimension.
+\end{proof}
+
+For complete spaces this characterization of $\mathbb R^n$ goes back to Wilson and Blumenthal \cite{blumenthal33fourpoint}. The point here is that it can be checked on a dense set. The space, its dimension, its straight lines and its differentiable structure all come from distances between old points.
+
+For curved spaces one compares with the sphere or hyperbolic plane of constant curvature $\kappa$ in place of the Euclidean plane. There is a condition on four points for curvature at most $\kappa$ and another for curvature at least $\kappa$. For $\kappa=0$ they are inequalities between squares of distances,
+\[
+ |ac|^2+|be|^2\leq|ab|^2+|bc|^2+|ce|^2+|ea|^2,\qquad
+ |pa|^2+|pb|^2+|pc|^2\geq\tfrac13\big(|ab|^2+|bc|^2+|ca|^2\big),
+\]
+due to Berg and Nikolaev and to Lebedeva and Petrunin \cite{lebedeva10below}.
+
+\begin{theorem}[Smoothness from curvature bounds]\label{thm:curvature}
+Assume \ref{M:mid}. Suppose each $x\in X$ has $r,\rho,\kappa>0$ such that the old points within $r$ of $x$ satisfy the four-point conditions for curvature at most $\kappa$ and at least $-\kappa$, and such that \ref{M:ext} holds with this $\rho$ for the old $p\neq q$ within $r$ of $x$. Then $X$ is a manifold with an atlas of class $C^{3,\alpha}$ for every $\alpha<1$, and $d$ is the distance of a Riemannian metric of class $C^{1,\alpha}$ in this atlas.
+\end{theorem}
+\begin{proof}
+As in the last proof any two points of $X$ have a midpoint, so by completeness they are joined by a shortest path. We may take $r$ small compared with $1/\sqrt\kappa$. The four-point conditions are then closed conditions on the distances, so they hold for all points of $X$ within $r$ of $x$. Shortest paths between points within $r/4$ of $x$ stay within $r$, so the conditions apply to the points on them. By compactness shortest paths near $x$ can be extended. Thus $X$ is locally compact, its distance is given by lengths of paths, its curvature is locally bounded on both sides and shortest paths extend locally. The conclusion is a theorem of Berestovskii and Nikolaev \cite{aleksandrov86generalized}, see also \cite{kapovitch21remarks}.
+\end{proof}
+
+We have proved only the passage from old points to $X$. The rest is their theorem, in which coordinates are built from distances to a few points. These distances are again readings that need no chart.
+
+Which measurements of walls give metrics of this kind? A few chains are not enough. The sum of the readings of two rulers in the plane is the distance $|x|+|y|$. Between opposite corners of a small square there are then shortest paths through each of the other two corners, so no upper bound on curvature holds. A shortest path along one side can be continued straight ahead or around the corner, so no lower bound holds. This happens at every scale. Rulers on finitely many chains can give a differentiable structure by Theorem~\ref{thm:rulers}, but their sum remembers the directions of the grid. To forget them, measure the walls in all directions alike.
+
+\begin{proposition}[Counting lines in all directions]\label{prop:crofton}
+For $v=(x,y)\in\mathbb R^2$
+\[
+          \tfrac12\int_0^{\pi}|x\cos\theta+y\sin\theta|\,d\theta=\sqrt{x^2+y^2}.
+\]
+The integrand is the distance across the family of parallel lines orthogonal to $(\cos\theta,\sin\theta)$. So the Euclidean distance on $\mathbb Q^2$ is a limit of grid counts of rational lines, taken in more and more directions.
+\end{proposition}
+\begin{proof}
+Write $(x,y)=r(\cos\alpha,\sin\alpha)$. The integrand is $r|\cos(\theta-\alpha)|$, and the integral of $|\cos|$ over any interval of length $\pi$ is $2$. The integral is a limit of finite sums over directions of rational lines, since these directions are dense. For each such direction the distance across is a limit of scaled counts as in Section~\ref{sec:wall-metrics}.
+\end{proof}
+
+\begin{example}[Great circles]
+Let $S$ be a dense set on the unit sphere. No global wall is needed. In each open hemisphere the great circles cut the arcs like lines in a plane. Give the set of all great circles the measure of total mass $1$ that is invariant under rotations, and let $m(p,q)$ be the measure of those that separate $p$ from $q$. By invariance $m(p,q)$ depends only on the angle between $p$ and $q$. Along a half circle it is additive, since almost every great circle crosses a half circle exactly once. For opposite points it is $1$. So
+\[
+             m(p,q)=\frac{\text{angle between }p\text{ and }q}{\pi}.
+\]
+Thus $\pi m$ is the usual distance on the sphere. The curvature is $1$, and Theorem~\ref{thm:curvature} applies to any dense set of old points. The hyperbolic plane can be treated in the same way with its own lines \cite{robertson98crofton}.
+\end{example}
+
+In these examples a large group of motions chooses the measure on the walls. We do not know what should take its place in general.
+
+\begin{question}
+Which measures on the walls of a space give metrics that satisfy the conditions of Theorem~\ref{thm:curvature}? Is there a condition on walls and guards alone, without rulers or measures, that supplies smooth grids in the way that the time order does for space-times of dimension greater than two?
 \end{question}
 
 
