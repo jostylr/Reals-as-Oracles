@@ -36,9 +36,9 @@ Now remove a closed disc. A chord still has just one gap between its two pieces.
 
 Maudlin \cite[Chapters~2, 4 and~6]{maudlin} takes lines as primitive and recovers neighborhoods and open sets from them. We work with undirected lines, using the betweenness induced by either orientation. The relations of \Dref{} complete an individual dense line using just that information. Our first construction glues these completions along the segments the old lines share. The common-segment lemma is the key. It ensures that even a subline with two new endpoints inherits the same betweenness from every line containing it.
 
-Sections~\ref{sec:systems}--\ref{sec:completion} distinguish adding points from closing a collection of lines under Maudlin's axioms. Sections~\ref{sec:limits}--\ref{sec:between} ask how much further the lines and their finite convex hulls take us. A shared side can give two gaps a common hull relation, though three such pairwise agreements need not hold together. Section~\ref{sec:walls} introduces a choice of walls. With the rational affine walls we can recover points on no rational line, identify crossing approaches and distinguish the two ends of a deleted chord. Section~\ref{sec:affine-walls} compares the resulting points with the convex polytopes of \Cref{}. Section~\ref{sec:wall-metrics} connects the construction to completion by metric balls in \Mref{}. We give a Cauchy test using only boxes and guards, build distances from the walls, and ask when a change of measurements changes the missing points.
+Sections~\ref{sec:systems}--\ref{sec:completion} distinguish adding points from closing a collection of lines under Maudlin's axioms. Sections~\ref{sec:limits}--\ref{sec:between} ask how much further the lines and their finite convex hulls take us. A shared side can give two gaps a common hull relation, though three such pairwise agreements need not hold together. Section~\ref{sec:walls} introduces a choice of walls. With the rational affine walls we can recover points on no rational line, identify crossing approaches and distinguish the two ends of a deleted chord. Section~\ref{sec:affine-walls} compares the resulting points with the convex polytopes of \Cref{}. Section~\ref{sec:wall-metrics} connects the construction to completion by metric balls in \Mref{}. We give a Cauchy test using only boxes and guards, build distances from the walls, and ask when a change of measurements changes the missing points. Section~\ref{sec:locations} compares locating families with Maudlin's locations, subdivides a lattice by its walls until it completes to $\mathbb R^k$, and uses light cones as walls.
 
-\paragraph{Formalization.} The accompanying Lean development covers all the numbered statements of this paper and its worked examples. The notes with the development match the statements to their formal versions and list the remarks that are not covered.
+\paragraph{Formalization.} The accompanying Lean development covers all the numbered statements of Sections~\ref{sec:systems}--\ref{sec:wall-metrics} and their worked examples. In Section~\ref{sec:locations} it covers the subdivision of the lattice, and the rest of that section has only been checked by hand. The notes with the development match the statements to their formal versions and list the remarks that are not covered.
 
 \section{Line systems}\label{sec:systems}
 
@@ -1155,6 +1155,139 @@ The countability hypothesis cannot simply be dropped. Let $\omega_1$ be the firs
 the lexicographic order. Take its segments and point walls. This is a dense line without endpoints satisfying the hypotheses of Section~\ref{sec:compact-walls}. By Theorem~\ref{thm:wall-line} its completion includes the gap just before the final rational block. The sets $U_C$ are the open rays with old endpoints in the order completion, so they generate its order topology. The first coordinates of any countable list of old points below the gap have a supremum strictly less than $\omega_1$, since a countable union of countable ordinals is countable. No sequence from that side tends to the gap, though every neighborhood meets that side. A metric would give such a sequence by using balls of radii $1/j$. Hence this wall completion admits no compatible metric.
 
 We can now return to the puncture and the chord. Across a puncture no fixed affine guard distinguishes the two approaches arbitrarily near the missing point. Across a deleted chord two rational parallel levels between its rim points do distinguish them. The numerical size assigned to that separation can vary. What every compatible metric must preserve is which bounded approaches can still be separated, and which can be interleaved to approach a single point.
+
+
+\section{Locations, lattices and light cones}\label{sec:locations}
+
+Maudlin has his own way of saying that something is as small as a point without being one. This section compares it with locating families. We then follow the walls of a lattice down to $\mathbb R^k$, and end with walls that come from the order of time.
+
+\subsection{Locations}
+
+Maudlin \cite[Chapter~9]{maudlin} calls two points, two lines, or a point and a line \emph{separated} if they are disjoint and their union contains no line meeting both. A nested sequence of sets $T_0\supseteq T_1\supseteq\cdots$ \emph{intersects} a set $A$ if no $T_n\cap A$ is empty. A \emph{location} is a nested sequence that intersects some point or line and intersects no separated pair. The members may shrink away to nothing, as do the rationals within $1/n$ of $\sqrt2$. He uses locations to give rational and discrete lines approximate fixed points. He does not collect them into a new space.
+
+On one line his locations are the prime interval filters of Section~\ref{sec:one-line}.
+
+\begin{proposition}[Locations on a line]\label{prop:locations-line}
+Let $T$ be a location on a line $Q$ that intersects some interval.
+\begin{enumerate}
+\item If $Q$ is discrete, $T$ is constant from some term on, and the constant value is a point or a link.
+\item If $Q$ is dense, the intervals that $T$ intersects form a prime interval filter. So $T$ determines a point, a gap, or a side of a point.
+\end{enumerate}
+On $\mathbb Q$ every prime interval filter arises in this way.
+\end{proposition}
+\begin{proof}
+Let $Q$ be discrete. A nested sequence is constant from some term on inside a finite interval, so some $p$ is in every $T_n$. In an order of the line, the points beyond the successor of $p$, if there are any, form a line or a single point, separated from $p$. So $T$ does not intersect them, and the same holds on the other side. Hence some $T_n$ consists of $p$ and neighbors of $p$. The sequence is constant from some term on, and two points in the constant value cannot be separated, so they are adjacent.
+
+Let $Q$ be dense. Consistency is clear. If an interval that $T$ intersects is split at a point, infinitely many $T_n$ meet the same part, and then all do since the sequence is nested. This is Separation. Let $T$ intersect the intervals $I$ and $J$. If they were disjoint, density would supply a point strictly between them, and they would be separated. If neither contains the other, then $I\cap J$ is an interval that splits $I\cup J$ into itself and two outer parts, one in $I$ and one in $J$. If $T$ does not intersect $I\cap J$, it intersects both outer parts. They are separated, since a line meeting both contains $I\cap J$. So $T$ intersects $I\cap J$. Now use Proposition~\ref{prop:dense}.
+
+On $\mathbb Q$ use the constant sequence $\{q\}$ for a point, a decreasing sequence of intervals closing in on a gap, and $(q,q+1/n]$ or its reflection for a side of $q$.
+\end{proof}
+
+The hypothesis that $T$ intersects an interval cannot be dropped. The sequence of rays $\{q>n\}$ is a location by the definition, and it runs off the end of the line. Requiring members to be bounded is what keeps the ends out of our families.
+
+With more than one line the two notions part. A location is tested only by points and lines, so it stays on the lines.
+
+\begin{example}[Two missing origins again]
+In $\mathbb Q^2\setminus\{0\}$ with straight lines, let $T_n$ be the points within $1/n$ of the origin. This sequence intersects the right half of the horizontal axis and the upper half of the vertical axis. No straight line in their union meets both, so they are separated and $T$ is not a location. Taking the $T_n$ on one axis does give a location. So there is a different one for each rational direction, as in Section~\ref{sec:limits}. Similarly let $u\in\mathbb R^2$ be on no rational line. The rational points within $1/n$ of $u$ intersect no point and no line, so there is no location at $u$.
+\end{example}
+
+Replace his separated pairs by the opposite closed sides of a guard. Under the hypotheses of Section~\ref{sec:compact-walls} call a nested sequence $T$ of nonempty subsets of $S$ a \textbf{wall location} if some $T_n$ is contained in a box, and for no guard $D\prec C$ does $T$ intersect both $D$ and $C^*$. The second condition is Singular, read as his prohibition.
+
+\begin{proposition}[Locations tested by walls]\label{prop:wall-location}
+For a wall location $T$ there is exactly one $x\in X$ such that every neighborhood of $x$ contains some $T_n$. Every $x\in X$ with a countable base of neighborhoods arises in this way. In particular all do if there are countably many walls.
+\end{proposition}
+\begin{proof}
+Let $T_n\subseteq K$ for a box $K$ and drop the earlier terms. The closures of the $T_n$ in $[K]$ are nested, nonempty and compact by Theorem~\ref{thm:compact-box}, so they have a common point $x$. If $y\neq x$ were another, the proof of that theorem gives a guard $E\prec F$ with $x\in U_E$ and $y\in U_{F^*}$. Every $T_n$ meets both of these open sets, hence meets $E$ and $F^*$, which is excluded. If a neighborhood of $x$ contained no $T_n$, the closures cut down to its closed complement would again have a common point, different from $x$. Finally two points with the stated property would have disjoint neighborhoods, each containing some $T_n$. The sets $T_n$ are nested and not empty, so this is impossible.
+
+Conversely let $V_1\supseteq V_2\supseteq\cdots$ be a base of neighborhoods of $x$, with $V_1$ inside some $[K]$, and put $T_n=V_n\cap S$. These sets are not empty, since the old points are dense, and $T_1\subseteq K$. For $D\prec C$ the closures of $D$ and $C^*$ in $X$ are disjoint, as in the proof of Proposition~\ref{prop:guard-cauchy}. So one of them misses $x$, and some $V_n$ misses that side.
+
+If there are countably many walls, finite intersections of the sets $U_C$ give a countable base.
+\end{proof}
+
+In the example the sequence about the origin is a wall location for the rational affine walls, and the same is true about $u$. The walls identify the approaches along the two axes and also locate the points that no line reaches.
+
+\subsection{Subdividing a lattice with its walls}\label{sec:lattice-iteration}
+
+On a discrete line the links became points, and repeating the step led to the dyadic rationals (Proposition~\ref{prop:subdivision}). In $\mathbb Z^k$ we can do this along the lines, adding the middle of every edge. This is also as far as locations go. No three points of the lattice are mutually adjacent, so a constant location is a point or an edge. The walls see more.
+
+Take the line system and boxes of Proposition~\ref{prop:lattice} with just the walls at integer levels. Refinement asks for a guard and is too strong at a single scale. Instead use Existence, Consistency and the two rules for prime filters: \emph{Intersection}, that two members intersect in a member, and \emph{Separation}, that for each member $K$ and each of these walls one of the intersections of $K$ with the two closed sides is a member. A \textbf{cell} is a product of $k$ factors, each a point or a link of $\mathbb Z$. So the cells are the points, edges, squares, cubes and so on of the lattice.
+
+\begin{proposition}[Cells]\label{prop:cells}
+The families satisfying these four rules are exactly the sets of boxes containing a given cell. Assigning to each cell its center identifies them with $(\frac12\mathbb Z)^k$. An old point keeps its place, and the center lies in an old closed side exactly when that side contains a member.
+\end{proposition}
+\begin{proof}
+Boxes are finite, so by Intersection there is a least member, a product of intervals $[a_i,b_i]$. An integer strictly between $a_i$ and $b_i$ would give a smaller one by Separation. So $b_i\leq a_i+1$ and the least member is a cell. Conversely no wall at an integer level has points of a cell strictly on both sides, so one closed side contains the cell. The other rules are clear. The coordinates of the center of a cell are the half integers $(a_i+b_i)/2$, and they determine the cell. The center satisfies $z_i\leq n$ exactly when $b_i\leq n$.
+\end{proof}
+
+The new points form a lattice again. Give it the walls at its own levels and repeat. After $N$ steps we have $(2^{-N}\mathbb Z)^k$, with all the earlier points and walls in place.
+
+\begin{theorem}[From the lattice to $\mathbb R^k$]\label{thm:lattice-limit}
+The union of all steps is the set of points with dyadic coordinates. Take on it the convex subsets, with at least two points, of the straight lines through two of its points, and the coordinate walls at all dyadic levels. Its locating families, now with Refinement, are exactly the points of $\mathbb R^k$, and the topology of Section~\ref{sec:compact-walls} is the usual one.
+\end{theorem}
+\begin{proof}
+The first statement is clear. The boxes are the nonempty bounded dyadic rectangles, and guards are pairs of parallel levels. For $u\in\mathbb R^k$ let $F_u$ consist of the boxes whose closure contains $u$. If $K\in F_u$ and the closure of a piece $H$ of $K$ misses $u$, choose dyadic rectangles, one strictly inside the other, with $u$ strictly inside both and the larger one missing $H$. Their sides give at most $2k$ guards for Refinement. Conversely the proof of Theorem~\ref{thm:wall-rational} finds $u$ from the coordinate levels and shows that a locating family is $F_u$. That proof used only rectangles, apart from its bound on the number of guards. The topology is generated by the open coordinate half-spaces at dyadic levels.
+\end{proof}
+
+As on the line, there are two steps of different character. Subdivision by the walls is repeated without end, and completion is done once. The squares and cubes get their centers at the first step, without a choice of coordinates in them, because the walls are there at the start. We do not know what to expect from less regular discrete spaces.
+
+\begin{question}
+For which discrete walled spaces can the families satisfying Intersection and Separation be given walls again, so that the union of the steps satisfies the hypotheses of Section~\ref{sec:compact-walls}? Which spaces occur as the completion?
+\end{question}
+
+\subsection{Light cones}\label{sec:cones}
+
+In his introduction Maudlin claims that the linear structure of a relativistic space-time is determined by its time order. For such lines there are natural walls, the light cones.
+
+Write a point of $\mathbb R^{1+d}$, $d\geq1$, as $z=(t,\vec z)$. Say $p\leq z$ if $|\vec z-\vec p|\leq t_z-t_p$ and $p\ll z$ if the inequality is strict. Then
+\[
+ J^+(p)=\{z:p\leq z\},\quad I^+(p)=\{z:p\ll z\},\quad J^-(p)=\{z:z\leq p\},\quad I^-(p)=\{z:z\ll p\}.
+\]
+We use the usual fact that $p\leq q\ll r$ or $p\ll q\leq r$ implies $p\ll r$. Let $S$ be $\mathbb Q^{1+d}$ with at most finitely many points deleted. Its lines are the convex subsets, with at least two points, of the traces on $S$ of the straight lines through two rational points $p\leq q$. This is a dense line system. Each $p\in S$ gives two divisions of $S$, with sides
+\[
+ I^+(p)\ \text{ and }\ S\setminus J^+(p),\qquad\qquad I^-(p)\ \text{ and }\ S\setminus J^-(p).
+\]
+The middles are the future and past light cones of $p$, including $p$.
+
+These are walls. Let $a\leq c\leq b$. If $a$ is in $J^+(p)$ or $I^+(p)$ then so are $c$ and $b$. If $b$ is not in one of these sets then neither are $a$ and $c$. So these sets, their complements, and the difference $J^+(p)\setminus I^+(p)$ are all convex. For the past cone reverse the order. A line of the system that enters the future of $p$ does not leave it.
+
+The choice of lines is essential. A straight line that is not in the system can start outside $J^+(p)$, enter it, and leave again. With all straight lines allowed, a cone is not a wall. One can then use the rational hyperplanes that contain a lightlike direction and are tangent to the cones. There are enough of them to bound arbitrarily small boxes.
+
+Next, the guards. For $p,q\in S$ we have $J^+(q)\subseteq I^+(p)$ exactly when $p\ll q$. Thus two future cones give a guard exactly when one apex is in the strict future of the other, and similarly for past cones. The disjoint closed sides $J^+(q)$ and $J^-(r)$ with $q\not\leq r$ give the only other guards. In the remaining cases the two closed sides have a common point.
+
+The sets $J^+(a)\cap J^-(b)$ with $a\ll b$ are the \textbf{causal diamonds}. They are compact in $\mathbb R^{1+d}$, and those with $a,b\in S$ and $a\ll u\ll b$ form arbitrarily small neighborhoods of $u$. In this subsection a box is a nonempty intersection of finitely many closed sides that is contained in a diamond with ends in $S$. For $d=1$ this is the same as being bounded in the sense of Section~\ref{sec:walls}. To see this use the coordinates $t\pm z_1$. Membership in an intersection of closed sides depends only on how these compare with finitely many numbers, so an unbounded one contains a ray of a lightlike line. For $d\geq2$ the lines do not suffice.
+
+\begin{example}[Bounded on every line]\label{ex:null-infinity}
+In $\mathbb Q^{1+2}$ with coordinates $(t,z_1,z_2)$ let $K$ be the intersection of the pasts $J^-(0,0,\pm1)$ with the complements of $I^-(0,0,\pm3)$ and $I^-(0,1,0)$. It contains the points with
+\[
+      t-z_1=-\tfrac1n,\qquad t+z_1=-4n,\qquad z_2=0
+\]
+for every $n\geq1$, so it is not contained in a diamond. Still every line of the system meets $K$ in a bounded set. Toward the future this is clear. A timelike line eventually enters every $I^-(r)$ toward the past. Consider $z\in K$ and a lightlike direction $k=(1,\cos\varphi,\sin\varphi)$, and write $k\cdot z=t-z_1\cos\varphi-z_2\sin\varphi$. The past ray from $z$ along $k$ enters $I^-(r)$ if $k\cdot z<k\cdot r$. From $z\leq(0,0,\pm1)$ we get $k\cdot z\leq-|\sin\varphi|$. If $\sin\varphi\neq0$ use one of $r=(0,0,\pm3)$, and if $\varphi=\pi$ use $r=(0,1,0)$. If $\varphi=0$ and $k\cdot z<0$ use $r=(0,0,3)$. Finally $\varphi=0$ and $k\cdot z=0$ would make both $(0,0,\pm1)-z$ multiples of $k$, which is impossible.
+\end{example}
+
+That a space-time can be recovered from a dense set of its events is known. Martin and Panangaden \cite[Theorem~5.2]{martin04domain} show it for every globally hyperbolic space-time and a countable dense set, using just the relation $\ll$. Their points are limits of nested diamonds in the sense of domain theory. In flat space-time the cones as walls give the same points by our four rules.
+
+\begin{theorem}[Completion by light cones]\label{thm:cones}
+With these lines, walls and boxes the map
+\[
+        u\longmapsto F_u=\{K:u\in\overline K\}
+\]
+is a homeomorphism of $\mathbb R^{1+d}$ onto the space of locating families, where $\overline K$ is the closure in $\mathbb R^{1+d}$. An old point goes to its ordinary family. At most two guards are needed in Refinement. In particular each deleted event is supplied exactly once.
+\end{theorem}
+\begin{proof}
+First, $F_u$ is a locating family. A diamond about $u$ gives Existence, and Consistency is clear. In each kind of guard above the opposite closed sides have disjoint closures, since already the real cones $J^+(q)$ and $\mathbb R^{1+d}\setminus I^+(p)$ are closed and disjoint for $p\ll q$, and so are $J^+(q)$ and $J^-(r)$ for $q\not\leq r$. This gives Singular. Let $K\in F_u$ and let $H$ be a piece of $K$ cut out by a closed side with $u\notin\overline H$. Choose $a\ll a'\ll u\ll b'\ll b$ in $S$ such that the diamond of $a,b$ misses $H$. The guards $J^+(a')\prec J^+(a)$ and $J^-(b')\prec J^-(b)$ are as required, since the diamond of $a',b'$ is a neighborhood of $u$. If $p\in S$ belongs to $\overline K$ it belongs to $K$, because the cones are closed. So $F_p$ is the ordinary family.
+
+Next we check the hypotheses of Section~\ref{sec:compact-walls}. Guards interpolate, by choosing $e\in S$ with $p\ll e\ll q$ in the first kind. In the second kind choose $r'\in S$ with $r\ll r'$ and $q\not\leq r'$. A point $z\in I^+(p)$ lies in some $J^+(q)$ with $p\ll q\ll z$. If $z\notin J^+(p)$ then $z$ lies in some $J^-(r)$ with $z\ll r$ and $p\not\leq r$. The past cones are the same with the order reversed. Two diamonds lie in a third with strictly earlier and later ends, with room for a guard at each end. Given $e\neq f$ in $S$ we may suppose $e\not\leq f$, and the disjoint sides $J^+(e)$ and $J^-(f)$ come from a guard. The arguments of that section use of boxes only that they are cut by closed sides into boxes and are contained in test boxes. So Theorem~\ref{thm:compact-box} applies.
+
+The map is injective, by small disjoint diamonds. It is continuous. If a member $K$ of $F_u$ lies in $D\prec C$ then $u\in\overline D$, which lies in the open real cone or complement of a cone belonging to $C^\circ$. Every $v$ in this open set is strictly inside a closed side $E\prec C$, by the previous paragraph applied near $v$, and so $F_v$ has a member in $E$. For a box $K$ the closure $\overline K$ is compact, so its image is compact, hence closed. The image contains the old points of $K$, and it is contained in $[K]$, the closure of these points. So it is equal to $[K]$. Every locating family is in some $[K]$, so the map is onto. A continuous bijection of $\overline K$ onto the Hausdorff space $[K]$ is a homeomorphism. Every family has a neighborhood contained in some $[K]$, and the inverse is continuous.
+\end{proof}
+
+The completion used nothing but the order of the events, the sides being unions of the relations $\leq$ and $\ll$. It supplies the missing events and their topology and says nothing about durations. A clock is extra data, like the measures on walls in Section~\ref{sec:wall-metrics}. Bounding by diamonds also keeps out infinity. The points in Example~\ref{ex:null-infinity} run off toward the past along a lightlike direction, and it seems likely that admitting such boxes would add points at infinity.
+
+In a curved space-time the cones are still walls for the timelike and lightlike curves, provided that they divide the space at all. With closed timelike curves they may not. We leave the curved case aside.
+
+\begin{question}
+Which space-times are recovered from a dense set of events by the light cones of small regions? For a discrete set of events with only the order given, is there a subdivision by cones like that of Section~\ref{sec:lattice-iteration}?
+\end{question}
 
 
 \medskip
