@@ -462,7 +462,7 @@ structure IsCompare (h𝒮 : Good 𝒮) (hΛ : IsLineSystem Λ) (f : Comp Λ →
   cont : ∀ r (hr : IsClosedLine Λ r), Continuous fun x : Rels Λ r => f (iota hΛ hr.1 x)
 
 /-- The hypotheses of Corollary 8.9 on the lines and walls. -/
-structure Compatible (𝒮 : Space S) (Λ : Set (Set S)) : Prop where
+structure LineWalls (𝒮 : Space S) (Λ : Set (Set S)) : Prop where
   sys : IsLineSystem Λ
   conv : ∀ C ∈ 𝒮.W, ConvexWall Λ C
   box : ∀ r, IsClosedLine Λ r → ∃ K ∈ 𝒮.Box, r ⊆ K
@@ -470,7 +470,7 @@ structure Compatible (𝒮 : Space S) (Λ : Set (Set S)) : Prop where
 
 section Compare
 
-variable {h𝒮 : Good 𝒮} (h : Compatible 𝒮 Λ) {f : Comp Λ → Fam 𝒮}
+variable {h𝒮 : Good 𝒮} (h : LineWalls 𝒮 Λ) {f : Comp Λ → Fam 𝒮}
 include h
 
 theorem IsCompare.lims (hf : IsCompare h𝒮 h.sys f) (hl : l ∈ Λ) (hx : RelP (Ivl Λ l) x)

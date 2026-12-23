@@ -31,4 +31,6 @@ import LinearStructures.WallCarriers
 import LinearStructures.WallTrace
 import LinearStructures.WallCoord
 import LinearStructures.WallCrossing
+import LinearStructures.WallOmega
+import LinearStructures.WallRim
 import LinearStructures.MetricExamples
