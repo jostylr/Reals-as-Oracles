@@ -5,3 +5,5 @@ import MedianConvex.Containers
 import MedianConvex.Polytopes
 import MedianConvex.Flats
 import MedianConvex.Boxes
+import MedianConvex.Examples
+import MedianConvex.Trees
