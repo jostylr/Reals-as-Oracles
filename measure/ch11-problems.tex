@@ -92,14 +92,14 @@ $b_{2n} = \sqrt{a_{2n} b_n}$ lies between $b_n$ and $a_{2n}$ provided $b_n \le a
 The widths in the chapter's table shrink by about $4$ per doubling. How many more doublings past $96$ sides would give $\pi$ to $6$ decimal places?
 \end{problem}
 \begin{solution}
-Width $0.0017$ at $96$; need about $10^{-6}$. $0.0017 / 4^k < 10^{-6}$ needs $4^k > 1700$, $k = 6$ ($4^6 = 4096$): $6144$ sides.
+Width $0.0018$ at $96$; need about $10^{-6}$. $0.0018 / 4^k < 10^{-6}$ needs $4^k > 1800$, $k = 6$ ($4^6 = 4096$): $6144$ sides.
 \end{solution}
 
 \begin{problem}
 Using $\pi$ in $\ival{3.1410}{3.1428}$, trap $\sqrt\pi$ to two decimals.
 \end{problem}
 \begin{solution}
-$1.77^2 = 3.1329 < 3.1410$ and $1.78^2 = 3.1684 > 3.1428$. So $\sqrt\pi$ is in $\ival{1.77}{1.78}$.
+$1.77^2 = 3.1329 < 3.1410$ and $1.78^2 = 3.1684 > 3.1428$. So $\sqrt\pi$ is in $\ival{1.77}{1.78}$. Since $1.775^2=3.150625>3.1428$, it rounds to $1.77$.
 \end{solution}
 
 \begin{problem}
@@ -129,7 +129,7 @@ From $\varphi^2 = \varphi + 1$, divide by $\varphi$: $\varphi = 1 + \tfrac1\varp
 Derive the doubling formula $a_{2n} = \tfrac{2a_nb_n}{a_n + b_n}$ from the tangent and sine of half-angles: for a circle of diameter $1$, $a_n = n \tan\tfrac{\pi}{n}$ and $b_n = n \sin\tfrac{\pi}{n}$. (Use $\tan\tfrac{\theta}{2} = \tfrac{\sin\theta\,\tan\theta}{\sin\theta + \tan\theta}$.)
 \end{problem}
 \begin{solution}
-$a_{2n} = 2n\tan\tfrac{\pi}{2n} = 2n \cdot \tfrac{\sin\frac\pi n \tan\frac\pi n}{\sin\frac\pi n + \tan\frac\pi n} = \tfrac{2 \cdot n\sin\frac\pi n \cdot n\tan\frac\pi n}{n\sin\frac\pi n + n\tan\frac\pi n} = \tfrac{2a_nb_n}{a_n + b_n}$. The full derivation with similar triangles, and the second formula, are in the box.
+$a_{2n} = 2n\tan\tfrac{\pi}{2n} = 2n \cdot \tfrac{\sin\frac\pi n \tan\frac\pi n}{\sin\frac\pi n + \tan\frac\pi n} = \tfrac{2 \cdot n\sin\frac\pi n \cdot n\tan\frac\pi n}{n\sin\frac\pi n + n\tan\frac\pi n} = \tfrac{2a_nb_n}{a_n + b_n}$. The full derivation using half-angle identities, and the second formula, are in the box.
 \end{solution}
 \begin{fullproof}{Archimedes' doubling formulas}
 Let $s = \sin\tfrac{\pi}{n}$, $t = \tan\tfrac{\pi}{n}$, $\theta = \tfrac{\pi}{n}$. The half-angle identity $\tfrac{1}{\tan(\theta/2)} = \tfrac{1 + \cos\theta}{\sin\theta}$ and $\cos\theta = \tfrac{s}{t}$ give $\tfrac{1}{\tan(\theta/2)} = \tfrac1s + \tfrac1t$. So $\tan\tfrac\theta2 = \tfrac{st}{s + t}$ and $a_{2n} = 2n\tan\tfrac\theta2 = \tfrac{2 (ns)(nt)}{ns + nt} = \tfrac{2a_nb_n}{a_n + b_n}$. For the second, $\sin\tfrac\theta2 = \sqrt{\tfrac{\sin\theta \tan\frac\theta2}{2}}$ because $\sin\theta = 2\sin\tfrac\theta2\cos\tfrac\theta2$ and $\tan\tfrac\theta2 = \tfrac{\sin(\theta/2)}{\cos(\theta/2)}$, so $\sin\theta\tan\tfrac\theta2 = 2\sin^2\tfrac\theta2$. Then $b_{2n} = 2n\sin\tfrac\theta2 = \sqrt{(2n\tan\tfrac\theta2)(n\sin\theta)} = \sqrt{a_{2n}b_n}$.

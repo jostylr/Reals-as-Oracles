@@ -28,7 +28,7 @@ From the oracle point of view, the puzzle disappears. A decimal is one way of li
 
 \section{Settling comparisons in practice}
 
-To decide whether $x < y$, narrow both:
+Suppose first that we have refinement procedures. To search for a strict comparison, narrow both inputs.
 \begin{enumerate}
   \item Get \Yes\ intervals $I$ for $x$ and $J$ for $y$.
   \item If $I$ is entirely left of $J$, then $x < y$. If entirely right, $y < x$.
@@ -42,37 +42,37 @@ Inequality can be confirmed in finitely many steps. Equality, in general, cannot
 
 Often we can settle equality another way, by algebra. We know $\sqrt2 \times \sqrt2 = 2$ by the argument of Chapter~8, not by narrowing. But algebra is not always available.
 
-\section{A number nobody can compare with zero}
+\section{An exact question tied to a conjecture}
 
-Here is a perfectly good real number. Goldbach's conjecture says that every even number from $4$ on is a sum of two primes: $4 = 2 + 2$, $6 = 3 + 3$, $8 = 3 + 5$, $100 = 47 + 53$, and so on. Nobody knows whether it is true. It has been checked by computer for all even numbers up to $4 \times 10^{18}$, but not proved. Define
+Here is a perfectly good real number. Goldbach's conjecture says that every even number from $4$ on is a sum of two primes: $4 = 2 + 2$, $6 = 3 + 3$, $8 = 3 + 5$, $100 = 47 + 53$, and so on. Define
 \[
   g = \begin{cases}
     0 & \text{if Goldbach's conjecture is true,}\\
     \left(\tfrac12\right)^{n} & \text{if $n$ is the first even number that is not a sum of two primes.}
   \end{cases}
 \]
-Is $g$ a real number in our sense? We need an oracle that answers any interval question. Consider $\ival{a}{b}$ with $a < b$:
+This defines a rational value in either case. What can we compute from the description? For $a\le b$ consider the following tests.
 \begin{itemize}
   \item If $b < 0$, answer \No: $g$ is never negative.
   \item If $b > 0$, then $g \le b$ exactly when no counterexample $n$ has $\left(\tfrac12\right)^{n} > b$. That involves only the finitely many even $n$ with $2^n < \tfrac1b$, each checkable by testing all pairs of primes below $n$.
   \item If $a > 0$, similarly $g \ge a$ involves only finitely many $n$, and we can check them.
 \end{itemize}
-So every interval question with endpoints different from $0$ is settled by a finite search. The oracle follows all five rules; $g$ is a real number. Yet the questions ``is $g = 0$?'' (is $\ival{0}{0}$ \Yes?) and ``is $g \le 0$?'' (is $\ival{-1}{0}$ \Yes?) are equivalent to Goldbach's conjecture.
+These tests handle every interval avoiding zero at its endpoints. Checking all candidate even numbers through $N$ also gives an enclosure of width at most $2^{-N}$. An exact oracle for $g$ could settle Goldbach's conjecture immediately by answering about $\ival{0}{0}$. The example illustrates an unresolved question. The exercise about programs below proves a general impossibility result.
 
 What about a question with a margin? ``Is $g$ within a billionth of $0$?'' means ``is $g$ in $\ival{-10^{-9}}{10^{-9}}$?''. Since $2^{30} > 10^9$, it asks only whether some even number below $30$ fails to be a sum of two primes. A moment's check says no: $g$ is within a billionth of $0$. Any margin, however small, gives a finite search.
 
 \begin{keyidea}
-Questions with a margin of error are always decidable: ``is $x$ within $\varepsilon$ of $y$?'' or ``is $x$ in $\ival{a}{b}$?'' with $x$ not exactly at $a$ or $b$. Undecidability shows up only at numbers we can name exactly, when the question asks whether $x$ lands precisely on one of them.
+A sharp test $|x-y|\le\varepsilon$ still has a boundary at equality. Give two overlapping alternatives instead, for instance $|x-y|<\varepsilon$ or $|x-y|>\varepsilon/2$. Refine an enclosure of the distance to width below $\varepsilon/2$. If its upper end is below $\varepsilon$, report the first. Otherwise its lower end is above $\varepsilon/2$.
 \end{keyidea}
 
-For an irrational number with a direct test, like $\sqrt2$, every interval question is settled, because $\sqrt2$ is never exactly an endpoint. Trouble needs an exactly nameable candidate, like $0$ for $g$, sitting right where the number might be.
+Refinement alone settles every rational interval query for an irrational input, since it must be strictly away from both endpoints.
 
 \section{What a margin buys}
 
 Here is the decidable replacement for ``is $x = y$?''.
 
 \begin{fact}[Comparing with a margin]
-Given real numbers $x$, $y$ and a positive fraction $\varepsilon$, we can always establish at least one of these in finitely many steps:
+Given refinement procedures for real numbers $x$, $y$ and a positive fraction $\varepsilon$, we can always establish at least one of these in finitely many steps:
 \begin{itemize}
   \item $|x - y| < \varepsilon$, or
   \item $x < y$, or
@@ -82,17 +82,17 @@ Given real numbers $x$, $y$ and a positive fraction $\varepsilon$, we can always
 
 \noindent\emph{How.} Get \Yes\ intervals for $x$ and $y$ of width less than $\tfrac{\varepsilon}{2}$. If they overlap, every number in one is within $\varepsilon$ of every number in the other, so $|x - y| < \varepsilon$. If they do not overlap, one is to the left. \qed
 
-This is how every calculator and computer actually compares: to some tolerance. A calculator that displays $1.0000000$ for $\sqrt2 \times \sqrt2 / 2$ is reporting the first case, not proving equality. RatMath says ``cannot tell yet'' when its intervals still overlap, and offers more digits.
+A displayed approximation of $1.0000000$ for $\sqrt2\times\sqrt2/2$ by itself leaves equality open. Chapter~8 supplied the proof.
 
 \section{Rounding, signs and whole parts}
 
-Several everyday operations ask exact questions in disguise.
+Suppose we have only refinement procedures. Several everyday operations ask exact questions in disguise.
 \begin{itemize}
   \item \textbf{Sign.} Is $x$ positive, negative or zero? Undecidable in general at $0$; decidable with a margin.
   \item \textbf{Whole part.} The whole part of $x$ (rounding down) jumps at each whole number. Deciding it for $x$ near a whole number needs to know which side, which can be undecidable at the whole number itself.
   \item \textbf{Rounding to $k$ decimals.} Rounding $x$ to two places needs to know which side of a half-way point like $1.415$ it is on. When $x$ is close to such a point, many digits may be needed; if $x$ equals it, no number of digits suffices without extra knowledge. This is called the \emph{table-maker's dilemma}.
 \end{itemize}
-Functions that jump are hard to compute from oracles precisely at their jumps. Functions that do not jump (continuous functions) can always be computed: Chapter~14 returns to this.
+With exact oracle access we can ask about the rational boundary itself, then refine if it is missed. With only enclosures, even a continuous function needs effective information for us to compute its values. Chapter~14 returns to this.
 
 \teachingit
 
@@ -102,12 +102,11 @@ The Goldbach number is worth spending time on. Let students run the finite check
 
 \inratmath
 
-RatMath compares real numbers by narrowing, and says so when it cannot tell.
+Subtract brackets for two numbers. Does the difference exclude zero?
 \begin{rix}
-sqrt(2) + sqrt(3) > pi & true\\
-pi > 3 & true\\
-sqrt(2)\^{}2 = 2 & true
+R\textasciigrave{}1.41:1.42 - 1.40:1.415\textasciigrave{} & -1/200:1/50 \\
+R\textasciigrave{}1.414:1.415 - 1.40:1.41\textasciigrave{} & 1/250:3/200 \\
+R\textasciigrave{}0.\#9 - 1\textasciigrave{} & 0
 \end{rix}
-The last line is settled by algebra (RatMath recognizes the exact form), not by intervals. A comparison of two different-looking expressions that RatMath cannot simplify, and whose intervals keep overlapping, is reported as ``cannot tell yet''. Comparing with a tolerance, such as ``is $x$ within $10^{-9}$ of $0$'', is on the RatMath wish list.
 
 \input{ch09-problems}

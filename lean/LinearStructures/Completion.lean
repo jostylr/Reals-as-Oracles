@@ -368,4 +368,24 @@ theorem IsLineSystem.inl_bijective (hΛ : IsLineSystem Λ) :
   · induction g using Quot.ind with
     | mk q => exact (hΛ.no_gaps.false q).elim
 
+/-- Theorem 1 (e), structural part. Under the canonical bijection, line
+membership is preserved and reflected on the second completion. -/
+theorem IsLineSystem.cLines_twice_iff (hΛ : IsLineSystem Λ) (hd : IsDense Λ)
+    (A : Set (Comp (CLines Λ))) :
+    A ∈ CLines (CLines Λ) ↔ Sum.inl ⁻¹' A ∈ CLines Λ := by
+  have hc := hΛ.isLineSystem_cLines
+  constructor
+  · exact fun hA => hc.inl_preimage_mem (hΛ.isDense_cLines hd) hA
+  · intro hA
+    obtain ⟨hL, heq⟩ := hc.line_arises hA
+    have hinj : Function.Injective
+        (fun B : Set (Comp (CLines Λ)) => (Sum.inl : Comp Λ → Comp (CLines Λ)) ⁻¹' B) := by
+      intro B D hBD
+      apply Set.ext
+      intro p
+      obtain ⟨q, rfl⟩ := hΛ.inl_bijective.2 p
+      exact Set.ext_iff.mp hBD q
+    rw [← hinj heq]
+    exact hL
+
 end LinearStructures

@@ -6,3 +6,4 @@ import LinearStructures.Gaps
 import LinearStructures.Common
 import LinearStructures.Completion
 import LinearStructures.Example
+import LinearStructures.Walls

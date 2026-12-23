@@ -26,7 +26,7 @@
 
 \begin{document}\maketitle
 \begin{abstract}
-The rational betweenness relations of \Dref{} complete a dense linear betweenness space by taking maximal families of pairwise intersecting intervals that narrow to a point. Two features of the line make this work: pairwise intersecting intervals have a common point, and a single point splits an interval in two. This paper explores two ways of leaving the line, each of which keeps one of the two features. In a median algebra the middle of three points need not be one of them; intervals become boxes, pairwise intersection is still enough, and the generation theorem of the linear case holds without change once the condition that a family narrows to a point is stated correctly. For a product of lines the completion is the product of the completions. In the affine space $\mathbb{Q}^n$ with its convex polytopes, pairwise intersection must be replaced by intersection $n+1$ at a time, and the wall that splits a polytope is a hyperplane. The same generation theorem holds, the relations are the points of $\mathbb{R}^n$, and the Separation property takes a recursive form: a hyperplane puts the point on one side, or on the other, or the point lies on the hyperplane, which is a space of the same kind and one dimension lower. Being rooted becomes the bottom of a scale, the dimension of the smallest rational flat containing the point. Several questions are left open and are stated as such.
+The rational betweenness relations of \Dref{} complete a dense linear betweenness space by taking maximal families of pairwise intersecting intervals that narrow to a point. Two features of the line make this work: finitely many pairwise intersecting intervals have a common point, and a single point splits an interval in two. This paper explores two ways of leaving the line, each of which keeps one of the two features. In a median algebra the middle of three points need not be one of them; intervals become boxes, pairwise intersection is still enough, and the generation theorem of the linear case holds without change once the condition that a family narrows to a point is stated correctly. For a product of lines the completion is the product of the completions. In the affine space $\mathbb{Q}^n$ with its convex polytopes, pairwise intersection must be replaced by intersection $n+1$ at a time, and the wall that splits a polytope is a hyperplane. The same generation theorem holds, the relations are the points of $\mathbb{R}^n$, and the Separation property takes a recursive form: a hyperplane puts the point on one side, or on the other, or the point lies on the hyperplane, which is a space of the same kind and one dimension lower. Being rooted becomes the bottom of a scale, the dimension of the smallest rational flat containing the point. Once two families are bracketing, crosswise pairwise intersection suffices to compare them in every dimension. We also characterize consistent assignments of sides to all rational hyperplanes.
 \end{abstract}
 
 \section{Introduction}
@@ -36,7 +36,7 @@ In \Dref{}, a real number is a rational betweenness relation: a set $x$ of inclu
 Two facts about the line are behind this.
 \begin{enumerate}
     \item[(H)] \emph{Pairwise intersection suffices.} Finitely many intervals that pairwise intersect have a common point. Intervals have Helly number $2$.
-    \item[(W)] \emph{A point is a wall.} Removing a point leaves two convex pieces.
+    \item[(W)] \emph{A point is a wall.} Removing an interior point leaves two convex pieces.
 \end{enumerate}
 Neither holds in the plane with its usual convex sets. Three triangles can pairwise intersect without a common point, and a point separates nothing.
 
@@ -238,14 +238,14 @@ The following facts hold over any ordered field, with proofs by elimination of v
     \item\label{P:intersect} The intersection of two polytopes, or of a polytope with a closed side of a hyperplane or with a flat, is a polytope or is empty.
     \item\label{P:side} A polytope that does not meet a hyperplane $\{\ell = t\}$ lies entirely in $\{\ell < t\}$ or entirely in $\{\ell > t\}$.
     \item\label{P:separate} Two disjoint polytopes $P$ and $P'$ are strictly separated: there are a rational form $\ell$ and rationals $s < t$ with $\ell \leq s$ on $P$ and $\ell \geq t$ on $P'$.
-    \item\label{P:helly} (Helly \cite{helly1923, DanzerGrunbaumKlee}.) If every $n + 1$ members of a finite family of polytopes in $\Qspace$ have a common point, then the whole family has a common point.
+    \item\label{P:helly} (Helly \cite{helly1923, DanzerGrunbaumKlee}.) If every choice of at most $n + 1$ members of a finite family of polytopes in $\Qspace$ has a common point, then the whole family has a common point.
     \item\label{P:image} The image of a polytope under a rational linear form is an inclusive interval of $\mathbb{Q}$.
 \end{enumerate}
 The number $n + 1$ in \ref{P:helly} cannot be lowered: the $n + 1$ facets of a simplex intersect $n$ at a time and have no common point.
 
 \section{Bracketing families and generation}\label{sec:aff-bracketing}
 
-A family of polytopes is \textbf{centered} if every finite subfamily has a common point. By \ref{P:helly}, it is enough that every $n + 1$ members have a common point. For $n = 1$ this is pairwise intersection.
+A family of polytopes is \textbf{centered} if every finite subfamily has a common point. By \ref{P:helly}, it is enough that every choice of at most $n + 1$ members has a common point. For $n = 1$ this is pairwise intersection.
 
 A \textbf{bracketing family} of $\Qspace$ is a nonempty set $\mathcal{F}$ of polytopes such that
 \begin{enumerate}
@@ -254,7 +254,7 @@ A \textbf{bracketing family} of $\Qspace$ is a nonempty set $\mathcal{F}$ of pol
 \end{enumerate}
 For $n = 1$ the second condition says that no two distinct points lie in every member, and this is the definition of \Dref{}. In general it says that the family is not spread out in any direction: for each rational form $\ell$, the intervals $\ell(P)$, $P \in \mathcal{F}$, have at most one rational point in common. The family of boxes $[0,1] \times [a,b]$ with $a < \sqrt{2} < b$ fails it, because the vertical lines $p_1 = \frac{1}{3}$ and $p_1 = \frac{2}{3}$ meet every member.
 
-For a family $\mathcal{F}$, write $\mathcal{F}^{\cap}$ for the set of intersections of finitely many members of $\mathcal{F}$. If $\mathcal{F}$ is centered, these are polytopes by \ref{P:intersect}.
+For a family $\mathcal{F}$, write $\mathcal{F}^{\cap}$ for the set of intersections of nonempty finite subfamilies of $\mathcal{F}$. If $\mathcal{F}$ is centered, these are polytopes by \ref{P:intersect}.
 
 \begin{theorem}[Generation]\label{thm:aff-generation}
     Let $\mathcal{F}$ be a bracketing family of $\Qspace$, and let $x_{\mathcal{F}}$ be the set of polytopes that meet every member of $\mathcal{F}^{\cap}$. Then $x_{\mathcal{F}}$ is a bracketing family, it is closed under intersection of two members, it contains $\mathcal{F}$, and it contains every centered family of polytopes that contains $\mathcal{F}$. In particular, it is the only maximal bracketing family that contains $\mathcal{F}$.
@@ -278,7 +278,16 @@ A \textbf{relation} of $\Qspace$ is a maximal bracketing family of polytopes, an
 \end{enumerate}
 For (a): $x = x_x$ by the theorem, and since $x$ is closed under intersection, $x^{\cap} = x$. Then (b) and (c) follow from (a) and the theorem. For (d), the single polytope $\{p\}$ is a bracketing family, since two disjoint hyperplanes cannot both contain $p$, and the argument of Proposition~\ref{prop:med-properties}(e) applies. For (e), if $\mathcal{F} \cup \mathcal{G}$ is centered it is a bracketing family, and the relation it generates contains both; conversely both lie in one relation, which is centered.
 
-In (e), it is not enough that each member of $\mathcal{F}$ meet each member of $\mathcal{G}$ when $n \geq 2$. This is the first place where the Helly number is felt in practice: comparing two descriptions of a point of the plane requires looking at their members three at a time.
+\begin{proposition}[Comparing descriptions]\label{prop:crosswise}
+Two bracketing families $\mathcal F,\mathcal G$ generate the same relation if and only if each member of $\mathcal F$ meets each member of $\mathcal G$.
+\end{proposition}
+\begin{proof}
+One direction follows from centeredness of the relation. Conversely fix $G\in\mathcal G$ and $K\in\mathcal F^\cap$. Suppose they are disjoint. By \ref{P:separate} choose $\ell$ with $\ell\leq s$ on $K$ and $\ell\geq t$ on $G$, $s<t$. Choose $s<a<b<t$. Some $F\in\mathcal F$ misses the level $a$ or the level $b$. But $F$ meets $K$ by centeredness and $G$ by hypothesis, contradicting \ref{P:side}. Thus $G$ meets every such $K$, so $G\in x_{\mathcal F}$. Uniqueness of generation finishes the proof.
+\end{proof}
+
+The proof uses only \ref{P:intersect}--\ref{P:separate} and density of the levels. There is also a coordinate proof after Theorem~\ref{thm:aff-points}. Project both families onto any coordinate. The resulting interval families are bracketing by the parallel hyperplane test and meet crosswise, hence generate the same coordinate by \Dref{}. All coordinates agree.
+
+The assumption on the two families matters. The three edges of a nondegenerate rational triangle meet in pairs and have empty triple intersection. They even pass the directional test. Under each linear form the three projected intervals have just the median of the three vertex values in common. Thus testing a proposed description for centeredness and comparing two established descriptions are different tasks.
 
 \section{Relations are points of real space}\label{sec:aff-points}
 
@@ -352,17 +361,26 @@ This scale is also the scale of what cannot be decided. For a real number given 
 
 The line is a place where several notions of dimension agree and are invisible. The two settings of this paper pull them apart.
 
-\emph{How many members must be tested.} The Helly number is the least $h$ such that a finite family of containers has a common point as soon as every $h$ members do. For intervals in a median algebra it is $2$ in every rank. For polytopes in $\Qspace$ it is $n + 1$. It governs the definition of a bracketing family and the comparison of two families, and it is a property of the containers, not of the set of points: boxes and polytopes complete $\Qspace$ to the same set. The Helly number is one of several invariants of an abstract convexity that behave like a dimension; see van de Vel \cite{vandevel1993}.
+\emph{How many members must be tested.} The Helly number is the least $h$ such that a finite family of containers has a common point as soon as all subfamilies of size at most $h$ do. For intervals in a median algebra it is $2$ in every rank. For polytopes in $\Qspace$ it is $n + 1$. It governs validation of a bracketing family. Proposition~\ref{prop:crosswise} shows that pairwise tests still compare two validated descriptions. The distinction comes from the containers, since boxes and polytopes complete $\Qspace$ to the same set. The Helly number is one of several invariants of an abstract convexity that behave like a dimension; see van de Vel \cite{vandevel1993}.
 
 \emph{How a container is split.} In both settings a relation is a prime filter: when a member is the union of two containers, one of them is a member. On the line every point gives a splitting. In $\Qspace$ with boxes, the splittings are along the $n$ coordinate directions, and the rank counts them. In $\Qspace$ with polytopes, every rational hyperplane gives a splitting. The more splittings there are, the more a relation is forced to say about where its point is.
 
-\emph{What the wall is.} The wall of a splitting, the common part of the two pieces, is a space of the same kind and of dimension one less. On the line it is a point, and the theory of the wall is trivial. This gives an inductive description of dimension in terms of betweenness alone: a line is a space whose walls are points, a plane is a space whose walls are lines, and so on. Theorem~\ref{thm:flat} is the corresponding description of a point: the dimension of $L(x)$ is the number of times one can fail to place $x$ on a wall.
+\emph{What the wall is.} The wall of a splitting, the common part of the two pieces, is a space of the same kind and of dimension one less. On the line it is a point, and the theory of the wall is trivial. This gives an inductive description of dimension in terms of betweenness alone: a line is a space whose walls are points, a plane is a space whose walls are lines, and so on. Theorem~\ref{thm:flat} is the corresponding description of a point: the number of successive proper hyperplane descents through $x$ before none is possible is $n-\dim L(x)$. Each step lowers the dimension by one, and any rational flat properly containing $L(x)$ has a rational hyperplane containing $L(x)$.
 
 \emph{Betweenness for walls.} The disjoint hyperplanes given by one rational form $\ell$ are linearly ordered by their values, and they form a copy of $\mathbb{Q}$ as a linear betweenness space. Theorem~\ref{thm:hyperplane} says that a relation $x$ of $\Qspace$ determines, for each $\ell$, a betweenness relation in the sense of \Dref{} on this family of parallel walls, namely the real number $\ell(u)$. The second bracketing condition says precisely that it is a single real number. So a point of $\Rspace$ can be regarded as a compatible system of betweenness relations, one for each direction, on objects that are themselves spaces of dimension $n - 1$. This is one precise sense in which a higher dimensional space is understood through betweenness on other objects.
 
-\begin{question}
-    Characterize, without reference to $\Rspace$, the assignments of a side or ``on'' to every rational hyperplane of $\Qspace$ that come from a relation. This would be the generalization of the symmetric Dedekind cuts of \Dref{}, which are the case $n = 1$.
-\end{question}
+\begin{proposition}[Side assignments]
+Give each rational hyperplane one of its two sides or its middle as a label. Use the same geometric label under rescaling of the defining equation. These data come from a unique relation exactly under the following conditions.
+\begin{enumerate}
+\item For each nonzero rational form $\ell$, the levels $t$ labelled $\ell>t$, $\ell=t$, $\ell<t$, in that order, form a symmetric Dedekind cut of $\mathbb Q$. The outer parts are inhabited, the lower has no greatest level, the upper has no least level, and the middle has at most one level.
+\item Every finite list of the labelled strict inequalities and equations admits a simultaneous rational solution.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For a relation, the first condition follows by applying $\ell$ to its real point. For a finite list, solve the equations by rational elimination. The solution flat has a rational parametrization and the remaining strict inequalities are open in it, so rational parameters close enough to the real ones work.
+
+Conversely take the point $u$ given by the coordinate cuts. Arbitrarily small rational boxes strictly surrounding $u$ can be imposed by finitely many coordinate labels. Thus a labelled equality has solutions arbitrarily close to $u$ and holds there. If the label says $\ell>t$, a higher level $s>t$ still has that label. Finite feasibility in the small boxes gives $\ell(u)\geq s>t$. The opposite label is similar. Theorem~\ref{thm:aff-points} gives the unique relation. Both tests in the statement use only rational data.
+\end{proof}
 
 \begin{question}
     Is there a common setting for Parts~\ref{part:median} and~\ref{part:convex}? Both use a family of containers closed under intersection, a Helly number, and a condition that no pair of disjoint walls meets every member. An abstract convexity with these properties might support the Generation Theorem by a single proof.

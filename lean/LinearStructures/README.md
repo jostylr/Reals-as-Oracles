@@ -1,9 +1,10 @@
 # Lean check of `linear_structures.tex`
 
-The library `LinearStructures` checks Sections 2, 3 and 4 of *linear_structures.tex*: line
-systems, what Separation finds on one line, and the theorem on completion along lines with
-the four lemmas before it. It uses only Mathlib. Everything compiles with no `sorry` and no
-added axioms (only Lean's standard `propext`, `Classical.choice`, `Quot.sound`).
+This library covers the minimal line system, the one-line theory, the four lemmas
+leading to completion along lines and Theorem 1. `Walls.lean` separates the logical
+part of Section 8 from the geometry. A cut records both closed sides, including their
+possible overlap. The ambient set of cuts supplies orientations and the predicate
+`Box` specifies which sets count as boxes. The new source awaits a pinned build.
 
 Statement numbers are those of the built PDF: theorems are numbered through the paper, and
 lemmas and propositions are numbered within a section.
@@ -16,10 +17,10 @@ lemmas and propositions are numbered within a section.
   that is on some line". Nothing else used the stronger form. In Lean this is the hypothesis
   `hon` of `exists_inc_closed`.
 - **Density is used less than the section says.** Section 4 assumes a dense line system
-  throughout. Parts (a), (d), (e) of Theorem 1 and the rooted half of (b) are proved for every
-  line system. Density is used only for the dense half of (b) and for (c). Lemmas 4.1 to 4.4
-  do not use it either. This is a remark; the paper was not changed.
-- Sections 2 and 3 and the rest of Section 4 hold as stated.
+  throughout. Parts (a), (d), the point bijection of (e) of Theorem 1 and the rooted half of (b) are proved for every
+  line system. The proof of line membership in (e) uses (c) on the completed system and hence density, as does the dense half of (b). Lemmas 4.1 to 4.4
+  do not use it either.
+
 
 ## How the paper is encoded
 
@@ -61,15 +62,17 @@ lemmas and propositions are numbered within a section.
 | Theorem 1 (b) | `IsLineSystem.isDense_cLines`, `IsLineSystem.complete_cLines` |
 | Theorem 1 (c) | `IsLineSystem.inl_preimage_mem`, `IsLineSystem.line_arises`, `IsLineSystem.dense_cLines` |
 | Theorem 1 (d) | `IsLineSystem.same_point_iff` |
-| Theorem 1 (e) | `IsLineSystem.no_gaps`, `IsLineSystem.inl_bijective` |
+| Theorem 1 (e) | `IsLineSystem.no_gaps`, `IsLineSystem.inl_bijective`, `IsLineSystem.cLines_twice_iff` |
+| Proposition 8.2 | `Walls.Locating.separation`, `witness`, `excludes` |
+| Lemma 8.3, successive cuts and exclusivity | `Walls.Locating.successive`, `exclusive` |
 
 ## Not formalized
 
 - Examples 2.2 to 2.5, the axioms (L3) and (L4), and neighborhoods in Section 2.
 - Proposition 3.3 (subdivision of a discrete line and the dense limit).
 - The two examples after Theorem 1 (a single line, and the line cut at the square root of 2).
-- Section 5 (Propositions 5.1 and 5.2 and the examples).
-- Section 6 on hulls, including the subsection on point extensions.
-- Section 7 (Proposition 7.1).
-
-These parts were read by hand only. That is a reading and not a Lean check.
+- The circle counterexample and enlargement for (L3) and (L4) in Section 4.
+- Sections 5 to 7 on crossings, hulls, point extensions and dimension.
+- Section 8 beyond the set-theoretic core above, including the geometric instance,
+  roomy members, the representation on one line, compactness, split gaps and the two lattice results.
+- Section 9 on affine walls, deleted sets, guard bounds, completed carriers and descent.

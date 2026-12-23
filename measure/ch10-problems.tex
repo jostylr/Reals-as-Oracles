@@ -31,7 +31,7 @@ About $13$. $81 \times 10^{-12} \approx 10^{-10.1}$, about $10$ digits.
 \end{solution}
 
 \begin{problem}
-JPL uses $\pi \approx 3.141592653589793$. Find an upper bound on the error of this value, given that $\pi$ is in $\ival{3.14159265358979}{3.14159265358980}$.
+Consider $\pi \approx 3.141592653589793$. Find an upper bound on the error of this value, given that $\pi$ is in $\ival{3.14159265358979}{3.14159265358980}$.
 \end{problem}
 \begin{solution}
 The value lies in the interval, so the error is at most its width, $10^{-14}$. (The true error is about $1.2 \times 10^{-16}$.)
@@ -154,10 +154,10 @@ No physical circle is perfect at the scale of $10^{-40}$ of its size; atoms are 
 \end{solution}
 
 \begin{problem}
-A computation adds $10^{6}$ numbers, each rounded to $16$ digits relative precision. Give a worst-case bound on the relative error of the sum (assuming all positive), and a typical one if errors are random.
+Add $N=10^6$ positive inputs exactly after rounding each with relative error bounded by $u=10^{-16}$. Bound the relative error. Estimate its typical size for equal inputs with independent centered errors.
 \end{problem}
 \begin{solution}
-Worst case about $10^6 \times 10^{-16} = 10^{-10}$. With random signs, errors grow like the square root of the count, about $10^3 \times 10^{-16} = 10^{-13}$.
+The relative error is $\sum_i w_i e_i$, with $w_i=x_i/\sum_j x_j$ and $|e_i|\le u$. The weights sum to one, so the worst case is $u$. For equal weights and independent centered errors the standard deviation is at most $u/\sqrt N=10^{-19}$. Rounding each addition would introduce further errors.
 \end{solution}
 
 \begin{problem}
@@ -226,10 +226,10 @@ A bank computes interest on \$$1{,}000{,}000$ at $5\%$ to the cent. How many sig
 \end{solution}
 
 \begin{problem}
-A surveyor measures a $1$~km baseline to $\pm 1$~mm. How does this compare with the precision of the best clocks, in relative terms?
+For a baseline of $1$~km measured to $\pm1$~mm find both relative radius and relative width.
 \end{problem}
 \begin{solution}
-$10^{-6}$ relative, versus $10^{-18}$ for clocks: twelve orders of magnitude worse.
+One kilometre is $10^6$~mm, giving relative radius $10^{-6}$ and relative width $2\cdot10^{-6}$.
 \end{solution}
 
 \begin{problem}

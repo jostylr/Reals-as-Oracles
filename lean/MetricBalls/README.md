@@ -1,8 +1,7 @@
 # Lean check of `metric.tex`
 
 The library `MetricBalls` states and proves the results of *metric.tex* (Completing Metric
-Spaces with Families of Balls). It uses only Mathlib. Everything compiles with no `sorry` and no
-added axioms (only Lean's standard `propext`, `Classical.choice`, `Quot.sound`).
+Spaces with Families of Balls). It uses only Mathlib. See the project README for build and verification instructions.
 
 Statement numbers are those of the built PDF: theorems are numbered 1 to 8 through the paper;
 propositions, lemmas and corollaries each have their own counter within a section.

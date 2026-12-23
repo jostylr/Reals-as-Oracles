@@ -19,32 +19,26 @@
 \newcommand{\cL}{\overline{\Lambda}}
 \newcommand{\inc}[1]{\iota_{#1}}                   % the map from the completion of a line into the completed space
 
-\title{Linear Structures and Betweenness Relations: Completing Along Lines}
+\title{Completing Linear Structures by Lines and by Walls}
 \jtauthor
 \date{\today}
 
 \begin{document}\maketitle
 \begin{abstract}
-In Maudlin's Theory of Linear Structures, the geometry of a space is carried by its lines, each of which is a linearly ordered set of points, and lines may be discrete, dense, or continuous. The rational betweenness relations of \Dref{} complete a dense line. This paper asks how far that completion extends to a space of lines. Three things are established. On a single line, of any kind, the objects that the Separation property locates are the prime filters of intervals: on a discrete line these are the points and the pairs of adjacent points, and on a dense line they are the relations together with the two sides of each point. Discrete lines are complete, and inserting the adjacent pairs as new points, repeatedly, turns a discrete line into a dense one. For a space in which every line is dense, there is a canonical completion along lines: the new points are the gaps of lines, two lines have a gap in common exactly when they share a segment around it, and the result is a space of the same kind in which every line is complete and which is unchanged by completing again. Finally, examples show what lines alone cannot do. Gaps of lines that cross without sharing a segment are not identified, open ends of lines are not filled, and a definition of dimension by separation gives the wrong answer both for straight lines and for a lattice. The convex hulls that the lines generate are then examined as a second way to complete. They recover the completion of a single line and all of $\mathbb{R}^n$ from the straight lines of $\mathbb{Q}^n$, and they identify gaps of lines that share a side, but they do not identify crossing gaps, because hulls about a missing crossing point have no point in common. Identifying crossing gaps needs something that does not depend on common points, as a distance supplies. The last section proposes walls for this: divisions of the space into two sides and a middle that each line crosses at most once. A point of the completion is a family of the bounded regions cut out by finitely many walls, subject to the five properties of \Dref{} restated for walls and one more for points that lie on a wall. On a dense line these families are the relations, in $\mathbb{Q}^n$ with rational hyperplanes they are the points of $\mathbb{R}^n$, in the rational plane with the origin removed the origin is supplied once and every line through it reaches it, and when a disc is removed the rim is supplied and the interior is not.
+How many origins are missing from the punctured rational plane? Completing the straight lines separately supplies one for each rational direction. Rational affine walls supply just one. For dense undirected line systems satisfying Maudlin's minimality and segment axioms we construct an idempotent completion in which two gaps coincide exactly when they agree on a common segment around the gap. A circle shows why point-splicing and Maudlin's completion axiom require further work. Adjoining the required lines preserves completeness. We then give four rules for locating a point by walls. The main rule, Refinement, asks for a finite witness at a single cut. The full induced paths in a lattice of dimension at least two admit no such convex walls. Shortest paths recover the lattice from coordinate walls. For rational affine walls the construction recovers the ordinary closure after arbitrary bounded deletions in dimension at least two. Under explicit hypotheses boxes have compact closures and each gap of a bounded dense segment gives either one point or an adjacent pair. A chord across a deleted disc has one order gap and two limiting points. We prove when a single separating pair of walls suffices, and how the completed lines acquire adjacent points.
 \end{abstract}
 
 \section{Introduction}
 
-Maudlin \cite{maudlin} proposes to found the geometry of a space on its lines instead of on its open sets. A Linear Structure is a set of points together with a collection of subsets, the lines, each of which can be linearly ordered so that its sublines are exactly its intervals. Neighborhoods, open sets, continuity, and connectedness are defined from the lines. A central motivation is that the definitions make sense, and say something, for discrete spaces, where the standard topology is trivial. Maudlin distinguishes spaces by the order type of their lines: discrete, dense but not complete (which he calls rational), and continua.
+Remove the origin from the rational plane. Keep the horizontal axis as one ordered line, with the origin missing, and do the same for every other straight line through it. Each has a gap. Why should the gap on the horizontal axis be the same point as the gap on the vertical axis? Even their longest segments about the gap have no point in common. Yet every small square about the origin meets both axes.
 
-The betweenness relations of \Dref{} are a way to pass from the second kind of line to the third. A relation on a dense line is the set of closed intervals that ought to contain a possibly new point; relations are the maximal bracketing families of intervals, and they form a complete line containing the original as a dense subset. The whole development is phrased in terms of betweenness, with no preferred direction, which suits lines in a space, since a line through a point has no natural direction.
+Now remove a closed disc. A chord still has just one gap between its two pieces. This time the left and right approaches should take us to \emph{different} points. Both examples ask what information about the surrounding plane is available to a construction of the missing points.
 
-The question of this paper is how far this goes for a space of lines. It has three parts.
+Maudlin \cite[Chapters~2, 4 and~6]{maudlin} takes lines as primitive and recovers neighborhoods and open sets from them. We work with undirected lines, using the betweenness induced by either orientation. The relations of \Dref{} complete an individual dense line using just that information. Our first construction glues these completions along the segments the old lines share. The common-segment lemma is the key. It ensures that even a subline with two new endpoints inherits the same betweenness from every line containing it.
 
-\emph{One line} (Section~\ref{sec:one-line}). The Separation property of \Dref{} makes sense on any line. The sets of intervals that satisfy it, together with closure under enlargement and intersection, are the prime filters of intervals. They are classified: on a discrete line they are the points and the links (pairs of adjacent points); on a dense line they are the relations of \Dref{} and, for each point, its two sides. The additional requirement that makes a prime filter a relation removes the links and the sides. So a discrete line has no new relations and is complete, while its links are exactly what is needed to refine it: adding them as points gives a finer discrete line, and repeating forever gives a dense line, which can then be completed.
+Sections~\ref{sec:systems}--\ref{sec:completion} distinguish adding points from closing a collection of lines under Maudlin's axioms. Sections~\ref{sec:limits}--\ref{sec:between} ask how much further the lines and their finite convex hulls take us. A shared side can give two gaps a common hull relation, though three such pairwise agreements need not hold together. Section~\ref{sec:walls} introduces a choice of walls. With the rational affine walls we can recover points on no rational line, identify crossing approaches and distinguish the two ends of a deleted chord. The comparison with convex polytopes is developed in \Cref{} and the corresponding metric construction in \Mref{}.
 
-\emph{A space of dense lines} (Section~\ref{sec:completion}). Completing each line separately produces new points line by line, and the question is when new points of different lines are the same. The answer that the lines themselves provide is: when the two lines share a segment around the gap. With that identification, the completed space is again a space of lines, each completed line is complete, the original space is dense in each line, and a second completion changes nothing (Theorem~\ref{thm:completion}).
-
-\emph{Limits} (Sections~\ref{sec:limits}, \ref{sec:hulls}, and~\ref{sec:between}). If two lines cross at a missing point without sharing a segment, the completion produces two points where one is wanted. If lines approach a missing point without passing through it, the completion produces none. Examples show that these are not defects of the construction but of the data: the lines do not determine whether two gaps coincide. In the rational plane with straight lines, the completion consists of exactly the real points that lie on a rational line. Extra structure decides the matter. With convex sets the completion is treated in \Cref{}, and with a distance in \Mref{}. Section~\ref{sec:hulls} takes the convex sets generated by the lines themselves and completes with maximal centered families of hulls of finite sets. This agrees with the completion of a single line, gives all of $\mathbb{R}^n$ for the straight lines of $\mathbb{Q}^n$, and identifies gaps that share a side (Theorem~\ref{thm:hull-cases} and Proposition~\ref{prop:share-side}). It does not identify crossing gaps, and the plane with the origin removed shows why. Section~\ref{sec:between} considers betweenness for sets, where a set is between two points if every line joining them meets it, and shows that the dimension this suggests is not reliable without further conditions.
-
-\emph{Walls} (Section~\ref{sec:walls}). The three limits have a common remedy, which is additional structure of a modest kind. A wall is a division of the space into two sides and a middle, such that a line crosses it at most once. A box is a bounded region cut out by finitely many walls, and a locating family is a set of boxes with the properties Existence, Consistency, Separation, Singular, and Inward of \Dref{}, stated for walls, together with a rule for the case in which the point lies on a wall. Lines enter in two ways: they determine which divisions are walls, and they determine which regions are bounded, which is what separates a hole from an end. The locating families are determined for a dense line (Theorem~\ref{thm:wall-line}), for $\mathbb{Q}^n$ (Theorem~\ref{thm:wall-rational}), for the rational plane with the origin removed (Theorem~\ref{thm:wall-punctured}), and for the rational plane with a disc removed (Theorem~\ref{thm:wall-disc}). In the third case the origin is a single point of the completion, reached by every line through it. In the fourth the rim of the disc is supplied and its interior is not. Two examples show where the rules are delicate, and the section ends with what is not settled: holes whose boundary contains points of the plane that were removed, walls given only locally, and the lines of the completed space.
-
-The account of Maudlin's theory given here restates his axioms and definitions \cite[Chapters~2, 4, and~6]{maudlin} in the language of betweenness. He works for the most part with directed lines; the undirected case is all that is needed here. He does not construct a completion of a space whose lines are dense and not complete, which he calls a rational space, and of which he remarks that there are no familiar geometrical examples. His notions of the extension of a line and of convergence are compared with the constructions of this paper in Section~\ref{sec:hulls}.
+\paragraph{Formalization.} The accompanying Lean development treats the minimal line system and completion along lines through Theorem~\ref{thm:completion}. It also gives a set-theoretic formulation of Separation and successive cuts in Section~\ref{sec:walls}. The results on (L3) and (L4), compactness, split gaps, hulls and affine walls are proved here on paper.
 
 \section{Line systems}\label{sec:systems}
 
@@ -65,7 +59,7 @@ These are Maudlin's Minimality Axiom (LS1) and Segment Axiom (LS2) \cite[Chapter
     Let $a, b, c$ be distinct points of $\lambda$. In a betweenness as in (L2), $b$ is the middle exactly when every segment of $\lambda$ containing $a$ and $c$ contains $b$. Indeed, if $b$ is the middle, every convex set containing $a$ and $c$ contains $b$. If $b$ is not the middle, then $a \rint c$ is a convex set with at least two points, hence a segment, and it contains $a$ and $c$ but not $b$. Which subsets of $\lambda$ are segments is determined by $\Lambda$, so the middle is. For the second statement, $\mu$ is convex in $\lambda$ by (L2). The restriction to $\mu$ of the betweenness of $\lambda$ is a linear betweenness on $\mu$. A subset of $\mu$ that is convex for it is convex in $\lambda$, hence a line when it has at least two points, and conversely a line contained in $\mu$ is convex in $\lambda$ and so in $\mu$. By uniqueness the restriction is the betweenness of $\mu$.
 \end{proof}
 
-So a line system is nothing more than the set $\Lambda$; the betweenness on each line is read off from it.
+Once $S$ is fixed, $\Lambda$ determines the betweenness on each line. Points on no line are allowed and will be retained.
 
 Maudlin's Point-Spliced Linear Structures satisfy two further axioms, LS3 and LS4, which say that $\Lambda$ is closed under certain constructions. In the present terms they read:
 \begin{enumerate}
@@ -76,18 +70,18 @@ The word completion in (L4) refers to the collection of lines being complete, an
 
 In a line system, a set $U$ is a \textbf{neighborhood} of a point $p \in U$ if every line with endpoint $p$ has a segment with endpoint $p$ contained in $U$, and $U$ is \textbf{open} if it is a neighborhood of each of its points. This is how Maudlin recovers a topology from the lines.
 
-A line is \textbf{discrete} if each of its intervals is finite, \textbf{dense} if it is a dense linear betweenness space, and \textbf{complete} if it is dense and every relation on it is rooted, in the sense recalled in Section~\ref{sec:one-line}. A line system is discrete, dense, or complete if all its lines are. In a discrete line system, the lines with exactly two points are called \textbf{links}, and two points forming a link are \textbf{adjacent}. By (L2), two points of a line $\lambda$ form a link exactly when no point of $\lambda$ is strictly between them, so adjacency does not depend on the line.
+A line is \textbf{discrete} if each of its intervals is finite, \textbf{dense} if it is a dense linear betweenness space, and \textbf{gap-free} if every relation on it is rooted, and \textbf{complete} if it is both dense and gap-free, in the sense recalled in Section~\ref{sec:one-line}. A line system is discrete, dense, or complete if all its lines are. In a discrete line system, the lines with exactly two points are called \textbf{links}, and two points forming a link are \textbf{adjacent}. By (L2), two points of a line $\lambda$ form a link exactly when no point of $\lambda$ is strictly between them, so adjacency does not depend on the line.
 
 \begin{example}\label{ex:line}
     A linear betweenness space $Q$ with $\Lambda$ the set of its convex subsets with at least two points. It satisfies (L3) and (L4).
 \end{example}
 
 \begin{example}\label{ex:straight}
-    $S = \mathbb{Q}^n$ and $\Lambda$ the set of convex subsets, with at least two points, of rational straight lines. This is a dense line system. It does not satisfy (L3): two segments meeting at an angle would have to form a line. In Maudlin's terms, the straight lines are an additional affine structure chosen from among the lines of a Linear Structure.
+    $S = \mathbb{Q}^n$ and $\Lambda$ the set of convex subsets, with at least two points, of rational straight lines. This is a dense line system. For $n\geq 2$ it does not satisfy (L3): two segments meeting at an angle would have to form a line. In Maudlin's terms, the straight lines are an additional affine structure chosen from among the lines of a Linear Structure.
 \end{example}
 
 \begin{example}\label{ex:parabola}
-    $S = \mathbb{Q}^2$ and $\Lambda$ the set of convex subsets, with at least two points, of the horizontal axis $\{(q, 0)\}$ and of the parabola $\{(q, q^2 - 2)\}$, each ordered by $q$. The axis and the parabola have no point in common, since $q^2 = 2$ has no rational solution. So no subset of one is a line of the other, and (L2) holds. This is a dense line system with two lines that ought to cross at $(\sqrt{2}, 0)$ and at $(-\sqrt{2}, 0)$.
+    Let $S$ be the union of the following two rational curves in $\mathbb{Q}^2$ and let $\Lambda$ be the set of convex subsets, with at least two points, of the horizontal axis $\{(q, 0)\}$ and of the parabola $\{(q, q^2 - 2)\}$, each ordered by $q$. The axis and the parabola have no point in common, since $q^2 = 2$ has no rational solution. So no subset of one is a line of the other, and (L2) holds. This is a dense line system with two maximal lines that ought to cross at $(\sqrt{2}, 0)$ and at $(-\sqrt{2}, 0)$.
 \end{example}
 
 \begin{example}\label{ex:cut}
@@ -113,6 +107,8 @@ It is \textbf{closed} if
 \begin{enumerate}
     \item[4.] Closed. Every interval that intersects every member of $x$ is a member of $x$.
 \end{enumerate}
+Here prime refers only to splits at a point. A link, for instance, is the union of its two singletons, which is a different kind of cover. In \Dref{} Separation additionally specifies the answer when both halves are members.
+
 The intersection of two intersecting intervals is an interval, as one sees from the strict chain of the four ends.
 
 A \textbf{relation} on $Q$ is a closed interval filter. Equivalently, it is a maximal family of pairwise intersecting intervals with the property that no two distinct points lie in every member; this is a maximal bracketing family as in \Dref{} and \Cref{}, and for dense $Q$ it is a $Q$-betweenness relation of \Dref{}. The equivalence is as follows. A maximal bracketing family $x$ equals the set of intervals that intersect all its members, by the Generation Theorem, which holds for every linear betweenness space as a special case of the theorem for median algebras in \Cref{}; that set is closed under enlargement, and under intersection because three pairwise intersecting intervals have a common point. Conversely, the members of a closed interval filter pairwise intersect, no pairwise intersecting family can be larger since any interval added would intersect all members, and if two points $u \neq v$ were in every member, the singletons $u \rint u$ and $v \rint v$ would both be members and would not intersect.
@@ -143,7 +139,7 @@ Let $Q$ be discrete. For adjacent points $a$ and $b$, the \textbf{link filter} o
     Point filters are relations. A link filter is prime: if an interval containing $a$ and $b$ is split at $c$, then $c$ is not strictly between $a$ and $b$, and one of the two parts contains both. It is not closed: $a \rint a$ intersects every member and is not a member.
 \end{proof}
 
-So a discrete line is already complete, in agreement with the fact that a discrete order has no gaps. What Separation finds beyond the points is the links: bisection of an interval of a discrete line ends at a point or at a pair of adjacent points, and in the second case there is nothing further to ask. A link is the discrete counterpart of a gap, with the difference that the two sides of the gap have nearest points.
+So a discrete line is gap-free, in agreement with the fact that a discrete order has no gaps. What Separation finds beyond the points is the links: bisection of an interval of a discrete line ends at a point or at a pair of adjacent points, and in the second case there is nothing further to ask. A link is the discrete counterpart of a gap, with the difference that the two sides of the gap have nearest points.
 
 The links can be made into points. Let $Q'$ be the set of prime interval filters of a discrete line $Q$, that is, its points and its links. Choose one of the two linear orders of $Q$ compatible with its betweenness, and extend it to $Q'$ by placing each link $\{a, b\}$ with $a < b$ after $a$ and before $b$. The betweenness of $Q'$ is that of this order; choosing the other order of $Q$ reverses it and gives the same betweenness.
 
@@ -177,7 +173,7 @@ Let $Q$ be dense. For $q \in Q$ and a point $e \neq q$, the \textbf{side filter}
     Suppose $y$ is rooted at $q$ and $x \neq y$. Then every member of $x$ contains $q$, and $q \rint q \notin x$. Applying Separation at $q$ to any member gives a member with $q$ as an end, say $q \rint e$ with $e \neq q$. Every member $I$ then contains the member $I \cap (q \rint e)$, which is $q \rint e'$ for some $e'$ on the side of $e$, with $e' \neq q$ because $q \rint q \notin x$. So $x$ is contained in the side filter of $q$ toward $e$. Conversely, let $I$ contain $q$ and a point $c \neq q$ on that side. Choose a member $q \rint e'$ as above and, by density, a point $c'$ strictly between $q$ and both $c$ and $e'$. Splitting $q \rint e'$ at $c'$, the part $c' \rint e'$ omits $q$ and is not a member, so $q \rint c'$ is, and it is contained in $I$. So $x$ is the side filter.
 \end{proof}
 
-On a dense line, then, Separation locates three kinds of things: the points, the gaps, and the two sides of each point. The properties Singular and Inward of \Dref{}, or the single property Closed here, discard the sides. The side filters are not a curiosity in the present setting. A line with endpoint $p$ leaves $p$ along one side, and Maudlin's definition of a neighborhood of $p$ asks for a set that contains a member of every side filter at $p$, over all lines through $p$. The sides are the directions out of a point.
+On a dense line, then, Separation locates three kinds of things: the points, the gaps, and the available sides of each point (only one at an endpoint). Closed discards the sides. In the formulation of \Dref{}, endpoint Inward rules them out. The side filters are not a curiosity in the present setting. A line with endpoint $p$ leaves $p$ along one side, and Maudlin's definition of a neighborhood of $p$ asks for a set that contains a member of every side filter at $p$, over all lines through $p$. The sides are the directions out of a point.
 
 Comparing the two cases, the link filter of a discrete line and the side filter of a dense line are the same phenomenon, a prime filter that points at the place immediately next to a point. In a discrete line that place is shared with the neighboring point, and can be made into a point. In a dense line it is not a place at all.
 
@@ -204,6 +200,8 @@ Throughout this section $(S, \Lambda)$ is a dense line system. For a line $\lamb
 \end{proof}
 
 \subsection{Gaps and the completed space}
+
+A gap may be seen on many lines. We record it first on a closed segment around it. Agreement on a smaller such segment will give equality of records. After taking the quotient we must still prove that the resulting subsets really are lines, including all their convex subsegments.
 
 A \textbf{pointed segment} is a pair $(\rho, y)$ of a closed line $\rho$ and a gap $y$ of $\rho$. Two pointed segments $(\rho, y)$ and $(\rho', y')$ are \textbf{equivalent} if there is a closed line $\tau \subseteq \rho \cap \rho'$ that is a $y$-interval and a $y'$-interval with $y|_\tau = y'|_\tau$. Note that $\tau$, being a line contained in $\rho$ and in $\rho'$, is a segment of both.
 
@@ -263,16 +261,43 @@ Let $\cL$ be the set of subsets of $\cS$ of the form $\inc{\lambda}(J)$, where $
 
     (c) For $L = \inc{\lambda}(J)$, the set $L \cap S$ is the set of roots of the rooted relations in $J$, a convex subset of $\lambda$. Between two points of $J$ there is a rooted relation, which is in $J$, and repeating this shows that $L \cap S$ has at least two points and so is a line. A line $\lambda$ is $\inc{\lambda}(\overline{\lambda}) \cap S$.
 
-    (e) By (b) no line of $\cL$ has a gap, so there are no pointed segments, the completed set is $\cS$, and each $\inc{L}$ is the identity of $L$.
+    (e) By (b) no line of $\cL$ has a gap, so there are no pointed segments, the completed set is $\cS$, and under the root identification each $\inc{L}$ is the identity of $L$. Its convex subsets with at least two points are already lines by (L2), and taking the whole of $L$ recovers every line.
 \end{proof}
 
 The theorem says that the completion of \Dref{} is local and canonical along lines. Wherever a line passes through a place where a point is missing, the point is supplied, and it is supplied once for all the lines that run together through that place.
 
 For a single line (Example~\ref{ex:line}), $\cS$ is $\overline{Q}$ and $\cL$ is the set of its convex subsets with at least two points. For Example~\ref{ex:cut}, the completion is the set of reals other than $\sqrt{2}$, with the two half lines as maximal lines: no line passes through $\sqrt{2}$, so nothing is supplied there. This is correct for that space, which has no information connecting its two halves.
 
-\begin{question}
-    If $(S, \Lambda)$ satisfies Point-splicing (L3) and Completion (L4), does $(\cS, \cL)$? If not, is the line system they generate from $\cL$ still complete?
-\end{question}
+\subsection{Closing the collection of lines}
+
+\begin{proposition}\label{prop:circle}
+Even when the original system satisfies (L3) and (L4), completion along lines can lose both axioms.
+\end{proposition}
+\begin{proof}
+Take the rational circle $S=\mathbb{Q}/\mathbb{Z}$. For each $t\in S$ cut the circle at $t$, ordering the remaining points by representatives in $(t,t+1)$. Take all convex subsets of all these charts with at least two points. A line avoiding $t$ is convex in that chart. Indeed changing the cut past no point of the arc preserves its order, and an arc meeting both sides of a new cut in its interior would contain the cut point. Thus (L2) holds.
+
+For (L3), if the union is proper, cut at a point outside it and use the interval order. If the union is the whole circle, the circle minus the joint is itself a line meeting both arms, so the proviso fails. For (L4), a proper candidate lies in one chart. Every pair in it belongs to a closed line in it, so the intervening chart interval is present. The whole circle cannot be a candidate. The two opposite closed arcs between distinct rational points would have to be intervals in one order, with intersection consisting of just those two points. Their intersection would then be a two-point interval and hence itself a closed line, impossible by density.
+
+Completing each full chart gives the corresponding real open interval. Two charts at the same irrational point share a rational closed arc around it, and distinct real points cannot give the same record on any such arc. Theorem~\ref{thm:completion} therefore gives the real circle, with precisely the nontrivial arcs convex in a chart cut at an \emph{old} point. Indeed every original line lies in one of those charts, and its completed image there is convex by restriction on closed subsegments.
+
+Delete a single irrational point $v$ from this circle. The remainder $T$ contains every old point, so it is absent from the completed collection of lines. Yet its closed subarcs in the order cut at $v$ are exactly the closed lines contained in $T$. Each leaves an open arc around $v$ in which to choose a rational chart cut. Conversely a closed line avoiding $v$ cannot run through the cut. This violates (L4). Split $T$ at an interior point $p$ into two arms including $p$. Each omits old points and is a line. Every line contained in $T$ is convex in its order, so none in $T\setminus\{p\}$ joins the arms. This violates (L3) as well.
+\end{proof}
+
+\begin{proposition}[Adding the required lines]\label{prop:add-lines}
+A complete line system admits an enlargement on the same point set satisfying (L1)--(L4) in which every line is still complete. In fact successive adjunctions of required lines and their segments preserve completeness in any order.
+\end{proposition}
+
+\begin{proof}
+A dense line is complete precisely when all its closed nontrivial intervals are complete. For the nontrivial direction, restrict a relation to any nontrivial interval belonging to it and apply Lemma~\ref{lem:restriction}. A singleton member already gives a root. Also, a convex subline of a complete line is complete by the same argument.
+
+First suppose (L4) calls for a missing line $T$. On each closed interval of $T$ the proposed betweenness agrees with the old one. Indeed the closed lines inside that interval are exactly its closed subintervals in the proposed order. Their intersection over those containing two given points recovers the interval between them in either description. Hence $T$ is dense and complete. Every old line contained in $T$ is convex there with the induced betweenness, by considering its closed intervals. Conversely if a segment of $T$ lies in an old line, every closed subinterval of the segment is an old closed line, hence the interval between its endpoints in that old line. Thus adjoining $T$ and all its nontrivial segments preserves (L2).
+
+Now suppose (L3) calls for a splice at $p$. Order the two arms end to end at $p$. Any old line inside the union meeting both arms away from $p$ must contain $p$. For any two of its points on opposite arms the interval between them must contain $p$ by the same proviso. Its parts up to $p$ stay on their respective arms, since a detour to the other arm would give a subinterval joining the arms without $p$. They are therefore the original arm intervals by (L2). This proves agreement and convexity for the crossing line, and the one-arm case follows directly from (L2). Conversely if an old line contains a segment crossing the joint, the two portions ending at $p$ are convex in the old line and meet just at their common endpoint. Their union is convex with the splice betweenness. Again all segments may be adjoined. Density persists. Each closed interval across the joint is the union at an endpoint of two complete closed intervals. In an orientation, take the supremum in the second piece if the set meets it, and in the first otherwise. This proves completeness.
+
+At a limit stage take the union of the collections. Any two lines being compared have appeared together at some stage, and no line changes its betweenness. Well-order the subsets of $S$ and at each stage repair the first outstanding violation, adjoining its segments too. Each step adds a previously absent subset, so the process must terminate before the successor cardinal of $|\mathcal P(S)|$. This proves existence without a choice of new points.
+\end{proof}
+
+Thus a second completion of \emph{points} is unnecessary even after closing the lines. The proposition by itself makes no assertion about uniqueness of an enlargement. In the circle example (L4) supplies every chart cut at an irrational point, giving all proper arcs. The argument on the rational circle now applies verbatim to the real one.
 
 \section{What lines alone do not decide}\label{sec:limits}
 
@@ -292,7 +317,7 @@ More lines would help with this, and bring the opposite problem.
 
 \subsection{Crossings}
 
-In Example~\ref{ex:parabola} the axis and the parabola share no segment. By Theorem~\ref{thm:completion}(d), the gap of the axis at $\sqrt{2}$ and the gap of the parabola at $q = \sqrt{2}$ are different points of $\cS$. The completed space has two lines, a copy of the real line and another copy of the real line, and they do not meet. The picture in the plane says they cross twice.
+In Example~\ref{ex:parabola} the axis and the parabola share no segment. By Theorem~\ref{thm:completion}(d), the gap of the axis at $\sqrt{2}$ and the gap of the parabola at $q = \sqrt{2}$ are different points of $\cS$. The completed space has two maximal lines, a copy of the real line and another copy of the real line, and they do not meet. The picture in the plane says they cross twice.
 
 In general, call two gaps $x$ of $\lambda$ and $y$ of $\mu$ \textbf{crossing} if they ought to be the same point though the lines share no segment near them. The line system does not say which gaps are crossing. In Example~\ref{ex:parabola}, replacing the parabola by $\{(q, q^2 - 3)\}$ gives a line system isomorphic to the original one, by an isomorphism that is the identity on the axis, and now the parabola crosses the axis at $\pm\sqrt{3}$. The two systems have the same lines, with the same betweenness, meeting in the same way (not at all), and differ in where the crossings are. So no construction from the line system alone can identify crossing gaps correctly in both.
 
@@ -314,7 +339,7 @@ So the points supplied by Theorem~\ref{thm:completion} are the joined pairs of e
 
 \subsection{Ends that are not gaps}
 
-An end need not be joined to anything. In Example~\ref{ex:cut}, the rationals below $\sqrt{2}$ and the rationals above $\sqrt{2}$ are rays whose ends are not joined. In the line system of all arcs in the plane with the origin removed, a ray that runs into the origin and a ray that runs off to infinity both have ends that are joined to nothing. The inversion $v \mapsto v / |v|^2$ maps arcs to arcs and exchanges the two kinds of ray. So nothing in the line system distinguishes a hole from infinity, and any construction from the lines alone that supplied a point at the origin would supply one at infinity as well. Filling ends is compactification, not completion. A completion has to know which ends are near something, and for that it needs a distance or a uniform structure, as in \Mref{}.
+An end need not be joined to anything. In Example~\ref{ex:cut}, $[1,\sqrt{2})\cap\mathbb{Q}$ and $(\sqrt{2},2]\cap\mathbb{Q}$ are rays whose ends are not joined. In the line system of all arcs in the plane with the origin removed, a ray that runs into the origin and a ray that runs off to infinity both have ends that are joined to nothing. The inversion $v \mapsto v / |v|^2$ maps arcs to arcs and exchanges the two kinds of ray. So nothing in the line system distinguishes a hole from infinity, and any construction from the lines alone that supplied a point at the origin would supply one at infinity as well. To distinguish these ends one needs further data, for example a uniform structure as in \Mref{} or the walls below.
 
 To summarize: a line system determines its completion along lines, and nothing more. Identifying crossing gaps, and filling holes that no line passes through, need a notion of when lines are near each other away from their common points. Containers can supply it, and the next section examines the containers that a line system has of its own. For convex polytopes in $\mathbb{Q}^n$, which are determined by the straight lines, the bracketing families of \Cref{} produce every point of $\mathbb{R}^n$ exactly once, including those on no rational line. For balls in a metric space, the fine families of \Mref{} do the same.
 
@@ -336,7 +361,7 @@ The line system is \textbf{straight} if two points are the endpoints of at most 
     Let $\rho$ be a closed line and $\sigma$ a closed line with endpoints $c, d \in \rho$. The interval $c \rint d$ of $\rho$ is a closed line with the same endpoints, so $\sigma$ is that interval and is contained in $\rho$. Thus $\rho$ is convex. A convex set that contains the endpoints of $\rho$ contains $\rho$, so $\rho$ is the hull of its endpoints. The two intervals in the second statement are closed lines with endpoints $p$ and $q$.
 \end{proof}
 
-A single line (Example~\ref{ex:line}) is straight; its convex sets are the convex sets of the linear betweenness, and its hulls are its intervals. The space $\mathbb{Q}^n$ with straight lines (Example~\ref{ex:straight}) is straight; its closed lines are the segments, its convex sets are the convex sets in the usual sense, and its hulls are the rational polytopes of \Cref{}. Example~\ref{ex:parabola} is straight. No closed line has one endpoint on the axis and the other on the parabola, so a set is convex when it meets each of the two lines in a convex set, and a hull is an interval of the axis, an interval of the parabola, or the union of one of each. The hulls there know no more than the lines do. At the other extreme, in a plane with all arcs as lines, any two points are joined by arcs that together fill the plane, the only convex sets are the points and the whole plane, and the hulls carry no information. The continua among Maudlin's Linear Structures are of this second sort, which is why straightness is an additional structure there: an Affine Linear Structure \cite[Definition~6.11]{maudlin} is a Linear Structure with a chosen collection of straight lines, required among other things to be pairwise unique, which is a local form of the condition called straight here. Hulls are useful when lines are scarce enough for the hulls to be small and plentiful enough for them to be solid.
+A single line (Example~\ref{ex:line}) is straight; its convex sets are the convex sets of the linear betweenness, and its hulls are its intervals. The space $\mathbb{Q}^n$ with straight lines (Example~\ref{ex:straight}) is straight; its closed lines are the segments, its convex sets are the convex sets in the usual sense, and its hulls are the rational polytopes of \Cref{}. Example~\ref{ex:parabola} is straight. No closed line has one endpoint on the axis and the other on the parabola, so a set is convex when it meets each of the two lines in a convex set, and a hull is an interval of the axis, an interval of the parabola, or the union of one of each. The hulls there know no more than the lines do. At the other extreme, in a plane with all arcs as lines, any two points are joined by arcs that together fill the plane, the only convex sets are the points and the whole plane, and the hulls carry no information. In such examples straightness calls for additional structure. An Affine Linear Structure \cite[Definition~6.11]{maudlin} is a Linear Structure with a chosen collection of straight lines, required among other things to be pairwise unique, which is a local form of the condition called straight here. Hulls are useful when lines are scarce enough for the hulls to be small and plentiful enough for them to be solid.
 
 \subsection{Hull relations}
 
@@ -362,7 +387,7 @@ A set of hulls is \textbf{centered} if every finite subset of it has a common po
     (d) The union of a chain of centered sets of hulls is centered, and Zorn's Lemma applies.
 \end{proof}
 
-A hull relation $\qrel{p}$ is \textbf{rooted}. The others are the new points that hulls supply. The use of Zorn's Lemma in (d) is a sign that a centered set of hulls need not single out one hull relation, and examples below show that it need not. In the two cases where hulls work well, it does.
+Call $\qrel{p}$ \textbf{rooted}. Centeredness alone gives no uniqueness. Even on one line the family consisting of $0\rint 1$ extends to the hull relation of every point in that interval. In the next two cases bracketing gives uniqueness, and maximal centered families are already bracketing.
 
 \begin{theorem}\label{thm:hull-cases}
     \begin{enumerate}[label=(\alph*)]
@@ -421,9 +446,9 @@ Maudlin has a criterion that bears on these examples \cite[Chapter~4]{maudlin}. 
     Conversely, let $L$ and $p$ be as stated. The closed line $L \cup \{\hat{x}\}$ is $\inc{\lambda'}(J')$ for a line $\lambda'$ and the interval $J'$ of $\overline{\lambda'}$ between $\qrel{p}$ and a gap $x'$ with $\inc{\lambda'}(x') = \hat{x}$. So $L \cap S = \lambda'(p, x')$, and in the same way $L \cap S = \mu'(p, y')$ for a line $\mu'$ with a gap $y'$ over $\hat{y}$. Thus $x'$ and $y'$ share a side. Since $x$ and $x'$ are the same point of $\cS$, the lines $\lambda$ and $\lambda'$ have a common closed segment around them, and for a point $q$ of that segment in $\lambda'(p, x')$ one has $\lambda(q, x) = \lambda'(q, x')$. The same holds for $y$ and $y'$. As in the proof of Proposition~\ref{prop:share-side}, $\lambda'(q, x') = \mu'(q, y')$ for every $q$ in the shared side, so taking $q$ in both common segments gives $\lambda(q, x) = \mu(q, y)$.
 \end{proof}
 
-So the completion along lines is uniquely point extendible only if no two distinct gaps share a side. In the Y-shaped example the completed lower branch has two point extensions, one for each line, and the space behaves like Maudlin's example of the real line with a doubled origin. Identifying gaps that share a side is what unique point extendibility asks for, and by Proposition~\ref{prop:share-side} it is what hull relations provide.
+So the completion along lines is uniquely point extendible only if no two distinct gaps share a side. In the Y-shaped example the completed lower branch has two point extensions, one for each line, and the space behaves like Maudlin's example of the real line with a doubled origin. Proposition~\ref{prop:share-side} provides a common hull relation for each such pair. The three-branch example shows why this need not give a single simultaneous identification.
 
-Maudlin's second criterion is convergence. A line converges to a point $p$, toward one of its ends, if every neighborhood of $p$ contains all points of the line beyond some point, and a space is \emph{uniquely convergent} if no line converges to two points at one end. Unique convergence implies unique point extendibility (his Theorem~4.4), and the converse fails: a circle with a point removed converges to that point without being extended by it. Convergence is what one would want to use at a crossing, since there one line approaches a point that lies on another. But a neighborhood of a point is determined by the lines that end at that point. In the completion along lines of the plane with the origin removed, which is taken up next, the new point supplied on the horizontal axis has a neighborhood consisting of itself and a piece of that axis. No other line enters it, so no other line converges to that point, and unique convergence is satisfied without the gaps at the origin being identified. Convergence can confirm an identification once it is made. It cannot suggest one.
+Maudlin's second criterion is convergence. A line converges to a point $p$, toward one of its ends, if every neighborhood of $p$ contains all points of the line beyond some point, and a space is \emph{uniquely convergent} if no line converges to two points at one end. Unique convergence implies unique point extendibility (his Theorem~4.4). A different distinction is illustrated by a circle with one point removed. As an open arc it converges at both ends to the removed point, but adjoining that point makes a circle and gives no line extension of the entire arc. Convergence is what one would want to use at a crossing, since there one line approaches a point that lies on another. But a neighborhood of a point is determined by the lines that end at that point. In the completion along lines of the plane with the origin removed, which is taken up next, the new point supplied on the horizontal axis has a neighborhood consisting of itself and a piece of that axis. No other line enters it, so no other line converges to that point, and unique convergence is satisfied without the gaps at the origin being identified. Convergence can confirm an identification once it is made. It cannot suggest one.
 
 \subsection{Crossings again}
 
@@ -441,11 +466,16 @@ What these two hulls do have is that they cannot be pulled apart. Call a convex 
 
 In the two cases of Theorem~\ref{thm:hull-cases}, two hulls with no common point are separated by a half-space: two disjoint intervals of a line lie in complementary convex sets, and two disjoint polytopes are separated by a rational half-space, which is fact (P3) of \Cref{}. So in those cases having a common point is the same as not being separated, and the two notions come apart exactly when points are missing where hulls ought to intersect. The situation is that of balls in \Mref{}. Two balls of an incomplete metric space can have no common point while the distance between their centers is at most the sum of their radii, and the theory there is built on the second condition, called meeting, which is decided from the data of the balls and not from the points they happen to contain. The analog here is to say that two hulls meet when no half-space contains one and is disjoint from the other.
 
-A theory of the completion on this basis would need a version of meeting for finitely many hulls at once, since already in the plane three polytopes can pairwise intersect without a common point, and it would need the half-spaces to be plentiful, as they are in the convex structures studied by van de Vel \cite{vandevel1993}. Convergence defined by neighborhoods runs into the same requirement from another direction: what is lacking is a way to say that a family of sets shrinks to a single missing point, and not to an end or to a missing segment, when there is no point to be a neighborhood of. Hulls of finitely many points are bounded by actual points, and this is what rules out ends. Whether they can be made to meet at crossings is left as a question. Section~\ref{sec:walls} takes another route to the same end, in which the half-spaces are the primary objects and common points are not used.
+There is a finite test in the punctured affine example if we choose the rational affine half-spaces. Say that finitely many hulls \emph{meet} if every finite list of closed rational half-spaces, each containing one of the hulls, is simultaneously feasible in the \emph{unpunctured} rational affine space. This uses the ambient half-space inequalities even when the simultaneous solution has been removed. Here is an equivalent test using only finitely many of them.
 
-\begin{question}
-    For a straight dense line system, define a finite set of hulls to meet by a condition on half-spaces that reduces to having a common point in $\mathbb{Q}^n$. Under what conditions on the line system do the maximal families of hulls, any finitely many of which meet, form a completion in which the gaps of all lines through a missing point are one point, as at the origin of $\mathbb{Q}^2 \setminus \{0\}$?
-\end{question}
+\begin{proposition}\label{prop:hull-shadow}
+For $S=\mathbb Q^n$ or $\mathbb Q^n\setminus\{0\}$, $n\geq2$, with straight lines restricted to $S$, associate to $h(A)$ the real polytope $P_A=\operatorname{conv}_{\mathbb R} A$. This is independent of the finite generating set. Finitely many hulls meet precisely when their polytopes have a common point. Maximal families any finitely many of which meet correspond bijectively to $\mathbb R^n$.
+\end{proposition}
+\begin{proof}
+We have $A\subseteq h(A)\subseteq P_A\cap S$, so the real convex hull of $h(A)$ is exactly $P_A$. Each polytope is defined by finitely many rational closed half-spaces, including equations as pairs of inequalities. A nonempty intersection of these polytopes has a rational point by rational linear elimination. This proves the finite test. Without the puncture ordinary rational convex combinations give $h(A)=P_A\cap\mathbb Q^n$, so the test then reduces to actual intersection.
+
+For a family passing all finite tests, fix one polytope and use compactness inside it. Some real point belongs to all the polytopes. Conversely take every hull whose polytope contains a fixed $u$. These include hulls of the vertices of arbitrarily small rational boxes strictly surrounding $u$, choosing the vertices away from the puncture. Every polytope missing $u$ misses one such box. This proves maximality and uniqueness. The two punctured axes now agree at the origin. The use of ambient inequalities is additional information. In particular this test would fill the entire gap across a deleted disc.
+\end{proof}
 
 \section{Sets between points}\label{sec:between}
 
@@ -463,17 +493,16 @@ This suggests an inductive notion of dimension in the manner of Menger and Uryso
 
 The first failure is a lack of lines: with straight lines only, a point is a wall. The second is more instructive. In the lattice, the neighbors of a point separate it from everything else, and they are pairwise unrelated because the lattice has no triangles. The sphere of radius one about a point is a set of dimension zero in every $\mathbb{Z}^k$. Any definition of dimension for discrete line systems has to see the relations among the points of a separating set that pass through points outside it, and the induced line system on the set does not.
 
-These examples point to the same conclusion as Section~\ref{sec:limits}. Betweenness on a line is a relation among points. In a space of higher dimension, what lies between two points is a wall, and a wall has a structure of its own that is one dimension lower. In \Cref{} the walls are the rational hyperplanes of $\mathbb{Q}^n$, each an affine space in its own right, and a point of the completion is located by the family of walls on each side of it, with the possibility of lying on a wall treated by recursion. A line system by itself does not come with its walls. The next section adds them.
+These examples point to the same conclusion as Section~\ref{sec:limits}. Betweenness on a line is a relation among points. In a space of higher dimension, what lies between two points is a wall, and in affine space a hyperplane has a structure of its own one dimension lower. In \Cref{} the walls are the rational hyperplanes of $\mathbb{Q}^n$, each an affine space in its own right, and a point of the completion is located by the family of walls on each side of it, with the possibility of lying on a wall treated by recursion. A line system by itself does not come with its walls. The next section adds them.
 
 \begin{question}
-    Is there a class of line systems, including Maudlin's lattices and the system of all arcs in $\mathbb{R}^n$, with a notion of wall for which separation defines the expected dimension and for which a point of the completion is determined by the walls on either side of it? Section~\ref{sec:walls} answers the second part for some spaces with straight lines.
+    Is there a class of line systems, including Maudlin's lattices and the system of all arcs in $\mathbb{R}^n$, with a notion of wall for which separation defines the expected dimension and for which a point of the completion is determined by the walls on either side of it? Section~\ref{sec:lattice-walls} gives an obstruction for the full path systems and a positive result after selecting shortest lattice paths. Section~\ref{sec:affine-walls} treats the affine examples and the limits of descent.
 \end{question}
 
 \section{Walls}\label{sec:walls}
 
-The last three sections end at the same place. Lines identify gaps only where they run together, hulls only where they have common points, and a point of a space of higher dimension should be located by walls on either side of it, which a line system does not supply. This section supplies them. A set of walls is added to the line system as further structure, in the way that a distance is added in \Mref{} and straightness in Maudlin's affine structures, and the completion is built from the regions that finitely many walls cut out. Nothing is asked about common points. Two short segments that cross at a missing point have no point in common, and both lie in every small region around the missing point that is cut out by walls; that is how they are brought together.
+Two segments through a puncture may be disjoint yet impossible to separate by parallel walls with space between them. We take the walls as additional data. On a line the same point can do two jobs, dividing an interval and being located by intervals. In the plane a line can do the dividing while a point is located. A division may even have no points in its middle.
 
-The rules for a point of the completion are those of \Dref{}, read for walls: Existence, Consistency, Separation, Singular, and Inward. On a single line a point does two jobs. It is what the completion supplies, and it is what cuts an interval in two. In higher dimension the jobs come apart. Walls do the cutting, and a wall is a division of the space, not a set of points. Points are what the completion supplies, and a point may lie on a wall whether or not the wall has any point of the space there.
 
 \subsection{Walls and boxes}
 
@@ -487,7 +516,7 @@ Let $(S, \Lambda)$ be a line system, with convex sets as in Section~\ref{sec:hul
     For two points of $\lambda$ in the same part, the interval of $\lambda$ between them is a closed line with both ends in that part. Let $a \in A$, $m \in M$, and $b \in B$ be points of $\lambda$. If $a$ were between $m$ and $b$, the closed line $m \rint b$ would lie in $B \cup M$ and contain $a$. If $b$ were between $a$ and $m$, the closed line $a \rint m$ would lie in $A \cup M$ and contain $b$. So $m$ is the middle of the three.
 \end{proof}
 
-So a line crosses a wall at most once, either through the middle or by passing from one side directly to the other. On a line, a wall is a division into two convex sets with a convex set between them, which is the symmetric form of a Dedekind cut used in \Dref{}; there the middle is a single point or empty. In $\mathbb{Q}^n$ with straight lines, a rational hyperplane $\{\ell = s\}$ is the middle of the wall whose sides are $\{\ell < s\}$ and $\{\ell > s\}$. The middle of a wall, with the lines of $\Lambda$ that it contains, is a line system in its own right, and one expects it to be of one dimension less.
+So a line crosses a wall at most once, either through the middle or by passing from one side directly to the other. On a line meeting both sides we recover the symmetric cut of \Dref{} when the middle is a singleton or empty. Here a whole interval can occupy the middle. In $\mathbb{Q}^n$ with straight lines, a rational hyperplane $\{\ell = s\}$ is the middle of the wall whose sides are $\{\ell < s\}$ and $\{\ell > s\}$. The middle of a wall, with the lines of $\Lambda$ that it contains, is a line system in its own right, when there are such lines. Its dimension need not drop. The middle $-1\leq z_1\leq 1$ with the two complementary open half-spaces gives a wall with a thick middle.
 
 A \textbf{walled space} is a line system $(S, \Lambda)$ together with a set $\mathcal{W}$ of walls. The set $\mathcal{W}$ is a choice, and what follows depends on it. Even in $\mathbb{Q}^2$ there are walls other than those of the rational lines, for instance the division with empty middle that puts the points $(a, b)$ with $b > 0$, or with $b = 0$ and $a > 0$, on one side. In the examples at the end of this section the choice carries information that the lines do not have. Two walls $W = (A, M, B)$ and $W' = (A', M', B')$ of $\mathcal{W}$ are \textbf{gapped} if they are different and, for a suitable naming of the sides, $A \cup M \subseteq A'$. Then also $B' \cup M' \subseteq B$: a closed side of each lies in a side of the other, and these two closed sides have no common point. Parallel hyperplanes are gapped, and two hyperplanes that cross are not.
 
@@ -495,182 +524,375 @@ A subset $K$ of $S$ is \textbf{bounded} if every line is a segment of a line $\m
 
 Boundedness is what distinguishes a hole from an end. In the line system of an open interval of $\mathbb{Q}$, a set that reaches one end of the interval is not bounded, so no box reaches the end. In $\mathbb{Q}^2 \setminus \{0\}$, a square about the origin is bounded, because a line through the origin continues on the other side.
 
-\subsection{Locating families}
+\subsection{Refining a box}
 
-Let $(S, \Lambda, \mathcal{W})$ be a walled space. A \textbf{locating family} is a set $x$ of boxes, its \textbf{members}, with the following properties.
+For a closed side $C=A\cup M$ write $C^\circ=A$ and $C^*=B\cup M$. The circle here means the specified side, with no topology assumed. Write $D\prec C$ when $D$ is a closed side of a different wall and $D\subseteq C^\circ$. Then $C^*\prec D^*$. We call $D\prec C$ a \textbf{guard}. It gives room between the part we keep and what we rule out.
+
+A \textbf{locating family} $x$ is a set of boxes with four properties.
 \begin{enumerate}
-    \item Existence. There is a member.
-    \item Consistency. A box that contains a member is a member.
-    \item Separation. If a wall divides a member, at least one of the two halves is a member.
-    \item Common side. If a wall divides a member and both halves are members, then their common side, if it has a point, is a member.
-    \item Singular. No two gapped walls both have a member in each of their closed sides.
-    \item Inward. If a wall $W = (A, M, B)$ divides a member $K$ and the half $K \cap (B \cup M)$ is not a member, then there is a wall $W' = (A', M', B')$ gapped from $W$, with $A' \cup M' \subseteq A$, such that the part $K \cap (A' \cup M')$ of $K$ beyond it is a member.
+\item \textbf{Existence.} There is a member.
+\item \textbf{Consistency.} A box containing a member is a member.
+\item \textbf{Singular.} No two gapped walls both have a member in each of their closed sides.
+\item \textbf{Refinement.} Given a member $K$ and a closed side $B$ with $H=K\cap B$ nonempty, one of the following is possible.
+\begin{enumerate}[label=(\alph*)]
+\item Keep $H$ as a member.
+\item Choose finitely many guards $D_i\prec C_i$, $1\leq i\leq m$, $m\geq1$, with
+\[
+             K\cap\bigcap_i D_i\in x,\qquad H\cap\bigcap_i C_i=\varnothing .
+\]
 \end{enumerate}
-Say that the point $x$ \textbf{lies on} a wall $W$ if each closed side of $W$ contains a member of $x$. This is a statement about the family and the division. It does not require $W$ to have a point in its middle near the members of $x$, or at all. Singular says that $x$ does not lie on two gapped walls. If both halves of a member are members, then $x$ lies on the dividing wall, and Common side says that the part of the middle inside the member, when there is such a part, is a member too. This is how thin boxes come to be members, and through them the points of $S$: a box with a single point $p$ is thin for every wall whose middle contains $p$.
+\end{enumerate}
+The query concerns a single cut, including a cut that just touches $K$. In (b) each successive cut of $K$ by the $D_i$ leaves a member by Consistency. Even after the cuts are relaxed to the $C_i$, the proposed piece is excluded. The witnesses are finite. Finding them effectively and deciding emptiness are separate questions about the given space. We call the version requiring $m=1$ \textbf{one-guard Refinement}. On a dense family of parallel walls one can always insert an intermediate wall, so that the excluded piece and the retained member can be put in opposite closed sides with a gap.
 
-A member is \textbf{roomy} if it is not contained in a closed side of a wall on which $x$ lies. A line \textbf{reaches} $x$ if it has a point in every roomy member. Members in general need not have common points. In $\mathbb{Q}^2 \setminus \{0\}$, the parts of a square about the origin in the first quadrant and in the third are both members of the family of the origin described below, and they are disjoint. Roomy members are the ones that surround the point.
+Say $x$ \textbf{lies on} a wall if both its closed sides contain members. A member is \textbf{roomy} if it is contained in no closed side of a wall on which $x$ lies. A line \textbf{reaches} $x$ if it meets every roomy member. A side \emph{of a gap on a line} approaches $x$ if every tail on that side meets every roomy member. The distinction will matter on a chord.
 
-For $p \in S$, let $\qrel{p}$ now also denote the set of boxes that contain $p$.
-
-\begin{proposition}\label{prop:wall-basic}
-    Let $x$ be a locating family and $W$ a wall of $\mathcal{W}$.
-    \begin{enumerate}[label=(\alph*)]
-        \item At least one closed side of $W$ contains a member.
-        \item If $x$ lies on $W$, and $W'$ is gapped from $W$, then the closed side of $W'$ that does not meet $W$ contains no member. A member that $W'$ divides has exactly one half that is a member, the half toward $W$.
-        \item If $x$ does not lie on $W$, and the closed side $A \cup M$ is the one that contains a member, then for every member $K$ that $W$ divides, the half $K \cap (A \cup M)$ is a member, the other half is not, and there is a wall gapped from $W$ such that the part of $K$ beyond it, inside $A$, is a member.
-    \end{enumerate}
+\begin{proposition}[Separation]\label{prop:wall-basic}
+If a wall divides a member then at least one of the halves is a member. For every wall at least one closed side contains a member. If $D\prec C$ and $D$ contains a member, $C^*$ contains none.
 \end{proposition}
-
 \begin{proof}
-    (a) A member lies in a closed side of $W$ or is divided by $W$, and then a half of it is a member.
-
-    (b) Let $W = (A, M, B)$ and $W' = (A', M', B')$ with $A \cup M \subseteq A'$, so that the closed side in question is $B' \cup M'$. It is contained in $B$. If it contained a member, then each closed side of $W'$ would contain a member, since $A' \cup M'$ contains $A \cup M$ and that contains one. Then $x$ would lie on the gapped walls $W$ and $W'$. The second statement follows by Separation.
-
-    (c) The half $K \cap (B \cup M)$ is not a member, since $B \cup M$ contains none. The rest is Separation and Inward.
+Apply Refinement to one half. In (b) the retained member lies in $K$ and misses that half, hence lies in the other half. Use Consistency. For the second assertion take any member. It lies in a closed side or is divided. For the third, witnesses in $D$ and $C^*$ would put the family on both gapped walls, contrary to Singular.
 \end{proof}
 
-So for each wall there are three cases: the point is on one side, on the other, or on the wall. When it is on a side, Inward says that it is strictly inside, with a further wall between it and $W$. Part (b) is the picture of a point on a wall: a wall gapped from $W$ cuts a member into a strip along $W$ and a remainder, and the strip is the member.
-
-\begin{proposition}\label{prop:wall-points}
-    Let $p \in S$ be a point that lies in some box, and suppose that for every wall $W \in \mathcal{W}$ with $p$ in a side $A$ of $W$ there is a wall gapped from $W$ with a closed side that contains $p$ and is contained in $A$. Then $\qrel{p}$ is a locating family. It lies on exactly the walls whose middle contains $p$.
-\end{proposition}
-
+\begin{lemma}[Successive cuts]\label{lem:cuts}
+If none of $C_1^*,\ldots,C_m^*$ contains a member, then for any member $K$,
+\[
+                       K\cap C_1\cap\cdots\cap C_m\in x.
+\]
+In particular a member intersected with any finite number of roomy members is a member. The alternatives in Refinement are exclusive.
+\end{lemma}
 \begin{proof}
-    Existence and Consistency are clear. If $W$ divides a member $K$, then $p$ is in one of the closed sides and the corresponding half contains $p$. A member in each closed side of a wall means that $p$ is in both closed sides, that is, in the middle; conversely if $p$ is in the middle then a box that contains $p$, intersected with a closed side, is a box that contains $p$. If both halves of $K$ are members, the common side contains $p$. The middles of two gapped walls are disjoint, which gives Singular. For Inward, if the half $K \cap (B \cup M)$ is not a member, then $p \in A$; the wall given by the hypothesis has a closed side $C' \subseteq A$ with $p \in C'$, and $K \cap C'$ is a box that contains $p$.
+If the current member lies in $C_i$ leave it alone. Otherwise it has points strictly outside $C_i$, and it cannot lie in $C_i^*$. The wall divides it and Separation forces the half in $C_i$. Iterate. For a roomy member use its defining closed sides. Each contains the roomy member, so an opposite witness would put $x$ on the wall. Finally, in Refinement (b) the retained member witnesses every $D_i$. By Proposition~\ref{prop:wall-basic} no $C_i^*$ contains a member. If $H$ were a member the displayed intersection with the $C_i$ would be nonempty.
 \end{proof}
 
-\subsection{One line}
+In particular two roomy members intersect, and a roomy member meets every member. Arbitrary members need not meet. The two opposite quadrants of a square about a puncture, with the origin deleted, will both belong to the family of the puncture.
 
-Let $Q$ be a dense linear betweenness space without endpoints, with the line system of Example~\ref{ex:line}. Each point $c$ divides the rest of $Q$ into two sides, where two points are on the same side when $c$ is not between them. This is a wall with middle $\{c\}$; call it the wall at $c$, and let $\mathcal{W}$ be the set of these. A closed side is a closed ray. Any two different walls are gapped. A nonempty bounded intersection of finitely many closed rays is an interval $a \rint b$, and every interval is such an intersection, so the boxes are the intervals, including the singletons. The wall at $c$ divides $a \rint b$ when $c$ is strictly between $a$ and $b$, and the halves are $a \rint c$ and $c \rint b$ with common side $\{c\}$.
+\begin{proposition}[A finite decision relative to a member]\label{prop:finite}
+Let $J\subseteq K$ be a box inside a member. Either $J$ is a member or there are guards as in Refinement (b) with $H$ replaced by $J$. In the one-guard version one pair suffices.
+\end{proposition}
+\begin{proof}
+Cut $K$ by a finite presentation of $J$. Each intermediate piece contains $J$. At the first rejection keep the same guards. Their inner cuts on the original $K$ contain the member just obtained, and their outer cuts miss $J$. If no rejection occurs we reach $J$. Exclusivity follows as in Lemma~\ref{lem:cuts}.
+\end{proof}
+
+Here is the global property that follows from the local rule. Call a box $T$ a \textbf{test box} for $x$ if it can be written as $\bigcap C_i$ with a witness in each $D_i\prec C_i$, that is, each $D_i$ contains a member. We say boxes are \textbf{directed under inclusion} if any two lie in a box, and guards \textbf{interpolate} if $D\prec C$ admits $D\prec E\prec C$.
+
+\begin{theorem}[Closure and distinction by walls]\label{thm:wall-closed}
+Suppose boxes are directed under inclusion and every member lies in a test box. Then a box belongs to $x$ exactly when it meets every test box for $x$. Distinct locating families have witnesses in opposite closed sides of gapped walls. In particular the record of which closed sides contain members determines the family.
+
+Conversely, assuming Existence, Consistency, Singular and Separation, the test-box criterion implies Refinement if guards interpolate.
+\end{theorem}
+\begin{proof}
+Every member meets every test box by successive cuts. If $J$ is rejected, put it and some member in a box $K$, itself a member. Proposition~\ref{prop:finite} gives guards. Intersect the outer sides with a test box containing $K$. This intersection is bounded, contains the retained member and misses $J$. It is the required test box.
+
+If $J$ belongs to another family $y$, its disjointness from this test box forces an opposite side of some defining wall to contain a member of $y$, by Lemma~\ref{lem:cuts}. The corresponding inner side has an $x$-witness. These two sides are separated by the guard. Conversely two such witnesses cannot belong to one family.
+
+For the converse, if $H$ fails membership take a disjoint test box $\bigcap C_i$. For each witness choose $D_i\prec E_i\prec C_i$. Since no $E_i^*$ contains a member, the cuts by the $E_i$ retain a member of $K$. The guards $E_i\prec C_i$ do the job.
+\end{proof}
+
+\begin{proposition}[Old points]\label{prop:wall-points}
+Let $p$ lie in some box. Suppose that whenever $p\in A$, a strict side of a wall, there is a closed side $D$ of a different wall with $p\in D\subseteq A$, and that guards interpolate. Then $\qrel{p}=\{K:p\in K\}$ is a locating family even with one guard. It lies on precisely the walls with $p$ in the middle.
+\end{proposition}
+\begin{proof}
+Intersect a box about $p$ with either closed side containing it. This proves the wall assertion and Singular follows at once. For a rejected piece $K\cap B$, take $D\prec B^*$ containing $p$ and interpolate $D\prec E\prec B^*$. Then $E$ misses $B$ and $K\cap D$ contains $p$. Existence and Consistency are immediate.
+\end{proof}
+
+\subsection{One line and the independence of the rules}
+
+Use the point walls on a dense line $Q$ without endpoints. The boxes are the inclusive intervals, singletons included. Different point walls are gapped. Temporarily orient the line.
+
+\begin{lemma}\label{lem:refine-line}
+Under Consistency, Refinement on this line is equivalent to the following rule and its reverse:
+\[
+ [a,b]\in x,\quad [a,c]\notin x,\quad a\leq c<b
+ \quad\Longrightarrow\quad
+ [d,b]\in x\ \text{for some } c<d\leq b .
+\]
+This rule in turn is equivalent to Separation of Proposition~\ref{prop:wall-basic} together with endpoint Inward of \Dref{}.
+\end{lemma}
+\begin{proof}
+A retained member inside $[a,b]$ missing $[a,c]$ has a left endpoint $d>c$. Enlarge it to $[d,b]$. If $d=b$ we may move $d$ strictly between $c$ and $b$ by density and Consistency. Conversely choose $c<e<d$ and take the rays starting at $d$ and $e$ toward $b$ as inner and outer sides. Thus one guard already suffices. The case $c=a$ gives endpoint Inward. The general rule gives Separation by enlargement. Conversely a rejected $[a,c]$ leaves $[c,b]$ accepted by Separation (already given if $a=c$). The singleton at $c$ is rejected by Consistency. Apply endpoint Inward to $[c,b]$.
+\end{proof}
 
 \begin{theorem}\label{thm:wall-line}
-    For a dense line without endpoints, with the walls at its points, the locating families are exactly the relations of Section~\ref{sec:one-line}.
+On this line the locating families are exactly the relations of \Dref{}.
+\end{theorem}
+\begin{proof}
+Wall Singular is equivalent here to pairwise intersection. Disjoint members with nearest ends $b<c$ put the family on both walls at $b,c$. Conversely witnesses on the two outward sides at distinct points are disjoint. Hence there is at most one singleton member. If both halves of a member are members but the singleton at the cut is rejected, endpoint Inward moves one half strictly off the other, a contradiction. This is the full Separation of \Dref{}. Lemma~\ref{lem:refine-line} supplies Inward. In the other direction the Intersection property of \Dref{} gives wall Singular, and the lemma supplies Refinement.
+\end{proof}
+
+The independence examples in \Dref{} concern different predicates. There Singular limits the number of singleton members and Separation includes the common-point clause. Here Singular rules out separated witnesses, and Refinement combines the weaker split with the ability to move past a rejected endpoint. The original wall rule asking for movement parallel to a dividing wall would itself imply the weaker split. It is the change of direction that becomes essential below.
+
+\begin{proposition}
+The four rules for locating families are independent, already on $\mathbb Q$.
+\end{proposition}
+\begin{proof}
+For failure of Existence take the empty family. For failure of Consistency take just the intervals containing $0$ inside $[-1,1]$. A proposed cut either retains $0$ or leaves room to cut toward it within the same interval. For failure of Singular take every interval. For failure of Refinement take the intervals $[a,b]$ with $a\leq0<b$. They pairwise meet, are upward closed and include $[0,1]$, but no retained member misses its rejected endpoint $0$.
+\end{proof}
+
+Merely asking for a proper subbox would be too weak. In $\mathbb Q^2$ consider the polytopes containing the origin and some point with positive second coordinate or with second coordinate zero and positive first coordinate. On $[-1,1]\times\{0\}$ this family accepts the segment and rejects the left half. The right half is a proper retained subbox, yet no retained member can miss the origin. Indeed every member has a proper member inside it, by halving a segment from the origin to a preferred point. Refinement excludes this choice of a preferred direction.
+
+\subsection{The space of locating families}\label{sec:compact-walls}
+
+The next results give a way of recognizing completion without coordinates. Assume throughout this subsection that guards interpolate, every point belongs to a box, and every point of a strict side lies in a closed side contained in it from a different wall. Assume also the following two conditions.
+\begin{itemize}
+\item Given two boxes there is a box $\bigcap_i C_i$ and guards $D_i\prec C_i$ such that both boxes lie in every $D_i$.
+\item Distinct points can be put in $D$ and $C^*$ for some guard $D\prec C$.
+\end{itemize}
+The first condition gives directedness and supplies test boxes for Theorem~\ref{thm:wall-closed}. The second makes the old point map injective. Write $X$ for the set of locating families, and put
+\[
+ [K]=\{x:K\in x\},\qquad
+ U_C=\{x:\text{some member lies in some } D\prec C\}.
+\]
+Give $X$ the topology generated by the $U_C$. On old points $U_C$ cuts out exactly $C^\circ$. An occurrence of $C$ here specifies its wall and orientation, even if two closed sides happen to be equal as sets.
+
+\begin{theorem}[Compact closures of boxes]\label{thm:compact-box}
+$X$ is locally compact and Hausdorff. The old points are dense. For every box $K$, $[K]$ is precisely its closure and is compact. Every locating family is an old point if and only if every old box is compact in the topology of strict sides.
+\end{theorem}
+\begin{proof}
+For distinct families take witnesses in $D,C^*$ as in Theorem~\ref{thm:wall-closed}. Insert $D\prec E\prec F\prec C$. The sets $U_E,U_{F^*}$ separate the families by Singular. If $K\in x$, every basic neighborhood of $x$ meets $K$ in an old point, by successive cuts. If $K\notin x$, take a disjoint test box. Its defining sides give a basic neighborhood missing $[K]$, again by successive cuts. This proves the closure assertion and density.
+
+Here is the compactness argument. Only this argument uses the ultrafilter lemma. Let $\mathcal F$ be an ultrafilter on $S$ containing $K$. Use as tests all finite intersections of sides $C$ for which some $D\prec C$ belongs to $\mathcal F$, allowing the empty list. Let $x$ consist of the boxes meeting all these tests. Every test belongs to $\mathcal F$, so $K\in x$, and Consistency follows immediately. If $D\prec C$, insert $D\prec E\prec F\prec C$. Either $E\in\mathcal F$, making $F$ a test and excluding witnesses in $C^*$, or $E^*\in\mathcal F$, making $(D')^*$ a test for $D\prec D'\prec E$ and excluding witnesses in $D$. This gives Singular, since lying on two gapped walls would give both witnesses.
+
+If a proposed nonempty piece misses a test $\bigcap_i C_i$, take $D_i\in\mathcal F$ with $D_i\prec C_i$ and insert $D_i\prec E_i\prec C_i$. Cutting the current member by all $E_i$ leaves a member, since those sides may be appended to any test. Thus $E_i\prec C_i$ certify Refinement. Finally $\mathcal F$ converges to $x$ under the old point map. Indeed, given a witness in $D\prec C$, choose $D\prec E\prec F\prec C$. If $F^*\in\mathcal F$ then $E^*$ is a test missing the witness. Hence $F\in\mathcal F$ and $C^\circ\in\mathcal F$.
+
+For clarity, first shrink basic neighborhoods. Given $x\in U_C$ choose a witness in $D\prec E\prec F\prec C$. Then $x\in U_E$ and $\overline{U_E}\subseteq U_C$. Indeed any family outside $U_C$ has no witness in $F$, so it has one in $F^*$ and belongs to $U_{E^*}$, disjoint from $U_E$. Intersect finitely many such shrinkings.
+
+Given an open cover of $[K]$, choose for each point a smaller open neighborhood whose closure in $[K]$ lies in one cover member. If no finite collection of the smaller closures covers $[K]$, the complements in $[K]$ of those closures have the finite intersection property, even on the dense old subset $K$. Extend their traces together with $K$ to an ultrafilter on $S$. Its limit belongs to one smaller neighborhood, contradicting the choice of its closed complement in the ultrafilter. Thus a finite subcover exists.
+
+A test box containing a member gives a neighborhood inside its compact closure by intersecting the corresponding $U_C$. This gives local compactness. Finally if each old box is compact then its image is closed, hence exhausts $[K]$. Every family belongs to some $[K]$. The reverse implication follows from compactness of $[K]$.
+\end{proof}
+
+In particular two descriptions by bounded ultrafilters give the same point exactly when no guard $D\prec C$ puts $D$ in one ultrafilter and $C^*$ in the other. Indeed such separated choices put the limits in the closures of the respective traces cut down by the bounding boxes. Conversely the separating neighborhoods in the proof force separated choices. The ultrafilters serve only to prove the result. The four local rules still define the points.
+
+\subsection{When a gap splits}\label{sec:split}
+
+Keep the preceding hypotheses. On an oriented line call a side of a gap bounded near the gap if some terminal portion lies in a box. A limit here means convergence in $X$ along the tails on that side.
+
+\begin{proposition}[Two limits]\label{prop:limits}
+Each side bounded near a gap has a unique limit. When both are bounded near it, the two limits differ exactly when some guard $D\prec C$ puts a tail on one side in $D$ and a tail on the other in $C^*$.
+\end{proposition}
+\begin{proof}
+The closures of the tails inside a bounding box are nested nonempty compact sets. They have a common point. Each strict side meets the line in a convex set, so if it meets arbitrarily late tails it contains a tail. Apply this to each of the finitely many strict sides of a basic neighborhood of the common point. Thus the tails converge to that point, unique by Hausdorffness. Separated tails give witnesses in the two closed sides by intersecting each side with its bounding box and taking closures. Conversely the separating neighborhoods constructed above give such tails.
+\end{proof}
+
+\begin{theorem}[Closure of a segment]\label{thm:split-segment}
+Let $I$ be a closed dense line contained in a box. Suppose every strict side cuts $I$ in an order-open set. Complete $I$ in its order and replace each gap distinguished by Proposition~\ref{prop:limits} by an adjacent pair, lower approach first. With its order topology the resulting ordered set is homeomorphic to the closure of $I$ in $X$, fixing $I$. Reversal reverses this order.
+\end{theorem}
+\begin{proof}
+Call the ordered set $J$. It has endpoints and suprema. Project a nonempty set to the ordinary completion and take its supremum. Over a doubled supremum use the upper copy only if it occurs in the set. Thus $J$ is compact in the order topology. Old points are topologically dense, even at a doubled gap, since each copy is approached from its own side.
+
+Map old points to themselves and new points to the corresponding limits. Distinct copies of a gap have distinct images by construction. For two distinct projections choose two old points strictly between them. A guard separates those old points. Each of its outward closed sides contains the entire portion of $I$ farther out on its own side, by convexity of its complement and the position of the other old point. The two images therefore have separated witnesses by the closure theorem, proving injectivity.
+
+At each point of $J$ the old points sufficiently near it map into any prescribed neighborhood of its image. At old points this uses order-openness, at new points it uses convergence from the appropriate side or sides. To see continuity on all of $J$, first shrink the prescribed neighborhood to one whose closure stays inside it. Take an open interval neighborhood in $J$ on whose old points the smaller condition holds. Every image from this interval lies in the closure of those old images by density and the same neighborhood property. The map is continuous, hence a homeomorphism onto its compact image in $X$. Density identifies this image with the closure of $I$.
+\end{proof}
+
+\begin{corollary}[Comparing the two completions]\label{cor:comparison}
+Assume the line system is dense and every closed line is in a box and meets each strict side in a relatively order-open set. There is a map from the completion along lines to $X$ fixing old points and continuous on every completed closed segment if and only if no gap splits. When it exists it is unique. Its image consists of the old points and the closures of all old closed lines taken together. Two gap images coincide precisely when no guard separates their approaching tails.
+\end{corollary}
+\begin{proof}
+A split gives two different limits for approaches to the same point of the order completion, precluding continuity. Otherwise Theorem~\ref{thm:split-segment} gives a unique extension on each closed line, since its old points are dense and $X$ is Hausdorff. Equivalent pointed segments have a common segment around the gap. The two extensions agree there by uniqueness, giving a well-defined map by Section~\ref{sec:completion}. This also proves the image assertion. For any two approaches with distinct limits the disjoint basic neighborhoods used in Theorem~\ref{thm:compact-box} give separated tails. In the reverse direction the closures of separated bounded tails have disjoint images by Singular.
+\end{proof}
+
+In the punctured rational plane this map identifies the gaps at the origin in all rational directions. Even with no puncture it need not be onto. In the full rational plane with rational straight carriers, for instance, $(\sqrt2,\sqrt3)$ is on no rational affine line, by linear independence of $1,\sqrt2,\sqrt3$ over $\mathbb Q$. The wall construction below includes it.
+
+
+\begin{corollary}[A sufficient condition for completed lines]\label{cor:abstract-lines}
+Suppose the old lines are all the nontrivial convex subsets of a collection of dense carriers. Assume their closed intervals satisfy Theorem~\ref{thm:split-segment}. For each carrier take the union of the closures of its closed intervals. If distinct such unions meet in at most one point, their nontrivial order-convex subsets give a gap-free line system on $X$, recovering exactly the old lines by traces with at least two old points.
+\end{corollary}
+\begin{proof}
+The orders on nested intervals agree because the two tails at each interior gap are unchanged by restriction. Each closed interval stays convex in a larger one. Any two old closed intervals lie in a third, so the orders glue. Between any two points of the union the resulting closed interval is complete in the order sense by the theorem. Thus so is every convex suborder for subsets bounded within it. A relation is rooted at the supremum of its lower endpoints, by pairwise intersection and Closed. The intersection assumption gives (L2). Traces preserve convexity, and taking the convex hull of an old line in its enlarged carrier returns that old line on restriction.
+\end{proof}
+
+Here and in Corollary~\ref{cor:comparison}, taking the union over closed intervals avoids adjoining points at infinity. The intersection hypothesis is a sufficient condition. It leaves open the case of carriers sharing more than a point, where one must control agreement of the induced orders.
+
+
+\subsection{Which paths should test a wall?}\label{sec:lattice-walls}
+
+The question at the end of Section~\ref{sec:between} has a sharp obstruction. For this question the choice of lines must be examined before the choice of walls.
+
+\begin{proposition}[No convex walls]\label{prop:no-walls}
+For $k\geq2$ the lattice of Example~\ref{ex:lattice} has no wall. The same holds for all simple arcs in $\mathbb R^k$.
+\end{proposition}
+\begin{proof}
+A wall would give a partition into two nonempty convex parts, one strict side and its complement. In the arc example any two distinct points can be joined by a simple polygonal arc through any prescribed third point. Thus a proper convex part is at most a singleton.
+
+In the lattice pick an edge $cd$ crossing the partition, using connectivity. No vertex has two neighbors of the opposite color. Otherwise those neighbors and the vertex form an induced three-vertex path violating convexity. Choose a coordinate unit vector $v$ perpendicular to $d-c$. Then $c+v$ has the color of $c$, and $d+v$ the color of $d$. Repeat on this new crossing edge. Now
+\[
+           c,\ d,\ d+v,\ d+2v,\ c+2v
+\]
+is an induced path. No two nonconsecutive vertices are neighbors. Its ends have the same color and the three interior vertices have the other color, a contradiction.
+\end{proof}
+
+There is a natural smaller family in the same lattice. Keep all finite shortest paths in the link graph and all infinite paths each of whose finite stretches is shortest. Take paths with at least two vertices. Every such path is induced and its subpaths have the same property, giving (L2). Along each path every coordinate is monotone, since a reversal wastes two steps. This choice is determined by the links alone.
+
+\begin{proposition}[Completing the lattice by shortest paths]\label{prop:lattice}
+On this smaller line system take the coordinate walls at integer and half-integer levels. The boxes are the nonempty finite coordinate rectangles, including the degenerate ones. The locating families are exactly the lattice points, even with one-guard Refinement. Restricting to successive nonempty proper middles gives exactly $k$ steps down to a point.
+\end{proposition}
+\begin{proof}
+Coordinate monotonicity gives convexity of all five parts required of a wall. A finite intersection of closed sides is a coordinate rectangle. A nonempty rectangle unbounded in a coordinate contains an infinite ray on a full coordinate axis translated through one of its points. Such an axis cannot be extended as a segment of a longer shortest path, since no vertex of it is an endpoint and it extends indefinitely in both directions in the discrete order. Thus this rectangle is unbounded in our sense. Finite rectangles are bounded by taking the given line itself and bounding its finite intersection.
+
+Take an old point $p$ and reject a nonempty piece of a member. Say the piece uses the cut $z_i\leq m$ for an integer $m<p_i$. Retain $z_i\geq m+1$ at the integer wall, and use the outer side $z_i\geq m+1/2$ at the half-integer wall. The inner closed side lies in the strict outer side and the outer closed side misses the piece. Reverse for the other direction. The other three rules hold directly. Notice that the two retained sides are equal as sets of vertices, but the walls differ in their middles.
+
+Conversely let $x$ be a locating family. At each level $m+1/2$ in a coordinate, exactly one of $z_i\leq m$, $z_i\geq m+1$ contains a member. Existence of a witness follows from Separation. Both are impossible by applying Proposition~\ref{prop:wall-basic} to the guard just used. The first choice persists as $m$ increases and the second as $m$ decreases. A finite member guarantees both choices occur. At the first $m$ giving the first choice put $p_i=m$. The two half-integer walls bracketing $p_i$ force $z_i=p_i$ by successive cuts. Doing this in every coordinate cuts any member down to the singleton $p$, proving the assertion by Consistency.
+
+A nonempty middle fixes one integer coordinate. Its induced shortest paths and the remaining nontrivial walls are precisely those of a lattice with one fewer coordinate. This repeats to dimension zero.
+\end{proof}
+
+The half-integer walls are essential for this particular choice of tests. With just integer coordinate walls, consider the endpoint $1$ of the edge $[0,1]$ on an axis. To reject its other endpoint while retaining $1$, some outer cut must exclude $0$ while having $1$ strictly inside it. No integer level does this. With the half-integer walls restored, the guard used in the proof has no interpolating wall. Thus the classification here works even without the interpolation hypothesis of Theorem~\ref{thm:compact-box}.
+
+For Euclidean space an analogous choice of straight carriers and rational affine walls gives back $\mathbb R^k$ by Theorem~\ref{thm:wall-rational} below, with $k$ proper middle restrictions down to a point when the hyperplanes are chosen through a rational point. One can keep the full path system for questions about paths and use the distinguished lines to test convexity. The two notions of convexity cannot be interchanged in either example.
+
+
+\section{Affine walls and holes}\label{sec:affine-walls}
+
+Let $n\geq2$ and let $S\subseteq\mathbb R^n$ contain every rational point outside some bounded set. Our main example is what remains of $\mathbb Q^n$ after an arbitrary bounded deletion. On each straight line determined by two rational points take its trace on $S$ and all nontrivial order-convex subsets of that trace. We may include other straight carriers with the same convention. Distinct carriers meet in at most one point, giving (L2). Take the divisions induced by all rational affine hyperplanes. Every part required to be convex is the trace of a convex set.
+
+The boxes are exactly the nonempty traces $P\cap S$ of bounded closed rational polyhedra $P$ in $\mathbb R^n$, including lower-dimensional ones. Indeed a bounded set is bounded along every chosen rational carrier, with points of $S$ available at both ends. If extra carriers are used we require the same two unbounded tails on them. Conversely an unbounded rational polyhedron with a point has a rational ray. To see this, normalize directions to points escaping to infinity from a fixed point and take a convergent subsequence. Its limit satisfies the homogeneous recession inequalities and is nonzero. Scale a nonzero coordinate to $1$ or $-1$ and use rational linear elimination to get a rational direction and a rational starting point. The surviving tail on this carrier contradicts boundedness. The two nested half-spaces of a guard must have parallel boundaries with positive offset. Nonparallel boundaries leave an unbounded open wedge violating containment, and a coincident rational hyperplane has rational points arbitrarily far away. This is where $n\geq2$ is used.
+
+Write $\overline K$ for the ordinary real closure of the \emph{trace} $K$. For $u\in\overline S$ put
+\[
+                         F_u=\{K:u\in\overline K\}.
+\]
+Different polyhedra can give the same box. Testing $u\in P$ would in general depend on the presentation.
+
+\begin{theorem}[Completion by affine walls]\label{thm:wall-rational}
+The map $u\mapsto F_u$ is a bijection of $\overline S$ onto the locating families. At most $n$ guards are needed in Refinement. Old points give their ordinary families of containing boxes. A wall with closed sides $C,C^*$ carries $F_u$ precisely when $u\in\overline C\cap\overline{C^*}$.
 \end{theorem}
 
 \begin{proof}
-    Let $x$ be a relation, that is, a closed interval filter. Separation is Proposition~\ref{prop:closed-prime}. If $a \rint c$ and $c \rint b$ are members, so is their intersection $\{c\}$, which is Common side. If each closed side of the wall at $c$ contains a member, the intersection of the two members is a member inside $\{c\}$, so $\{c\}$ is a member; two different singletons cannot both be members, since they do not intersect, and this is Singular. For Inward, let $a \rint b$ be a member, $c$ strictly between $a$ and $b$, and suppose $c \rint b$ is not a member. By Closed there is a member $G$ that does not intersect $c \rint b$. Then $G \cap (a \rint b)$ is a member, an interval $e \rint f$ contained in $a \rint b$ and on the side of $c$ that contains $a$. Let $f$ be its end nearer to $c$, so $f \neq c$. The wall at $f$ is gapped from the wall at $c$, its closed side away from $c$ lies in the side of $c$ that contains $a$, and the part of $a \rint b$ beyond it is $a \rint f$, which contains $e \rint f$ and is a member.
+For $F_u$ use bounded rational rectangles about $u$ for Existence. Consistency follows from inclusion of closures. Gapped walls have opposite closed sides separated by a positive distance, giving Singular. Intersecting either side with a rectangle strictly surrounding $u$ gives the wall assertion.
 
-    Conversely, let $x$ be a locating family. \emph{Two members intersect.} If $I$ and $J$ are disjoint members, let $b$ be the end of $I$ nearer to $J$ and $c$ the end of $J$ nearer to $I$, so $b \neq c$. Then $I$ is in the closed side of the wall at $b$ away from $c$, and $J$ is in the other. So $x$ lies on the wall at $b$, and in the same way on the wall at $c$, contrary to Singular.
+Given $K\in F_u$ and $H=K\cap B$, keep $H$ if $u\in\overline H$. Otherwise a real neighborhood of $u$ misses $H$. Choose rational affine coordinates $(w_1,\ldots,w_{n-1},t)$ in which the proposed side is $t\leq0$. Since $u\in\overline K$ but $u\notin\overline H$, we have $t(u)\geq0$. If $t(u)>0$, two rational levels strictly between $0$ and $t(u)$ give one guard. Otherwise choose the following $n$ outer cuts:
+\[
+  w_i\geq a_i\quad(1\leq i<n),\qquad
+  \sum_{i<n}w_i-t\leq b ,
+\]
+with rational $a_i$ just below $w_i(u)$ and rational $b$ just above $\sum_{i<n}w_i(u)$. Together with $t\leq0$ they bound a simplex around $u$ on the proposed side. Each $w_i-a_i$ and $-t$ lies between zero and $b-\sum a_i$, which can be made arbitrarily small. Thus the outer cuts miss $H$ together. Tighten each slightly by a rational amount while keeping $u$ strictly inside each new side. These inner cuts on $K$ retain a member, since they contain a neighborhood of $u$.
 
-    \emph{Closed.} Let $J = c \rint d$ be an interval that intersects every member. First, if $K$ is a member that contains $J$, the wall at $t$ divides $K$, and $J$ is contained in a half $K_1$, then $K_1$ is a member. Otherwise Inward would give a wall gapped from the wall at $t$ and a member of $x$ beyond it on the side of the other half; that member lies in an open side of $t$ that does not meet $K_1$, so it does not intersect $J$. Now let $I$ be a member and let $N = e \rint f$ be an interval that contains $I$ and $J$ with $c$ and $d$ strictly between $e$ and $f$, named so that $e, c, d, f$ is a chain. Such an interval exists because there are no endpoints, and it is a member by Consistency. If $c = d$, both halves of $N$ at $c$ contain $J$, so both are members, and their common side $\{c\} = J$ is a member. If $c \neq d$, the half $c \rint f$ of $N$ at $c$ contains $J$ and is a member; the wall at $d$ divides it, and the half $c \rint d$ contains $J$, so $J$ is a member.
+Conversely let $x$ be a locating family. For each coordinate $i$ define
+\[
+ U_i=\{t\in\mathbb Q:\text{some member lies in }z_i\leq t\},\qquad
+ L_i=\{s\in\mathbb Q:\text{some member lies in }z_i\geq s\}.
+\]
+Both are inhabited by boundedness and Existence. They cover $\mathbb Q$ by Proposition~\ref{prop:wall-basic}. If $s\in L_i$ and $t\in U_i$ then $s\leq t$ by Singular at the two parallel walls. Thus $u_i=\sup L_i=\inf U_i$. A common endpoint is allowed.
 
-    \emph{Intersection.} The intersection of two members is an interval, and it intersects every member because three pairwise intersecting intervals have a common point. By Closed it is a member. So $x$ is a closed interval filter.
+Take any rational rectangle strictly around $u=(u_i)$. No opposite closed side of any face contains a member. By Lemma~\ref{lem:cuts} every member cut down to the rectangle is a member. In particular every member accumulates at $u$, so $u\in\overline S$ and $x\subseteq F_u$.
+
+For $J\in F_u$ take a large rational rectangle containing $J$ and one member of $x$. Its trace is a member by Consistency. Cut it down to $J$ using Proposition~\ref{prop:finite}. In the rejection alternative the retained member accumulates at $u$. The positive offsets then put $u$ strictly inside every outer half-space. Their finite intersection contains a neighborhood of $u$ missing $J$, a contradiction. Thus $J\in x$. Small disjoint rectangles distinguish different points. Finally a trace $P\cap S$ accumulating at $p\in S$ contains $p$ since $P$ is closed.
 \end{proof}
 
-So on a line the rules for walls select the same objects as the five properties of \Dref{}, and they do so in the same manner: Singular and Inward do the work that Closed does in Section~\ref{sec:one-line}. A line with a gap, such as the rationals at $\sqrt{2}$, also has the wall whose sides are the two parts and whose middle is empty. Adding it to $\mathcal{W}$ adds the two half open parts of each interval about the gap as boxes, and both become members of the relation at the gap, which then lies on a wall with no points.
+The proof uses real coordinates to identify the result. Refinement itself asks only about sides, boxes and a finite list of cuts. Using the proposed cut as one face of a simplex gives a bound independent of the number of faces of $K$ or the complexity of the deletion.
 
-\subsection{Rational space}
-
-Let $S = \mathbb{Q}^n$ with the rational straight lines, and let $\mathcal{W}$ consist of the walls $W_{\ell, s}$ with sides $\{\ell < s\}$ and $\{\ell > s\}$ and middle $\{\ell = s\}$, for $\ell$ a nonzero linear form with rational coefficients and $s \in \mathbb{Q}$. A closed side is a closed rational half-space. If a closed half-space is contained in an open one, the two are bounded by parallel hyperplanes, so gapped walls are parallel. An intersection of finitely many closed half-spaces that contains no ray is bounded, and then it is the set of rational points of a rational polytope; so the boxes are the rational polytopes of \Cref{}. For a polytope $P$, write $P_{\mathbb{R}}$ for its real convex hull. The points of $P$ are dense in $P_{\mathbb{R}}$, and a point $u \in \mathbb{R}^n$ outside $P_{\mathbb{R}}$ is separated from it by a rational hyperplane: there are $\ell$ and $s$ with $P \subseteq \{\ell \leq s\}$ and $\ell(u) > s$. For $u \in \mathbb{R}^n$ let $F_u$ be the set of polytopes $P$ with $u \in P_{\mathbb{R}}$.
-
-\begin{theorem}\label{thm:wall-rational}
-    In $\mathbb{Q}^n$ with the rational hyperplanes as walls, the locating families are exactly the sets $F_u$ for $u \in \mathbb{R}^n$, and different points give different families. The family $F_u$ lies on $W_{\ell, s}$ exactly when $\ell(u) = s$.
-\end{theorem}
-
+\begin{corollary}[Topology and iteration]\label{cor:iteration}
+Generate a topology on the families by the conditions that some member lies in some $D\prec C$, one condition for each fixed $C$. The bijection is a homeomorphism. The old points are dense and the families containing $K$ form the closure of its old points. Reapplying the construction on the completed set with rational affine walls and rational straight carriers adds no points.
+\end{corollary}
 \begin{proof}
-    \emph{Each $F_u$ is a locating family.} Existence and Consistency are clear. If $W_{\ell, s}$ divides $P \in F_u$, then $u$ is in $P_{\mathbb{R}} \cap \{\ell \leq s\}$ or in $P_{\mathbb{R}} \cap \{\ell \geq s\}$, and these are the real hulls of the halves. If it is in both, then $\ell(u) = s$ and $u$ is in the real hull of the common side. A member in each closed side of $W_{\ell, s}$ forces $\ell(u) \leq s$ and $\ell(u) \geq s$, and conversely if $\ell(u) = s$ a cube about $u$ intersected with either closed side is a member. This proves the last statement, and Singular, since gapped walls are parallel and different. For Inward, if $P \cap \{\ell \geq s\}$ is not a member then $\ell(u) < s$; take a rational $s'$ with $\ell(u) < s' < s$. The wall $W_{\ell, s'}$ is gapped from $W_{\ell, s}$ and $P \cap \{\ell \leq s'\}$ is a member. Different points are separated by a small cube.
-
-    \emph{Every locating family is some $F_u$.} Let $x$ be a locating family. For a form $\ell$, let $D_\ell$ be the set of $s$ such that some member is contained in $\{\ell \leq s\}$, and $U_\ell$ the set of $s$ such that some member is contained in $\{\ell \geq s\}$. Both are nonempty, since a member is bounded. By Proposition~\ref{prop:wall-basic}(a), every rational $s$ is in one of them. If $s \in D_\ell$ and $t \in U_\ell$ with $s < t$, then each closed side of $W_{\ell, s}$ contains a member, and so does each closed side of $W_{\ell, t}$, contrary to Singular. So every element of $U_\ell$ is at most every element of $D_\ell$, and there is a unique real number $u_\ell$ with every rational below it in $U_\ell$ and not in $D_\ell$, and every rational above it in $D_\ell$ and not in $U_\ell$.
-
-    (i) Let $u \in \mathbb{R}^n$ have as coordinates the numbers $u_\ell$ for the coordinate forms. Every cube $C = \prod [a_i, b_i]$ with rational $a_i < u_i < b_i$ is a member. To see this, let $K$ be a member. No member lies in $\{x_i \leq a_i\}$. So $K$ either lies in $\{x_i \geq a_i\}$ or is divided by that wall with the half $K \cap \{x_i \geq a_i\}$ a member. In both cases $K \cap \{x_i \geq a_i\}$ is a member. Applying this for each of the $2n$ walls of $C$ in turn shows that $K \cap C$ is a member, and then $C$ is.
-
-    (ii) For every form $\ell$, $u_\ell = \ell(u)$. For a rational $s > \ell(u)$ there is a cube as in (i) contained in $\{\ell \leq s\}$, so $s \in D_\ell$; likewise every rational $s < \ell(u)$ is in $U_\ell$.
-
-    (iii) Every member $P$ has $u \in P_{\mathbb{R}}$. Otherwise $P \subseteq \{\ell \leq s\}$ with $\ell(u) > s$ for some $\ell$ and $s$, and then $s \in D_\ell$ lies below $u_\ell$. In particular a member contained in $\{\ell \leq s\}$ forces $\ell(u) \leq s$.
-
-    (iv) Let $C$ be a cube as in (i) and let $H_1, \dots, H_k$ be rational hyperplanes through $u$, with $H_j = \{\ell_j = s_j\}$. Then $T_k = C \cap H_1 \cap \dots \cap H_k$ is a member. This is (i) for $k = 0$. Suppose $T = T_{k-1}$ is a member. The point $u$ is in the relative interior of $T_{\mathbb{R}}$. If $\ell_k$ is constant on $T$, then $T_k = T$. Otherwise $\ell_k - s_k$ takes both signs on $T_{\mathbb{R}}$ near $u$, hence on $T$, and the wall $W_k = W_{\ell_k, s_k}$ divides $T$. If the half $T \cap \{\ell_k \geq s_k\}$ were not a member, Inward would give a rational $s' < s_k$ with $T \cap \{\ell_k \leq s'\}$ a member, contrary to (iii) since $\ell_k(u) = s_k$. The same holds for the other half. So both halves are members, and by Common side so is $T \cap H_k$, which has a point because its real hull contains $u$.
-
-    (v) Let $P$ be a polytope with $u \in P_{\mathbb{R}}$. Let $F$ be the smallest rational flat containing $P$; it contains $u$ and is an intersection of rational hyperplanes through $u$, or all of $\mathbb{Q}^n$. So $T = C \cap F$ is a member, by (iv). Write $P = F \cap \{\ell_1 \leq s_1\} \cap \dots \cap \{\ell_m \leq s_m\}$ with no $\ell_i$ constant on $F$, and let $p_0$ be a point of $P$ with $\ell_i(p_0) < s_i$ for all $i$. Let $T_j = T \cap \{\ell_1 \leq s_1\} \cap \dots \cap \{\ell_j \leq s_j\}$ and suppose $T_j$ is a member. The real points $(1 - t) u + t p_0$ for small $t > 0$ are in the real hull of $T_j$ and satisfy $\ell_{j+1} < s_{j+1}$, so $T_j$ has a point in $\{\ell_{j+1} < s_{j+1}\}$. If it has no point in $\{\ell_{j+1} > s_{j+1}\}$, then $T_{j+1} = T_j$. Otherwise the wall divides $T_j$, and if the half $T_{j+1}$ were not a member, Inward would give $s' > s_{j+1}$ with $T_j \cap \{\ell_{j+1} \geq s'\}$ a member, so that $\ell_{j+1}(u) \geq s'$ by (iii), contrary to $u \in P_{\mathbb{R}}$. So $T_m = T \cap P$ is a member, and $P$ is a member by Consistency. With (iii), $x = F_u$.
+A witness puts $u$ strictly inside the real half-space of $C$. Conversely insert a rational parallel level strictly between $u$ and the boundary and take a small rectangle about $u$ beyond that level. These conditions are exactly the relative rational open half-spaces, which generate the relative Euclidean topology. The first three claims follow. The closed set $\overline S$ still contains the required rational tails. Apply Theorem~\ref{thm:wall-rational} again. Each family becomes its ordinary point family. A polyhedron traced anew on $\overline S$ need not give the closure of its old trace.
 \end{proof}
 
-The family $F_u$ is the relation of \Cref{} that corresponds to $u$, and is the hull relation of Theorem~\ref{thm:hull-cases}(b). So for $\mathbb{Q}^n$ the three descriptions agree, and Separation for walls is the Hyperplane Separation property of \Cref{}. What is different here is that nothing in the six properties mentions a common point of two boxes.
+\begin{proposition}[When one guard suffices]\label{prop:one-guard}
+For $u\in\overline S$, $F_u$ satisfies one-guard Refinement exactly when, for every box $H$,
+\[
+ u\in\overline{\operatorname{conv}_{\mathbb R} H}\ \Longrightarrow\ u\in\overline H .
+\]
+\end{proposition}
+\begin{proof}
+If $u\notin\overline H$, enclose $H$ in a large member and apply Proposition~\ref{prop:finite}. A single guard puts $H$ on the far side of a hyperplane from $u$ with a positive margin, excluding $u$ from its closed convex hull. Conversely under the displayed condition a rejected piece has compact convex hull after closure missing $u$. For a nearest point $v$ of that hull, minimizing along each segment from $v$ gives $(u-v)\cdot(z-v)\leq0$ throughout the hull. Boundedness allows a rational approximation to the normal preserving strict separation. Insert two rational levels in the margin, retaining the original member on the side containing a neighborhood of $u$.
+\end{proof}
 
-The walls on which $F_u$ lies are the rational hyperplanes through $u$. Their intersection is the smallest rational flat $L(u)$ through $u$ of \Cref{}. If $F_u$ lies on $W$, the members of $F_u$ contained in the middle of $W$ are the polytopes of that hyperplane whose real hull contains $u$; they form the locating family of $u$ in the hyperplane, a copy of $\mathbb{Q}^{n-1}$ with its own walls. So one may descend from a wall to its middle as long as the point lies on a wall, and the number of steps available is $n - \dim L(u)$. On a line, one step is available exactly at the rational points. This is the sense in which the middle of a wall has one dimension less, and the reason a point of a line also serves as a wall.
+For $S=\mathbb Q^n$, rational convex combinations of the vertices are dense in each rational polytope. Thus one guard suffices and the families agree with the polytope relations of \Cref{} and Theorem~\ref{thm:hull-cases}. The walls carrying $F_u$ are exactly the rational hyperplanes through $u$. Their intersection is its smallest rational flat $L(u)$. Thin members in such a hyperplane give exactly the family of $u$ in that rational affine space, by rational coordinates on the hyperplane and extension of its inequalities. Successive proper descents end after $n-\dim L(u)$ steps, since a rational flat properly containing $L(u)$ admits another such cut. The one-dimensional step uses Theorem~\ref{thm:wall-line}, with a singleton as the terminal case.
+
+\subsection{Punctures, round holes and flat faces}
+
+\begin{corollary}\label{thm:wall-punctured}
+Deleting finitely many points from $\mathbb Q^n$ gives $\mathbb R^n$ even with one-guard Refinement.
+\end{corollary}
+\begin{proof}
+A positive-dimensional rational polytope still has dense rational trace after finitely many deletions. A surviving zero-dimensional one is a singleton. Apply Proposition~\ref{prop:one-guard}.
+\end{proof}
+
+\begin{theorem}[Round holes]\label{thm:wall-disc}
+Remove from $\mathbb Q^n$ the points of a closed ball of radius $r>0$ about any real center $o$. Even with one-guard Refinement the result is exactly $\{u:|u-o|\geq r\}$. Rational rim points and rational tangent planes are allowed.
+\end{theorem}
+\begin{proof}
+The exterior is open, so the stated set is $\overline S$. Write $H=P\cap S$. If $u\notin P$, the closed convex hull of $H$ misses $u$. If $u\in P$ and $|u-o|>r$, density of rational points in $P$ gives $u\in\overline H$.
+
+Suppose $u\in P$, $|u-o|=r$, and $u\notin\overline H$. Choose $0<\rho<\operatorname{dist}(u,H)$. For $z\in H$ put $v=(z-u)/|z-u|$. The point $u+\rho v$ lies in $P$ and has distance at most $r$ from $o$. Otherwise the open exterior and rational density in $P$ give points of $H$ closer to $u$ than $\operatorname{dist}(u,H)$. Expanding the square gives
+\[
+  (u-o)\cdot v\leq-\rho/2,\qquad
+  (u-o)\cdot(z-o)\leq r^2-\rho |z-u|/2\leq r^2-\rho^2/2.
+\]
+This bound holds on the closed convex hull of $H$ and excludes $u$. Apply Proposition~\ref{prop:one-guard}.
+\end{proof}
+
+\begin{example}[Turning the cut]\label{ex:rim}
+Delete the closed unit disc and take $u=(1,0)$. The triangle with vertices $(1,1),(1,-1),(-2,0)$ has surviving points $(1,t)$ on both sides of $y=0$ arbitrarily near $u$. Both halves are members. Their common side consists of $-2\leq z_1<-1$ on the axis and is rejected. Thus an unconditional common-side rule would be wrong. Cut the upper half by $y\leq0$. Certify rejection of the common side by retaining $z_1\geq1/2$ with outer side $z_1\geq0$.
+
+For the quadrilateral with vertices $(1,0),(1,1),(-2,0),(-2,-1)$ the lower half itself is rejected. For $0\leq z_1\leq1$ its points satisfy $(z_1-1)/3\leq y\leq0$, hence lie in the deleted disc. No cut $y\geq s>0$ retains a member. The same vertical guard works again. What has to be avoided is the rejected piece. Its supporting wall can pass through $u$.
+\end{example}
+
+\begin{example}[Two guards are necessary]
+Delete $[-1,1]^2$ and take $u=(0,1)$. Cut the trace of $[-2,2]\times[1,2]$ by $y\leq1$. The surviving parts of the line through the upper edge have $|z_1|>1$. Their convex hull contains $u$, yet they stay away from $u$. Proposition~\ref{prop:one-guard} excludes a single guard. Retaining $|z_1|\leq1/2$ with outer cuts $|z_1|\leq3/4$ uses two and succeeds.
+\end{example}
+
+\begin{proposition}[Sharp bound]\label{prop:sharp}
+In dimension $n$ the bound of $n$ guards for one cut is best possible, even for a single deleted cube.
+\end{proposition}
+\begin{proof}
+Delete $[-1,1]^n$, take $u=(0,\ldots,0,1)$ and cut the trace of $[-2,2]^{n-1}\times[1,2]$ by $z_n\leq1$. Each outer half-space of a successful guard contains $u$ strictly, since the retained member accumulates there. Restrict them to $z_n=1$. At most $n-1$ linear inequalities in $n-1$ variables always admit a common nonzero direction of recession. If the normals have deficient rank, use their common kernel. Otherwise solve for all directional changes equal to $-1$ in the $\leq$ convention. The direction can be chosen rational by elimination. Scale it to maximum absolute coordinate $3/2$. Adding it to $u$ gives a surviving rational point of the rejected piece satisfying every outer cut. This contradicts Refinement.
+\end{proof}
+
+\subsection{Which lines reach a point?}
 
 \begin{proposition}\label{prop:wall-reach}
-    In $\mathbb{Q}^n$ with the rational hyperplanes as walls, the roomy members of $F_u$ are the polytopes $P$ with $u$ in the interior of $P_{\mathbb{R}}$, and a line reaches $F_u$ exactly when $u$ is in its closure in $\mathbb{R}^n$.
+Suppose $S=\mathbb Q^n\cap O$ with $O$ open and containing the exterior of a bounded set. The roomy members of $F_u$ are exactly the boxes containing $S\cap V$ for some open neighborhood $V$ of $u$. A subset of $S$ meets every roomy member precisely when its closure contains $u$.
 \end{proposition}
-
 \begin{proof}
-    If $u$ is interior to $P_{\mathbb{R}}$, no hyperplane through $u$ has $P$ in a closed side. If it is not, then either $P$ lies in a rational hyperplane, which passes through $u$, or $u$ is on a facet of $P_{\mathbb{R}}$, whose hyperplane is rational and has $P$ in a closed side. The polytopes with $u$ in the interior of the real hull contain arbitrarily small cubes about $u$ and each contains one, so a line has a point in each of them exactly when it has points arbitrarily near $u$.
+For a roomy member written as a finite intersection of closed sides, no opposite closed side has a witness. Hence $u$ is outside the closure of each opposite side, since otherwise a small rectangle cut by that side supplies a witness. Their finite union misses a neighborhood.
+
+Conversely let a box contain a neighborhood trace. If it lies in one closed side of a wall carrying $F_u$, points of the opposite closed side occur arbitrarily near $u$. Even if these points are in the middle, openness of $O$ permits a rational perturbation strictly to the opposite side within the neighborhood. This contradicts containment. Small rational rectangles now prove the last assertion.
 \end{proof}
 
-A gap of a rational line is thus one of the points $F_u$, the lines that reach it are the lines through that place, and the points on no rational line, which completion along lines does not supply (Proposition~\ref{prop:straight}), are supplied as well.
-
-\subsection{A missing point and a missing disc}
-
-Let $S = \mathbb{Q}^2 \setminus \{0\}$ with the lines of Section~\ref{sec:hulls}: the sets $C \setminus \{0\}$ with at least two points, for $C$ a convex subset of a rational straight line. Let $\mathcal{W}$ consist of the divisions $W_{\ell, s}$ of the last subsection with the origin left out of whichever part it was in. Each is a wall of $S$, since a closed line of $S$ is a segment with at most the origin removed. For a wall through the origin, the middle is a line with a hole in it. The closed sides are the closed half-planes without the origin, gapped walls are parallel, and the boxes are the sets $P \cap S$ for $P$ a rational polytope other than $\{0\}$. A box determines its polytope. A box about the origin is bounded because every line through the origin is a segment of a line that continues on the other side.
-
-For $u \in \mathbb{R}^2$ let $F_u$ be the set of boxes $P \cap S$ with $u \in P_{\mathbb{R}}$.
-
-\begin{theorem}\label{thm:wall-punctured}
-    In $\mathbb{Q}^2 \setminus \{0\}$ with these walls, the locating families are exactly the sets $F_u$ for $u \in \mathbb{R}^2$, the origin included. The family $F_0$ lies on every wall through the origin, its roomy members are the boxes $P \cap S$ with the origin in the interior of $P_{\mathbb{R}}$, and a line $C \setminus \{0\}$ reaches $F_0$ exactly when the origin is in the closure of $C$.
+\begin{theorem}[Lines after completion]\label{thm:carriers}
+Under the hypotheses of Proposition~\ref{prop:wall-reach}, use the rational straight carriers. For each full carrier $\ell$ put $T_\ell=\overline{\ell\cap S}$ in the real line $\ell$. On $\overline S$ take all convex subsets in the order of any $T_\ell$ having at least two points. This is a gap-free line system. The traces on $S$ of its lines with at least two old points are old lines, and every old line occurs. The full carriers have exactly the points reached by their old traces. The new system is dense precisely when no $T_\ell$ has a bounded complementary open interval with both endpoints in $T_\ell$.
 \end{theorem}
-
 \begin{proof}
-    The proof of Theorem~\ref{thm:wall-rational} applies with the following changes. That $F_u$ is a locating family is verified as before; the only new point is that the boxes named must have a point. A polytope whose real hull contains $u \neq 0$ has a point other than the origin. For $u = 0$, the halves of a box are boxes by definition, the common side $P \cap \{\ell = 0\} \cap S$ is required to be a member only if it has a point, and in Inward the set $P \cap \{\ell \leq s'\}$ with $s' > 0$ contains, along with the origin, the part near the origin of a segment from the origin to another point of $P$.
+Distinct carriers have at most one common point. Hence a nontrivial segment belongs to only one carrier and (L2) follows. A nonempty subset bounded above in a closed subset of the real line has its supremum there. In a convex suborder the supremum stays between one element and an upper bound in the suborder. For a relation take the supremum of all lower endpoints. Pairwise intersection makes each upper endpoint an upper bound, so the supremum lies in every interval and Closed gives its singleton. This proves gap-freeness even at a link.
 
-    For the converse, steps (i), (ii), and (iii) are unchanged, with $C \cap S$ in place of $C$. For $u \neq 0$, choose the cube $C$ so small that it does not contain the origin; then steps (iv) and (v) take place inside $C$ and are unchanged. For $u = 0$, let $P \neq \{0\}$ be a polytope containing the origin. Its flat $F$ is the plane or a rational line through the origin. In step (iv) at most one hyperplane is needed, the argument that both halves of $C \cap S$ are members is the same, and the common side $C \cap F \cap S$ has a point. In step (v) the point $p_0$ can be chosen different from the origin, and then so are the points $t p_0$ for small $t > 0$. So $P \cap S$ is a member.
+One can also apply Corollary~\ref{cor:abstract-lines}. Large rational rectangles with slack supply the bounding boxes, and rational parallel levels supply interpolation and separate points. Openness gives the order topology locally at each old point of a carrier. Every point of $T_\ell$ lies in the closure of a bounded old interval, by taking old endpoints strictly on either side. The order in the corollary agrees with the real order by one-sided limits.
 
-    The family $F_0$ lies on a wall through the origin because a square about the origin, intersected with either closed side, is a member, and on no other wall by (iii). The description of the roomy members and of the lines that reach $F_0$ is as in Proposition~\ref{prop:wall-reach}.
+The trace of a convex subset is convex. Conversely the order-convex hull in $T_\ell$ of an old line has exactly that old trace. Reach follows from Proposition~\ref{prop:wall-reach}. Two points are adjacent exactly when the intervening open real interval is disjoint from $T_\ell$.
 \end{proof}
 
-So the missing origin is supplied once. Every line through the origin has its gap there, these gaps are different points of the completion along lines, no two of them lie in a common hull relation (Section~\ref{sec:hulls}), and all of those lines reach the one family $F_0$. Proposition~\ref{prop:inseparable} is the reason: a small box about the origin cannot be cut by a wall so as to leave one of the lines on each side. The members of $F_0$ inside the middle of a wall through the origin, such as the horizontal axis, are the intervals of that punctured line about its gap together with their two half open parts. Here the descent from a wall to its middle ends at a gap instead of at a point.
+Taking only the sets reached by old segments would already fail (L2) on $\mathbb Q$. Every such set is closed, so the completed whole line would lack its open subintervals. This explains the convex-subset step. Nor can we demand two old points in every new segment. Across a deleted chord the link itself may consist entirely of new points.
 
-Now let a disc be removed. Let $S$ be the set of points of $\mathbb{Q}^2$ with $x^2 + y^2 > 3$, and let the lines be the sets $C \cap S$ with at least two points, for $C$ a convex subset of a rational straight line. A rational line that crosses the disc gives a single line of $S$ in two pieces. No point of $\mathbb{Q}^2$ lies on the circle $x^2 + y^2 = 3$ and no rational line is tangent to it, because $a^2 + b^2 = 3c^2$ has no solution in integers other than zero. This is a straight dense line system. Let $\mathcal{W}$ consist of the divisions $W_{\ell, s}$ restricted to $S$. The boxes are the sets $P \cap S$, for $P$ a rational polytope, that have a point, and gapped walls are parallel. A box may have several polytopes. For $u \in \mathbb{R}^2$ with $|u|^2 \geq 3$, let $F_u$ be the set of boxes $P \cap S$ with $u \in P_{\mathbb{R}}$.
-
-\begin{theorem}\label{thm:wall-disc}
-    In this space, the locating families are exactly the sets $F_u$ for $u \in \mathbb{R}^2$ with $|u|^2 \geq 3$. There is no locating family for a point inside the circle. A rational line that crosses the disc reaches the families of the two points where it crosses the circle.
-\end{theorem}
-
+\begin{corollary}[Two approaches to a gap]
+On a full old carrier, orient a gap as a cut into a lower part $A$ and an upper part $B$. The lower side approaches exactly $\sup A$, the upper exactly $\inf B$. These are equal or adjacent in $T_\ell$. Every new point of $T_\ell$ occurs in this way.
+\end{corollary}
 \begin{proof}
-    \emph{A polytope $P$ with $u \in P_{\mathbb{R}}$ and $|u|^2 \geq 3$ has points of $S$ arbitrarily near $u$.} If $|u|^2 > 3$ this is the density of $P$ in $P_{\mathbb{R}}$. Let $u$ be on the circle. It is not a vertex of $P_{\mathbb{R}}$, since vertices are rational. If it is in the interior, the claim is clear. Otherwise it is in the relative interior of an edge, on a rational line, which is not tangent to the circle; so the edge leaves the closed disc at $u$ in one of its two directions. In particular $u$ is in the closure of every box $P \cap S$ with $u \in P_{\mathbb{R}}$, so for such a box every polytope $P'$ with $P' \cap S = P \cap S$ has $u \in P'_{\mathbb{R}}$, and all the sets named below are boxes.
-
-    \emph{$F_u$ is a locating family.} This is as in Theorem~\ref{thm:wall-rational}, using the last remark to pass from a box to its polytopes.
-
-    \emph{Every locating family is some $F_u$.} Steps (i), (ii), and (iii) apply, with $C \cap S$ in place of $C$, and give a point $u \in \mathbb{R}^2$ such that $C \cap S$ is a member for every small square $C$ about $u$, and such that every member $P \cap S$ has $u \in P_{\mathbb{R}}$. A member has a point, so every square about $u$ contains points of $S$, and $|u|^2 \geq 3$. If $|u|^2 > 3$, steps (iv) and (v) take place in a square that does not meet the disc. Let $u$ be on the circle and $u \in P_{\mathbb{R}}$. At most one rational line passes through $u$, since two would meet in a rational point. If $u$ is interior to $P_{\mathbb{R}}$, then $P \cap S$ contains a member $C \cap S$. Otherwise $u$ is in the relative interior of an edge of $P_{\mathbb{R}}$ on a rational line $\{\ell = s\}$, and $P$ contains $C \cap \{\ell \leq s\}$, or $C \cap \{\ell \geq s\}$, or, if $P$ is a segment, $C \cap \{\ell = s\}$, for a small square $C$. The wall $W_{\ell, s}$ divides $C \cap S$, since the line crosses the circle at $u$. As in step (iv) both halves are members, and their common side $C \cap \{\ell = s\} \cap S$ has a point and is a member. So $P \cap S$ is a member.
-
-    The last statement holds because the roomy members of $F_u$ are the boxes $P \cap S$ with $u$ interior to $P_{\mathbb{R}}$, as in Proposition~\ref{prop:wall-reach}.
+The old trace is open relative to the rational line, with two unbounded tails. Neither side of a gap has a terminal point toward the gap. The closures of all terminal portions of $A$ intersect just at its supremum, and likewise for $B$. Apply the reach proposition to each tail. No old point is strictly between the two limits, hence no point of the closure is strictly between them. Conversely a point of $T_\ell$ absent from the old trace cuts that trace in two. Neither part has an endpoint at the cut, since any old point admits old points on both sides arbitrarily close. Accumulation on at least one side gives the asserted limit.
 \end{proof}
 
-So the completion by walls supplies the points outside the disc and the rim, and nothing inside. This is the difference from the missing point, and it is a difference in the lines. A small square about a point inside the disc is not a box, because it has no points. Around a rim point there are boxes, because lines of $S$ pass that place. A chord, the line of $S$ given by a rational line across the disc, has a single gap at the disc as a line: the relation of the intervals with an end on each piece. Completion along lines supplies one point for it. Walls supply two, the rim points at the ends of the chord, and between them the completed chord has no point. In the terms of Section~\ref{sec:one-line} the two rim points are adjacent on the chord, and the pair is a link. Whether one wants one point or two there is a matter of what the space is meant to be, and walls decide it for two, because a wall can pass between the two rim points, namely any wall that crosses the chord inside the disc.
+At a puncture both limits coincide in every direction. At a chord across a ball the limits are the two rim points. A tangent line to the ball loses at most one rational point and gains no link. For a flat face of a deleted square $T_\ell$ can miss points of $\overline S$ lying on its supporting line. Taking closure on each carrier matters. There are two conventions for iteration. Retracing every ambient line on $\overline S$ can add incidences on a flat face. Keeping the $T_\ell$ instead preserves the lines. Indeed each $T_\ell$ is already closed. The boxes on $\overline S$ are still exactly the bounded rational polyhedron traces, since the $T_\ell$ contain the two full real tails on every rational carrier and hence detect every unbounded rational polyhedron. The proof of Theorem~\ref{thm:wall-rational} uses the lines only for that description of boxes, so the points are unchanged as well.
 
-\subsection{Two remarks on the rules}
+\subsection{Why descent can fail}
 
-\begin{example}\label{ex:junk}
-    Inward is stated for a wall that divides a member, and it requires that the part beyond the further wall be cut from that same member. A weaker form, closer to the Inward property of \Dref{}, would say: if a member lies in a closed side of $W$ and $x$ does not lie on $W$, then the part of that member beyond some wall gapped from $W$ is a member. This is not enough. In $\mathbb{Q}^2$, let $H$ consist of the points $(a, b)$ with $b > 0$ or with $b = 0$ and $a > 0$, and let $x$ be the set of polytopes that contain the origin and a point of $H$. Then $x$ has Existence, Consistency, Separation, Common side, Singular, and the weaker Inward. For instance, if a line through the origin divides a member, the half that contains its point of $H$ is a member, and if both halves have points of $H$ then so does the common side, because $H$ is convex and does not contain the origin. The family lies on every wall through the origin and on no other. But $x$ is not $F_0$: the segment from $(-1, 0)$ to the origin is not a member, nor is $\{0\}$, though the origin is in every member. Inward as stated excludes $x$. The wall $\{x_1 = 0\}$ divides the member $[-1, 1] \times \{0\}$, the left half is not a member, and no part of the member to the right of a wall $\{x_1 = s'\}$ with $s' > 0$ is a member.
-\end{example}
+Delete the closed disc of squared radius $3$ from $\mathbb Q^2$. The family at $u=(\sqrt3,0)$ lies on the horizontal wall. Restrict the affine walls to its middle
+\[
+ M=\{(t,0):t\in\mathbb Q,\ |t|>\sqrt3\},
+\]
+discarding divisions with an empty side and identifying equal divisions. The thin members in $M$ fail even finite Refinement. Indeed $K=M\cap[-2,2]^2$ is a member. The left piece at zero is rejected. Every induced wall is a rational cut. All cuts through the hole give the very same division.
 
-\begin{example}\label{ex:rim}
-    Theorem~\ref{thm:wall-disc} uses a circle with no rational points. Remove instead the closed unit disc from $\mathbb{Q}^2$, with lines and walls as before, and consider the rim point $u = (1, 0)$, which has been removed. Let $P$ be the triangle with vertices $(1, 1)$, $(1, -1)$, and $(-2, 0)$. The box $K = P \cap S$ contains the points $(1, t)$ with $0 < |t| \leq 1$, on the tangent line at $u$. The wall $\{y = 0\}$ divides $K$, both halves have $u$ in their closure, and the common side is the set of points $(a, 0)$ with $-2 \leq a < -1$, on the far side of the disc. So the family of all boxes with $u$ in their closure does not have the Common side property. It does not have Inward either: the box cut from the quadrilateral with vertices $(1, 0)$, $(1, 1)$, $(-2, 0)$, and $(-2, -1)$ has $u$ in its closure, the wall $\{y = 0\}$ divides it, the lower half is on the far side of the disc and is not a member, and no part of the box above a level $s' > 0$ has $u$ in its closure. The box $K$ reaches across the hole: the chord from $u$ lies in $P$, and the wall along that chord has, inside $K$, no middle near $u$. The same happens at a corner of a removed square. It does not happen at a missing point, nor on the circle of Theorem~\ref{thm:wall-disc}, where a rim point lies in the relative interior of any edge through it.
-\end{example}
+Consider any guard whose inner side contains a member near the right rim, that is, a member accumulating at $u$. An outer left ray must contain the whole left component. An outer right ray cut in the left component contains a tail of that component near $-\sqrt3$. An outer right ray at the gap or farther right would need a distinct inner ray cut strictly in the right component, losing $u$. Thus finitely many outer sides always leave a common left tail inside $K$. This contradicts Refinement.
 
-The second example is a defect of the rules as they stand, for holes with a boundary. The rules ask something of every member that a wall divides, however far the member extends, and a hole lets a box reach from the point to places that have nothing to do with it. A local form of the rules, required only of the members inside some member, does not remove the difficulty with Inward, since a box of that kind can be taken as small as one likes: the triangle with vertices $(1, 0)$, $(1, \delta)$, and a point of $S$ just below the chord and near $u$ will do.
+The distinct ambient walls at $0$ and $1$ on the first coordinate have become the same wall. In particular the affine dimension argument cannot be repeated after arbitrary restriction. For a rational flat of dimension at least two under a bounded deletion, the affine theorem does apply intrinsically in that flat. A family at $u$ restricts to its intrinsic family whenever $u$ is in the closure of the surviving flat, since rational half-spaces extend and bounded traces in the flat can be cut out in the ambient space by adding its equations and a large rectangle.
 
-\subsection{Chosen walls, local walls, and grids}
+\subsection{The choice of walls}
 
-In the examples so far the walls were all the half-space divisions of a straight line system. When lines are plentiful there are few such divisions or none, and when they are scarce there are too many. In the two lines of Example~\ref{ex:parabola}, a half-plane $\{y > s\}$ is not convex for the lines, since an arc of the parabola with both ends above a level dips below it, while the divisions by vertical lines are walls. With the vertical walls only, a box is the part of the two lines over an interval of the horizontal coordinate, the six properties are those of the walls at the points of $\mathbb{Q}$, and by Theorem~\ref{thm:wall-line} a locating family is a real value of that coordinate. The axis and the parabola then both reach the family at $\sqrt{2}$, as wanted, and also the family at every other value, where they should be apart. The walls needed are ones that separate the two lines away from the crossings and not at them, and that is information about the plane in which the picture was drawn. As in Section~\ref{sec:limits}, the line system does not contain it. A choice of walls is the form in which it can be given.
+In Example~\ref{ex:parabola} vertical walls alone reduce the problem to the rational horizontal coordinate. All boxes are inverse images of bounded rational intervals and the cut rules transfer along this surjection. The two curves reach the same family at $\sqrt2$ and also at every other abscissa. Horizontal half-planes can fail convexity along the parabola. Specifying which approaches coincide needs more information than these vertical walls supply.
 
-Maudlin's open sets suggest how to give it locally. An open set $U$ of a line system, with the lines of $\Lambda$ that lie in $U$, is a line system, his restriction of the structure to $U$ \cite[Chapter~6]{maudlin}. A \textbf{local wall} is a wall of such a restriction, and a local walled structure is a cover by open sets, each with a set of walls. Boxes and locating families make sense inside one open set, with boundedness still referred to the lines of the whole space. What has not been worked out is the agreement required where two open sets overlap, so that a locating family of one determines a locating family of the other. In a space with all arcs as lines, walls of the whole space are few, since an arc can return across any division; walls that respect only a chosen class of straight lines, as in an affine structure, are the natural objects there.
+On a single grid the family of all boxes satisfies Existence, Consistency and Separation. Those rules alone select no particular cell. With only the integer point walls on $\mathbb Q$, an old grid point satisfies the version of Inward using the next parallel wall in the original division rule. Refinement with a strict outer margin asks more. In $[0,1]$ the point $1$ cannot exclude the endpoint $0$ with an intermediate grid level. A scale of finer grids makes more guards available. This is the geometric counterpart of choosing the precision in \Oref{}. Counting walls instead leads to the distances in spaces with walls \cite{haglundpaulin1998}.
 
-A wall is less than a distance, and the comparison is direct. The oracles of \Oref{} answer questions about intervals to within a tolerance, and for a space without distance that paper proposes guards: an interval is guarded by another that contains it with room on both sides. Gapped walls express room without a number. A \textbf{grid} is a set of walls, for example the hyperplanes with coordinates in $\frac{1}{10}\mathbb{Z}$, and its boxes are the regions one can name at that resolution; a sequence of finer grids is a scale. A box is guarded by another when each wall bounding the first is gapped from a wall bounding the second, on the inside. A set of boxes of a single grid with Existence, Consistency, and Separation narrows down to a cell, or to a wall between two cells, and no further, which is the situation of a coarse oracle. Inward is what a single grid cannot provide, for the reason that a discrete line has no new relations. Walls with a count of how many separate two points give a distance, as in the spaces with walls of Haglund and Paulin \cite{haglundpaulin1998}, where the distance between two points is the number of walls between them. The structure used here is the walls without the count, together with the lines, which are what say that a box is bounded.
-
-\begin{question}
-    Do any two roomy members of a locating family have a common point, and does a roomy member have a common point with every member? Both hold in the spaces of Theorems~\ref{thm:wall-line} to~\ref{thm:wall-disc}, where the roomy members are the boxes with the point in their interior.
-\end{question}
-
-\begin{question}
-    In a walled space, let $\cS$ be the set of locating families and let a completed line be a line together with the families it reaches. Under what conditions on the walls is this a line system in which every line is complete? The chord of Theorem~\ref{thm:wall-disc} shows that a completed line can acquire a link, so density of the lines is not preserved in general.
-\end{question}
-
-\begin{question}
-    Find a form of Common side and Inward that holds for the boxes about a rim point in Example~\ref{ex:rim}, and for which the locating families of the plane with a closed disc removed are the points outside the disc and on its rim.
-\end{question}
-
-\begin{question}
-    If $x$ lies on a wall $W$, are the members of $x$ contained in the middle of $W$, when there are any, a locating family of the middle with the walls that $\mathcal{W}$ induces on it? This holds in $\mathbb{Q}^n$. If so, the number of times one can descend is a candidate for a dimension that does not have the defects found in Section~\ref{sec:between}.
-\end{question}
-
+Maudlin's open sets suggest a local question. A wall in an open restriction may be available even when no global wall extends it. Which compatibility conditions on the overlaps of a cover ensure that the local locating families glue uniquely? And which intrinsic conditions on an abstract walled space give the closed carriers of Theorem~\ref{thm:carriers} without a prior affine embedding?
 \medskip
 
 \normalem %restoring normal emphasis in bibliography

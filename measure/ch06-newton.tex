@@ -88,7 +88,7 @@ Newton's method for $\sqrt[3]{2}$ from $x = \tfrac54$:
 guess $x$ & partner $2/x^2$ & interval & width \\
 \midrule
 $1.25$ & $1.28$ & $\ival{1.25}{1.28}$ & $0.03$ \\
-$\tfrac{63}{50} = 1.26$ & $\tfrac{5000}{3969} \approx 1.2597632$ & $\ival{1.2597632}{1.26}$ & $2.4 \times 10^{-4}$ \\
+$\tfrac{63}{50} = 1.26$ & $\tfrac{5000}{3969} \approx 1.2597632$ & $\ival{1.2597631}{1.26}$ & $2.4 \times 10^{-4}$ \\
 $\tfrac{375047}{297675} \approx 1.25992105$ & $\approx 1.25992104$ & & $1.5 \times 10^{-8}$ \\
 next & & & $5.8 \times 10^{-17}$ \\
 \bottomrule
@@ -154,16 +154,11 @@ For the AM--GM inequality, let students test many triples before stating it. The
 
 \inratmath
 
-Define one Newton step as a function and apply it repeatedly.
+Start at $3/2$. Compute its partner, their average and the new partner.
 \begin{rix}
-h(x) = (x + 2/x)/2 & defined\\
-h(3/2) & 17/12\\
-h(h(3/2)) & 577/408\\
-c(x) = (2x + 2/x\^{}2)/3 & defined\\
-c(5/4) & 63/50\\
-(63/50)\^{}3 - 2 & 47/125000\\
-2/(63/50)\^{}2 & 5000/3969
+R\textasciigrave{}2/(3/2)\textasciigrave{} & 4/3 \\
+R\textasciigrave{}(3/2 + 4/3)/2\textasciigrave{} & 17/12 \\
+R\textasciigrave{}2/(17/12)\textasciigrave{} & 24/17
 \end{rix}
-The last two lines confirm that $\tfrac{63}{50}$ is above the cube root of $2$ and give its partner below.
 
 \input{ch06-problems}

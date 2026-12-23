@@ -1,15 +1,14 @@
 # Lean check of `median_convex.tex`
 
-The library `MedianConvex` checks *median_convex.tex*. It uses only Mathlib. Everything
-compiles with no `sorry` and no added axioms (only Lean's standard `propext`,
-`Classical.choice`, `Quot.sound`).
+The library models Part I and the abstract container arguments of Part II.
+The new proof of Proposition 7.1 awaits a pinned build.
 
 Statement numbers are those of the built PDF: theorems are numbered 1 to 6 through the paper;
 propositions, lemmas and corollaries each have their own counter within a section.
 
 ## What was found
 
-Nothing needed to change. Part I holds as written and is proved in full, including the facts
+Part I is formalized, including the facts
 (F1) to (F6) that the paper quotes from the literature: here they are derived from (M1), (M2),
 (M3). In Part II the Generation Theorem, the properties of relations, and the first two
 paragraphs of Hyperplane Separation are proved from the quoted facts (P1), (P2), (P3) alone.
@@ -54,9 +53,12 @@ Remarks, none of which affects a result:
 | Section 2 example in `ℚ²` | the `example` at the end of `Products.lean` |
 | Theorem 3 (Generation, polytopes) | `Containers.lean`: `subset_gen`, `subset_gen_of_centered`, `gen_inter`, `gen_isBracketing`, `gen_isRelation`, `IsRelation.eq_gen` |
 | Properties (a) to (e) after Theorem 3 | `IsRelation.mem_iff`, `consistency`, `inter`, `isRelation_point`, `gen_eq_iff` |
+| Proposition 7.1 | `ContainerSpace.gen_eq_iff_cross` (P1–P3 and densely ordered levels) |
 | Theorem 5 (Hyperplane Separation), first two paragraphs | `IsRelation.side_mem`, `both_sides_iff`, `lower_indep`, `upper_indep` |
 
 ## Not formalized
+
+- The new wall-label characterization and the coordinate comparison proof.
 
 - That the rational polytopes of `ℚⁿ` satisfy (P1), (P2), (P3). So Theorem 3 and the part of
   Theorem 5 above are checked as consequences of those facts, not for `ℚⁿ` itself.

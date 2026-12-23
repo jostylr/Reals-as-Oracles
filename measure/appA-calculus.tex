@@ -46,4 +46,4 @@ For general $f$, Newton's method can wander off when the starting guess is poor,
 \[
   x - \frac{f(x)}{\ival{m}{M}} ,
 \]
-an interval computed by interval arithmetic. Intersecting with $I$ gives a smaller interval that still contains every root. For roots of $x^n - a$ this reduces to the partner rule. Chapter~15 uses it for general polynomials.
+an interval computed by interval arithmetic. This follows from the mean value theorem. Intersecting with $I$ keeps all roots in $I$ and may leave $I$ unchanged or give the empty set. For $t^2-2$ on $\ival{1}{2}$ with $x=2$, the derivative lies in $\ival{2}{4}$ and we get $\ival{1}{1.5}$. The partner rule gives $\ival{1}{2}$. Chapter~15 instead proposes an ordinary Newton step and checks the sign.

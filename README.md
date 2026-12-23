@@ -5,15 +5,15 @@ This is a project exploring a new definition of real numbers, namely, viewing a 
 
 These are the active drafts. The title links to the PDF in the latest [release](https://github.com/jostylr/Reals-as-Oracles/releases/latest); the LaTeX source, which may be newer, is linked beside it.
 
-* [Real Numbers, Rational Betweenness Relations, and Dedekind Cuts](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/dedekind-relations.pdf) ([source](papers/dedekind-relations.tex)) is the foundation. A real number is defined by which pairs of rationals it lies between. The paper develops the completion using betweenness rather than order, then adds order, functions, and arithmetic, and shows that the result matches Dedekind cuts.
-* [Oracles for Real Numbers: From Coarse Computation to Rational Betweenness Relations](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/oracles_short.pdf) ([source](papers/oracles_short.tex)) builds on the first paper. It is about the procedures, called oracles, that produce intervals for a real number, organized by how much they promise. Most of it is about coarse oracles, which work down to a fixed resolution, as actual computations do.
+* [Real Numbers as Betweenness Relations](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/dedekind-relations.pdf) ([source](papers/dedekind-relations.tex)) is the foundation. A real number is defined by which pairs of rationals it lies between. The paper develops the completion using betweenness rather than order, then adds order, functions, and arithmetic, and shows that the result matches Dedekind cuts.
+* [Real Numbers from Oracles](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/oracles_short.pdf) ([source](papers/oracles_short.tex)) builds on the first paper. It is about the procedures, called oracles, that produce intervals for a real number, organized by how much they promise. Most of it is about coarse oracles, which work down to a fixed resolution, as actual computations do.
 * [Probabilistic Oracles for Real Numbers](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/probabilistic_oracles.pdf) ([source](papers/probabilistic_oracles.tex)) treats procedures that are right only with high probability, such as Monte Carlo estimates and measurements.
 
 Three papers take the ideas beyond the number line:
 
 * [Completing Metric Spaces with Families of Balls](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/metric.pdf) ([source](papers/metric.tex)) uses balls in place of intervals, with no Cauchy sequences.
 * [Betweenness Completions in Higher Dimensions: Median Algebras and Convex Sets](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/median_convex.pdf) ([source](papers/median_convex.tex)) uses boxes and convex polytopes in place of intervals.
-* [Linear Structures and Betweenness Relations: Completing Along Lines](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/linear_structures.pdf) ([source](papers/linear_structures.tex)) applies the completion to Tim Maudlin's Theory of Linear Structures, in which lines rather than open sets carry the geometry.
+* [Completing Linear Structures by Lines and by Walls](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/linear_structures.pdf) ([source](papers/linear_structures.tex)) applies the completion to Tim Maudlin's Theory of Linear Structures, in which lines carry the geometry. It compares completing gaps on individual lines with locating points by finite cuts of boxes. The wall construction recovers one point at a puncture and two approaches across a deleted chord. Sections 8 and 9 develop the abstract and rational affine cases.
 
 ## Book
 
@@ -21,7 +21,7 @@ Three papers take the ideas beyond the number line:
 
 ## Lean check
 
-The [lean](lean/) folder states and proves results of all six papers in Lean 4. Its [README](lean/README.md) leads to the notes for each paper, which match the statements to their Lean names and say what was found and what is not covered.
+The [lean](lean/) folder contains selected Lean 4 formalizations for all six papers. The latest additions require a fresh build. Its [README](lean/README.md) leads to the notes for each paper, which match the statements to their Lean names and say what was found and what is not covered.
 
 ## Earlier versions
 

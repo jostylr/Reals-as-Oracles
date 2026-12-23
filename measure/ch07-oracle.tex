@@ -1,10 +1,12 @@
 \chapter{The Oracle}
 
-Three chapters, three methods, one outcome. Bisection, mediants and Newton's method all end by handing us an interval and a certificate that the root is inside. Underneath each of them is the same thing: a way of answering the question ``is the number in $\ival{a}{b}$?''. This chapter takes that question-answering ability and makes it the definition of a real number.
+Imagine that every interval you have seen contains $2$. Will the next one exclude it? A shrinking list can determine a unique number while leaving this question open at every finite stage.
+
+We will distinguish three gifts. An \emph{exact oracle} gives the truth value for each closed rational interval, even $\ival{2}{2}$. A \emph{refinement procedure} supplies a certified interval narrower than any positive width you request. A \emph{comparison with a margin} allows alternatives that overlap, so either answer in the overlap is correct. The companion paper \emph{Real Numbers from Oracles} studies questions with tolerances and witnesses. Here we start with the complete pattern of exact answers.
 
 \section{The idea}
 
-An \emph{oracle} is a rule that, given any interval $\ival{a}{b}$ with fraction endpoints, answers \Yes\ or \No. For the square root of $2$ the rule is the direct test of Chapter~4. For the fraction $\tfrac{3}{4}$ the rule is simply ``\Yes\ when $\tfrac34$ is between $a$ and $b$''. For the length of the table in Chapter~1 the rule is ``\Yes\ when a good enough measurement puts the length in $\ival{a}{b}$'', and that one is an idealization.
+An \emph{oracle} is a rule that, given any interval $\ival{a}{b}$ with fraction endpoints, answers \Yes\ or \No. For the square root of $2$ the rule is the direct test of Chapter~4. For the fraction $\tfrac{3}{4}$ the rule is simply ``\Yes\ when $\tfrac34$ is between $a$ and $b$''. For the table this would mean knowing the truth even when an endpoint coincides exactly with the edge. That is an idealization.
 
 The definition we are about to give says: \emph{a real number is an oracle that answers consistently}. It does not say a real number is a decimal, a point, or a limit. It says a real number is what answers questions, provided the answers fit together the way answers about a single quantity must.
 
@@ -41,21 +43,21 @@ Each rule says something we already believe about a single quantity.
 \end{itemize}
 
 \begin{keyidea}
-A real number is a consistent way of answering \Yes\ or \No\ to every question ``is it in $\ival{a}{b}$?''. We never need to list the answers, only to be able to give any one of them on request.
+The five rules describe the whole pattern of true answers. Giving a program to supply any of these answers on request is an additional achievement.
 \end{keyidea}
 
 \section{Checking the rules for the square root of 2}
 
-The rule for $\sqrt2$ is: for $0 < a < b$, answer \Yes\ exactly when $a^2 \le 2 \le b^2$. For intervals that are not inside the positive numbers, Problem~\ref{p:sqrt2-full-test} gave the full test: \No\ if both ends are $\le 0$; otherwise \Yes\ exactly when the larger end squared is at least $2$ and the smaller end is $\le 0$ or has square at most $2$.
+Put the endpoints in order $a\le b$ and set $h(t)=\max(t,0)^2$. Answer \Yes\ exactly when $h(a)\le2\le h(b)$. This is the full test of Problem~\ref{p:sqrt2-full-test}. The zero in the formula matters when we cut $\ival{-3}{2}$ at $-2$.
 
 \begin{itemize}
   \item \emph{Existence}: $\ival{1}{2}$ is \Yes.
-  \item \emph{Consistency}: making $a$ smaller makes $a^2 \le 2$ easier, and making $b$ bigger makes $2 \le b^2$ easier.
-  \item \emph{Separation}: for $a < c < b$, $c^2$ is either below $2$ (then $\ival{c}{b}$ passes and $\ival{a}{c}$ fails) or above (the reverse). It is never equal, since $\sqrt2$ is not a fraction.
-  \item \emph{Singular}: no singleton is \Yes, since $c^2 \ne 2$.
-  \item \emph{Inward}: if $0 < a$ and $a^2 < 2 \le b^2$, we need a fraction $c$ with $a^2 < c^2 < 2$. The convergents $\tfrac75, \tfrac{41}{29}, \tfrac{239}{169}, \ldots$ of Chapter~5 have squares below $2$ by exactly $\tfrac{1}{q^2}$ (Problem~\ref{p:convergent-pm}), which eventually beats the gap $2 - a^2$. (If $a \le 0$, any small positive $c$ works.)
+  \item \emph{Consistency} follows because $h$ is nondecreasing.
+  \item \emph{Separation} follows by testing $h(c)$. Below $2$ we keep the right half, above $2$ the left.
+  \item \emph{Singular} holds since no rational has $h(c)=2$.
+  \item \emph{Inward} holds at both ends. Choose a positive fraction $d<\min(1,(b-a)/2)$ so small that $d(2|a|+2|b|+1)$ is smaller than both gaps $2-h(a)$ and $h(b)-2$. Moving either endpoint by $d$ changes $h$ by at most this product, by factoring the difference of squares. Thus even $\ival{a+d}{b-d}$ passes.
 \end{itemize}
-The same checks work for every $n$-th root; the solutions manual has the details.
+For positive radicands the same idea works with higher powers. If a rational cut gives equality, its singleton passes.
 
 \section{Fractions are real numbers}
 
@@ -82,7 +84,9 @@ Several useful facts follow from the five rules. Each is a short argument, sketc
 \begin{fact}
 Any two \Yes\ intervals of a real number overlap. Their overlap is again a \Yes\ interval.
 \end{fact}
-\noindent\emph{Sketch.} If $\ival{a}{b}$ and $\ival{c}{d}$ were \Yes\ and disjoint, say $b < c$, then the interval from $a$ to $d$ is \Yes\ by Consistency. Cut it at any point $m$ strictly between $b$ and $c$: both pieces contain a \Yes\ interval, so both are \Yes, against Separation. The overlap is handled the same way, by cutting at its ends. \qed
+\noindent\emph{Proof.} For disjoint \Yes\ intervals $\ival{a}{b},\ival{c}{d}$ with $b<c$, take \emph{two} distinct rational cuts in the gap. At each cut both halves of $\ival{a}{d}$ are \Yes\ by Consistency. Separation forces both cutting singletons to be \Yes, contradicting Singular.
+
+Containment settles nested intervals. Otherwise write $a<c\le b<d$. If $c=b$, cut $\ival{a}{d}$ there to get the singleton. For $c<b$, cut $\ival{a}{b}$ at $c$. If the overlap fails, $\ival{a}{c}$ passes. Together with $\ival{c}{d}$ this forces the singleton at $c$, so the overlap passes after all. \qed
 
 \begin{fact}
 A real number has \Yes\ intervals as narrow as we like.
@@ -92,7 +96,7 @@ A real number has \Yes\ intervals as narrow as we like.
 \begin{fact}
 Two real numbers that agree on every interval are the same real number. Two real numbers that differ give disjoint \Yes\ intervals.
 \end{fact}
-The first statement is the definition of ``same''. For the second, if $x$ and $y$ disagree on some interval, narrow \Yes\ intervals of each eventually stop overlapping; Chapter~9 uses this to put real numbers in order.
+For the second assertion see the proof in the solutions. Once a disjoint pair exists, any two \Yes\ intervals each narrower than half its gap are disjoint too, since each must meet its own member of the pair.
 
 \section{From methods to oracles}
 
@@ -102,7 +106,7 @@ Part~II produced \emph{sequences} of shrinking intervals: bisection's halves, th
 \end{center}
 If the sequence closes in on $\sqrt2$, this oracle is the $\sqrt2$ oracle. So the three methods are three strategies for one and the same number, and the oracle does not care which strategy we use. A sequence is a way to \emph{find} \Yes\ intervals; the oracle is the number.
 
-The rule ``overlaps every interval'' cannot be checked in finitely many steps in general: there are infinitely many intervals in the sequence. For the methods of Part~II it does not need to be, because each comes with a direct test that answers in one step. Chapter~9 returns to what happens when a finite check is not available.
+One disjoint term certifies \No. One term inside the proposed interval certifies \Yes. At an endpoint neither event need occur. For the roots we have a separate direct test.
 
 \teachingit
 
@@ -112,12 +116,11 @@ Stress that the definition is not circular. To check the rules for the $\sqrt2$ 
 
 \inratmath
 
-RatMath's built-in roots are oracles in the sense of this chapter: \texttt{sqrt(2)} produces narrower certified intervals on request (\textsf{More digits}). You can also run the direct test by hand: define $f(x) = x^2 - 2$ and check the signs at the two ends.
+Check the full test at the negative cut and at two positive fractions. The first input uses the clipped value zero.
 \begin{rix}
-f(x) = x\^{}2 - 2 & defined\\
-f(1.41) & -119/10000\\
-f(1.42) & 41/2500
+R\textasciigrave{}0\textasciicircum{}2 - 2\textasciigrave{} & -2 \\
+R\textasciigrave{}1.414\textasciicircum{}2 - 2\textasciigrave{} & -0.000604 \\
+R\textasciigrave{}1.415\textasciicircum{}2 - 2\textasciigrave{} & 89/40000
 \end{rix}
-Opposite signs mean \Yes. Asking a real number directly, as in \texttt{sqrt(2) in 1.41:1.42}, is on the RatMath wish list.
 
 \input{ch07-problems}

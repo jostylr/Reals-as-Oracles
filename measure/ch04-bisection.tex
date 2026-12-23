@@ -48,7 +48,7 @@ step & interval & midpoint $m$ & $m^2$ & keep \\
 After seven steps, $\sqrt2$ is in $\ival{1.4140625}{1.421875}$, of width $\tfrac{1}{128}$. Three more steps give $\ival{\tfrac{181}{128}}{\tfrac{1449}{1024}} = \ival{1.4140625}{1.4150390625}$, of width $\tfrac{1}{1024}$: we have pinned down $1.41$ and most of the next digit.
 \end{example}
 
-Bisection has two great virtues. It always works, for any question-answering rule, not just roots. And it is completely predictable: ten steps buy a factor of $1024$, roughly three decimal digits. Its weakness is that it is slow. Every digit costs more than three steps, and the denominators double at every step, whether or not that helps.
+Each continuing step halves the width. Ten steps buy a factor of $1024$. This measures progress even when the endpoints straddle a rounding boundary. Neither the number of settled decimal places nor the reduced denominators need change at a fixed rate.
 
 \section{Decimal search}
 
@@ -82,13 +82,12 @@ Make sure students record intervals, not just midpoints. A common slip is to rep
 
 \inratmath
 
-Define the test once and reuse it.
+At each midpoint check the sign of the square minus two.
 \begin{rix}
-f(x) = x\^{}2 - 2 & defined\\
-f(3/2) & 1/4\\
-f(5/4) & -7/16\\
-f(11/8) & -7/64
+R\textasciigrave{}1.5\textasciicircum{}2 - 2\textasciigrave{} & 1/4 \\
+R\textasciigrave{}1.25\textasciicircum{}2 - 2\textasciigrave{} & -7/16 \\
+R\textasciigrave{}1.375\textasciicircum{}2 - 2\textasciigrave{} & -7/64 \\
+R\textasciigrave{}1.4375\textasciicircum{}2 - 2\textasciigrave{} & 17/256
 \end{rix}
-A positive value means the midpoint is too big; negative means too small. For cube roots, define \texttt{g(x) = x\^{}3 - 2} and proceed the same way. RatMath's \texttt{sqrt(2)} and \texttt{2\^{}(1/3)} give certified intervals directly; bisection by hand shows how such intervals can be produced.
 
 \input{ch04-problems}

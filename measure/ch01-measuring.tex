@@ -2,13 +2,13 @@
 
 \section{What a ruler really says}
 
-Lay a ruler along the edge of a table. The edge ends somewhere past the 74~cm mark, between two of the little millimetre lines. If you are careful you will say the table is $74.3$~cm long. But look again: the edge does not land exactly on the $74.3$ line. It lands somewhere between $74.3$ and $74.4$, closer to one than the other, and the ruler has nothing finer to offer.
+Lay a calibrated ruler along a table edge with the zero aligned. Suppose you can see that the far end falls between the $74.3$ and $74.4$ cm marks. You could record the two ticks that bracket it.
 
-So what the ruler actually tells you is not a number. It is a pair of numbers with the length trapped between them:
+Ignoring alignment and calibration error, the two ticks guarantee
 \[
   74.3 \le \text{length} \le 74.4 \quad\text{(in cm).}
 \]
-Every measurement works this way. A kitchen scale that reads $412$~g means somewhere between about $411.5$ and $412.5$~g. A thermometer reading of $21.6^\circ$ means somewhere in a small range around it. A stopwatch, a speedometer, a GPS position: each gives a range, and the honest report is the range.
+Rounding is a different reading rule. A display that rounds to the nearest gram and reads $412$~g puts its input between $411.5$ and $412.5$~g, including both ties for safety. To say the same about the actual weight we would also need a bound on the instrument's own error.
 
 \begin{keyidea}
 A measurement does not produce a number. It produces an interval that traps the quantity being measured.
@@ -94,12 +94,11 @@ A common confusion is that $\pm$ notation and interval notation describe differe
 
 \inratmath
 
-The RatMath calculator accepts intervals with a colon, exactly as this book writes them, and does arithmetic on them exactly. It displays an interval in bracket form.
+Compute the side sum, perimeter and area of the garden bed.
 \begin{rix}
-2.4:2.5 + 1.1:1.2 & [3.5, 3.7]\\
-2.4:2.5 * 1.1:1.2 & [2.64, 3]\\
-9.8 \textpm{} 0.1 & [9.7, 9.9]
+R\textasciigrave{}2.4:2.5 + 1.1:1.2\textasciigrave{} & 3.5:3.7 \\
+R\textasciigrave{}2 * (2.4:2.5 + 1.1:1.2)\textasciigrave{} & 7:7.4 \\
+R\textasciigrave{}2.4:2.5 * 1.1:1.2\textasciigrave{} & 2.64:3
 \end{rix}
-Typing the garden-bed perimeter as \texttt{2*(2.4:2.5 + 1.1:1.2)} gives \texttt{[7, 7.4]}, matching the answer above.
 
 \input{ch01-problems}

@@ -110,10 +110,10 @@ $|\tfrac1y - \tfrac12| = \tfrac{|y - 2|}{2y}$. If $|y - 2| < \delta \le 1$ then 
 \end{solution}
 
 \begin{problem}
-Rounding to the nearest whole number is not continuous at $\tfrac12$. Show how the oracle procedure for ``is $\mathrm{round}(x)$ in $\ival{0.9}{1.1}$?'' can get stuck when $x = \tfrac12$ is not known to be exactly $\tfrac12$.
+Round ties upward. Show how an enclosure procedure for testing whether $\mathrm{round}(x)$ belongs to $\ival{0.9}{1.1}$ can stall at $x=\tfrac12$. What would exact oracle access change?
 \end{problem}
 \begin{solution}
-Every \Yes\ interval for $x$ contains points rounding to $0$ and points rounding to $1$, so the interval for $\mathrm{round}(x)$ is never inside or outside $\ival{0.9}{1.1}$. With a number such as $\tfrac12 + \tfrac g2$ from Chapter~9, no amount of narrowing settles it.
+Take $\ival{1/2-1/n}{1/2+1/n}$ for $n>2$. Each bracket includes points rounding to $0$ and points rounding to $1$. An exact oracle confirms the singleton at $1/2$, so the tie rule gives $1$.
 \end{solution}
 
 \begin{problem}
@@ -157,10 +157,10 @@ Let $x$ be the number of the oracle. By the Practice problem for $\sqrt2$ (whose
 \end{fullproof}
 
 \begin{problem}
-Show that a continuous function sends Cauchy sequences with rates to Cauchy sequences with rates, if its $\delta$ is given by a formula.
+Suppose a Cauchy sequence with a known rate stays in an interval on which $f$ has a supplied uniform modulus $\delta(\varepsilon)>0$. Give a rate for its image.
 \end{problem}
 \begin{solution}
-Given $\varepsilon$, let $\delta(\varepsilon)$ be the continuity formula and choose $N$ from the rate of $x_n$ for tolerance $\delta$. Then for $m, n \ge N$, $|x_m - x_n| < \delta$, so $|f(x_m) - f(x_n)| < \varepsilon$. This needs $\delta$ to work uniformly near the limit, which holds for the functions in this book on bounded intervals.
+Given $\varepsilon$, let $\delta(\varepsilon)$ be the continuity formula and choose $N$ from the rate of $x_n$ for tolerance $\delta$. Then for $m, n \ge N$, $|x_m - x_n| < \delta$, so $|f(x_m) - f(x_n)| < \varepsilon$.
 \end{solution}
 
 \begin{problem}
@@ -171,14 +171,14 @@ The quotient is $2x + h$ (for $h \ne 0$), so it is within $\varepsilon$ of $2x$ 
 \end{solution}
 
 \begin{problem}
-The standard theory says an increasing sequence bounded above has a limit. Explain why this cannot be turned into an oracle procedure in general, using Goldbach's number from Chapter~9.
+Can one procedure always approximate the limit of a computable nondecreasing sequence in $\ival{0}{1}$ to within $1/3$? Use the halting problem.
 \end{problem}
 \begin{solution}
-Let $x_n = 0$ if the first $n$ even numbers above $2$ pass Goldbach's test, and $x_n = 1$ from the first failure on. It is increasing and bounded by $1$, and its limit is $0$ or $1$. To answer ``is the limit in $\ival{-\tfrac12}{\tfrac12}$?'' would settle Goldbach's conjecture. The standard theorem asserts the limit exists; it gives no procedure.
+Given a program, put $x_n=1$ if it has halted by step $n$ and $0$ otherwise. An approximation to the limit within $1/3$ lies above $1/2$ exactly when it halts. A uniform procedure would decide halting.
 \end{solution}
 
 \begin{problem}
-Show that the decimal of $x$ can be computed from an oracle whenever $x$ is known not to be a fraction with a power of $10$ as denominator. Why is that condition not enough to make it fast?
+Given a refinement procedure and the promise that $x$ is no terminating decimal, how can you compute its digits? Why can this still be slow?
 \end{problem}
 \begin{solution}
 To get each digit, bisect until a \Yes\ interval lies between two consecutive cut points $\tfrac{m}{10^k}$ and $\tfrac{m+1}{10^k}$. Since $x$ is not a cut point, it is strictly between two, and narrow enough intervals eventually fit. But if $x$ is very close to a cut point, the narrowing needed is very fine, and nothing bounds it in advance.
@@ -225,7 +225,7 @@ $L$ enters squared, contributing about $0.2\%$; $s$ contributes about $1\%$. Imp
 A thermostat switches the heater on below $20^\circ$C and off above. Relate this to the rounding problem: why do thermostats use a gap (on below $19.5$, off above $20.5$)?
 \end{problem}
 \begin{solution}
-Near exactly $20^\circ$C, a sensor with noise would flip the switch rapidly, just as an oracle cannot settle which side of a cut a number is on. The gap is a margin, as in Chapter~9's margin comparisons: the decision is only made when the reading is clearly on one side.
+Near $20^\circ$C a noisy reading may cross the threshold repeatedly. Two distinct switching temperatures require a larger change before the switch reverses.
 \end{solution}
 
 \begin{problem}

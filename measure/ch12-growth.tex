@@ -57,20 +57,20 @@ The last step is a geometric sum, which Chapter~13 explains. So with $S_k = 1 + 
 \[
   e \text{ is in } \ival{S_k}{S_k + \tfrac{1}{k!\,k}} .
 \]
-
+The table rounds lower bounds down and upper bounds up.
 \begin{center}
 \begin{tabular}{rcc}
 \toprule
-$k$ & $S_k$ & $S_k + \tfrac{1}{k!\,k}$ \\
+$k$ & lower bound & upper bound \\
 \midrule
 $4$ & $2.70833$ & $2.71875$ \\
-$6$ & $2.718056$ & $2.718287$ \\
-$8$ & $2.71827877$ & $2.71828187$ \\
-$10$ & $2.7182818011$ & $2.7182818287$ \\
+$6$ & $2.718055$ & $2.718288$ \\
+$8$ & $2.71827876$ & $2.71828188$ \\
+$10$ & $2.7182818011$ & $2.7182818288$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-Ten terms give eight digits: $e \approx 2.71828182$. Each further term adds about one digit, and more as $k$ grows. That the series and the compound interest intervals describe the same number is checked in the solutions manual: every $\ival{S_k}{S_k + \tfrac{1}{k!k}}$ overlaps every $\ival{L_n}{U_n}$.
+Through $k=10$ the bounds agree on the first eight digits, $2.7182818$. Each further term adds about one digit, and more as $k$ grows. That the series and the compound interest intervals describe the same number is checked in the solutions manual: every $\ival{S_k}{S_k + \tfrac{1}{k!k}}$ overlaps every $\ival{L_n}{U_n}$.
 
 \section{Growth at any rate}
 
@@ -110,13 +110,11 @@ For the series, have students compute the tail bound for $k = 4$ by hand and che
 
 \inratmath
 
-RatMath sums series exactly and knows $e$ as a certified real.
+Compute a partial sum, its tail bound and their sum.
 \begin{rix}
-sum(1/k!, k, 0, 10) & 9864101/3628800\\
-e & 2.71828182845904\ldots\\
-(1 + 1/12)\^{}12 & 23298085122481/8916100448256\\
-ln(2) & 0.693147180559945\ldots
+R\textasciigrave{}2 + 1/2 + 1/6 + 1/24\textasciigrave{} & 65/24 \\
+R\textasciigrave{}1/(24*4)\textasciigrave{} & 1/96 \\
+R\textasciigrave{}65/24 + 1/96\textasciigrave{} & 87/32
 \end{rix}
-The first line is $S_{10}$ as an exact fraction. Adding \texttt{1/(10!*10)}, which is $\tfrac{1}{36288000}$, gives the upper bound. The third line is $L_{12}$, exactly, as a fraction; RatMath shows \texttt{e} and \texttt{ln(2)} as reals with digits it can certify.
 
 \input{ch12-problems}

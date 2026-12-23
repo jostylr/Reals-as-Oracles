@@ -2,8 +2,7 @@
 
 The library `ProbOracles` checks *probabilistic_oracles.tex*. It uses Mathlib, including
 its measure theory and its Hoeffding inequality, and, for Proposition 3.4 only, the library
-`Oracles`. Everything compiles with no `sorry` and no
-added axioms (only Lean's standard `propext`, `Classical.choice`, `Quot.sound`).
+`Oracles`. See the project README for build and verification instructions.
 
 In the built PDF, definitions, propositions, lemmas, theorems and remarks share one counter
 within each section.
@@ -22,10 +21,9 @@ made in the `.tex`.
 
    A counterexample to the statement as it was: let step 0 always succeed and return one of
    `K` different `x`-intervals `I_1, …, I_K`, each with probability `1/K`, with `K ≥ 8/p`. For
-   each `k`, let the run on the lower half of `I_k` be bad exactly on a part, of probability
-   `p/8`, of the event that step 0 returned `I_k`. Each run is then bad with probability
-   `p/8`, within its budget, and the run actually made at step 1 is bad with probability
-   `K · p/8 ≥ 1`.
+   each `k`, let the run on the lower half of `I_k` be bad exactly on the event that
+   step 0 returned `I_k`. Choose the lower halves distinct. Each fixed input has failure
+   probability `1/K ≤ p/8`. The selected run fails with probability one.
 
    What is true, and proved: Range alone gives `ℓ_{i+1} ≤ 2ℓ_i/3` on every run
    (`bisectStep_len`); if `P_i` is an `x`-interval and both runs at step `i` are good, so is
@@ -112,6 +110,8 @@ Smaller remarks, none of which affects a result:
 | Section 9.3 | `bounded_drift`, `kalman_fixed`, `kalman_fixed_pos`, `kalman_fixed_quantity`; `Bayes.lean`: `kalman_contract`, `kalman_tendsto` |
 
 ## Not formalized
+
+- The inversion of quantized Gaussian readings and the new discussion of trajectory assumptions. The individual bisection lemmas leave a fully adaptive random procedure to be formalized.
 
 - Theorem 3.6 as one statement about a constructed random procedure. Its three ingredients
   and the number of steps are checked separately, as listed above.

@@ -13,52 +13,45 @@ Here is a simple model. An instrument has a \emph{resolution} $\eta$, a positive
   \item \emph{can't tell} otherwise.
 \end{itemize}
 We call this a \emph{coarse oracle}. It follows versions of the five rules with a margin of $\eta$: \Yes\ intervals have width at least $2\eta$, any two of them overlap by at least $2\eta$, and so on. The research version of this idea, with more careful rules, is developed in the companion paper on coarse oracles.
-
+This idealized \emph{coarse oracle} accepts intervals containing a common bracket of radius $\eta$. A real instrument can instead supply a certified enclosure, answering by containment or disjointness and declining whenever neither applies.
 \begin{keyidea}
-Every real measurement and every finite computation is a coarse oracle. A real number is the idealization of a coarse oracle whose resolution can be made as small as we like.
+A deterministic error bound gives a guarantee under stated assumptions. A statistical uncertainty calls for a probability model. The companion paper on probabilistic oracles studies what happens when there is a chance of failure.
 \end{keyidea}
 
-A sequence of better and better instruments, with resolutions $\eta_1 > \eta_2 > \cdots$ shrinking to zero, whose \Yes\ answers all agree with one another, defines an oracle in the sense of Chapter~7, by the ``overlaps every interval'' rule. That step, from ``as fine as we have'' to ``as fine as we like'', is the idealization. It is a mathematical choice, not a physical fact, and it is worth knowing how far physics actually goes.
+Pairwise overlapping certified intervals whose widths tend to zero determine a unique number by Chapter~7. Getting such a sequence from instruments is an idealization.
 
 \section{How finely can we measure?}
 
-The table lists some of the most precise measurements ever made. ``Relative precision'' is the width of the interval divided by the size of the quantity.
+Relative width means full width divided by the absolute value of a nonzero reference quantity. Here are three different questions easily confused.
 \begin{center}
 \small
 \begin{tabular}{p{4.4cm}p{2.6cm}p{6.4cm}}
 \toprule
-quantity & relative precision & notes \\
+quantity & scale & what is reported \\
 \midrule
-frequency of an optical atomic clock & $8 \times 10^{-19}$ & strontium lattice clock, JILA, 2024; single-ion lutetium clocks reported about $1 \times 10^{-19}$ in late 2025 \\
-change in length of a 4~km detector arm & about $4 \times 10^{-23}$ & LIGO detects changes of $\tfrac{1}{10{,}000}$ of a proton's width; this is a change, not an absolute length \\
-magnetic moment of the electron & $1.3 \times 10^{-13}$ & Northwestern University, 2023 (0.13 parts per trillion) \\
-fine-structure constant & $8.1 \times 10^{-11}$ & Paris, 2020 (81 parts per trillion) \\
-a ruler & about $10^{-3}$ & a millimetre on a metre stick \\
+JILA strontium clock & $8.1\times10^{-19}$ & fractional systematic uncertainty (2024) \\
+LIGO arm length & about $10^{-19}$ m & scale of detectable change (illustrative) \\
+calibrated metre rule & $10^{-3}$ & relative width for a one-millimetre bracket at one metre, ignoring other errors \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The best measurements of any physical quantity reach about $18$ or $19$ significant digits. Nothing in the physical world has been measured to $25$ digits, and there are reasons (atomic size, quantum noise, the stability of the universe's own clocks) to think nothing ever will be, for most quantities.
+See the \href{https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=957640}{clock study} and \href{https://www.ligo.caltech.edu/WA/page/facts}{LIGO's instrument description}. Sensitivity to change and uncertainty in an absolute measurement answer different questions. Neither sets a universal ceiling on precision.
 
 Since 2019 the International System of Units (SI) defines its units by fixing exact values of constants: the speed of light is exactly $299{,}792{,}458$~m/s, and the second is exactly $9{,}192{,}631{,}770$ cycles of a particular caesium transition. These are definitions, not measurements. Every measurement of a real length or time is still an interval.
 
 \section{How finely can we compute?}
 
-Computing is very different from measuring: there is no instrument in the way, only time and memory.
-\begin{itemize}
-  \item In December 2025, a team at the technology site StorageReview computed $\pi$ to $314$ trillion digits. It took $110$ days on a server with two $192$-core processors, $1.5$ terabytes of memory and $40$ solid-state drives, and used about $4{,}300$ kilowatt-hours of electricity.
-  \item NASA's Jet Propulsion Laboratory uses $15$ decimal places of $\pi$, $3.141592653589793$, for its most precise interplanetary navigation. At the distance of the Voyager~1 probe, about $32$ billion km, that is accurate to about $1.5$~cm around the whole circle. About $37$ decimal places would give the circumference of the known universe to within the width of a hydrogen atom.
-  \item Ordinary computer arithmetic (``double precision'') keeps $53$ binary digits, about $16$ decimal digits, for every number. It is fast because every number takes the same small space. That is already more precise than almost any measurement.
-\end{itemize}
+Suppose a circular path has diameter $10^6$ metres. Using an approximation to $\pi$ within $10^{-10}$ changes the circumference by at most $10^{-4}$ metres if the diameter is exact. An uncertainty of one metre in the diameter already contributes more than three metres of uncertainty in the circumference. Which measurement would you improve first?
 
-So computation outruns measurement by trillions of digits. The digits of $\pi$ past the first forty describe nothing physical; they are pure mathematics, and computing them tests hardware and algorithms.
+Ordinary binary64 arithmetic uses $53$ significant binary digits for normal numbers, about $16$ decimal digits. Computational precision and input uncertainty are separate choices.
 
 \section{Why the usual approach was good enough}
 
-For three centuries, science used real numbers as if they were infinite decimals, computed with a handful of digits, and tracked uncertainty informally with ``significant figures''. This worked, for good reasons.
+Here are three reasons to use exact real numbers as an idealization even with limited observations.
 \begin{itemize}
-  \item \textbf{Measurement was the bottleneck.} When inputs are known to $4$ digits, computing with $8$ digits is plenty, and the infinite tail of a real number never matters.
-  \item \textbf{Most calculations are stable.} Small changes in inputs produce small changes in outputs. Rounding errors stay small, and a few guard digits cover them.
+  \item \textbf{Measurement error.} In our example the uncertainty in the diameter dominates.
+  \item \textbf{Stability.} In a well-conditioned problem a stable algorithm can keep numerical errors small.
   \item \textbf{The idealization simplifies theory.} Calculus is much cleaner with exact real numbers than with intervals of uncertain width. The theorems of calculus are statements about what holds however fine the measurement, which is exactly what idealization provides.
 \end{itemize}
 
@@ -90,7 +83,7 @@ This view makes three things clear that are often left vague.
 
 \teachingit
 
-A good opening is to ask students how many digits of $\pi$ they think engineers use. Most guess high. The JPL figure of $15$ decimals, and the hydrogen-atom figure of $37$, make the point that the endless digits are mathematics, not engineering.
+Ask the class to budget the errors in the circumference example. How many decimal places would they buy if a digit cost as much as a better ruler?
 
 For coarse oracles, use a real instrument with a visible resolution, such as a kitchen scale, and ask questions near and away from its readings. Have students classify each question as \Yes, \No\ or \emph{can't tell}.
 
@@ -98,12 +91,11 @@ The Patriot and Vancouver stories are useful for students headed into programmin
 
 \inratmath
 
-RatMath shows how much of a result is certain.
+Compare the tagged sum with bare JavaScript. Then compute relative radius and full relative width.
 \begin{rix}
-(9.8 \textpm{} 0.1) * 2 & [19.4, 19.8]\\
-0.1 + 0.2 & 3/10\\
-pi & 3.14159265358979\ldots
+R\textasciigrave{}0.1 + 0.2\textasciigrave{} & 0.3 \\
+R\textasciigrave{}1/1000000\textasciigrave{} & 0.000001 \\
+R\textasciigrave{}2/1000000\textasciigrave{} & 1/500000
 \end{rix}
-Typed decimals are exact in RatMath, so $0.1 + 0.2$ is exactly $\tfrac{3}{10}$, unlike in double-precision arithmetic. The \textsf{Open up} view of a computed real shows how many digits each step needs for the answer to reach a requested accuracy, which is the planning of Chapter~8 done automatically.
 
 \input{ch10-problems}

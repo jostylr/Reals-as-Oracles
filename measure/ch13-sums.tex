@@ -52,7 +52,7 @@ Add these from $k = n+1$ to $k = m$; most terms cancel (the sum \emph{telescopes
 \[
   \frac{1}{n+1} - \frac{1}{m+1} < \sum_{k=n+1}^{m} \frac{1}{k^2} < \frac{1}{n} - \frac1m .
 \]
-So the whole tail is at most $\tfrac1n$, and it is at least $\tfrac{1}{n+1}$ once $m$ is large. Using both ends,
+Letting $m$ tend to infinity gives a tail between $\tfrac{1}{n+1}$ and $\tfrac1n$. The lower bound applies to the full tail. Using both ends,
 \[
   \text{the sum is in } \ival{S_n + \tfrac{1}{n+1}}{S_n + \tfrac{1}{n}}, \quad\text{width } \tfrac{1}{n(n+1)} .
 \]
@@ -103,7 +103,11 @@ $20$ & $0.668771$ & $0.716390$ \\
 If the terms alternate in sign, shrink in size at every step, and shrink to zero, then any two consecutive partial sums trap the sum, and the intervals $\ival{S_n}{S_{n+1}}$ define a real number.
 \end{fact}
 
-This sum is $\ln 2$: the intervals overlap Chapter~12's $\ival{0.693}{0.694}$, and that check is a problem. But the intervals are slow: three digits take about a thousand terms. The series of Chapter~12 is far better for computing $\ln 2$; this one is better for surprising people.
+Overlap with Chapter~12's bracket for $\ln 2$ checks the arithmetic. Here is an optional calculus proof of equality. In
+\[
+ \frac{1}{1+t}=\sum_{j=0}^{N-1}(-t)^j+\frac{(-t)^N}{1+t}
+\]
+integrate from $0$ to $1$. The left side gives $\ln 2$, the sum gives our first $N$ terms and the final integral has absolute value at most $\int_0^1 t^N\,dt=1/(N+1)$. That tends to zero. Chapter~12's series is much faster.
 
 \begin{sidebar}
 \textbf{Order matters.} Rearranging the terms of an alternating sum can change its value. Take two positive terms for each negative one: $1 + \tfrac13 - \tfrac12 + \tfrac15 + \tfrac17 - \tfrac14 + \cdots$. This uses the same numbers, yet it adds up to $\tfrac32 \ln 2$. Riemann showed a rearrangement can reach any value at all. The intervals depend on the order you add, so the order is part of the definition.
@@ -159,16 +163,11 @@ The golden ratio is a good place to let students discover patterns. Give them a 
 
 \inratmath
 
-RatMath adds partial sums exactly and recognizes repeating decimals.
+Compute a partial sum of inverse squares, then add the bracket for its full tail.
 \begin{rix}
-sum(1/2\^{}k, k, 0, 10) & 2047/1024\\
-0.\#142857 & 1/7\\
-sum(1/k\^{}2, k, 1, 10) & 1968329/1270080\\
-sum((-1)\^{}(k+1)/k, k, 1, 10) & 1627/2520\\
-f(x) = 1 + 1/x & defined\\
-f(f(f(f(1)))) & 8/5\\
-pi\^{}2/6 & 1.64493406684822\ldots
+R\textasciigrave{}1 + 1/4 + 1/9\textasciigrave{} & 49/36 \\
+R\textasciigrave{}49/36 + 1/4:1/3\textasciigrave{} & 29/18:61/36 \\
+R\textasciigrave{}1 - 1/2 + 1/3 - 1/4\textasciigrave{} & 7/12
 \end{rix}
-To get an interval, add the tail bound yourself: \texttt{sum(1/k\^{}2, k, 1, 10) + 1/10} is the upper end for the reciprocal squares.
 
 \input{ch13-problems}

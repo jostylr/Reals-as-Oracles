@@ -234,6 +234,36 @@ theorem gen_eq_iff [DenselyOrdered V] (hF : C.IsBracketing F) (hG : C.IsBracketi
     have h2 := (gen_isRelation hU).eq_gen hG (subset_union_right.trans (subset_gen hU))
     rw [← h1, ← h2]
 
+/-- Proposition 7.1. Crosswise intersection of the original members suffices,
+even though pairwise intersection alone need not imply centeredness. -/
+theorem gen_eq_iff_cross [DenselyOrdered V] (hF : C.IsBracketing F) (hG : C.IsBracketing G) :
+    C.gen F = C.gen G ↔ ∀ A ∈ F, ∀ B ∈ G, (A ∩ B).Nonempty := by
+  constructor
+  · intro h A hA B hB
+    have hU := (gen_eq_iff hF hG).mp h
+    exact hU.cap_nonempty (cap_inter (subset_cap (F ∪ G) (Or.inl hA))
+      (subset_cap (F ∪ G) (Or.inr hB)))
+  · intro hcross
+    apply (gen_isRelation hF).eq_gen hG
+    intro B hB
+    refine ⟨hG.poly hB, ?_⟩
+    intro K hK
+    by_contra hempty
+    rw [not_nonempty_iff_eq_empty] at hempty
+    obtain ⟨ℓ, s, t, hst, hs, ht⟩ :=
+      C.separate B (hG.poly hB) K (cap_subset_poly hF.centered hF.poly hK) hempty
+    obtain ⟨a, hsa, hat⟩ := exists_between hst
+    obtain ⟨b, hab, hbt⟩ := exists_between hat
+    obtain ⟨A, hA, hm⟩ := hF.narrow ℓ a b hab.ne
+    obtain ⟨p, hpA, hpB⟩ := hcross A hA B hB
+    obtain ⟨q, hqA, hqK⟩ := hF.centered.cap_nonempty (cap_inter (subset_cap F hA) hK)
+    have hits : ∀ u, s < u → u < t → ¬ C.Misses A ℓ u := by
+      intro u hsu hut hmiss
+      rcases C.side A (hF.poly hA) ℓ u hmiss with hlt | hgt
+      · exact absurd (hlt q hqA) (not_lt.2 (hut.le.trans (ht q hqK)))
+      · exact absurd (hgt p hpA) (not_lt.2 ((hs p hpB).trans hsu.le))
+    exact hm.elim (hits a hsa hat) (hits b (hsa.trans hab) hbt)
+
 /-- (d) Roots: if the single point `p` is a polytope, the polytopes containing `p` form a
 relation, and it is the only relation that has `{p}` as a member. -/
 theorem isRelation_point [DenselyOrdered V] {p : P} (hp : {p} ∈ C.poly) :

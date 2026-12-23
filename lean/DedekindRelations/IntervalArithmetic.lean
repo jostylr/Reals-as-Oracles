@@ -281,7 +281,7 @@ theorem exists_inv_mem_of_one_mem_hull {a b c d : F} (h1 : mulLo a b c d ≤ 1)
   · obtain ⟨p, hp, hp0, e⟩ := edge' a b d h
     exact ⟨p, hp, hp0, e ▸ bet_right c d⟩
 
-/-- Proposition 11.3: for `x ≠ 0̄`, an interval `J` is a `1/x`-interval exactly when `1 ∈ I · J`
+/-- Proposition 11.4: for `x ≠ 0̄`, an interval `J` is a `1/x`-interval exactly when `1 ∈ I · J`
 for every `x`-interval `I`. -/
 theorem Relation.inv_rel_iff {x : Relation F} (hx : x ≠ 0) {c d : F} :
     (x⁻¹).rel c d ↔ ∀ a b, x.rel a b → mulLo a b c d ≤ 1 ∧ 1 ≤ mulHi a b c d := by
@@ -366,7 +366,7 @@ theorem exists_short_inv_base {D : Set F} [IsBase D] {x : Relation F} (hx : x �
     · rw [abs_of_neg (by linarith)]; linarith
     · rw [abs_le]; constructor <;> linarith
 
-/-- Proposition 11.3, second statement: over a base `D`, an interval `J` is a `1/x`-interval
+/-- Proposition 11.4, second statement: over a base `D`, an interval `J` is a `1/x`-interval
 exactly when `1 ∈ I · J` for every `x`-interval `I` with ends in `D`.  (That `D` contains `1`
 and is closed under multiplication is not needed for this; it keeps the products in `D`.) -/
 theorem Relation.inv_rel_iff_base {D : Set F} [IsBase D] {x : Relation F} (hx : x ≠ 0)

@@ -326,7 +326,7 @@ so the members of $f[x]$ pairwise meet, and their radii are arbitrarily small. S
 
     (c) The balls in question form a fine family by the computation above, and it is contained in $f[x]$ because $\mathcal{F} \subseteq x$. So $\overline{f}(x)$ contains it, and it generates $\overline{f}(x)$ by the uniqueness in Theorem~\ref{thm:generation}.
 
-    (b) and (d). Let $A$ be an $x$-ball and $B$ a $y$-ball, with images $A' = \ball{f(c_A)}{K r_A}$ and $B' = \ball{f(c_B)}{K r_B}$, which are balls of $\overline{f}(x)$ and $\overline{f}(y)$. Then $\spn{A'}{B'} \leq K \spn{A}{B}$, so $\cd(\overline{f}(x), \overline{f}(y)) \leq K \spn{A}{B}$, and taking the infimum gives the Lipschitz bound. If $f$ is an isometry, then $K = 1$ and $\gap{A'}{B'} = \gap{A}{B}$, so by Lemma~\ref{lem:distance}, $\cd(\overline{f}(x), \overline{f}(y)) \geq \gap{A}{B}$ for all such pairs and hence $\cd(\overline{f}(x), \overline{f}(y)) \geq \cd(x,y)$. Two continuous maps that agree on the dense set of rooted families agree everywhere.
+    (b) and (d). Let $A$ be an $x$-ball and $B$ a $y$-ball, with images $A' = \ball{f(c_A)}{K r_A}$ and $B' = \ball{f(c_B)}{K r_B}$, which are balls of $\overline{f}(x)$ and $\overline{f}(y)$. Then $\spn{A'}{B'} \leq K \spn{A}{B}$, so $\cd(\overline{f}(x), \overline{f}(y)) \leq K \spn{A}{B}$, and taking the infimum gives the Lipschitz bound. If $f$ is an isometry, take $K=1$ in the construction. By uniqueness this gives the same extension, and $\gap{A'}{B'} = \gap{A}{B}$, so by Lemma~\ref{lem:distance}, $\cd(\overline{f}(x), \overline{f}(y)) \geq \gap{A}{B}$ for all such pairs and hence $\cd(\overline{f}(x), \overline{f}(y)) \geq \cd(x,y)$. Two continuous maps that agree on the dense set of rooted families agree everywhere.
 \end{proof}
 
 Only Lipschitz maps are treated, to keep the radii explicit. A uniformly continuous map is handled in the same way, using balls $\ball{f(c)}{\varepsilon}$ for those $x$-balls $\ball{c}{r}$ such that $d(p,q) \leq 2r$ implies $d_M(f(p), f(q)) \leq \varepsilon$.
@@ -389,7 +389,7 @@ A finite set $a_1, \ldots, a_n$ of points of $E$ is an \textbf{$\varepsilon$-net
     Let $0 < \eta < s - r$. By Fine there is an $x$-ball $\ball{e}{t}$ with $t \leq \eta$. It meets $\ball{c}{r}$, so $d(c,e) \leq r + \eta < s$ and $e$ is in $\ball{c}{s}$. Hence $d(a_i, e) \leq \varepsilon$ for some $i$, and $\ball{a_i}{\varepsilon + \eta}$ encloses $\ball{e}{t}$ and is an $x$-ball. There are finitely many indices, so some $i$ arises for arbitrarily small $\eta$. For that $i$, $\ball{a_i}{\varepsilon + \eta}$ is an $x$-ball for arbitrarily small $\eta > 0$, hence for all $\eta > 0$ by Consistency, and $\ball{a_i}{\varepsilon}$ is an $x$-ball by Closed.
 \end{proof}
 
-The slightly larger radius $s$ is needed because the point being located may be at distance exactly $r$ from $c$ and not in $E$. Several of the balls $\ball{a_i}{\varepsilon}$ may be $x$-balls. In \Dref{} that happens only at a root; here it is the normal situation, since small balls overlap.
+The slightly larger radius $s$ is needed because the point being located may be at distance exactly $r$ from $c$ and not in $E$. Several of the balls $\ball{a_i}{\varepsilon}$ may be $x$-balls. For the two halves of a single interval split in \Dref{} this happens only at a root. Arbitrary overlapping intervals, like overlapping balls, may share an unrooted point.
 
 A metric space has \textbf{finitely covered balls} if every ball has an $\varepsilon$-net for every $\varepsilon > 0$. The rational points of a Euclidean space with any of the usual distances are an example, as is any space in which closed balls are compact. Infinite dimensional normed spaces are not.
 
@@ -401,7 +401,7 @@ A metric space has \textbf{finitely covered balls} if every ball has an $\vareps
     A locating family has the property. Conversely, an $x$-ball $\ball{c}{r}$ exists, $\ball{c}{r+1}$ has an $\varepsilon$-net, and the property gives an $x$-ball of radius $\varepsilon$. So $x$ has the Fine property, and Shrinking follows by Lemma~\ref{lem:fine}.
 \end{proof}
 
-So in such spaces Shrinking may be replaced by a statement of the same form as Separation: when an $x$-ball is covered by finitely many small balls, one of them is an $x$-ball.
+Thus Separation here requires a cover of a slightly larger ball. For example let $E=\{0\}\cup\{1+1/n:n\geq1\}$ with its usual distance. The point $1$ in the completion has the closed ball of center $0$ and radius $1$ as a member. Its trace on $E$ consists of $0$ alone. For $0<\varepsilon<1$ the single center $0$ gives an $\varepsilon$-net of this trace, yet its $\varepsilon$-ball misses $1$. This is why the enlargement $s>r$ appears in the proposition.
 
 \subsection{Oracles}
 

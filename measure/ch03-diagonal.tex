@@ -53,7 +53,7 @@ Is $d$ in $\ival{1.41}{1.42}$? Compute $1.41^2 = 1.9881$ and $1.42^2 = 2.0164$. 
 Each answer is a finite computation with fractions, and the answers fit together exactly as measurements of a single length should. Any two \Yes\ intervals overlap (they both contain $d$). And any \Yes\ interval can be replaced by a narrower \Yes\ interval inside it: split it at its midpoint and test the halves. The next three chapters develop efficient ways to do that narrowing, and Chapter~7 takes the decisive step of saying that this ability to answer questions is \emph{all there is} to the number.
 
 \begin{keyidea}
-The square root of 2 is not a fraction. But for every interval with fraction endpoints, we can decide by a finite computation whether the square root of 2 lies in it.
+The square root of 2 is not a fraction. But for every interval with fraction endpoints, we can decide by a finite computation whether the square root of 2 lies in it. This direct test gives extra information. A method for finding narrower intervals alone might keep us waiting at an endpoint.
 \end{keyidea}
 
 A note on equality. Because $2$ is never the square of a fraction, the test $a^2 \le 2 \le b^2$ is never close to a tie that we cannot resolve: $a^2$ is a fraction and differs from $2$, so the comparison always comes out strictly one way. For numbers like the square root of $4$, the test sometimes lands exactly on an endpoint, and then the number \emph{is} that fraction. This difference between ``hit exactly'' and ``always strictly on one side'' will matter later.
@@ -76,13 +76,11 @@ Some students resist the conclusion: ``but $1.41421356\ldots$ is right there on 
 
 \inratmath
 
-RatMath squares fractions exactly and compares the result.
+Square the proposed endpoints. Which one is too small?
 \begin{rix}
-(99/70)\^{}2 & 9801/4900\\
-1.41\^{}2 <= 2 & true\\
-1.42\^{}2 <= 2 & false\\
-sqrt(2) & 1.41421356237309\ldots
+R\textasciigrave{}1.41\textasciicircum{}2\textasciigrave{} & 1.9881 \\
+R\textasciigrave{}1.42\textasciicircum{}2\textasciigrave{} & 2.0164 \\
+R\textasciigrave{}1.43\textasciicircum{}2\textasciigrave{} & 2.0449
 \end{rix}
-The last line is RatMath's own interval for the square root of 2, shown by its proven digits. Press \textsf{More digits} to narrow it.
 
 \input{ch03-problems}

@@ -45,10 +45,10 @@ $g \le \tfrac1{100}$ unless a counterexample $n$ has $2^{-n} > \tfrac{1}{100}$, 
 \end{solution}
 
 \begin{problem}
-Explain the difference between the questions ``is $x = 3$?'' and ``is $x$ within $10^{-12}$ of $3$?'' for a number $x$ given by an oracle.
+With $\varepsilon=10^{-12}$ compare access to an exact oracle and access to refinements alone. Can you decide $x=3$? What can you certify about $|x-3|$?
 \end{problem}
 \begin{solution}
-The first may never be settled by narrowing. The second is always settled: get a \Yes\ interval of width below $10^{-12}/2$, and see whether it overlaps $\ival{3 - 10^{-12}/2}{3 + 10^{-12}/2}$ or not; either outcome answers a version of the question with margin.
+Ask the exact oracle about $\ival{3}{3}$ or $\ival{3-\varepsilon}{3+\varepsilon}$. With refinements alone, either query can stall at an endpoint. Instead use the overlapping alternatives in the chapter. Missing the inner interval proves distance greater than $\varepsilon/2$, which still allows $x=3+3\varepsilon/4$.
 \end{solution}
 
 \begin{problem}
@@ -147,24 +147,24 @@ If $g = 0$, then $\ival{0}{0}$ is \Yes\ and Inward is only needed for \Yes\ inte
 \end{solution}
 
 \begin{problem}
-Suppose an oracle answers \Yes\ to $\ival{a}{b}$ for all $a < 0 < b$, and we are told the number is either $0$ or a positive power of $\tfrac12$. Explain why ``is the number positive?'' is equivalent to ``is $\ival{-1}{0}$ a \No\ interval?''.
+Suppose an oracle represents a nonnegative number, and we are told the number is either $0$ or a positive power of $\tfrac12$. Explain why ``is the number positive?'' is equivalent to ``is $\ival{-1}{0}$ a \No\ interval?''.
 \end{problem}
 \begin{solution}
 If the number is $0$, $\ival{-1}{0}$ is \Yes. If it is $2^{-n} > 0$, it is not in $\ival{-1}{0}$, so \No.
 \end{solution}
 
 \begin{problem}
-A computable irrational number is one with an oracle that a program can run. Show that every interval question about it is answered by the program in finite time.
+A computable number has a program giving arbitrarily narrow certified enclosures. If it is irrational, explain how to answer every closed rational interval query.
 \end{problem}
 \begin{solution}
-The program answers each question directly; it is the oracle. The point of the problem is that comparisons \emph{between} such a number and a fraction $q$ are also settled: $x \ne q$ since $x$ is irrational, so narrowing $x$ eventually gives a \Yes\ interval not containing $q$.
+Keep narrowing until the enclosure lies inside or is disjoint. The positive distances to both rational endpoints guarantee termination.
 \end{solution}
 
 \begin{problem}
-Two computable irrationals $x$ and $y$ are given. Can their equality be undecidable? Give a reason or example.
+Can one algorithm decide equality of any two computable irrationals even given programs for their exact oracles? Use the fact that no algorithm decides whether an arbitrary program halts.
 \end{problem}
 \begin{solution}
-Yes. Let $y = \sqrt2 + g$ with $g$ the Goldbach number. $y$ is computable (sums of computable numbers are computable), and irrational unless $g$ makes it rational, which it does not since $g$ is rational. Deciding $y = \sqrt2$ is deciding $g = 0$.
+For program $e$ let $g_e=2^{-t}$ if it first halts at step $t$, and $0$ if it runs forever. After $N$ steps we know the value or have $\ival{0}{2^{-N}}$. Thus we can uniformly refine $y_e=\sqrt2+g_e$. It is irrational since $g_e$ is rational, so the preceding solution supplies an exact oracle uniformly. Comparing $y_e$ for equality with $\sqrt2$ would decide nonhalting and hence halting. No such uniform comparison exists.
 \end{solution}
 
 \begin{problem}

@@ -1,20 +1,26 @@
 # Lean check of `dedekind-relations.tex`
 
-This folder is a Lean 4 project that states and proves the results of
-*dedekind-relations.tex*. Everything in it compiles with no `sorry` and no added axioms
-(only Lean's standard `propext`, `Classical.choice`, `Quot.sound`).
+The first library implements the foundations of *Real Numbers as Betweenness Relations*.
+The files below map statements to their Lean counterparts. An ordered encoding verifies
+the corresponding statements, leaving the order-free arguments in the paper to be read
+on their own. The characterization of roots via the real isomorphism also leaves the
+book's direct five-rule verification as a separate proof.
 
-The library `Oracles` in the same project does the same for *oracles_short.tex*; see
+The additions on crosswise intersection, repeated completion and wall refinement await
+a fresh build with the pinned toolchain. Run the commands below to check the
+libraries and report the axiom dependencies of these new proofs.
+
+The library `Oracles` treats *Real Numbers from Oracles*. See
 [`Oracles/README.md`](Oracles/README.md) for its findings and its map of statements.
 
 Four further libraries check the later papers. Each uses only Mathlib and has its own README
 with findings, the encoding, a map of statements, and a list of what is not formalized:
 
-- [`MetricBalls/README.md`](MetricBalls/README.md) for *metric.tex* (all results).
+- [`MetricBalls/README.md`](MetricBalls/README.md) for *metric.tex* (including Lipschitz extension).
 - [`MedianConvex/README.md`](MedianConvex/README.md) for *median_convex.tex* (Part I in full;
   Part II from the quoted facts about polytopes).
 - [`LinearStructures/README.md`](LinearStructures/README.md) for *linear_structures.tex*
-  (Sections 2 to 4, with the theorem on completion along lines).
+  (selected results from Sections 2 to 4 and 8).
 - [`ProbOracles/README.md`](ProbOracles/README.md) for *probabilistic_oracles.tex*.
 
 `lake build` builds all six libraries.
@@ -24,14 +30,14 @@ with findings, the encoding, a map of statements, and a list of what is not form
     cd lean
     lake exe cache get   # downloads prebuilt Mathlib, about 5 minutes
     lake build
+    lake env lean Audit.lean
 
 Lean `v4.37.1` and Mathlib `v4.37.1` are pinned in `lean-toolchain` and `lake-manifest.json`.
 Mathlib is fetched into `lean/.lake/`, which is ignored by git. Nothing external is committed.
 
 ## What was found
 
-The mathematics holds up. Four places needed a change of wording. All four changes have
-been made in the `.tex` in this pull request; they are described here as they were found.
+The original formalization led to four changes of wording. These notes record the issues before correction.
 
 1. **Dependence on the base, definition of "continuous at x" (Section 10.3).** As written, the
    `x`-interval `I` may be the singleton at a root of `x`. Then the condition holds at every
@@ -118,9 +124,9 @@ been made in the `.tex` in this pull request; they are described here as they we
 | Lemma 11.1 | `compatible_add` and the like, `Relation.ofPoint_add` and the like, `isFineFamily_addFam`, `generate_addFam` and the like |
 | Theorem 8 Identities | `Expr.identity` |
 | Cor 11.2 | `Relation.instField`, `Relation.ofPointHom` |
-| Prop 11.3 Reciprocals by multiplication | `Relation.inv_rel_iff`, and `Relation.inv_rel_iff_base` over a base `D` |
+| Prop 11.3 | `Relation.instIsStrictOrderedRing`, `Relation.instArchimedean`, `Relation.exists_isLUB_of_bddAbove` |
+| Prop 11.4 Reciprocals by multiplication | `Relation.inv_rel_iff`, and `Relation.inv_rel_iff_base` over a base `D` |
 | Section 11, decimal `1/3` | `third_rel_iff` |
-| Prop 11.4 | `Relation.instIsStrictOrderedRing`, `Relation.instArchimedean`, `Relation.exists_isLUB_of_bddAbove` |
 | Section 11, Archimedean needed | `isCoarse_add_gapRelation`, `not_compatible_add_gapRelation` |
 | Lemma 12.1 | `IsOrdCut.disjoint`, `IsOrdCut.mem_lt_of_lt`, `IsOrdCut.mem_gt_of_lt`, `IsOrdCut.mem_le_of_le`, `IsOrdCut.mem_ge_of_le`, `IsOrdCut.eq_of_subset`, `IsOrdCut.isLowerCut`, `IsLowerCut.compl_eq_upperBounds`, `IsLowerCut.compl_upward`, `IsLowerCut.compl_infinite` |
 | Prop 12.2 | `IsLowerCut.existsUnique_isOrdCut` |
@@ -139,7 +145,7 @@ been made in the `.tex` in this pull request; they are described here as they we
   operations on lower cuts: the sum, the negative, and the product of positive cuts
   (`RudinCuts.lean`). Theorem 10 is proved for any ordered field that contains the base as a
   dense subfield, and `Relation.realIso` gives the isomorphism with Mathlib's `ℝ`.
-- **Proposition 11.3 over a base.** `Relation.inv_rel_iff_base` needs only that `D` is a base.
+- **Proposition 11.4 over a base.** `Relation.inv_rel_iff_base` needs only that `D` is a base.
   That `D` contains `1` and is closed under multiplication is not used.
 - **The `n`-th root and `√2`.** `nthRoot` is taken from Mathlib's `ℝ` through `realIso`, and
   `nthRoot_rel` shows that its intervals are the ones the paper describes. So the paper's

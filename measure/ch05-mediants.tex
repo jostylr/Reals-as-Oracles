@@ -43,11 +43,11 @@ After eleven tests, $\sqrt2$ is in $\ival{\tfrac{41}{29}}{\tfrac{99}{70}}$, an i
 At every stage the two endpoints are Farey neighbours: $rq - ps = 1$. This is true at the start ($1 \cdot 1 - 0 \cdot 0 = 1$) and Chapter~2 showed that a mediant is a neighbour of each parent, so it stays true forever. Two consequences follow at once.
 
 \begin{fact}
-Each interval $\ival{\tfrac{p}{q}}{\tfrac{r}{s}}$ produced by the mediant method has width exactly $\dfrac{1}{qs}$.
+Each interval $\ival{\tfrac{p}{q}}{\tfrac{r}{s}}$ with finite endpoints produced by the mediant method has width exactly $\dfrac{1}{qs}$.
 \end{fact}
 
 \begin{fact}
-Each mediant is the fraction with the smallest denominator in the interval it splits.
+Between finite Farey neighbours the mediant has the least denominator among fractions \emph{strictly between} them. At the initial unbounded end, $1/0$ is a marker. Beside $p/1$ the next test is $(p+1)/1$, the least integer above $p$.
 \end{fact}
 
 So the mediant method never wastes effort on complicated fractions. Every fraction it tests is the simplest one that could still be the answer. In particular, if the root \emph{is} a fraction, the method will hit it exactly. For $\sqrt{\tfrac{25}{9}}$ it tests $\tfrac11$, $\tfrac21$, $\tfrac32$, $\tfrac53$ and stops, where bisection would run forever.
@@ -114,12 +114,12 @@ Then switch to $\sqrt2$ and let students discover that the game never ends. Writ
 
 \inratmath
 
-RatMath writes continued fractions with \texttt{.\textasciitilde}: the run lengths go after the whole part, separated by \texttt{\textasciitilde}.
+Compare successively longer continued fractions with the direct square test.
 \begin{rix}
-1.\textasciitilde 2\textasciitilde 2\textasciitilde 2\textasciitilde 2 & 41/29\\
-1.\textasciitilde 3\textasciitilde 1\textasciitilde 5 & 29/23\\
-99\^{}2 - 2*70\^{}2 & 1
+R\textasciigrave{}1.\textasciitilde{}2\textasciigrave{} & 3/2 \\
+R\textasciigrave{}1.\textasciitilde{}2\textasciitilde{}2\textasciigrave{} & 7/5 \\
+R\textasciigrave{}1.\textasciitilde{}2\textasciitilde{}2\textasciitilde{}2\textasciigrave{} & 17/12 \\
+R\textasciigrave{}(17/12)\textasciicircum{}2 - 2\textasciigrave{} & 1/144
 \end{rix}
-The RatTree explorer on \url{https://ratmath.com} walks the Stern--Brocot tree, and the site's ``Ask the oracle'' demonstration narrows an interval around $\sqrt2$ by exactly the mediant method of this chapter.
 
 \input{ch05-problems}

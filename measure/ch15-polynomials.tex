@@ -155,7 +155,7 @@ The number of positive roots of $p$ (counted with repetition) is the number of s
 
 For $x^3 - 2x - 5$ the signs are $+, -, -$: one change, so exactly one positive root. For negative roots, look at $p(-x) = -x^3 + 2x - 5$: signs $-, +, -$, two changes, so two negative roots or none. Since $p(x) = (x^3 - 2x) - 5$ and $x^3 - 2x \le \tfrac{4\sqrt2}{3\sqrt3} < 1.1$ for negative $x$ (its largest value on that side), $p$ is negative for all negative $x$. No negative roots.
 
-Applied to the re-expansion at $a$, Descartes' rule counts the roots \emph{above} $a$. The difference between the counts at $a$ and at $b$ bounds the number of roots between them (Budan's theorem). When the count is $0$ or $1$, it settles the question.
+For a nonzero polynomial let $V(a)$ count sign changes in the coefficients of $p(a+t)$, omitting zeros. Budan's theorem says that $V(a)-V(b)$ for $a<b$ bounds the number of roots in $(a,b]$ counted with multiplicity, and exceeds that number by an even integer. A drop of $0$ or $1$ is decisive. A drop of $2$ may persist across arbitrarily short intervals straddling zero for $p(t)=t^2+1$, which has no real root.
 
 \begin{example}
 $q(x) = x^4 - 3x + 1$ has signs $+, -, +$: two positive roots or none. $q(-x) = x^4 + 3x + 1$ has no changes: no negative roots. Now $q(0) = 1$, $q(1) = -1$, $q(2) = 11$, so there is a root in $\ival{0}{1}$ and another in $\ival{1}{2}$, and these are all the real roots. The other two roots are not real.
@@ -205,7 +205,7 @@ The quadratic has discriminant $2.094551^2 - 4 \times 2.387144 \approx -5.16 < 0
 \end{example}
 
 \begin{fact}
-Every polynomial with real coefficients is a product of linear factors $x - r$ (one for each real root) and quadratic factors $x^2 + bx + c$ with $b^2 < 4c$ (one for each pair of non-real roots).
+Every nonzero real polynomial is its leading coefficient times a product (with multiplicities) of linear factors $x - r$ (one for each real root) and quadratic factors $x^2 + bx + c$ with $b^2 < 4c$ (one for each pair of non-real roots).
 \end{fact}
 
 This is a consequence of the fundamental theorem of algebra, which is beyond this book. In practice, once all real roots are found and divided out, what is left has no real roots. If it is a quadratic, we are done. For a quartic such as what remains of $q$, the two real roots give the factor $x^2 - 1.645153x + 0.441495$ (sum and product of the roots), and dividing gives the other factor:
@@ -222,10 +222,10 @@ Appendix~B uses approximate factors to break fractions like $\tfrac{1}{x^3 - 2x 
 
 \section{The toolkit in order}
 \begin{enumerate}
-\item Make the coefficients fractions (or whole numbers) and compute exactly.
+\item Start with a nonconstant polynomial with rational coefficients and compute exactly.
 \item Divide by $\gcd(p, p')$ to remove repeated roots.
 \item Bound the roots: the formula, or re-expansion at a trial point.
-\item Count and isolate: Descartes' rule (at $0$, and at other points by re-expansion), plus sign checks at chosen points, until each interval holds one root with a sign change.
+\item Try variation bounds and sign checks as in our examples. Record endpoint roots separately. For a guaranteed fallback on the square-free polynomial $f$, use Sturm's theorem. Form $f,f'$ and then successive negatives of division remainders, stopping before zero. The drop in variations of their values (skip zeros) between nonroot endpoints counts roots exactly. Subdivide intervals with count above one at a rational nonroot in the middle third. Such points exist since only finitely many roots occur. The widths shrink and distinct roots have a positive minimum separation when there are at least two. Each isolated simple root changes sign.
 \item Narrow each root: Newton with a sign check, or bisection when Newton misbehaves.
 \item Divide out the trapped roots to get approximate factors and their error.
 \end{enumerate}
@@ -238,15 +238,11 @@ The gcd step is worth a demonstration with a calculator that rounds: $(x - 1)^2$
 
 \inratmath
 
-RatMath evaluates polynomials exactly at fractions, which is all the sign test and Newton need. It does not yet divide polynomials or find their roots; those belong in its algebra library (see the wish list).
+Check the signs at two rational endpoints. The third input makes one Newton proposal.
 \begin{rix}
-p(x) = x\^{}3 - 2x - 5 & defined\\
-p(2.09455) & -132289029/8000000000000\\
-p(2.09456) & 23212571/244140625000\\
-x = 2.1 & 21/10\\
-x - p(x)/(3x\^{}2-2) & 11761/5615\\
-p(2.09455:2.09456) & [-0.000036536128625, 0.000115078690816]
+R\textasciigrave{}2.09455\textasciicircum{}3 - 2*2.09455 - 5\textasciigrave{} & -0.000016536128625 \\
+R\textasciigrave{}2.09456\textasciicircum{}3 - 2*2.09456 - 5\textasciigrave{} & 0.000095078690816 \\
+R\textasciigrave{}2.1 - (2.1\textasciicircum{}3-2*2.1-5)/(3*2.1\textasciicircum{}2-2)\textasciigrave{} & 11761/5615
 \end{rix}
-The first two outputs certify the root, by sign. The last line evaluates $p$ on the whole interval with interval arithmetic: the result contains $0$, as it must, but it is wider than the true range of $p$ there because of the dependency problem of Chapter~8. For certifying a root, the sign test at the ends is sharper.
 
 \input{ch15-problems}

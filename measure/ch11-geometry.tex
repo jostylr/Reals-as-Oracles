@@ -19,23 +19,23 @@ Each pair of polygons gives a \Yes\ interval for $\pi$.
 \end{tikzpicture}
 \end{center}
 
-For hexagons the numbers are easy. The inside hexagon is made of six equilateral triangles with sides equal to the radius $\tfrac12$, so its perimeter is $3$. The outside hexagon has perimeter $2\sqrt3 \approx 3.464$. So $\pi$ is in $\ival{3}{2\sqrt3}$.
+For hexagons the numbers are easy. The inside hexagon is made of six equilateral triangles with sides equal to the radius $\tfrac12$, so its perimeter is $3$. The outside hexagon has perimeter $2\sqrt3 \approx 3.464$. Squaring shows $3.4641<2\sqrt3<3.4642$, so $\pi$ is in $\ival{3}{3.4642}$.
 
 Archimedes, around 250~BC, found how to double the number of sides. Write $a_n$ for the outside perimeter and $b_n$ for the inside perimeter with $n$ sides. Then
 \[
   a_{2n} = \frac{2\,a_n b_n}{a_n + b_n}, \qquad b_{2n} = \sqrt{a_{2n}\, b_n}.
 \]
-The first formula is a weighted average of a kind called the harmonic mean; the second is a geometric mean, a square root of a product. (The solutions manual derives both from similar triangles.) Starting from hexagons:
+The first formula is a weighted average of a kind called the harmonic mean; the second is a geometric mean, a square root of a product. (The solutions manual derives both using half-angle identities.) Carry extra places in both perimeters and round final bounds outwards. For instance, trap $2\sqrt3$ between $3.4641016151$ and $3.4641016152$. Both formulas increase with either positive input, so bound the square roots by squaring trial endpoints at each stage. Widths refer to the displayed brackets.
 \begin{center}
 \begin{tabular}{rccc}
 \toprule
-sides $n$ & inside $b_n$ & outside $a_n$ & width \\
+sides $n$ & lower bound & upper bound & width \\
 \midrule
-$6$ & $3.0000$ & $3.4641$ & $0.46$ \\
-$12$ & $3.1058$ & $3.2154$ & $0.11$ \\
-$24$ & $3.1326$ & $3.1597$ & $0.027$ \\
+$6$ & $3.0000$ & $3.4642$ & $0.4642$ \\
+$12$ & $3.1058$ & $3.2154$ & $0.1096$ \\
+$24$ & $3.1326$ & $3.1597$ & $0.0271$ \\
 $48$ & $3.1393$ & $3.1461$ & $0.0068$ \\
-$96$ & $3.1410$ & $3.1428$ & $0.0017$ \\
+$96$ & $3.1410$ & $3.1428$ & $0.0018$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -95,13 +95,11 @@ The octagon example shows how to turn a question about a nested root into a ques
 
 \inratmath
 
-The doubling recipe is two lines in RatMath, and RatMath carries the square roots as certified intervals.
+Test the outside hexagon bounds by squaring. Evaluate the next harmonic mean using a bracket for the outside perimeter.
 \begin{rix}
-a = 2 sqrt(3) & 3.46410161513775\ldots\\
-b = 3 & 3\\
-a = 2 a b/(a + b) & 3.21539030917347\ldots\\
-b = sqrt(a b) & 3.10582854123024\ldots
+R\textasciigrave{}3.4641\textasciicircum{}2 - 12\textasciigrave{} & -0.00001119 \\
+R\textasciigrave{}3.4642\textasciicircum{}2 - 12\textasciigrave{} & 0.00068164 \\
+R\textasciigrave{}6 * 3.4641:3.4642 / 6.4641:6.4642\textasciigrave{} & 103923/32321:69284/21547
 \end{rix}
-Repeating the last two lines doubles the sides. Compare with \texttt{pi}.
 
 \input{ch11-problems}

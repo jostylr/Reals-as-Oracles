@@ -3,8 +3,7 @@
 The library `Oracles` states and proves the results of *oracles_short.tex* (complete, proto,
 coarse, graded and guarded oracles). It builds on the library `DedekindRelations` in this same
 project, which is the Lean version of the relations paper, and uses its results wherever the
-oracles paper quotes that paper. Everything compiles with no `sorry` and no added axioms (only
-Lean's standard `propext`, `Classical.choice`, `Quot.sound`).
+oracles paper quotes that paper. See the project README for build and verification instructions.
 
 Build as described in `lean/README.md`; `lake build` builds both libraries.
 

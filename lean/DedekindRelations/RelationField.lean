@@ -169,11 +169,11 @@ instance instIsOrderedAddMonoid : IsOrderedAddMonoid (Relation F) where
 instance instZeroLEOneClass : ZeroLEOneClass (Relation F) :=
   ⟨ofPoint_le_ofPoint.2 zero_le_one⟩
 
-/-- Proposition 11.4: `F̄` is an ordered field. -/
+/-- Proposition 11.3: `F̄` is an ordered field. -/
 instance instIsStrictOrderedRing : IsStrictOrderedRing (Relation F) :=
   IsStrictOrderedRing.of_mul_pos fun _ _ => mul_pos'
 
-/-- Proposition 11.4: `F̄` is Archimedean. -/
+/-- Proposition 11.3: `F̄` is Archimedean. -/
 instance instArchimedean : Archimedean (Relation F) := by
   rw [archimedean_iff_nat_lt]
   intro x
@@ -182,11 +182,11 @@ instance instArchimedean : Archimedean (Relation F) := by
   have e : (n : Relation F) = ofPoint (n : F) := (map_natCast ofPointHom n).symm
   rw [e]; exact hn
 
-/-- Proposition 11.4: `F` is dense in `F̄`. -/
+/-- Proposition 11.3: `F` is dense in `F̄`. -/
 theorem exists_ofPoint_btwn {x y : Relation F} (h : x < y) :
     ∃ q : F, x < ofPoint q ∧ ofPoint q < y := exists_ofPoint_between h
 
-/-- Proposition 11.4: `F̄` is complete (least upper bounds exist). -/
+/-- Proposition 11.3: `F̄` is complete (least upper bounds exist). -/
 theorem exists_isLUB_of_bddAbove {S : Set (Relation F)} (hne : S.Nonempty) (hbdd : BddAbove S) :
     ∃ t, IsLUB S t := exists_isLUB' hne hbdd
 

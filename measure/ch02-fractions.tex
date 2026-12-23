@@ -10,7 +10,7 @@ To compare two fractions with positive denominators, cross-multiply:
 \[
   \frac{p}{q} < \frac{r}{s} \quad\text{exactly when}\quad ps < rq .
 \]
-The reason is that multiplying both sides by the positive number $qs$ does not change the direction of an inequality. For example, $\tfrac{5}{7} < \tfrac{3}{4}$ because $5 \cdot 4 = 20 < 21 = 3 \cdot 7$. Cross-multiplying turns every question about fractions into a question about whole numbers, and whole-number questions can always be settled by computation. We will lean on this constantly.
+The reason is that multiplying both sides by the positive number $qs$ does not change the direction of an inequality. For example, $\tfrac{5}{7} < \tfrac{3}{4}$ because $5 \cdot 4 = 20 < 21 = 3 \cdot 7$. Cross-multiplication reduces comparison of given fractions to comparison of given integers, a finite computation.
 
 \section{Fractions are everywhere}
 
@@ -91,13 +91,11 @@ Building the rows of the Farey table by hand, in a group, is satisfying and show
 
 \inratmath
 
-RatMath keeps fractions exact, compares them, and accepts repeating decimals with a \texttt{\#} before the repeating block.
+Try a comparison by subtraction, a mediant and a repeating decimal.
 \begin{rix}
-3/7 < 4/9 & true\\
-0.\#142857 & 1/7\\
-(1/2 + 2/3)/2 & 7/12\\
-gcd(12, 18) & 6
+R\textasciigrave{}5/7 - 3/4\textasciigrave{} & -1/28 \\
+R\textasciigrave{}(5+3)/(7+4)\textasciigrave{} & 8/11 \\
+R\textasciigrave{}0.\#142857\textasciigrave{} & 1/7
 \end{rix}
-A mediant is typed by hand: for $\tfrac{1}{2}$ and $\tfrac{2}{3}$, enter \texttt{(1+2)/(2+3)}.
 
 \input{ch02-problems}

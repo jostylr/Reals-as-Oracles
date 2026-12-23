@@ -106,7 +106,7 @@ $\tfrac11$ up, $\tfrac21$ down, $\tfrac32$ up, $\tfrac53$ down, $\tfrac85$ up, $
 \label{p:golden-slow}Explain why, of all numbers, the golden ratio makes the mediant method shrink intervals most slowly in terms of the denominators reached. (Hint: compare how fast the denominators grow.)
 \end{problem}
 \begin{solution}
-Denominators grow by adding the last two, the slowest possible growth for a path that keeps turning. Every turn is a ``run'' of length $1$, so the method never jumps ahead. The denominators are Fibonacci numbers, growing by a factor of about $1.618$ per step. Paths with long runs give convergents with much larger denominators relative to their accuracy, so $\varphi$ is in a sense the hardest number to approximate by fractions.
+Count individual tests and runs separately. Alternating sides replaces the older, smaller denominator each time, giving fast growth per test (the Fibonacci recurrence). A long run adds the same denominator repeatedly, giving linear growth within that run. Per continued-fraction convergent the comparison reverses. In $q_{k+1}=a_{k+1}q_k+q_{k-1}$, all ones give the smallest growth for fixed initial denominators.
 \end{solution}
 
 \begin{problem}
@@ -129,7 +129,7 @@ $\bigl|x - \tfrac pq\bigr| \le \tfrac{1}{qs} \le \tfrac{1}{q^2}$, and the first 
 Prove that the mediant method finds any positive fraction root exactly, after finitely many tests.\label{p:mediant-finds}
 \end{problem}
 \begin{solution}
-The root $\tfrac xy$ always lies between neighbours $\tfrac pq$ and $\tfrac rs$, so $y \ge q + s$ unless it is the mediant (Chapter~2). The sum $q + s$ increases with every test, so after at most $y$ tests the mediant must be $\tfrac xy$.
+Write $(x,y)=u(p,q)+v(r,s)$ in the two neighbour vectors. Initially $(u,v)=(y,x)$. Comparing slopes, if $u>v$ we keep the left half and the new coefficients are $(u-v,v)$. If $v>u$ we keep the right half with $(u,v-u)$. The positive integral sum decreases at every miss. Equality means success, with both coefficients $1$ for a reduced target. Thus at most $x+y-1$ tests suffice including success. The four tests for $5/3$ already exceed its denominator.
 \end{solution}
 
 \begin{problem}

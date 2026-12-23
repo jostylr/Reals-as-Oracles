@@ -23,7 +23,7 @@ Even $\tfrac{1}{x^2 - 2}$ needs real numbers. Its denominator is $(x - \sqrt2)(x
   \qquad
   \int \frac{dx}{x^2 - 2} = \frac{1}{2\sqrt2}\ln\Bigl|\frac{x - \sqrt2}{x + \sqrt2}\Bigr| .
 \]
-The coefficient $\tfrac{1}{2\sqrt2} \approx 0.353553$ and the roots $\pm\sqrt2$ are real numbers trapped by intervals. Using $\sqrt2$ in $\ival{1.41421}{1.41422}$ and interval arithmetic, the integral from $2$ to $3$ comes out in a narrow interval around $0.261275$.
+The coefficient $\tfrac{1}{2\sqrt2} \approx 0.353553$ and the roots $\pm\sqrt2$ are real numbers trapped by intervals. Evaluating the integral from $2$ to $3$ numerically gives about $0.26127523$. The decimal values here are estimates.
 
 \begin{fact}[Cover-up rule]
 If $r$ is a simple root of $p$, the coefficient of $\tfrac{1}{x - r}$ in the partial fractions of $\tfrac1{p(x)}$ is $\tfrac{1}{p'(r)}$.
@@ -54,7 +54,7 @@ In practice we use a fraction $\tilde r$ near $r$ and the exact identity of Chap
 \[
   p(x) = (x - \tilde r)\,\tilde q(x) + p(\tilde r) .
 \]
-Write $\tilde p(x) = (x - \tilde r)\tilde q(x) = p(x) - p(\tilde r)$. We integrate $\tfrac{1}{\tilde p}$ exactly by partial fractions, with fraction coefficients. The difference from what we want is
+Write $\tilde p(x) = (x - \tilde r)\tilde q(x) = p(x) - p(\tilde r)$. Partial fractions give a symbolic integral of $\tfrac{1}{\tilde p}$. The difference from what we want is
 \[
   \frac{1}{\tilde p(x)} - \frac{1}{p(x)} = \frac{p(\tilde r)}{p(x)\,\tilde p(x)} .
 \]
@@ -83,5 +83,5 @@ two huge coefficients $\pm\tfrac1\varepsilon$ that nearly cancel. Any error in t
 \item Trap each real root and divide it out; what remains splits into quadratics with no real roots.
 \item Find each coefficient: the cover-up rule $\tfrac{1}{p'(r)}$ for simple real roots, comparing coefficients for the rest.
 \item Integrate: logarithms for linear factors, a logarithm plus an arctangent for each quadratic.
-\item Bound the error with the exact identity $p = \tilde p + p(\tilde r)$, away from the roots.
+\item For one synthetic division using the exact quotient, the residual is the constant $p(\tilde r)$. For several approximate factors compute the full polynomial $E=p-\tilde p$. If $|E|\le B$, $|p|\ge m>0$ and $|\tilde p|\ge n>0$ on a segment of length $L$, the integral error is at most $LB/(mn)$ by subtracting the reciprocals. Add certified errors for evaluating the logarithms, arctangents and other terms before claiming a final enclosure.
 \end{enumerate}
