@@ -42,3 +42,8 @@ import LinearStructures.CircleCompletion
 import LinearStructures.MetricExamples
 import LinearStructures.Cells
 import LinearStructures.Topology
+import LinearStructures.Guarded
+import LinearStructures.Gluing
+import LinearStructures.Cones
+import LinearStructures.LocalCones
+import LinearStructures.ConeExamples
