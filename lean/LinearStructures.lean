@@ -48,3 +48,8 @@ import LinearStructures.Cones
 import LinearStructures.LocalCones
 import LinearStructures.ConeExamples
 import LinearStructures.Locations
+import LinearStructures.Grids
+import LinearStructures.GridManifold
+import LinearStructures.Rulers
+import LinearStructures.Observers
+import LinearStructures.FlatMetric

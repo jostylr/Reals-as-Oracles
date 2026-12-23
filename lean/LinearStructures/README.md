@@ -61,6 +61,13 @@ lemmas, propositions and corollaries share one counter within a section.
   is proved (`Causal.t2`).
 - **Gluing** (`Gluing.lean`). `Patches S I` is a cover of `S` by walled spaces. `tr i x` is the filter
   of subsets of `S` that surround `x`, and the glued space is the set of these filters.
+- **Grids** (`Grids.lean`). A `Chain` has a dense set of real labels. `Bounding`, `Resolving` and
+  `Filled` are (G1) to (G3), with "every box lies between two levels" (`Spans`) included in the first.
+- **Rulers** (`Rulers.lean`). `Ruled X κ` is a family of continuous functions on open parts of a
+  space, which stands for the level functions. `Passes A e f x` is the test at `x` for pairs from
+  the dense set `A`. `SmoothGrid` is a smooth grid, and the manifold is Mathlib's `IsManifold`.
+- **Flat metrics** (`FlatMetric.lean`). `A` is a dense subset of a metric space with compact closed
+  balls. `Midpoints`, `Extends` and `FourFlat` are (M1), (M2) and the four-point condition.
 - **Walls** (`Walls.lean`, `WallSpace.lean`). A `Cut` is a pair of closed sides that together are
   the whole space. A `Space` is a set of cuts closed under reversal with a predicate for the
   bounded sets that passes to subsets. A box is a nonempty bounded finite intersection of
@@ -176,6 +183,17 @@ lemmas, propositions and corollaries share one counter within a section.
 | Proposition 11.4 (when patches come from a space) | `Guarded.Patches.Inside.agree`, `Inside.homeo` |
 | Corollary 11.5 (local light cones) | `Guarded.local_cones`; `Causal.good` for the hypotheses of Section 8.4 |
 | Example 11.4 (a line that forks) | `Guarded.Fork.agree`, `origins_ne`, `not_t2` |
+| Theorem 16 (coordinates from a grid) | `Guarded.grid_iff`, `gridHomeo`, `levels_closedEmbedding`; `Chain.Spans.continuous` for the levels |
+| Corollary 11.6 (manifolds) | `Guarded.Patches.Agree.locally_euclidean`, `manifold_from_grids`; `gridSpace_homeo` for one patch |
+| Example 11.6 (what observers can locate) | `Guarded.observer`, `observer_level`, `two_observers`, `two_observers_outside` |
+| Theorem 17 (the test on old points) | `Rulers.passes_iff` |
+| Theorem 18 (a manifold from rulers) | `Rulers.compat`, `ruled_manifold`, `smoothGrid_of_mem`, `maximalAtlas_eq` |
+| Example 11.7 (two rulers on one line) | `Rulers.cube_passes`, `not_passes_cube`, `not_passes_kink` |
+| Example 11.8 (clocks) | `Rulers.dclock_injective_iff`, `clocks_grid`, `clocks_manifold` |
+| Theorem 19 (flat spaces) | `FlatMetric.flat_space`, `flat_space_converse`; `Mid.exists_embedding` for the Hilbert space |
+| Theorem 20, passage to the completion | `FlatMetric.Midpoints.exists_mid`, `closed_condition_on`, `exists_ext_on` |
+| Four corners of a square in the sum metric are not flat | `FlatMetric.sum_distance_square` |
+| Proposition 11.7, the integral | `FlatMetric.crofton` |
 
 `Recognize.lean` (`Completes`) is not in the paper. It is a list of conditions under which a given
 line system is the completion along lines of a smaller one. Propositions 4.5 and 5.1 and
@@ -183,7 +201,8 @@ the examples after Theorem 1 use it.
 
 ## Not formalized
 
-Every numbered statement and example of Sections 2 to 11 is covered. `Topology.lean` has the
+Every numbered statement and example of Sections 2 to 11 is covered, except where Section 11 is
+listed below. `Topology.lean` has the
 neighborhoods and open sets of Section 2: they form a topology (`lineTopology`), which is the
 order topology on a dense line (`isLineOpen_iff_isOpen`), an open set of a discrete space is
 closed under adjacency (`IsLineOpen.mem_of_links`), and unique convergence implies unique point
@@ -198,3 +217,11 @@ extendibility (`uniquelyPointExtendible`, Section 6.4). What is left is prose:
   Lorentzian geometry, so these are the hypotheses `Causal`. They are proved for flat space-time over
   any finite-dimensional space, and for the flat cylinder.
 - The remarks on de Sitter space, periodic time, Misner's space-time and the deleted segment.
+- In Section 11.5, that the walls of Example 11.5 fail the conditions in the way described, and
+  invariance of domain. The completions in Example 11.5 are those of Example 10.5 (`two_lines`).
+- In Section 11.6, the theorem of Whitney that a `C^1` structure contains a smooth one, the
+  manifolds without a differentiable structure, and the remark that the clocks give the usual structure.
+- In Section 11.7, the theorem of Berestovskii and Nikolaev, on which Theorem 20 rests, and the
+  step from the four-point conditions to its hypotheses. Mathlib has no curvature bounds for metric
+  spaces. Also the passage in Proposition 11.7 from the integral to sums of counts, the remarks on
+  shortest paths in the sum metric, and Example 11.9 on great circles.
