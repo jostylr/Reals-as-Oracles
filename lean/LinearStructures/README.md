@@ -76,3 +76,4 @@ lemmas and propositions are numbered within a section.
 - Section 8 beyond the set-theoretic core above, including the geometric instance,
   roomy members, the representation on one line, compactness, split gaps and the two lattice results.
 - Section 9 on affine walls, deleted sets, guard bounds, completed carriers and descent.
+- Section 10 on wall convergence, metrics, and extending maps by finite tests.

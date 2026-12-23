@@ -25,7 +25,7 @@
 
 \begin{document}\maketitle
 \begin{abstract}
-How many origins are missing from the punctured rational plane? Completing the straight lines separately supplies one for each rational direction. Rational affine walls supply just one. For dense undirected line systems satisfying Maudlin's minimality and segment axioms we construct an idempotent completion in which two gaps coincide exactly when they agree on a common segment around the gap. A circle shows why point-splicing and Maudlin's completion axiom require further work. Adjoining the required lines preserves completeness. We then give four rules for locating a point by walls. The main rule, Refinement, asks for a finite witness at a single cut. The full induced paths in a lattice of dimension at least two admit no such convex walls. Shortest paths recover the lattice from coordinate walls. For rational affine walls the construction recovers the ordinary closure after arbitrary bounded deletions in dimension at least two. Under explicit hypotheses boxes have compact closures and each gap of a bounded dense segment gives either one point or an adjacent pair. A chord across a deleted disc has one order gap and two limiting points. We prove when a single separating pair of walls suffices, and how the completed lines acquire adjacent points.
+How many origins are missing from the punctured rational plane? Completing straight lines separately supplies one per rational direction. Rational affine walls supply just one. We give an idempotent completion of dense undirected line systems satisfying Maudlin's first two axioms, and show how to restore the other two without adding further points. We then locate points by four rules for boxes. Refinement asks for a finite witness at a single cut. Under explicit hypotheses boxes have compact closures and an order gap gives one point or an adjacent pair. Rational affine walls recover ordinary closure after arbitrary bounded deletions in dimension at least two. A chord across a deleted disc has one gap and two limiting points. For countably many walls under the compactness hypotheses we construct a proper metric by counting interpolated cuts. It adds along old lines. We characterize which metrics and changes of walls preserve the completion.
 \end{abstract}
 
 \section{Introduction}
@@ -36,9 +36,9 @@ Now remove a closed disc. A chord still has just one gap between its two pieces.
 
 Maudlin \cite[Chapters~2, 4 and~6]{maudlin} takes lines as primitive and recovers neighborhoods and open sets from them. We work with undirected lines, using the betweenness induced by either orientation. The relations of \Dref{} complete an individual dense line using just that information. Our first construction glues these completions along the segments the old lines share. The common-segment lemma is the key. It ensures that even a subline with two new endpoints inherits the same betweenness from every line containing it.
 
-Sections~\ref{sec:systems}--\ref{sec:completion} distinguish adding points from closing a collection of lines under Maudlin's axioms. Sections~\ref{sec:limits}--\ref{sec:between} ask how much further the lines and their finite convex hulls take us. A shared side can give two gaps a common hull relation, though three such pairwise agreements need not hold together. Section~\ref{sec:walls} introduces a choice of walls. With the rational affine walls we can recover points on no rational line, identify crossing approaches and distinguish the two ends of a deleted chord. The comparison with convex polytopes is developed in \Cref{} and the corresponding metric construction in \Mref{}.
+Sections~\ref{sec:systems}--\ref{sec:completion} distinguish adding points from closing a collection of lines under Maudlin's axioms. Sections~\ref{sec:limits}--\ref{sec:between} ask how much further the lines and their finite convex hulls take us. A shared side can give two gaps a common hull relation, though three such pairwise agreements need not hold together. Section~\ref{sec:walls} introduces a choice of walls. With the rational affine walls we can recover points on no rational line, identify crossing approaches and distinguish the two ends of a deleted chord. Section~\ref{sec:affine-walls} compares the resulting points with the convex polytopes of \Cref{}. Section~\ref{sec:wall-metrics} connects the construction to completion by metric balls in \Mref{}. We give a Cauchy test using only boxes and guards, build distances from the walls, and ask when a change of measurements changes the missing points.
 
-\paragraph{Formalization.} The accompanying Lean development treats the minimal line system and completion along lines through Theorem~\ref{thm:completion}. It also gives a set-theoretic formulation of Separation and successive cuts in Section~\ref{sec:walls}. The results on (L3) and (L4), compactness, split gaps, hulls and affine walls are proved here on paper.
+\paragraph{Formalization.} The accompanying Lean development treats the minimal line system and completion along lines through Theorem~\ref{thm:completion}. It also gives a set-theoretic formulation of Separation and successive cuts in Section~\ref{sec:walls}. The results on (L3) and (L4), compactness, split gaps, hulls, affine walls and metrics are proved here on paper.
 
 \section{Line systems}\label{sec:systems}
 
@@ -890,9 +890,271 @@ The distinct ambient walls at $0$ and $1$ on the first coordinate have become th
 
 In Example~\ref{ex:parabola} vertical walls alone reduce the problem to the rational horizontal coordinate. All boxes are inverse images of bounded rational intervals and the cut rules transfer along this surjection. The two curves reach the same family at $\sqrt2$ and also at every other abscissa. Horizontal half-planes can fail convexity along the parabola. Specifying which approaches coincide needs more information than these vertical walls supply.
 
-On a single grid the family of all boxes satisfies Existence, Consistency and Separation. Those rules alone select no particular cell. With only the integer point walls on $\mathbb Q$, an old grid point satisfies the version of Inward using the next parallel wall in the original division rule. Refinement with a strict outer margin asks more. In $[0,1]$ the point $1$ cannot exclude the endpoint $0$ with an intermediate grid level. A scale of finer grids makes more guards available. This is the geometric counterpart of choosing the precision in \Oref{}. Counting walls instead leads to the distances in spaces with walls \cite{haglundpaulin1998}.
+On a single grid the family of all boxes satisfies Existence, Consistency and Separation. Those rules alone select no particular cell. With only the integer point walls on $\mathbb Q$, an old grid point satisfies the version of Inward using the next parallel wall in the original division rule. Refinement with a strict outer margin asks more. In $[0,1]$ the point $1$ cannot exclude the endpoint $0$ with an intermediate grid level. A scale of finer grids makes more guards available. This is the geometric counterpart of choosing the precision in \Oref{}. Section~\ref{sec:wall-metrics} makes the counting procedure precise.
 
 Maudlin's open sets suggest a local question. A wall in an open restriction may be available even when no global wall extends it. Which compatibility conditions on the overlaps of a cover ensure that the local locating families glue uniquely? And which intrinsic conditions on an abstract walled space give the closed carriers of Theorem~\ref{thm:carriers} without a prior affine embedding?
+
+\section{Metrics compatible with walls}\label{sec:wall-metrics}
+
+How far apart are two points? On a lattice one can count the coordinate walls between them. On the rational line there are infinitely many point walls between any two distinct points. Yet we can count on a grid, halve the mesh and count again. What must such a measurement preserve if it is to give the same missing points as the walls?
+
+We first describe convergence using only boxes and guards. We then give each guard a scale, obtaining a metric directly from the walls. Two choices enter the construction. One controls the distinction between points in a box. The other controls what happens to a sequence leaving every box. Changing either can change the completion.
+
+\subsection{Counting and measuring}
+
+For a partition of $S$ into two parts, the contribution of the partition to the distance from $p$ to $q$ is $1$ if it separates them and $0$ otherwise. This is $|\chi(p)-\chi(q)|$ for the indicator $\chi$ of either part. Thus any nonnegative weighted sum, finite on each pair, is a pseudometric. More generally one takes the measure of the partitions separating the two points, assuming measurability and finiteness. The triangle inequality follows by integration. We get a metric exactly when each pair of distinct points is separated by a set of positive measure. This is the construction of spaces with walls and measured walls \cite{haglundpaulin1998,chatterji2010median}.
+
+Our walls have middles. Counting only pairs in opposite strict sides of a single wall can give distances $0,0,1$ on a triple with one point in each part. One may instead count the two partitions given by each strict side and its complement. This assigns the values $-1,0,1$ to the parts in order and takes the absolute difference. Another choice, used below, is to count a nested sequence of cuts at finer and finer scales.
+
+For example, on $\mathbb Q$ assign each grid point to the cell on its right. At mesh $2^{-j}$ the scaled count is
+\[
+ d_j(p,q)=2^{-j}\big|\lfloor 2^jp\rfloor-\lfloor 2^jq\rfloor\big|,
+ \qquad \big|d_j(p,q)-|p-q|\big|<2^{-j}.
+\]
+It tends to the ordinary distance. Summing the counts over the coordinates in $\mathbb Q^n$ gives the sum norm in the limit. Taking their maximum gives the maximum norm. On $\mathbb Z^k$ the half-integer coordinate walls already give the shortest path distance by counting each crossing once.
+
+There is a distinction here between taking a limit of counts and assigning fixed weights to the rational point walls. For example, if a cut at $a\in\mathbb Q$ assigns $a$ to the right and has positive weight, points tending to $a$ from the left stay at least that weight away. No such fixed positive weight occurs in the grid limit.
+
+\subsection{A Cauchy test without distances}\label{sec:wall-cauchy}
+
+For the rest of this section take $S$ nonempty and assume the hypotheses of Section~\ref{sec:compact-walls} for each wall completion under discussion. Identify $S$ with the old points of $X$. A guard $D\prec C$ \textbf{separates} two old points if one belongs to $D$ and the other to $C^*$. These sets are disjoint. A sequence $(p_j)$ of old points is \textbf{Cauchy with respect to the walls} if
+\begin{enumerate}
+\item some box contains a tail of the sequence, and
+\item for each guard there is a tail on which it separates no two terms.
+\end{enumerate}
+In the second condition the tail may depend on the guard. On the rational line a sequence converging to a rational can cross that point infinitely often. It cannot keep crossing a fixed positive gap.
+
+\begin{proposition}[Convergence by guards]\label{prop:guard-cauchy}
+A sequence in $S$ converges in $X$ exactly when it is Cauchy with respect to the walls. Two such sequences have the same limit exactly when their interleaving is Cauchy with respect to the walls.
+\end{proposition}
+\begin{proof}
+Each $x\in X$ has a neighborhood contained in some $[K]$ by Theorem~\ref{thm:compact-box}, and $[K]\cap S=K$. Also the closures in $X$ of $D$ and $C^*$ are disjoint whenever $D\prec C$. Indeed a point of the closure of $D$ has a neighborhood in some $[K]$, hence belongs to the closure of $D\cap K$. This intersection is a box and is therefore a member of the family. The same argument on the other side would contradict Singular. These observations give the two conditions for a convergent sequence.
+
+Conversely the closures of the tails inside $[K]$ are nested nonempty compact sets. If two distinct points were in their intersection, the proof of Theorem~\ref{thm:compact-box} would give neighborhoods of the two points whose old traces are separated by a guard. Both neighborhoods meet every tail. This contradicts the second condition. Hence the intersection consists of a single point. The sequence converges to it, since otherwise intersecting the tail closures with the closed complement of a neighborhood would give a second point. The interleaving assertion follows by taking the two subsequences.
+\end{proof}
+
+The proof does not require countability. To describe \emph{all} points by sequences we need to know that each can be approached by a sequence of old points. Countably many walls suffice. The finite intersections of the $U_C$ then form a countable base, and density supplies an old point in each of a decreasing sequence of basic neighborhoods forming a local base.
+
+\subsection{Giving a guard a scale}\label{sec:guard-scale}
+
+For an oriented closed side $D$ write $V_D$ for the families having some member in $D$. Thus $U_C$ is the union of the $V_D$ for $D\prec C$. Whenever $D\prec C$,
+\[
+            \overline{U_D}\ \subseteq\ V_D\ \subseteq\ U_C .
+\]
+For the first inclusion, $U_D$ has dense old trace $D^\circ\subseteq D$. The closure argument in Proposition~\ref{prop:guard-cauchy} gives $\overline D\subseteq V_D$. In particular $V_D$ and $V_{C^*}$ are disjoint.
+
+\begin{lemma}[A scale from a guard]\label{lem:wall-scale}
+For every guard $D\prec C$ there is a continuous function $f_{D,C}\colon X\to[0,1]$ that is zero on $V_D$ and one outside $U_C$, in particular on $V_{C^*}$. If $q$ lies between $p$ and $r$ on an old line, then $f_{D,C}(q)$ is between $f_{D,C}(p)$ and $f_{D,C}(r)$. On old points the absolute difference of two readings is a limit of scaled counts of the given walls.
+\end{lemma}
+\begin{proof}
+Use the dyadic construction of Urysohn's lemma with the interpolating walls themselves. Put $C_0=D$, $C_1=C$. At each bisection insert an intermediate side between each consecutive pair, so $C_s\prec C_t$ for dyadics $s<t$. Define
+\[
+ f_{D,C}(x)=\inf\big(\{t:0<t<1,\ t\text{ dyadic},\ x\in U_{C_t}\}\cup\{1\}\big).
+\]
+The two endpoint assertions follow by nesting. For $0<a<1$, the condition $f_{D,C}<a$ is the union of $U_{C_t}$ for $0<t<a$. The condition $f_{D,C}>a$ is the union of $X\setminus\overline{U_{C_t}}$ for $a<t<1$, since $\overline{U_{C_t}}\subseteq U_{C_s}$ for $t<s$. The same formulas apply to the nontrivial rays at the endpoints, giving continuity.
+
+On $S$ membership in $U_{C_t}$ means membership in the strict side $C_t^\circ$. This side and its complement are convex along every line. A value at $q$ strictly outside the interval of the other two values would allow a dyadic level strictly between them, contradicting one of these convexities.
+
+At stage $j$ count the strict sides $C_{i/2^j}^\circ$, $0<i<2^j$, containing exactly one of $p,r$. In the ordered list of levels the memberships of each point form a final stretch. The two thresholds are the readings, with a possible choice at equality. Dividing the count by $2^j$ gives the absolute difference with error at most $2^{1-j}$.
+\end{proof}
+
+\begin{theorem}[A proper metric from walls]\label{thm:guard-metric}
+Suppose there are countably many walls. There is a metric $d$ on $X$ inducing its topology for which closed bounded sets are compact. It is a sum of weighted absolute differences of guard readings. On every old line it satisfies
+\[
+             d(p,r)=d(p,q)+d(q,r)
+             \quad\text{whenever }q\text{ is between }p\text{ and }r.
+\]
+The completion by metric balls of $(S,d)$ in \Mref{} is canonically isometric to $(X,d)$.
+\end{theorem}
+\begin{proof}
+Choose a scale for each guard. Index the guards by distinct positive integers $i$ and write $f_i$ for their scales. Put
+\[
+              d_0(x,y)=\sum_i 2^{-i}|f_i(x)-f_i(y)|.
+\]
+By Theorem~\ref{thm:wall-closed} distinct families have witnesses in $D,C^*$ for some guard, so one summand detects them. The sum converges uniformly and is continuous. Conversely if $x\in U_C$, choose a witness in $D\prec C$. The corresponding coordinate is zero at $x$ and one outside $U_C$. Thus each such neighborhood contains a $d_0$-ball about $x$, and $d_0$ induces the topology.
+
+This first metric is bounded and totally bounded, as is seen by gridding finitely many coordinates and bounding the remaining sum. On a noncompact $X$ it cannot be complete. We now give a cost to leaving boxes.
+
+There are at most countably many boxes, since their presentations are finite. List them, repeating if necessary. Start with a box $K_1$. At stage $j$ enclose $K_j$ and the $j$-th listed box by the bounding hypothesis of Section~\ref{sec:compact-walls}, obtaining
+\[
+ K_{j+1}=\bigcap_{i=1}^{m_j} C_{ji},\qquad
+ K_j\subseteq D_{ji}\prec C_{ji}
+\]
+with the listed box also in every $D_{ji}$. Write $g_{ji}=f_{D_{ji},C_{ji}}$. Then
+\[
+ [K_j]\ \subseteq\ \bigcap_i U_{C_{ji}}\ \subseteq\ [K_{j+1}].
+\]
+The second inclusion follows from successive cuts on any member, followed by Consistency. Hence the interiors of the $[K_j]$ cover $X$. All stage $j$ readings are zero on $[K_j]$, and at least one is one at every point outside $[K_{j+1}]$.
+
+Set
+\[
+       d(x,y)=d_0(x,y)+
+       \sum_{j\geq1}\sum_{i=1}^{m_j}|g_{ji}(x)-g_{ji}(y)|.
+\]
+Near any pair of points all sufficiently late stages vanish, so the sum is finite there and continuous. Since $d\geq d_0$, it induces the same topology. Fix $x_0\in[K_1]$. A point outside $[K_{N+1}]$ costs at least one unit at each of the first $N$ stages, hence has distance at least $N$ from $x_0$. Every closed bounded set is therefore a closed subset of some compact $[K_j]$. Additivity along lines follows term by term from Lemma~\ref{lem:wall-scale}. Finally a Cauchy sequence lies in a compact ball and converges. The isometry assertion follows from completeness, density and the uniqueness theorem of \Mref{}.
+\end{proof}
+
+The existence of a proper metric also follows from local compactness, Hausdorffness and second countability \cite[Theorem~2.A.10]{cornulier2016metric}. The construction gives more information. The readings on $S$ use only the chosen walls. On any fixed box only finitely many stages of the second sum can contribute. Truncating the first sum and using sufficiently fine grids for the remaining readings thus approximates the distance uniformly on that box. Additivity holds along every old line. The converse to additivity need not hold. In the sum metric on the plane, either of the other two corners of a rectangle is metrically between opposite corners.
+
+
+\begin{corollary}[Reading balls from boxes and boxes from balls]\label{cor:wall-ball}
+For $x\in X$ and $p\in S$ the least radius of an $x$-ball centered at $p$ in the metric construction is
+\[
+ \rho_x(p)=
+ \sup_{K\in x}\inf_{q\in K}d(p,q)
+ =\inf_{K\in x}\sup_{q\in K}d(p,q).
+\]
+Conversely, a box $K$ belongs to $x$ exactly when $\inf_{p\in K}\rho_x(p)=0$.
+\end{corollary}
+\begin{proof}
+The ball characterization in \Mref{} identifies $\rho_x(p)$ with $d(p,x)$. For each $K\in x$, Theorem~\ref{thm:compact-box} puts $x$ in the closure of $K$. Thus the lower and upper bounds from $K$ enclose $d(p,x)$.
+
+Given $\varepsilon>0$, take a basic neighborhood of $x$ inside its open $\varepsilon$-ball. For each defining $U_C$ choose a witness in $D\prec C$ and interpolate $D\prec E\prec C$. Cut any member by the finitely many $E$. By Lemma~\ref{lem:cuts} the result is a member, and all its old points lie in the chosen neighborhood. The two bounds from this member are within $\varepsilon$ of $d(p,x)$ by the triangle inequality. This proves the formula even when members of $x$ can be disjoint. The converse is the assertion $x\in\overline K$ written in terms of distance.
+\end{proof}
+
+\begin{corollary}[Lengths of split gaps]\label{cor:gap-lengths}
+Let $I$ satisfy Theorem~\ref{thm:split-segment}, with endpoints $a,b$. For the metric of Theorem~\ref{thm:guard-metric}, its closure is isometric to a closed subset of $[0,d(a,b)]$ containing both endpoints. The complementary intervals correspond exactly to the split gaps. There are at most countably many, and their lengths sum to at most $d(a,b)$.
+\end{corollary}
+\begin{proof}
+On $I$ the map $p\mapsto d(a,p)$ is increasing in the orientation from $a$ to $b$ and preserves distances by additivity. It extends by continuity to an isometry of the compact closure onto its image. The order is preserved there as well, by approximating two distinct points from disjoint ordered neighborhoods in the order of Theorem~\ref{thm:split-segment}. The complementary intervals are precisely the intervals between adjacent values, hence correspond to the doubled gaps. Each contains a different rational, and the sum of the lengths of any finite collection is bounded by $d(a,b)$.
+\end{proof}
+
+
+\subsection{Testing a given metric}
+
+A choice of units, a change of grid or a different cost for leaving a box may give a different metric. Call a metric $\delta$ on $S$ \textbf{compatible with the wall completion} if the identity on $S$ extends to a homeomorphism of its metric completion onto $X$. The homeomorphism, if it exists, is unique by density. It transports the completed metric to $X$, where its numerical values still depend on the choice.
+
+\begin{theorem}[Compatibility]\label{thm:compare-metrics}
+Assume there are countably many walls. For a metric $\delta$ on $S$ the following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item $\delta$ is compatible with the wall completion.
+\item Its Cauchy sequences are exactly the sequences Cauchy with respect to the walls.
+\item The following three tests hold.
+\begin{enumerate}
+\item \emph{Resolution.} For each box $K$ and $\varepsilon>0$ there is a finite list of guards separating every pair in $K$ at distance at least $\varepsilon$. The guard that separates the pair may depend on the pair.
+\item \emph{Positive distance across a guard.} For each box $K$ and guard $D\prec C$, the distance between $K\cap D$ and $K\cap C^*$ is positive whenever both are nonempty.
+\item \emph{Bounded tails.} Every $\delta$-Cauchy sequence has a tail in a box.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Assume (a) and use the transported metric on $X$. In $[K]\times[K]$ the pairs at distance at least $\varepsilon$ form a compact set. For each such pair the separation proof of Theorem~\ref{thm:compact-box} gives a product of open neighborhoods whose old traces are separated by one guard. A finite subcover gives the first test. For the second, the closures of the indicated sets are disjoint compact subsets of $[K]$ by Proposition~\ref{prop:guard-cauchy} and its proof. The third follows from convergence in $X$.
+
+Assume (c). For a sequence Cauchy with respect to the walls, work in a box containing a tail. At any requested resolution, pass far enough along the sequence that none of the finitely many guards still separates terms. The remaining distances are less than $\varepsilon$. Conversely a $\delta$-Cauchy sequence eventually lies in one box and cannot keep crossing a guard there because of the positive distance. This proves (b).
+
+Finally assume (b). Represent a point in either completion by an old sequence converging to it. On the metric side two such sequences represent the same point exactly when their interleaving is Cauchy. Proposition~\ref{prop:guard-cauchy} gives the same rule on the wall side, so we have a bijection fixing $S$. For continuity, use the metric of Theorem~\ref{thm:guard-metric} on $X$. If $x_j\to x$ in one completion, choose an old point $p_j$ from a sequence representing $x_j$, close enough to be within $1/j$ of the corresponding points in \emph{both} completions. Then $p_j\to x$ in the first, so by construction it converges to the corresponding point in the second. The $1/j$ bound gives convergence of the images of $x_j$ as well. This applies in both directions.
+\end{proof}
+
+The first two tests concern one box at a time. The third is independent of how accurately any one box is measured. For the rational affine spaces of Theorem~\ref{thm:wall-rational}, every norm on $\mathbb R^n$ gives the same completion by restriction, since all these norms induce the usual topology and the ordinary closure is complete for each of them. In particular we may count coordinate grids even when the family uses all rational affine walls.
+
+\subsection{Changing the weights}\label{sec:wall-weights}
+
+The next three metrics preserve the topology of the old points. Their completions differ from the original wall completions, always comparing by the identity on the old points.
+
+\begin{example}[Two ends at finite distance]
+On $\mathbb Q$ with its point walls set
+\[
+ \delta(p,q)=|\arctan p-\arctan q|
+       =\int_{\min(p,q)}^{\max(p,q)}\frac{dt}{1+t^2}.
+\]
+This is also the limit of grid counts weighted by the mesh times $1/(1+t^2)$ at the grid level $t$. The first two tests hold by compactness on each bounded real interval. The sequence $1,2,3,\ldots$ violates the third. The isometric image $\arctan(\mathbb Q)$ has closure $[-\pi/2,\pi/2]$, adding both ends to the ordinary order completion.
+\end{example}
+
+\begin{example}[A single cut of positive weight]\label{ex:atom}
+Fix an irrational $\alpha$ and $w>0$. Put
+\[
+ \delta(p,q)=|p-q|+w\big|\mathbf 1_{p>\alpha}-\mathbf 1_{q>\alpha}\big|,
+ \qquad p,q\in\mathbb Q .
+\]
+The extra partition is the cut at $\alpha$. It is also obtained as a pointwise limit on rational pairs by moving a weighted rational cut towards $\alpha$. The map $p\mapsto p+w\mathbf 1_{p>\alpha}$ is an isometry onto its image. Its closure is
+\[
+             (-\infty,\alpha]\ \cup\ [\alpha+w,\infty).
+\]
+The two approaches give adjacent points at distance $w$. The second and third tests hold since $\delta(p,q)\geq |p-q|$. The first fails on a box surrounding $\alpha$. For any finite list of rational point guards, take two rationals on opposite sides of $\alpha$ closer together than every gap in the list. They are still at distance at least $w$. The metric even adds along the original order. Additivity alone therefore does not determine the completion.
+\end{example}
+
+\begin{example}[Directions at a puncture]
+On $S=\mathbb Q^2\setminus\{0\}$ put
+\[
+ \delta(p,q)=\|p-q\|_2+
+          \left\|\frac{p}{\|p\|_2}-\frac{q}{\|q\|_2}\right\|_2 .
+\]
+Take the graph of $p\mapsto p/\|p\|_2$ in $\mathbb R^2\times\mathbb S^1$ with the sum of the Euclidean and chord distances. Its closure is the graph over the nonzero real points together with $\{0\}\times\mathbb S^1$. Indeed, for each unit vector $v$ choose rational points within $1/j^2$ of $v/j$ for $j\geq2$. Their directions tend to $v$. Away from zero continuity determines the direction uniquely.
+
+Thus affine walls give a single origin, completion along rational lines gives one per unoriented rational direction, and this metric gives a circle of oriented directions. Opposite approaches on the same straight line now end at distance two. Unlike the metric in Example~\ref{ex:atom}, this metric need not add along old lines. On a line missing the origin, three distinct directions on the circle give a strict triangle inequality for the chord term.
+\end{example}
+
+\subsection{Changing the walls}\label{sec:changing-walls}
+
+There is a comparison test entirely in terms of the two systems of walls. It applies even with uncountably many walls. Containment in a box below always refers to the walls on the indicated space. A line-by-line bound alone need not supply such a box.
+
+\begin{theorem}[Extending a map by finite tests]\label{thm:wall-map}
+Let $S,T$ both satisfy the hypotheses of Section~\ref{sec:compact-walls}, with spaces of locating families $X,Y$. A map $h\colon S\to T$ extends continuously to $X\to Y$ exactly when the following hold for each box $K$ of $S$.
+\begin{enumerate}
+\item $h(K)$ is contained in a box of $T$.
+\item For each guard of $T$ there is a finite list of guards of $S$ such that, for $p,q\in K$, if the guard separates $h(p),h(q)$ then some guard on the list separates $p,q$.
+\end{enumerate}
+Such an extension is unique.
+\end{theorem}
+
+\begin{proof}
+Every compact subset of $Y$ lies in some $[L]$. Indeed the interiors of these sets cover $Y$, so take a finite subcover and use directedness. A continuous extension therefore gives the first condition by compactness of $[K]$. For a target guard $D\prec C$, the pairs in $[K]^2$ mapping into $\overline D\times\overline{C^*}$ form a compact set disjoint from the diagonal. Cover it by finitely many products of neighborhoods with old traces separated by source guards as in Theorem~\ref{thm:compare-metrics}. Reversing the pair requires the same guards.
+
+Conversely choose $L$ containing $h(K)$ and close the graph of $h|_K$ in $[K]\times[L]$. The projection to $[K]$ is onto by compactness and density. Suppose $(x,y)$ and $(x,y')$ belong to this closure with $y\ne y'$. Choose neighborhoods of $y,y'$ whose old traces are separated by a target guard, and take its finite list. For each source guard on that list the two opposite closed sides have disjoint closures in $X$. Take a neighborhood of $x$ missing at least one of these closures for each guard, intersecting finitely many neighborhoods. The graph meets the product of this neighborhood with each target neighborhood. The resulting two old points contradict the list property. Hence projection is a continuous bijection from a compact space to a Hausdorff space, and its inverse is continuous. This gives the required extension on $[K]$.
+
+For nested boxes the extensions agree on the smaller closure by density. Any two boxes lie in a third, so the extensions agree on overlaps, even when the overlap of their closures is larger than the closure of their overlap. Their interiors cover $X$, giving continuity. Density gives uniqueness.
+\end{proof}
+
+\begin{corollary}[Comparing wall systems]\label{cor:wall-change}
+Two choices of walls satisfying these hypotheses give homeomorphic completions fixing the old points exactly when the two tests hold for the identity in both directions. If one adds walls, keeping the lines fixed, and each new box lies in an old box, there is a canonical continuous surjection from the finer completion to the coarser one.
+\end{corollary}
+\begin{proof}
+In the first assertion the two extensions are inverse by uniqueness. In the second, every old guard is still a guard and every old box is still a box. Thus the identity extends from fine to coarse. For each old box the image of its compact fine closure contains the box and is closed in the coarser completion. It therefore contains the whole coarse closure. These closures cover the coarser completion.
+\end{proof}
+
+
+
+\begin{example}[Fewer directions, the same points]\label{ex:coordinate-guards}
+In Section~\ref{sec:affine-walls} keep just the coordinate walls at dyadic levels. The boxes are the nonempty traces of bounded dyadic rectangles. Indeed any unbounded intersection of the coordinate inequalities contains a rational ray if it is nonempty, and the rational tails survive. Guards are parallel with a positive offset. The hypotheses of Section~\ref{sec:compact-walls} follow by using larger rectangles and inserting dyadic levels.
+
+On a fixed box take a finite grid in each coordinate extending past both ends, of mesh less than $\varepsilon/3$. Any two points at maximum distance at least $\varepsilon$ have two consecutive grid levels strictly between their values in one coordinate. The corresponding guard separates them. Positive distance across every guard is immediate, and any Cauchy sequence in the maximum metric is bounded and so lies in a box. Theorem~\ref{thm:compare-metrics} identifies this completion with the same $\overline S$ as all rational affine walls. The proof works with any countable dense set of rational levels by choosing finite grids of sufficiently small maximum spacing. A rational invertible linear change of coordinates gives the same conclusion for any basis of rational forms.
+
+There is a cost to discarding directions. Even in $\mathbb Q^2$ a diagonal cut is no longer a single available question. Agreement of completed points does not imply agreement of boxes or of the steps available in Refinement.
+\end{example}
+
+\begin{example}[Two lines that may or may not cross]\label{ex:wall-crossing}
+Take disjoint copies $A,B$ of the rational line, each with its own segments. Put $\alpha=\sqrt2$. Compare the rational level walls of $f,g$ with those of $f,g,h$, where
+\[
+\begin{array}{c|ccc}
+        & f & g & h\\ \hline
+ A(t) & t & t-\alpha & t\\
+ B(t) & t & \alpha-t & t+1 .
+\end{array}
+\]
+Each coordinate is monotone on each line, so these are walls. With $f,g$ the two completed lines meet at $(\alpha,0)$. With $h$ as well, the approaches have third coordinates $\alpha$ and $\alpha+1$. They give different points.
+
+To verify both assertions, use the maximum distance in the indicated coordinates. These coordinates already distinguish all old points. A box is bounded in $t$ on both copies by the definition of boundedness, and a bound on $t$ puts a set in a box by the $f$ walls. Wider $f$ strips thus supply the bounding hypothesis. Each strict side can be shrunk at any of its points by moving its rational level.
+
+Check the guards, since a containment between different coordinate cuts could otherwise introduce an unintended separation. No $g$ ray can be nested in an $f$ or $h$ ray, or conversely. On one of the two copies they point in opposite directions. For $f,h$ a containment of a closed ray in a strict ray requires the same direction and a strictly positive slack on both copies, since all their endpoints are rational and attained. For two cuts of the same coordinate, distinct nested cuts likewise have positive spacing. Thus every guard interpolates by moving the inner level slightly outwards. For a mixed guard, say $f\leq a$ inside $h<b$, one has $b-a>1$. For $p$ in the inner ray and $q$ in the opposite outer ray,
+\[
+                 h(q)-h(p)\ \geq\ b-a-1>0.
+\]
+In the other orientations the same estimate uses the maximum of the difference of the two oriented coordinates on the two copies. Thus every guard gives positive distance. Coordinate grids give resolution as in Example~\ref{ex:coordinate-guards}, and Cauchy sequences have bounded $f$. Theorem~\ref{thm:compare-metrics} applies.
+
+The metric completions are the ordinary closures of the two coordinate images. Each is a union of two real straight lines, meeting in the first case and disjoint in the second. Both choices induce the same topology on the old points, since each old point has a neighborhood missing the other line. The map of Corollary~\ref{cor:wall-change} forgets $h$ and identifies precisely the two points over the missing crossing.
+\end{example}
+
+\subsection{How far the metric description goes}
+
+The countability hypothesis cannot simply be dropped. Let $\omega_1$ be the first uncountable ordinal and give
+\[
+             (\omega_1+1)\times\mathbb Q
+\]
+the lexicographic order. Take its segments and point walls. This is a dense line without endpoints satisfying the hypotheses of Section~\ref{sec:compact-walls}. By Theorem~\ref{thm:wall-line} its completion includes the gap just before the final rational block. The sets $U_C$ are the open rays with old endpoints in the order completion, so they generate its order topology. The first coordinates of any countable list of old points below the gap have a supremum strictly less than $\omega_1$, since a countable union of countable ordinals is countable. No sequence from that side tends to the gap, though every neighborhood meets that side. A metric would give such a sequence by using balls of radii $1/j$. Hence this wall completion admits no compatible metric.
+
+We can now return to the puncture and the chord. Across a puncture no fixed affine guard distinguishes the two approaches arbitrarily near the missing point. Across a deleted chord two rational parallel levels between its rim points do distinguish them. The numerical size assigned to that separation can vary. What every compatible metric must preserve is which bounded approaches can still be separated, and which can be interleaved to approach a single point.
+
+
 \medskip
 
 \normalem %restoring normal emphasis in bibliography
