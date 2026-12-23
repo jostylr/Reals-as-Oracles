@@ -84,11 +84,11 @@ theorem sc_prec (hd : DenseValues c) (b : Bool) (k : κ) {s t : ℝ} (hs : s ∈
   · exact h.not_ge (le_trans (show t ≤ sv c b k p from hq) hp)
 
 /-- The sides `-m ≤ c k ≤ m`. -/
-noncomputable def cube (c : S → κ → ℝ) (m : ℝ) : List (Cut S) :=
+noncomputable def coordCube (c : S → κ → ℝ) (m : ℝ) : List (Cut S) :=
   (Finset.univ : Finset κ).toList.flatMap fun k => [sc c true k m, sc c false k m]
 
-theorem mem_cube {m : ℝ} {C : Cut S} : C ∈ cube c m ↔ ∃ b k, C = sc c b k m := by
-  simp only [cube, List.mem_flatMap, Finset.mem_toList, Finset.mem_univ, true_and,
+theorem mem_coordCube {m : ℝ} {C : Cut S} : C ∈ coordCube c m ↔ ∃ b k, C = sc c b k m := by
+  simp only [coordCube, List.mem_flatMap, Finset.mem_toList, Finset.mem_univ, true_and,
     List.mem_cons, List.not_mem_nil, or_false]
   constructor
   · rintro ⟨k, h | h⟩
@@ -98,28 +98,28 @@ theorem mem_cube {m : ℝ} {C : Cut S} : C ∈ cube c m ↔ ∃ b k, C = sc c b 
     · exact ⟨k, .inr h⟩
     · exact ⟨k, .inl h⟩
 
-theorem inter_cube {m : ℝ} {p : S} : p ∈ inter (cube c m) ↔ ∀ k, |c p k| ≤ m := by
+theorem inter_coordCube {m : ℝ} {p : S} : p ∈ inter (coordCube c m) ↔ ∀ k, |c p k| ≤ m := by
   constructor
   · intro h k
-    have h1 : sv c true k p ≤ m := h _ (mem_cube.2 ⟨true, k, rfl⟩)
-    have h2 : sv c false k p ≤ m := h _ (mem_cube.2 ⟨false, k, rfl⟩)
+    have h1 : sv c true k p ≤ m := h _ (mem_coordCube.2 ⟨true, k, rfl⟩)
+    have h2 : sv c false k p ≤ m := h _ (mem_coordCube.2 ⟨false, k, rfl⟩)
     simp only [sv, ite_true, Bool.false_eq_true, ite_false] at h1 h2
     exact abs_le.2 ⟨by linarith, h1⟩
   · intro h C hC
-    obtain ⟨b, k, rfl⟩ := mem_cube.1 hC
+    obtain ⟨b, k, rfl⟩ := mem_coordCube.1 hC
     have := abs_le.1 (h k)
     change sv c b k p ≤ m
     cases b <;> simp only [sv, ite_true, Bool.false_eq_true, ite_false] <;> linarith
 
-theorem cube_box {m : ℝ} (hm : m ∈ L) (h : (inter (cube c m)).Nonempty) :
-    inter (cube c m) ∈ (coordSpace c hL).Box := by
+theorem coordCube_box {m : ℝ} (hm : m ∈ L) (h : (inter (coordCube c m)).Nonempty) :
+    inter (coordCube c m) ∈ (coordSpace c hL).Box := by
   refine ⟨h, ?_, _, ?_, rfl⟩
   · refine (Metric.isBounded_Icc (fun _ => -m) fun _ => m).subset ?_
     rintro _ ⟨p, hp, rfl⟩
-    have := inter_cube.1 hp
+    have := inter_coordCube.1 hp
     exact ⟨fun k => (abs_le.1 (this k)).1, fun k => (abs_le.1 (this k)).2⟩
   · intro C hC
-    obtain ⟨b, k, rfl⟩ := mem_cube.1 hC
+    obtain ⟨b, k, rfl⟩ := mem_coordCube.1 hC
     exact sc_mem hL b k hm
 
 theorem bounded_abs {K : Set S} (hK : Bornology.IsBounded (c '' K)) :
@@ -147,8 +147,8 @@ theorem coord_good (hinj : Function.Injective c) (hd : DenseValues c) (hroom : R
   inBox := fun p => by
     obtain ⟨R, hR⟩ := bounded_abs (c := c) (K := {p}) (by simp)
     obtain ⟨m, hm, h, _⟩ := hL.dense.exists_between (show R < R + 1 by linarith)
-    have hp : p ∈ inter (cube c m) := inter_cube.2 fun k => (hR p rfl k).trans h.le
-    exact ⟨_, cube_box hL hm ⟨p, hp⟩, hp⟩
+    have hp : p ∈ inter (coordCube c m) := inter_coordCube.2 fun k => (hR p rfl k).trans h.le
+    exact ⟨_, coordCube_box hL hm ⟨p, hp⟩, hp⟩
   shrinks := by
     rintro p _ ⟨b, k, s, hs, rfl⟩ hp
     obtain ⟨m, hm, h1, h2⟩ := hL.dense.exists_between (not_le.1 hp : sv c b k p < s)
@@ -162,12 +162,12 @@ theorem coord_good (hinj : Function.Injective c) (hd : DenseValues c) (hroom : R
     have hRm := (le_max_left R R').trans h1.le
     have hRm' := (le_max_right R R').trans h1.le
     obtain ⟨p, hp⟩ := hJ.1
-    refine ⟨cube c n, cube_box hL hn ⟨p, inter_cube.2 fun k => ((hR p hp k).trans hRm).trans h3.le⟩,
+    refine ⟨coordCube c n, coordCube_box hL hn ⟨p, inter_coordCube.2 fun k => ((hR p hp k).trans hRm).trans h3.le⟩,
       fun C hC => ?_⟩
-    obtain ⟨b, k, rfl⟩ := mem_cube.1 hC
+    obtain ⟨b, k, rfl⟩ := mem_coordCube.1 hC
     refine ⟨_, sc_prec hL hd b k hm hn h3, fun p hp => ?_, fun p hp => ?_⟩
-    · exact inter_cube.2 (fun k => (hR p hp k).trans hRm) _ (mem_cube.2 ⟨b, k, rfl⟩)
-    · exact inter_cube.2 (fun k => (hR' p hp k).trans hRm') _ (mem_cube.2 ⟨b, k, rfl⟩)
+    · exact inter_coordCube.2 (fun k => (hR p hp k).trans hRm) _ (mem_coordCube.2 ⟨b, k, rfl⟩)
+    · exact inter_coordCube.2 (fun k => (hR' p hp k).trans hRm') _ (mem_coordCube.2 ⟨b, k, rfl⟩)
   sep := by
     intro p q hne
     obtain ⟨k, hk⟩ : ∃ k, c p k ≠ c q k := by
@@ -274,9 +274,9 @@ theorem coord_tests [MetricSpace S] (hc : Isometry c) (hd : DenseValues c) (hroo
     obtain ⟨R, hR⟩ := bounded_abs (c := c) (K := range p)
       ((hc.lipschitzWith.isBounded_image hp.isBounded_range))
     obtain ⟨m, hm, h, _⟩ := hL.dense.exists_between (show R < R + 1 by linarith)
-    have hin : ∀ n, p n ∈ inter (cube c m) := fun n =>
-      inter_cube.2 fun k => (hR _ ⟨n, rfl⟩ k).trans h.le
-    exact ⟨_, cube_box hL hm ⟨_, hin 0⟩, 0, fun n _ => hin n⟩
+    have hin : ∀ n, p n ∈ inter (coordCube c m) := fun n =>
+      inter_coordCube.2 fun k => (hR _ ⟨n, rfl⟩ k).trans h.le
+    exact ⟨_, coordCube_box hL hm ⟨_, hin 0⟩, 0, fun n _ => hin n⟩
 
 /-- The metric completion of a set with an isometric map to `κ → ℝ` is the closure of the image. -/
 theorem completion_closure [MetricSpace S] (hc : Isometry c) :

@@ -192,4 +192,47 @@ theorem crossings_undetermined :
   have e2 := hm' (h2 hw)
   exact Bool.false_ne_true (e1.symm.trans e2)
 
+/-- Section 5.1: `(√2, √3)` is on no rational straight line of the plane, so completion along the
+straight lines does not supply it. -/
+theorem sqrt_two_three_not_on_line (ℓ : FullLine (Fin 2)) : (![√2, √3] : Fin 2 → ℝ) ∉ ℓ.1 := by
+  intro h
+  rw [ℓ.eq_range] at h
+  obtain ⟨t, ht⟩ := h
+  have e0 : (ℓ.q 0 : ℝ) + t * ℓ.d 0 = √2 := by simpa [FullLine.γ, rat] using congrFun ht 0
+  have e1 : (ℓ.q 1 : ℝ) + t * ℓ.d 1 = √3 := by simpa [FullLine.γ, rat] using congrFun ht 1
+  have s2 : √2 * √2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have s3 : √3 * √3 = 3 := Real.mul_self_sqrt (by norm_num)
+  set A := ℓ.d 0 with hA
+  set C := ℓ.d 1 with hC
+  set B := ℓ.d 0 * ℓ.q 1 - ℓ.q 0 * ℓ.d 1 with hB
+  have hA0 : A ≠ 0 := by
+    intro h0
+    rw [h0, Rat.cast_zero, mul_zero, add_zero] at e0
+    exact irrational_sqrt_two ⟨_, e0⟩
+  have h1 : (A : ℝ) * √3 = B + C * √2 := by
+    rw [← e0, ← e1, hB]; push_cast; ring
+  have h2 : 3 * (A : ℝ) ^ 2 = B ^ 2 + 2 * C ^ 2 + 2 * B * C * √2 := by
+    have := congrArg (fun z => z * z) h1
+    linear_combination this - (A : ℝ) ^ 2 * s3 + (C : ℝ) ^ 2 * s2
+  have hBC : B * C = 0 := by
+    by_contra hne
+    refine irrational_sqrt_two ⟨(3 * A ^ 2 - B ^ 2 - 2 * C ^ 2) / (2 * (B * C)), ?_⟩
+    have hne' : (B : ℝ) * C ≠ 0 := by exact_mod_cast hne
+    push_cast
+    rw [div_eq_iff (mul_ne_zero two_ne_zero hne')]
+    linear_combination h2
+  have h3 : 3 * A ^ 2 = B ^ 2 + 2 * C ^ 2 := by
+    have h4 : (B : ℝ) * C = 0 := by exact_mod_cast hBC
+    have : 3 * (A : ℝ) ^ 2 = B ^ 2 + 2 * C ^ 2 := by linear_combination h2 + 2 * √2 * h4
+    exact_mod_cast this
+  rcases mul_eq_zero.1 hBC with h0 | h0
+  · refine (by decide +kernel : ¬ IsSquare (6 : ℚ)) ⟨2 * C / A, ?_⟩
+    rw [h0] at h3
+    field_simp
+    linear_combination 2 * h3
+  · refine (by decide +kernel : ¬ IsSquare (3 : ℚ)) ⟨B / A, ?_⟩
+    rw [h0] at h3
+    field_simp
+    linear_combination h3
+
 end LinearStructures
