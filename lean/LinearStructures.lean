@@ -22,3 +22,6 @@ import LinearStructures.WallReach
 import LinearStructures.Carriers
 import LinearStructures.HullAffine
 import LinearStructures.PointExtension
+import LinearStructures.Subdivision
+import LinearStructures.Dimension
+import LinearStructures.Splicing
