@@ -7,3 +7,8 @@ import LinearStructures.Common
 import LinearStructures.Completion
 import LinearStructures.Example
 import LinearStructures.Walls
+import LinearStructures.WallSpace
+import LinearStructures.WallLine
+import LinearStructures.WallCompact
+import LinearStructures.WallCauchy
+import LinearStructures.WallMetric
