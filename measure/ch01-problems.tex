@@ -164,7 +164,7 @@ Suppose $a \le b$ and let $m = \tfrac{a+b}{2}$. Then $m - a = \tfrac{b-a}{2} \ge
 In a twenty-questions game on lengths between $0$ and $1$, a player may ask about any interval, not just halves. Is there any strategy that pins the length to width $\tfrac{1}{100}$ in fewer than $7$ questions, no matter what the answers are? Explain.
 \end{problem}
 \begin{solution}
-No. Each answer at best splits the current set of possibilities into two parts, one of which the answerer can choose. After $6$ questions, some sequence of answers leaves a set containing an interval of width at least $\tfrac{1}{2^6} = \tfrac{1}{64} > \tfrac{1}{100}$. A careful version of this argument counts the widths: if a question splits an interval into two parts of widths $u$ and $v$ with $u + v$ at least the starting width, the worse answer leaves at least half.
+No. Each answer at best splits the current set of possibilities into two parts, one of which the answerer can choose. After $6$ questions, some sequence of answers leaves a set of total length at least $\tfrac{1}{2^6} = \tfrac{1}{64} > \tfrac{1}{100}$, too much to fit in an interval of width $\tfrac1{100}$. A careful version of this argument counts the widths: if a question splits an interval into two parts of widths $u$ and $v$ with $u + v$ at least the starting width, the worse answer leaves at least half.
 \end{solution}
 
 \begin{problem}

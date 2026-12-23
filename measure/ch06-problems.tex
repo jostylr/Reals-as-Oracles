@@ -85,7 +85,7 @@ The partner is below the root, so $x'$, the average of $x$ and the partner, is b
 Do two Newton steps for $\sqrt[5]{2}$ from $x = 1$. Round the second guess to three decimals before computing its partner, and give the final interval.
 \end{problem}
 \begin{solution}
-$y = 2$, $x' = \tfrac{4 + 2}{5} = \tfrac65$. Partner $\tfrac{2}{(6/5)^4} = \tfrac{625}{648} \approx 0.9645$. $x'' = \tfrac{4 \cdot 1.2 + 0.9645}{5} \approx 1.1529$; round to $x = 1.153$. Partner $\tfrac{2}{1.153^4} \approx 1.1302$, so $\ival{1.1302}{1.153}$. (A third step from $1.153$ gives about $\ival{1.1486}{1.1487}$.)
+$y = 2$, $x' = \tfrac{4 + 2}{5} = \tfrac65$. Partner $\tfrac{2}{(6/5)^4} = \tfrac{625}{648} \approx 0.9645$. $x'' = \tfrac{4 \cdot 1.2 + 0.9645}{5} \approx 1.1529$; round to $x = 1.153$. Partner $\tfrac{2}{1.153^4} \approx 1.1317$, so $\ival{1.1316}{1.153}$. (A third step from $1.153$ gives $\ival{1.1485}{1.1488}$.)
 \end{solution}
 
 \begin{problem}
@@ -106,7 +106,7 @@ With $y = \tfrac ax$, $x - y = \tfrac{x^2 - a}{x}$, and the identity gives $x'^2
 The width of the interval from guess $x$ is $|x - \tfrac ax|$. Starting from a width of $0.01$ for $\sqrt2$, estimate the widths after one and two more steps.
 \end{problem}
 \begin{solution}
-Width $w = \tfrac{|x^2 - a|}{x}$. From the previous problem, the new $x'^2 - a$ is about $\tfrac{(xw)^2}{4x^2} = \tfrac{w^2}{4}$, so the new width is about $\tfrac{w^2}{4x} \approx \tfrac{w^2}{5.66}$. From $0.01$: about $1.8 \times 10^{-5}$, then about $5.6 \times 10^{-11}$.
+Width $w = \tfrac{|x^2 - a|}{x}$. From the previous problem, the new $x'^2 - a$ is about $\tfrac{(xw)^2}{4x^2} = \tfrac{w^2}{4}$, so the new width is about $\tfrac{w^2}{4x} \approx \tfrac{w^2}{5.66}$. From $0.01$: about $1.8 \times 10^{-5}$, then about $5.5 \times 10^{-11}$.
 \end{solution}
 
 \begin{problem}
@@ -215,14 +215,14 @@ $x' = 0.7(1.5 - 0.49) = 0.707$. $x'' = 0.707(1.5 - 0.499849) \approx 0.7071068$,
 A bank quotes an annual rate that compounds to $1.2$ times the money in $3$ years. Find the yearly factor $\sqrt[3]{1.2}$ with one Newton step from $1.06$.
 \end{problem}
 \begin{solution}
-$y = \tfrac{1.2}{1.06^2} \approx 1.06800$; $x' = \tfrac{2 \cdot 1.06 + 1.068}{3} \approx 1.062667$; partner $\tfrac{1.2}{1.062667^2} \approx 1.062645$, so the factor is in $\ival{1.062645}{1.062667}$. So about $6.27\%$ per year.
+$y = \tfrac{1.2}{1.06^2} \approx 1.06800$; $x' = \tfrac{2 \cdot 1.06 + 1.068}{3} \approx 1.062667$; partner $\tfrac{1.2}{1.062667^2} \approx 1.062642$, so the factor is in $\ival{1.062641}{1.062667}$. So about $6.27\%$ per year.
 \end{solution}
 
 \begin{problem}
 The geometric mean of growth rates gives the average growth. A city grew by factors $1.10$, $1.02$, $1.05$ over three years. Find the average factor $\sqrt[3]{1.10 \cdot 1.02 \cdot 1.05}$ and compare with the arithmetic mean. Which inequality guarantees which is larger?
 \end{problem}
 \begin{solution}
-Product $1.1781$. Arithmetic mean $1.0567$. Newton from $1.0567$: $y = \tfrac{1.1781}{1.0567^2} \approx 1.05505$, $x' \approx 1.05615$, partner $\approx 1.056154$. Geometric mean about $1.0561$, smaller, as AM--GM guarantees.
+Product $1.1781$. Arithmetic mean $1.0567$. Newton from $1.0567$: $y = \tfrac{1.1781}{1.0567^2} \approx 1.05506$, $x' \approx 1.05615$, partner $\approx 1.056154$. Geometric mean about $1.0561$, smaller, as AM--GM guarantees.
 \end{solution}
 
 \begin{problem}
@@ -236,7 +236,7 @@ Area $3600$, side exactly $60$~cm. (The partner of $60$ is $60$: a perfect squar
 A box with square base and height equal to the base side must hold $5$~L ($5000$~cm$^3$). Find the side to $0.1$~mm with Newton's method from $17$.
 \end{problem}
 \begin{solution}
-$\sqrt[3]{5000}$: $y = \tfrac{5000}{289} \approx 17.301$, $x' \approx 17.1003$, partner $\approx 17.0989$. Side in $\ival{17.098}{17.101}$, about $17.10$~cm. One more step settles the tenth of a millimetre at $17.0998$.
+$\sqrt[3]{5000}$: $y = \tfrac{5000}{289} \approx 17.301$, $x' \approx 17.1003$, partner $\approx 17.0986$. Side in $\ival{17.098}{17.101}$, about $17.10$~cm. One more step settles the tenth of a millimetre at $17.0998$.
 \end{solution}
 
 \begin{problem}

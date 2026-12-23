@@ -24,10 +24,10 @@ $\ival{2.7}{2.8}$ and $\ival{2}{3}$ by Consistency. The other two cannot be deci
 \end{solution}
 
 \begin{problem}
-An oracle answers \Yes\ to $\ival{3}{4}$ and \No\ to $\ival{3}{3.5}$. By Separation, what does it say about $\ival{3.5}{4}$ and $\ival{3.5}{3.5}$?
+An oracle answers \Yes\ to $\ival{3}{4}$ and \No\ to $\ival{3}{3.5}$. By Separation and Consistency, what does it say about $\ival{3.5}{4}$ and $\ival{3.5}{3.5}$?
 \end{problem}
 \begin{solution}
-Exactly one of the three outcomes holds. Since $\ival{3}{3.5}$ is \No, the outcome ``$\ival{3}{3.5}$ \Yes'' is out. So either the singleton $\ival{3.5}{3.5}$ is \Yes, or $\ival{3.5}{4}$ is \Yes\ (and then the singleton is \No).
+Exactly one of the three outcomes holds. Since $\ival{3}{3.5}$ is \No, the outcome ``$\ival{3}{3.5}$ \Yes'' is out. The singleton $\ival{3.5}{3.5}$ lies inside $\ival{3}{3.5}$, so if it were \Yes, Consistency would make $\ival{3}{3.5}$ \Yes. So the singleton is \No\ and $\ival{3.5}{4}$ is \Yes.
 \end{solution}
 
 \begin{problem}
