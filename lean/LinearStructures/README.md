@@ -194,6 +194,9 @@ lemmas, propositions and corollaries share one counter within a section.
 | Theorem 20, passage to the completion | `FlatMetric.Midpoints.exists_mid`, `closed_condition_on`, `exists_ext_on` |
 | Four corners of a square in the sum metric are not flat | `FlatMetric.sum_distance_square` |
 | Proposition 11.7, the integral | `FlatMetric.crofton` |
+| Section 11.8, `≤` read off from `≪` on old events | `Causal.le_iff_old` |
+| Proposition 11.8 (numbers from agreement) | `Rulers.relabel`; `relabel_two` for the functional equation, `partial_ne` for the partial derivatives |
+| Example 11.10 (clocks without numbers) | `Rulers.clocks_general`, `clocks_relabel`; `same_side` for one dimension of space |
 
 `Recognize.lean` (`Completes`) is not in the paper. It is a list of conditions under which a given
 line system is the completion along lines of a smaller one. Propositions 4.5 and 5.1 and
@@ -225,3 +228,5 @@ extendibility (`uniquelyPointExtendible`, Section 6.4). What is left is prose:
   step from the four-point conditions to its hypotheses. Mathlib has no curvature bounds for metric
   spaces. Also the passage in Proposition 11.7 from the integral to sums of counts, the remarks on
   shortest paths in the sum metric, and Example 11.9 on great circles.
+- In Section 11.8, the paragraph on clocks in curved space-time and the results cited there on what the
+  time order determines.
