@@ -255,6 +255,7 @@ theorem finrank_eq_zero_iff (u : ι → ℝ) :
     rw [AffineSubspace.direction_mk'] at h2
     exact le_bot_iff.1 h2
 
+omit [Fintype ι] in
 /-- A relation is rooted at `p` exactly when its point is `p`. -/
 theorem singleton_mem_iff {u : ι → ℝ} {p : ι → ℚ} : {p} ∈ polysAt u ↔ u = rat p := by
   have h : real ({p} : Set (ι → ℚ)) = {rat p} := by simp [real]
@@ -498,7 +499,7 @@ theorem labels_iff (lab : {a : ι → ℚ // a ≠ 0} → ℚ → SignType) :
       intro a t C hC h
       by_contra hn
       obtain ⟨w, h1, h2⟩ := near a t _ ((hC.isOpen_compl.preimage (continuous_lin a.1)).mem_nhds hn)
-      exact h1 (by change lin a.1 (rat w) ∈ C; rw [lin_rat']; exact h w h2)
+      exact h1 (by rw [lin_rat']; exact h w h2)
     refine ⟨u, funext fun a => funext fun t => ?_⟩
     rcases tri a t with h | h | h
     · obtain ⟨s, hs, hts⟩ := (hcut a).isOpen.1 t h

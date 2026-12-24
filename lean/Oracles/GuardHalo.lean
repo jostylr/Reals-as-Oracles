@@ -458,21 +458,21 @@ theorem lopsided_isProto : (lopsided (F := F)).IsProto where
     refine ⟨(0, 0), (-1, 1), by rw [isGuard_iff]; grind, GOut.yes (0, lopT (0, 0) (-1, 1)), ?_,
       trivial⟩
     show _ ∈ (if _ then _ else _)
-    rw [if_pos (by simp)]; rfl
+    rw [ite_eq_left (by simp)]; rfl
   separation P hP m hm G₁ G₂ hG₁ hG₂ := by
     obtain ⟨h1, h2⟩ := lopsided_pro hP
     rw [bet_iff_min_le_max] at hm
     left
     intro o ho
     change o ∈ (if _ then _ else _) at ho
-    rw [if_pos (by grind)] at ho
+    rw [ite_eq_left (by grind)] at ho
     cases Set.mem_singleton_iff.1 ho; trivial
   disjointness J hJ I G hIJ hG hGJ := by
     obtain ⟨h1, h2⟩ := lopsided_pro hJ
     rw [pmeets_iff] at hIJ
     intro o ho
     change o ∈ (if _ then _ else _) at ho
-    rw [if_neg (by grind)] at ho
+    rw [ite_eq_right (by grind)] at ho
     cases Set.mem_singleton_iff.1 ho; trivial
 
 theorem lopsided_sym (a b : F) (G : F × F) :
@@ -486,9 +486,9 @@ theorem lopsided_counterexample :
   constructor
   · refine ⟨(0, 0), (-1, 2), by rw [isGuard_iff]; grind, Or.inl ?_⟩
     show _ ∈ (if _ then _ else _)
-    rw [if_pos (by simp)]
+    rw [ite_eq_left (by simp)]
     have : lopT ((0 : F), (0 : F)) (-1, 2) = 1 := by
-      simp only [lopT]; rw [if_neg (by grind)]; grind
+      simp only [lopT]; rw [ite_eq_right (by grind)]; grind
     rw [this]; rfl
   · rintro P ⟨I, δ, -, hδ, h | h⟩
     · obtain ⟨J, hJ, rfl⟩ := Guarded.GuardedType.yes_mem_haloProc h
@@ -497,7 +497,7 @@ theorem lopsided_counterexample :
       · cases Set.mem_singleton_iff.1 hJ
         have hI := I.le
         have : lopT (I.lo, I.hi) (haloGuard I δ) = 0 := by
-          unfold lopT; exact if_pos (by simp only [haloGuard]; grind)
+          unfold lopT; exact ite_eq_left (by simp only [haloGuard]; grind)
         ext <;> simp [Ivl.of, Ivl.pt, this]
       · cases Set.mem_singleton_iff.1 hJ
     · obtain ⟨J, hJ, rfl⟩ := Guarded.GuardedType.no_mem_haloProc h

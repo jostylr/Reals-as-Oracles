@@ -292,6 +292,7 @@ theorem middleStep_flat {J : Finset ι} {p : ι → ℤ} {B : Set (ι → ℤ)}
   · rintro ⟨h1, h2⟩; exact ⟨by omega, fun j hj => (h1 j hj).trans (hq j hj).symm⟩
   · rintro ⟨h1, h2⟩; exact ⟨fun j hj => (h2 j hj).trans (hq j hj), by rw [h1]⟩
 
+omit [Fintype ι] in
 theorem reached_flat {n : ℕ} {A : Set (ι → ℤ)} (h : Reached n A) :
     ∃ J p, J.card = n ∧ A = latFlat J p := by
   induction h with

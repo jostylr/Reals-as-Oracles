@@ -61,6 +61,7 @@ theorem line_good : Good (lineSpace Q) where
     · exact ⟨_, _, line_gapped h, le_refl p, le_refl q⟩
     · exact ⟨_, _, line_gapped' h, le_refl p, le_refl q⟩
 
+omit [DenselyOrdered Q] in
 theorem line_segIn : SegIn (lineSpace Q) (id : Q → Q) where
   inj := Function.injective_id
   box := fun a b => by

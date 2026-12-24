@@ -337,22 +337,22 @@ theorem Relation.one_def : (1 : Relation F) = Relation.ofPoint 1 := rfl
 theorem Relation.add_rel {x y : Relation F} {I J : F × F} (hI : x.rel I.1 I.2)
     (hJ : y.rel J.1 J.2) {a b : F} (h : ∀ p q, Bet I.1 p I.2 → Bet J.1 q J.2 → Bet a (p + q) b) :
     (x + y).rel a b :=
-  ext_rel_of_box (compatible_add x y) (isBox_tup2.2 ⟨hI, hJ⟩) fun p hp =>
+  ext_rel_of_box (compatible_add x y) (isBox_tup2.2 ⟨hI, hJ⟩) fun _ hp =>
     h _ _ (mem_boxSet_tup2.1 hp).1 (mem_boxSet_tup2.1 hp).2
 
 theorem Relation.mul_rel {x y : Relation F} {I J : F × F} (hI : x.rel I.1 I.2)
     (hJ : y.rel J.1 J.2) {a b : F} (h : ∀ p q, Bet I.1 p I.2 → Bet J.1 q J.2 → Bet a (p * q) b) :
     (x * y).rel a b :=
-  ext_rel_of_box (compatible_mul x y) (isBox_tup2.2 ⟨hI, hJ⟩) fun p hp =>
+  ext_rel_of_box (compatible_mul x y) (isBox_tup2.2 ⟨hI, hJ⟩) fun _ hp =>
     h _ _ (mem_boxSet_tup2.1 hp).1 (mem_boxSet_tup2.1 hp).2
 
 theorem Relation.neg_rel {x : Relation F} {I : F × F} (hI : x.rel I.1 I.2) {a b : F}
     (h : ∀ p, Bet I.1 p I.2 → Bet a (-p) b) : (-x).rel a b :=
-  ext_rel_of_box (compatible_neg x) (isBox_const.2 hI) fun p hp => h _ (mem_boxSet_const.1 hp)
+  ext_rel_of_box (compatible_neg x) (isBox_const.2 hI) fun _ hp => h _ (mem_boxSet_const.1 hp)
 
 theorem Relation.inv_rel {x : Relation F} {I : F × F} (hI : x.rel I.1 I.2) {a b : F}
     (h : ∀ p, Bet I.1 p I.2 → Bet a p⁻¹ b) : (x⁻¹).rel a b :=
-  ext_rel_of_box (compatible_inv x) (isBox_const.2 hI) fun p hp => h _ (mem_boxSet_const.1 hp)
+  ext_rel_of_box (compatible_inv x) (isBox_const.2 hI) fun _ hp => h _ (mem_boxSet_const.1 hp)
 
 /-! ### The operations on rooted relations (last part of Lemma 11.1) -/
 
@@ -364,7 +364,8 @@ theorem Relation.ofPoint_add (p q : F) :
   have := ext_rootedAt (Q := fun _ : Bool => F) (fun p : Bool → F => p true + p false) (tup2 p q)
     (e ▸ compatible_add _ _)
   rw [Relation.add_def]
-  convert this using 2 <;> rfl
+  convert this using 2
+  rfl
 
 theorem Relation.ofPoint_mul (p q : F) :
     Relation.ofPoint p * Relation.ofPoint q = Relation.ofPoint (p * q) := by
@@ -374,7 +375,8 @@ theorem Relation.ofPoint_mul (p q : F) :
   have := ext_rootedAt (Q := fun _ : Bool => F) (fun p : Bool → F => p true * p false) (tup2 p q)
     (e ▸ compatible_mul _ _)
   rw [Relation.mul_def]
-  convert this using 2 <;> rfl
+  convert this using 2
+  rfl
 
 theorem Relation.ofPoint_neg (p : F) : -Relation.ofPoint p = Relation.ofPoint (-p) :=
   ext_rootedAt (Q := fun _ : Unit => F) (fun p : Unit → F => -p ()) (fun _ => p) _

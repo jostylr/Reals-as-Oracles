@@ -125,7 +125,7 @@ theorem testK_spec {I : Ivl F} {δ : F} (hδ : 0 < δ) (hm : I.Meets AB) :
   have hI := I.le; have hAB := AB.le
   have h : max (I.lo - δ / 2) AB.lo ≤ min (I.hi + δ / 2) AB.hi := by ivl
   unfold testK
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact ⟨rfl, rfl⟩
 
 theorem zero_split {a m b : F} (h : f a * f b ≤ 0) : f a * f m ≤ 0 ∨ f m * f b ≤ 0 := by
@@ -154,7 +154,7 @@ theorem testProc_yes (H : TestHyp f AB) {I J : Ivl F} {δ : F} (hδ : 0 < δ) (h
   obtain ⟨h1, h2⟩ := testK_spec hδ hm
   have hJ' := J.le
   have : ZeroIvl f (testK AB I δ) := H.mono J _ (by ivl) (by ivl) hJ
-  simp only [testProc, if_pos (And.intro hm this)]
+  simp only [testProc, ite_eq_left (And.intro hm this)]
 
 /-- The testing oracle. -/
 noncomputable def testOracle (H : TestHyp f AB) : OracleType (Set.univ : Set F) where
@@ -384,7 +384,7 @@ theorem gs_pos {n N : ℕ} (hn : n ∈ G) (hN : n ≤ N) : 0 < gs G N := by
   have h1 : (if n ∈ G then (10⁻¹ : ℚ) ^ n else 0) ≤ gs G N :=
     Finset.single_le_sum (f := fun n => if n ∈ G then (10⁻¹ : ℚ) ^ n else 0)
       (fun i _ => by split_ifs <;> positivity) (Finset.mem_range.2 (by omega))
-  rw [if_pos hn] at h1
+  rw [ite_eq_left hn] at h1
   have : (0 : ℚ) < (10⁻¹ : ℚ) ^ n := by positivity
   linarith
 
@@ -398,7 +398,7 @@ theorem gConst_isRoot_zero : (gConst G).IsRoot 0 ↔ G = ∅ := by
   · intro h
     have h' := key.1 h
     by_contra hne
-    obtain ⟨n, hn⟩ := Set.nonempty_iff_ne_empty.2 hne
+    obtain ⟨n, hn⟩ := Set.ne_empty_iff_nonempty.1 hne
     have := h' _ ⟨n, rfl⟩
     have hp := gs_pos G hn le_rfl
     have : (gJ G n).lo = gs G n := rfl
@@ -428,7 +428,7 @@ theorem gConst_search (h0 : 0 ∉ G) {R : OracleType (Set.univ : Set ℚ)} (h : 
     (hlen : ∀ n, (P n).len < 1 / (n + 1)) :
     (∃ n, (P n).StrictIn ⟨0, 1, zero_le_one⟩ ∨ ¬ (P n).Meets ⟨0, 1, zero_le_one⟩) ↔
       G.Nonempty := by
-  rw [OracleType.certification h _ hP hlen, hx, Set.nonempty_iff_ne_empty]
+  rw [OracleType.certification h _ hP hlen, hx, ← Set.ne_empty_iff_nonempty]
   show ¬ (gConst G).IsRoot 0 ∧ ¬ (gConst G).IsRoot 1 ↔ _
   rw [Ne, ← gConst_isRoot_zero]
   exact ⟨fun h => h.1, fun h => ⟨h, gConst_not_isRoot_one G h0⟩⟩

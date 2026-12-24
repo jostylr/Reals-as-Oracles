@@ -182,18 +182,21 @@ theorem knowing_pro {P : Q × Q} : P ∈ (knowing x).Pro ↔ x.rel P.1 P.2 := by
     obtain ⟨G, hG⟩ := exists_guard P
     exact ⟨P, G, hG, Or.inl (by simp only [knowing, ite_eq_left h]; rfl)⟩
 
+omit [Unblocked Q] in
 theorem knowing_allYes {I G : Q × Q} (h : x.rel I.1 I.2) : (knowing x).AllYes I G := by
   intro o ho
   simp only [knowing, ite_eq_left h] at ho
   cases ho
   trivial
 
+omit [Unblocked Q] in
 theorem knowing_allNo {I G : Q × Q} (h : ¬ x.rel I.1 I.2) : (knowing x).AllNo I G := by
   intro o ho
   simp only [knowing, ite_eq_right h] at ho
   obtain ⟨_, -, -, rfl⟩ := ho
   trivial
 
+omit [Unblocked Q] in
 theorem knowing_not_someNo {I G : Q × Q} (h : x.rel I.1 I.2) : ¬ (knowing x).SomeNo I G := by
   rintro ⟨o, ho, hn⟩
   exact GOut.not_yes_no (knowing_allYes x h o ho) hn

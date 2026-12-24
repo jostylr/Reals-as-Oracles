@@ -83,7 +83,7 @@ theorem jump_strictMono (hw : 0 < w) : StrictMono (jump α w) := by
 
 /-- Example 10.2: the completion is `(-∞, α] ∪ [α + w, ∞)`: the two approaches give two points at
 distance `w` with nothing between them. -/
-theorem closure_jump (hα : Irrational α) (hw : 0 < w) :
+theorem closure_jump (_hα : Irrational α) (_hw : 0 < w) :
     closure (range fun q : ℚ => jump α w q) = Iic α ∪ Ici (α + w) := by
   classical
   apply Subset.antisymm

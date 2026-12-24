@@ -20,7 +20,7 @@ open MeasureTheory ProbabilityTheory Set Filter Topology
 /-- The union bound is attained.  For rational rates `a/N`, `b/N` with `a + b ≤ N`, one uniform
 number `u < N` drives two generators, the first failing exactly when `u < a` and the second exactly
 when `a ≤ u < a + b`.  The probability that one of them fails is exactly `a/N + b/N`. -/
-theorem union_attained {N a b : ℕ} (hN : 0 < N) (hab : a + b ≤ N) :
+theorem union_attained {N a b : ℕ} (_hN : 0 < N) (hab : a + b ≤ N) :
     (((Finset.range N).filter fun u => u < a).card : ℚ) / N = a / N ∧
     (((Finset.range N).filter fun u => a ≤ u ∧ u < a + b).card : ℚ) / N = b / N ∧
     (((Finset.range N).filter fun u => u < a ∨ (a ≤ u ∧ u < a + b)).card : ℚ) / N = a / N + b / N := by
