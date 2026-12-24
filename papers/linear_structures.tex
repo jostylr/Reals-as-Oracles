@@ -36,7 +36,7 @@ Now remove a closed disc. A chord still has just one gap between its two pieces.
 
 Maudlin \cite[Chapters~2, 4 and~6]{maudlin} takes lines as primitive and recovers neighborhoods and open sets from them. We work with undirected lines, using the betweenness induced by either orientation. The relations of \Dref{} complete an individual dense line using just that information. Our first construction glues these completions along the segments the old lines share. The common-segment lemma is the key. It ensures that even a subline with two new endpoints inherits the same betweenness from every line containing it.
 
-Sections~\ref{sec:systems}--\ref{sec:completion} distinguish adding points from closing a collection of lines under Maudlin's axioms. Sections~\ref{sec:limits}--\ref{sec:between} ask how much further the lines and their finite convex hulls take us. A shared side can give two gaps a common hull relation, though three such pairwise agreements need not hold together. Section~\ref{sec:walls} introduces a choice of walls. With the rational affine walls we can recover points on no rational line, identify crossing approaches and distinguish the two ends of a deleted chord. Section~\ref{sec:affine-walls} compares the resulting points with the convex polytopes of \Cref{}. Section~\ref{sec:wall-metrics} connects the construction to completion by metric balls in \Mref{}. We give a Cauchy test using only boxes and guards, build distances from the walls, and ask when a change of measurements changes the missing points. Section~\ref{sec:locations} compares locating families with Maudlin's locations, subdivides a lattice by its walls until it completes to $\mathbb R^k$, uses light cones as walls, and glues spaces whose walls are given only locally. It ends with conditions on walls that give coordinates and a differentiable structure.
+Sections~\ref{sec:systems}--\ref{sec:completion} distinguish adding points from closing a collection of lines under Maudlin's axioms. Sections~\ref{sec:limits}--\ref{sec:between} ask how much further the lines and their finite convex hulls take us. A shared side can give two gaps a common hull relation, though three such pairwise agreements need not hold together. Section~\ref{sec:walls} introduces a choice of walls. With the rational affine walls we can recover points on no rational line, identify crossing approaches and distinguish the two ends of a deleted chord. Section~\ref{sec:affine-walls} compares the resulting points with the convex polytopes of \Cref{}. Section~\ref{sec:wall-metrics} connects the construction to completion by metric balls in \Mref{}. We give a Cauchy test using only boxes and guards, build distances from the walls, and ask when a change of measurements changes the missing points. Section~\ref{sec:locations} compares locating families with Maudlin's locations, subdivides a lattice by its walls until it completes to $\mathbb R^k$, uses light cones as walls, and glues spaces whose walls are given only locally. It ends with conditions on walls that give coordinates and a differentiable structure, and with an account of what the time order determines and what is chosen.
 
 \paragraph{Formalization.} The accompanying Lean development covers the numbered statements of Sections~\ref{sec:systems}--\ref{sec:locations} and their worked examples. For light cones it starts from the facts \ref{C:order}--\ref{C:small} about a space-time, which it proves for flat space-time and the flat cylinder. Theorem~\ref{thm:curvature} rests on a theorem of Berestovskii and Nikolaev. Here only the passage from the old points to the completion is formalized, and the example on great circles is not. The notes with the development match the statements to their formal versions and list the remarks that are not covered.
 
@@ -1481,7 +1481,7 @@ In flat space-time with two dimensions of space let an observer with a clock res
 only for events off the observer's own path. On the path the reading has a kink, like the last ruler. The differential of $\lambda_a$ at an event is $d\tau-u_a\cdot dz$, where $u_a$ is the unit vector from $a$ toward $z$. Three of these are independent when the three points $u_a$ of the circle are not on a line, and three different points of a circle never are. So the clocks of three observers form a smooth grid near an event exactly when light from them arrives from three different directions. Each event has three such observers with rational places. By Theorem~\ref{thm:rulers} the readings of the clocks determine a differentiable structure, and it is the usual one. In three dimensions of space one needs four observers whose directions are not on a common circle, as is known for satellites \cite{coll06emission}.
 \end{example}
 
-In principle the clocks are not needed for this. When a space-time has more than two dimensions and satisfies a mild causality condition, the time order alone determines its differentiable structure, by theorems of Hawking, King, McCarthy and Malament. See \cite{parrikar11causal}. With one dimension of space this fails, since any increasing changes of the two light ray coordinates preserve the order.
+One can ask whether the clocks are needed, or whether their chains without the numbers would do. Section~\ref{sec:determined} answers this.
 
 \subsection{A differentiable structure from curvature}\label{sec:curvature}
 
@@ -1564,7 +1564,49 @@ Thus $\pi m$ is the usual distance on the sphere. The curvature is $1$, and Theo
 In these examples a large group of motions chooses the measure on the walls. We do not know what should take its place in general.
 
 \begin{question}
-Which measures on the walls of a space give metrics that satisfy the conditions of Theorem~\ref{thm:curvature}? Is there a condition on walls and guards alone, without rulers or measures, that supplies smooth grids in the way that the time order does for space-times of dimension greater than two?
+Which measures on the walls of a space give metrics that satisfy the conditions of Theorem~\ref{thm:curvature}?
+\end{question}
+
+\subsection{What is determined and what is chosen}\label{sec:determined}
+
+We can now say how much of a space-time comes from its time order alone. Let $S$ be dense in a globally hyperbolic space-time $M$, and suppose we are told only which old events satisfy $p\ll q$.
+
+\textbf{Events and topology are determined.} For old events, $p\leq q$ holds exactly when $p\ll r$ for every old $r$ with $q\ll r$. This follows from \ref{C:order}--\ref{C:closed}, since such $r$ come arbitrarily near to $q$. So the order gives the cones, the guards and the boxes. It gives them directly and not by way of the lines, which may be any that are ordered by $\leq$. Theorem~\ref{thm:cones} then supplies the missing events and the topology. One can also begin with lines. Malament \cite{malament77class} showed that the continuous timelike curves of a space-time determine its topology.
+
+\textbf{Coordinates involve a harmless choice.} To make a grid we choose observers. By Theorem~\ref{thm:grid} any choice that gives a grid gives continuous coordinates on the same space.
+
+\textbf{Numbers.} A differentiable structure needs numbers on the chains. With just $n$ chains any numbers will do, and different numbers can give different structures, as for the labels $x$ and $x^3$ on a line. With one chain more this changes. Say that $n+1$ chains with labels are \textbf{in general position} at $x$ if any $n$ of their levels are coordinates near $x$ against which the remaining level passes the test at all points near $x$.
+
+\begin{proposition}[Numbers from agreement]\label{prop:agreement}
+Let $n\geq2$, and let $n+1$ chains with levels $\ell_1,\dots,\ell_{n+1}$ be in general position at $x$. Change the labels by increasing homeomorphisms $\varphi_1,\dots,\varphi_{n+1}$. If the chains are still in general position at $x$, then each $\varphi_i$ is continuously differentiable near $\ell_i(x)$ with positive derivative. So the two labelings give the same differentiable structure near $x$.
+\end{proposition}
+\begin{proof}
+It is enough to treat $\varphi_1$. By Theorem~\ref{thm:ruler-test} we have $\ell_{n+1}=G(\ell_1,\dots,\ell_n)$ near $x$ with a $C^1$ function $G$. Its partial derivatives do not vanish at $\ell(x)$. For if $\partial_iG=0$ there, move the $i$th coordinate and keep the other $n-1$ fixed. To first order none of the levels but $\ell_i$ would change, although $\ell_i$ is a $C^1$ function of them. In the same way the new levels satisfy $\varphi_{n+1}(\ell_{n+1})=H(\varphi_1(\ell_1),\dots,\varphi_n(\ell_n))$ with $H$ of class $C^1$ and nonvanishing partial derivatives. Fix $\ell_3,\dots,\ell_n$ and write $\varphi,\psi,\chi$ for $\varphi_1,\varphi_2,\varphi_{n+1}$. In a neighborhood of $(a,b)=(\ell_1(x),\ell_2(x))$ we get
+\begin{equation}\label{eq:agreement}
+     \chi(G(s,t))=H(\varphi(s),\psi(t)).
+\end{equation}
+
+An increasing function is differentiable almost everywhere, so $\varphi$ is differentiable at some $s_0$ as near to $a$ as we like. By (\ref{eq:agreement}) $\chi$ is then differentiable at $G(s_0,t)$ for all $t$ near $b$, as $\partial_1G\neq0$. Since $\partial_2G\neq0$ these values fill an interval that contains $G(s,b)$ for all $s$ near $a$, provided $s_0$ was near enough. Using (\ref{eq:agreement}) again, $\varphi$ is differentiable at all $s$ near $a$, and $\psi$ is differentiable at $b$. Now differentiate (\ref{eq:agreement}) at $(s,b)$ in both variables and eliminate $\chi'$. This gives
+\[
+   \varphi'(s)=\frac{\partial_2H\cdot\partial_1G}{\partial_1H\cdot\partial_2G}\,\psi'(b),
+\]
+with the derivatives of $G$ at $(s,b)$ and those of $H$ at $(\varphi(s),\psi(b))$. The right side is continuous in $s$. If $\psi'(b)$ were $0$ then $\varphi$ would be constant near $a$. So $\varphi'$ is continuous and does not vanish.
+\end{proof}
+
+\begin{example}[Clocks without numbers]\label{ex:no-numbers}
+Take four of the observers of Example~\ref{ex:clocks} and an event at which light from them arrives from four different directions. Any three of the readings are coordinates near the event and the fourth is a $C^1$ function of them, so the clocks are in general position. Now erase the numbers and keep the chains. By the proposition the numbers can be put back in just one way, up to $C^1$ changes of each clock. The order and the choice of the observers determine the differentiable structure.
+
+With one dimension of space this fails. Light arrives from only two directions. Of any three observers two are on the same side of the event. Their readings differ by a constant, so they are not two of the coordinates in a grid. Here the numbers are a real choice. Any increasing changes of the two light ray coordinates preserve the order.
+\end{example}
+
+In a curved space-time with $d\geq2$ dimensions of space the same holds near each event. By standard facts about small convex neighborhoods, the readings of observers with smooth paths are smooth off their paths, and their differentials are lightlike. For $d+2$ nearby observers in general directions any $d+1$ of these differentials are independent. So their chains can be numbered in general position, and the numbering is the usual one up to $C^1$ changes. That the order determines the differentiable structure when $d\geq2$ is known. Hawking, King and McCarthy \cite{hawking76topology} and Malament \cite{malament77class} proved it under mild causality conditions, which globally hyperbolic space-times satisfy. See also \cite{parrikar11causal}. The proposition shows how the numbers are found, by asking the clocks to agree. It does not tell us from the order which observers to use.
+
+\textbf{Lengths and durations are chosen.} If the metric of $M$ is multiplied by a positive function, the order does not change. So the order says nothing about the size of anything. By the theorems just cited such a function is all that is missing. Clocks that measure proper time would supply it, or a measure of volume. The metrics of Section~\ref{sec:curvature} do not. They are ordinary distances and not intervals of space-time, and they depend on a measure on the walls that the order does not provide.
+
+\textbf{Patches.} When $M$ is not globally hyperbolic the order of the whole may say little. If time is periodic it says nothing. Then the order has to be given on patches as in Section~\ref{sec:gluing}, and the patches are a further choice.
+
+\begin{question}
+When can $n+1$ chains be given labels that put them in general position? Is there a test that uses just the old points, the walls and the guards?
 \end{question}
 
 

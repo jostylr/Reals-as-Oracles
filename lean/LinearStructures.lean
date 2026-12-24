@@ -53,3 +53,4 @@ import LinearStructures.GridManifold
 import LinearStructures.Rulers
 import LinearStructures.Observers
 import LinearStructures.FlatMetric
+import LinearStructures.Agreement

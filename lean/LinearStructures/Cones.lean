@@ -36,6 +36,17 @@ namespace Causal
 
 variable {M : Type*} [TopologicalSpace M] (𝒞 : Causal M)
 
+/-- The relation `≤` can be read off from `≪` on a dense set of events. -/
+theorem le_iff_old {S : Set M} (hS : Dense S) {p q : M} :
+    𝒞.le p q ↔ ∀ r ∈ S, 𝒞.ll q r → 𝒞.ll p r := by
+  refine ⟨fun h r _ hr => 𝒞.le_ll p q r h hr, fun h => ?_⟩
+  have h1 : q ∈ closure ({z | 𝒞.ll q z} ∩ S) := by
+    refine closure_minimal ?_ isClosed_closure (𝒞.near_future q)
+    exact hS.open_subset_closure_inter (𝒞.open_future q)
+  have h2 : IsClosed {z | 𝒞.le p z} := 𝒞.closed.preimage (Continuous.prodMk_right p)
+  have h3 : {z | 𝒞.ll q z} ∩ S ⊆ {z | 𝒞.le p z} := fun z hz => 𝒞.le_of_ll p z (h z hz.2 hz.1)
+  exact closure_minimal h3 h2 h1
+
 /-- The same space-time with time reversed. -/
 def rev : Causal M where
   le p q := 𝒞.le q p
