@@ -1,27 +1,31 @@
-# Reals-as-Oracles
-This is a project exploring a new definition of real numbers, namely, viewing a real number as an oracle that affirms when a rational interval contains the real number. While that was the initial purpose and remains the primary one, explorations into its generalizations are also being housed in this project. 
+# Reals as Oracles
+
+A real number can be described by which pairs of rational numbers it lies between. How much of that information can a calculation supply? What replaces an interval when we move from the number line to a plane, a metric space or spacetime?
 
 ## Current papers
 
-These are the active drafts. The title links to the PDF in the latest [release](https://github.com/jostylr/Reals-as-Oracles/releases/latest); the LaTeX source, which may be newer, is linked beside it.
+The titles open the current LaTeX sources. The [latest release](https://github.com/jostylr/Reals-as-Oracles/releases/latest) contains the most recently published PDFs. Earlier releases use different filenames and combine the two papers on lines and spacetime. [Build the PDFs](#building-the-pdfs) to read this revision.
 
-* [Real Numbers as Betweenness Relations](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/dedekind-relations.pdf) ([source](papers/dedekind-relations.tex)) is the foundation. A real number is defined by which pairs of rationals it lies between. The paper develops the completion using betweenness rather than order, then adds order, functions, and arithmetic, and shows that the result matches Dedekind cuts.
-* [Real Numbers from Oracles](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/oracles_short.pdf) ([source](papers/oracles_short.tex)) builds on the first paper. It is about the procedures, called oracles, that produce intervals for a real number, organized by how much they promise. Most of it is about coarse oracles, which work down to a fixed resolution, as actual computations do.
-* [Probabilistic Oracles for Real Numbers](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/probabilistic_oracles.pdf) ([source](papers/probabilistic_oracles.tex)) treats procedures that are right only with high probability, such as Monte Carlo estimates and measurements.
+### Real numbers and computation
 
-Three papers take the ideas beyond the number line:
+* [Real Numbers as Betweenness Relations](papers/betweenness-relations.tex) develops the real line from rational intervals, constructs arithmetic and proves the correspondence with Dedekind cuts. It characterizes the functions recoverable from rational data and explains when their extensions compose.
+* [Real Numbers from Oracles](papers/oracles.tex) studies procedures that answer interval questions with a tolerance. It compares coarse, proto- and complete oracles, and shows how to bound the error in an integral using interval enclosures.
+* [Probabilistic Oracles for Real Numbers](papers/probabilistic-oracles.tex) asks how much confidence to place in an answer when the evidence comes from noisy measurements or Monte Carlo estimates.
 
-* [Completing Metric Spaces with Families of Balls](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/metric.pdf) ([source](papers/metric.tex)) uses balls in place of intervals, with no Cauchy sequences.
-* [Betweenness Completions in Higher Dimensions: Median Algebras and Convex Sets](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/median_convex.pdf) ([source](papers/median_convex.tex)) uses boxes and convex polytopes in place of intervals.
-* [Completing Linear Structures by Lines and by Walls](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/linear_structures.pdf) ([source](papers/linear_structures.tex)) applies the completion to Tim Maudlin's Theory of Linear Structures, in which lines carry the geometry. It compares completing gaps on individual lines with locating points by finite cuts of boxes. The wall construction recovers one point at a puncture and two approaches across a deleted chord. Sections 8 and 9 develop the abstract and rational affine cases. Section 10 constructs a proper metric from countably many interpolating walls under the compact-box hypotheses and gives criteria for comparing metrics and wall systems. Section 11 compares the construction with Maudlin's locations, completes space-times with light cones as walls, and glues spaces whose walls are given only locally. It also gives conditions on the walls under which the result is a manifold, with a differentiable structure coming from rulers on the walls or from curvature bounds on the distances.
+### Geometry and spacetime
+
+* [Completing Metric Spaces with Families of Balls](papers/metric.tex) constructs completion from families of balls. It gives a local test for extending functions and allows specified exceptions to continuity at original points.
+* [Betweenness Completions in Higher Dimensions: Median Algebras and Convex Sets](papers/median-convex.tex) compares boxes with convex polytopes. The smallest rational flat through a point determines which continuity and derivative tests can be made using accepted polytopes.
+* [Completing Linear Structures by Lines and by Walls](papers/linear-structures.tex) starts with Tim Maudlin’s theory of linear structures. Completing lines separately gives a missing origin for each direction. Walls recover a single origin while distinguishing the two ends of a deleted chord. The paper also constructs metrics from walls and compares locating families with Maudlin’s locations.
+* [From Walls to Manifolds and Spacetime](papers/spacetime.tex) recovers events and chronology from a dense sample, glues patches and develops coordinates from chains of walls. Section 6 compares tangents by the sides a curve eventually occupies, integrates one-forms by weighted crossings and recovers oriented volume from a determinant of signed counts. Sections 7 and 8 examine what distances and agreement among clocks determine.
 
 ## Book
 
-[Taking the Measure of Real Numbers](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure.pdf) ([source](measure/)) is a self-study course for high school through early college, with a separate [solutions manual](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure-solutions.pdf). All chapters are drafted.
+[Taking the Measure of Real Numbers](measure/README.md) is a self-study course for high school through early college. The [book](measure/measure.tex) and [solutions manual](measure/solutions.tex) share 520 exercises. The [chapter review](measure/REVIEW.md) describes the revisions and numerical checks.
 
-## Lean check
+## Lean proofs
 
-The [lean](lean/) folder contains Lean 4 formalizations of the results of all six papers. They build without `sorry` and use only Lean's standard axioms. Its [README](lean/README.md) leads to the notes for each paper, which match the statements to their Lean names and say what was found and what is not covered.
+[Six Lean libraries](lean/README.md) cover results from the seven manuscripts. The [LinearStructures correspondence](lean/LinearStructures/README.md) maps the two geometry papers to a single library. The new compatibility and calculus arguments are written proofs. The [Lean workflow](.github/workflows/lean.yml) builds all six libraries and runs the [axiom audit](lean/Audit.lean).
 
 ## Earlier versions
 
@@ -29,20 +33,20 @@ These PDFs are kept for reference. Their definitions and terms differ from those
 
 Replaced by the current papers:
 
-* [Rational Betweenness Relations From Dedekind Cuts](articles/rational-betweenness-relations-dedekind-cuts.pdf) (February 2025), now the relations paper.
-* [Real Numbers As Rational Betweenness Relations](articles/rational-betweenness-relations-oracles.pdf) (August 2025), now the oracles paper.
+* [Rational Betweenness Relations From Dedekind Cuts](articles/rational-betweenness-relations-dedekind-cuts.pdf) (February 2025), now [the betweenness paper](papers/betweenness-relations.tex).
+* [Real Numbers As Rational Betweenness Relations](articles/rational-betweenness-relations-oracles.pdf) (August 2025), now [the oracles paper](papers/oracles.tex).
 * [Topological Completions with Oracles](articles/reals-as-oracles-metric.pdf) (August 2023), now the metric spaces paper. The old one also touches on more general topological spaces.
-* [Linear Structures and Oracles](articles/reals-as-oracles-linear.pdf) (August 2023), now the linear structures paper.
+* [Linear Structures and Oracles](articles/reals-as-oracles-linear.pdf) (August 2023), now developed in [the lines and walls paper](papers/linear-structures.tex) and [the spacetime paper](papers/spacetime.tex).
 
 The original papers, from 2023. The arXiv versions are a little older than the PDFs here.
 
 * [Rationally Querying the Reals](articles/reals-as-oracles-teaser.pdf), a very short teaser. [arXiv](https://arxiv.org/abs/2305.00981)
 * [Defining Real Numbers as Oracles, an Overview](articles/reals-as-oracles-overview.pdf). [arXiv](https://arxiv.org/abs/2305.04935v1)
 * [Defining Real Numbers as Oracles](articles/reals-as-oracles-main.pdf), the long paper with full proofs. It also covers mediants and continued fractions as a way to get better interval approximations. [arXiv](https://arxiv.org/abs/2305.04935)
-* [Defining Real Numbers as Oracles, v2 alpha](articles/Reals_as_Oracles_v2_alpha.pdf) (March 2024), a revision of the long paper. A third version, [Defining Real Numbers With Rational Intervals](drafts/main.tex), is an unfinished draft.
+* [Defining Real Numbers as Oracles, v2 alpha](articles/Reals-as-Oracles-v2-alpha.pdf) (March 2024), a revision of the long paper. A third version, [Defining Real Numbers With Rational Intervals](drafts/main.tex), is an unfinished draft.
 * [Introduction to Oracles](articles/reals-as-oracles-slides-intro.pdf), slides.
 
-Partial drafts on topics the current papers do not take up:
+Earlier exploratory drafts
 
 * [Elementary Analysis with Function Oracles](articles/reals-as-oracles-functions.pdf) applies oracles to functions, using rational rectangles that bound the function over an interval. The resulting functions are continuous on the irrationals and may be discontinuous on the rationals. There is a later [source](drafts/funora.tex).
 * [Rational Mathematics Education](articles/reals-as-oracles-education.pdf) is a proposal for teaching real numbers from this point of view.
@@ -64,10 +68,12 @@ To build them on your own computer, with a TeX distribution that includes `latex
 
     docker run --rm -v "$PWD:/work" -w /work texlive/texlive:latest ./build-pdfs.sh
 
-For a single paper:
+The seven paper PDFs use the same names as their sources, with `.pdf` in place of `.tex`. The two book files are `taking-the-measure.pdf` and `taking-the-measure-solutions.pdf`.
+
+To build just the first paper in its source directory, run
 
     cd papers
-    latexmk -pdf dedekind-relations.tex
+    latexmk -pdf betweenness-relations.tex
 
 ## Why
 
@@ -115,10 +121,8 @@ Oracles come in levels, according to what they promise:
 * A proto-oracle satisfies them for every tolerance, but may decline to answer some questions.
 * A complete oracle is a proto-oracle that always answers, and answers consistently.
 
-Every proto-oracle determines exactly one RBR, and many oracles can represent the same one. A proto-oracle can be turned into a complete oracle by an explicit construction. Going from a complete oracle to its relation is a different matter: it comes down to deciding whether the real number equals a given rational, which no finite search can always settle.
+Every proto-oracle determines exactly one RBR, and many oracles can represent the same one. Given a starting prophecy, a proto-oracle can be turned into a complete oracle by bisection. Going from a complete oracle to its relation is a different matter: it comes down to deciding whether the real number equals a given rational, which no finite search can always settle.
 
-## Future directions
+## Related software
 
-In addition to the papers, I am also working on a site for [Rational Mathematics](https://ratmath.com/) and probably companion libraries in JavaScript. That's a stretch goal. 
-
-
+[RatMath](https://ratmath.com/) provides exact rational and interval arithmetic. The book’s [worked-example checks](measure/README.md#checking-the-worked-examples) replay its calculator examples with RatCalc.

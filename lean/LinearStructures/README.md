@@ -1,10 +1,8 @@
-# Lean check of `linear_structures.tex`
+# Lean correspondence for the two geometry papers
 
-This library covers every numbered statement of the paper, Theorems 1 to 15 among them, and the
-worked examples. The last section lists the prose that is not covered.
+One library serves [the mathematics paper](../../papers/linear-structures.tex) and [the spacetime paper](../../papers/spacetime.tex). The tables use their separate numbering. Theorems 14 through 20 of the former combined manuscript now appear as Theorems 1 through 7 in the spacetime paper. The statements below vary in scope. In particular the curvature result uses external recognition theorems.
 
-Statement numbers are those of the built PDF: theorems are numbered through the paper, and
-lemmas, propositions and corollaries share one counter within a section.
+The single-box uniqueness criterion and its neighborhood variant in Section 10 are written arguments.
 
 ## What was found
 
@@ -25,9 +23,9 @@ lemmas, propositions and corollaries share one counter within a section.
   states the hypothesis. Theorem 9 is not affected, since its carriers hold all the surviving
   points of a line.
 - **Proposition 6.3** does not need density.
-- **Section 11.** No error was found. The first draft assumed that the space-time is Hausdorff, which
+- **Spacetime, Sections 2 and 3.** The first draft assumed that the space-time is Hausdorff, which
   follows from (C1) and (C3). Identifying points that are surrounded by the same sets replaced a longer
-  definition and proof in Theorem 15.
+  definition and proof in the gluing theorem.
 - **Sections 8 to 10.** No other error was found. Three remarks. In Lemma 10.2 the counts are within `2^-j` of the reading, slightly
   better than stated. The proof of Theorem 6 does not need the compactness of the doubled
   order, only that of the closed box. Corollary 9.6 on the two limits holds for every cut of
@@ -171,32 +169,38 @@ lemmas, propositions and corollaries share one counter within a section.
 | Proposition 11.2 (locations tested by walls) | `Locations.WallLocation.existsUnique`, `exists_wallLocation`, `exists_wallLocation_of_countable` |
 | No three lattice points mutually adjacent | `Locations.no_triangle` |
 | Proposition 11.3 (cells), Theorem 13 (from the lattice to `R^k`) | `cells`, `cellEquiv`, `cell_old`, `cell_sides`; `dyadic_union`, `dyadic_completion` |
+
+### From Walls to Manifolds and Spacetime
+
+| Statement | Lean |
+|---|---|
 | Specified guards | `Guarded.Space`, `Guarded.Space.loc_ofWalls`; the results of Sections 8.2 to 8.4 again in `Guarded.lean` |
 | Cones are walls | `Guarded.Causal.convex` |
-| Theorem 14 (completion by light cones) | `Guarded.Causal.completion`; `F_rejects` for the two guards, `F_mem_U` for the open sets |
+| Theorem 1 (completion by light cones) | `Guarded.Causal.completion`; `F_rejects` for the two guards, `F_mem_U` for the open sets |
+| Proposition 2.1 (order formulas) | [`Guarded.Causal.chronology_iff`](Cones.lean), `le_iff_old` |
 | Flat space-time satisfies (C1) to (C4) | `Guarded.flat`, `flat_completion` |
-| Example 11.2 (why the guards are specified) | `Guarded.cylinder_cover`, `cylinder_guard` |
+| Example 2.1 (why the guards are specified) | `Guarded.cylinder_cover`, `cylinder_guard` |
 | Boxes for one dimension of space | `Guarded.bounded_of_lines` |
-| Example 11.3 (bounded on every line) | `Guarded.NullInfinity.pt_mem`, `not_bounded`, `bounded_on_lines` |
+| Example 2.2 (bounded on every line) | `Guarded.NullInfinity.pt_mem`, `not_bounded`, `bounded_on_lines` |
 | A circle has no walls | `Guarded.circle_convex`, `no_wall_on_circle` |
-| Theorem 15 (gluing) | `Guarded.Patches.Agree.isOpenEmbedding_ι`, `old_injective`, `denseRange_old`, `locallyCompact`, `locallyHausdorff`, `t2_iff` |
-| Proposition 11.4 (when patches come from a space) | `Guarded.Patches.Inside.agree`, `Inside.homeo` |
-| Corollary 11.5 (local light cones) | `Guarded.local_cones`; `Causal.good` for the hypotheses of Section 8.4 |
-| Example 11.4 (a line that forks) | `Guarded.Fork.agree`, `origins_ne`, `not_t2` |
-| Theorem 16 (coordinates from a grid) | `Guarded.grid_iff`, `gridHomeo`, `levels_closedEmbedding`; `Chain.Spans.continuous` for the levels |
-| Corollary 11.6 (manifolds) | `Guarded.Patches.Agree.locally_euclidean`, `manifold_from_grids`; `gridSpace_homeo` for one patch |
-| Example 11.6 (what observers can locate) | `Guarded.observer`, `observer_level`, `two_observers`, `two_observers_outside` |
-| Theorem 17 (the test on old points) | `Rulers.passes_iff` |
-| Theorem 18 (a manifold from rulers) | `Rulers.compat`, `ruled_manifold`, `smoothGrid_of_mem`, `maximalAtlas_eq` |
-| Example 11.7 (two rulers on one line) | `Rulers.cube_passes`, `not_passes_cube`, `not_passes_kink` |
-| Example 11.8 (clocks) | `Rulers.dclock_injective_iff`, `clocks_grid`, `clocks_manifold` |
-| Theorem 19 (flat spaces) | `FlatMetric.flat_space`, `flat_space_converse`; `Mid.exists_embedding` for the Hilbert space |
-| Theorem 20, passage to the completion | `FlatMetric.Midpoints.exists_mid`, `closed_condition_on`, `exists_ext_on` |
+| Theorem 2 (gluing) | `Guarded.Patches.Agree.isOpenEmbedding_ι`, `old_injective`, `denseRange_old`, `locallyCompact`, `locallyHausdorff`, `t2_iff` |
+| Proposition 3.1 (when patches come from a space) | `Guarded.Patches.Inside.agree`, `Inside.homeo` |
+| Corollary 3.2 (local light cones) | `Guarded.local_cones`; `Causal.good` for the hypotheses of Section 8.4 of the mathematics paper |
+| Example 3.1 (a line that forks) | `Guarded.Fork.agree`, `origins_ne`, `not_t2` |
+| Theorem 3 (coordinates from a grid) | `Guarded.grid_iff`, `gridHomeo`, `levels_closedEmbedding`; `Chain.Spans.continuous` for the levels |
+| Corollary 4.1 (manifolds) | `Guarded.Patches.Agree.locally_euclidean`, `manifold_from_grids`; `gridSpace_homeo` for one patch |
+| Example 4.2 (what observers can locate) | `Guarded.observer`, `observer_level`, `two_observers`, `two_observers_outside` |
+| Theorem 4 (the test on old points) | `Rulers.passes_iff` |
+| Theorem 5 (a manifold from rulers) | `Rulers.compat`, `ruled_manifold`, `smoothGrid_of_mem`, `maximalAtlas_eq` |
+| Example 5.1 (two rulers on one line) | `Rulers.cube_passes`, `not_passes_cube`, `not_passes_kink` |
+| Example 5.2 (clocks) | `Rulers.dclock_injective_iff`, `clocks_grid`, `clocks_manifold` |
+| Theorem 6 (flat spaces) | `FlatMetric.flat_space`, `flat_space_converse`; `Mid.exists_embedding` for the Hilbert space |
+| Theorem 7, passage to the completion | `FlatMetric.Midpoints.exists_mid`, `closed_condition_on`, `exists_ext_on` |
 | Four corners of a square in the sum metric are not flat | `FlatMetric.sum_distance_square` |
-| Proposition 11.7, the integral | `FlatMetric.crofton` |
-| Section 11.8, `≤` read off from `≪` on old events | `Causal.le_iff_old` |
-| Proposition 11.8 (numbers from agreement) | `Rulers.relabel`; `relabel_two` for the functional equation, `partial_ne` for the partial derivatives |
-| Example 11.10 (clocks without numbers) | `Rulers.clocks_general`, `clocks_relabel`; `same_side` for one dimension of space |
+| Proposition 7.1, the integral | `FlatMetric.crofton` |
+| Section 8, `≤` read off from `≪` on old events | `Causal.le_iff_old` |
+| Proposition 8.1 (numbers from agreement) | `Rulers.relabel`; `relabel_two` for the functional equation, `partial_ne` for the partial derivatives |
+| Example 8.1 (clocks without numbers) | `Rulers.clocks_general`, `clocks_relabel`; `same_side` for one dimension of space |
 
 `Recognize.lean` (`Completes`) is not in the paper. It is a list of conditions under which a given
 line system is the completion along lines of a smaller one. Propositions 4.5 and 5.1 and
@@ -204,29 +208,31 @@ the examples after Theorem 1 use it.
 
 ## Not formalized
 
-Every numbered statement and example of Sections 2 to 11 is covered, except where Section 11 is
-listed below. `Topology.lean` has the
+`Topology.lean` has the
 neighborhoods and open sets of Section 2: they form a topology (`lineTopology`), which is the
 order topology on a dense line (`isLineOpen_iff_isOpen`), an open set of a discrete space is
 closed under adjacency (`IsLineOpen.mem_of_links`), and unique convergence implies unique point
-extendibility (`uniquelyPointExtendible`, Section 6.4). What is left is prose:
+extendibility (`uniquelyPointExtendible`, Section 6.4). The following arguments are outside the formalization.
 
 - The remarks comparing the paper with Maudlin's book.
 - The remarks on rank, dimension and "ends that are not gaps", and the open questions.
 - Comparisons with the other papers that are stated in passing. The statements they rest on are
   in the other libraries.
-- In Section 11, that a globally hyperbolic space-time satisfies the facts (C1) to (C4), and that
+- In the spacetime companion, the transport and uniqueness argument following Proposition 2.1,
+  the sparse observer sample example, the countable subcover observation and all of Section 6
+  (extension of arbitrary sample readings, tangent vectors, crossing sums and densities).
+- In Section 2 of that paper, that a globally hyperbolic space-time satisfies the facts (C1) to (C4), and that
   every event of a space-time has a globally hyperbolic neighborhood. Mathlib has no
   Lorentzian geometry, so these are the hypotheses `Causal`. They are proved for flat space-time over
   any finite-dimensional space, and for the flat cylinder.
 - The remarks on de Sitter space, periodic time, Misner's space-time and the deleted segment.
-- In Section 11.5, that the walls of Example 11.5 fail the conditions in the way described, and
-  invariance of domain. The completions in Example 11.5 are those of Example 10.5 (`two_lines`).
-- In Section 11.6, the theorem of Whitney that a `C^1` structure contains a smooth one, the
+- In Section 4 of that paper, that the walls of Example 4.1 fail the conditions in the way described, and
+  invariance of domain. The completions in Example 4.1 are those of Example 10.5 (`two_lines`).
+- In Section 5, the theorem of Whitney that a `C^1` structure contains a smooth one, the
   manifolds without a differentiable structure, and the remark that the clocks give the usual structure.
-- In Section 11.7, the theorem of Berestovskii and Nikolaev, on which Theorem 20 rests, and the
+- In Section 7, the theorem of Berestovskii and Nikolaev, on which Theorem 7 rests, and the
   step from the four-point conditions to its hypotheses. Mathlib has no curvature bounds for metric
-  spaces. Also the passage in Proposition 11.7 from the integral to sums of counts, the remarks on
-  shortest paths in the sum metric, and Example 11.9 on great circles.
-- In Section 11.8, the paragraph on clocks in curved space-time and the results cited there on what the
+  spaces. Also the passage in Proposition 7.1 from the integral to sums of counts, the remarks on
+  shortest paths in the sum metric, and Example 7.1 on great circles.
+- In Section 8, the paragraph on clocks in curved space-time and the results cited there on what the
   time order determines.

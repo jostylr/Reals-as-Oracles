@@ -55,7 +55,7 @@ Ask the exact oracle about $\ival{3}{3}$ or $\ival{3-\varepsilon}{3+\varepsilon}
 A calculator shows $\sqrt{2}^2 - 2 = 0$. A second calculator shows $4.4 \times 10^{-16}$. Explain both answers.
 \end{problem}
 \begin{solution}
-The second rounded $\sqrt2$ to about $16$ digits and squared the rounded value. The first either simplified algebraically or rounded the final result to its display precision. Neither, by its arithmetic alone, proves the result is exactly $0$.
+One possibility is that the second rounded $\sqrt2$ to about $16$ digits and squared the rounded value. The first either simplified algebraically or rounded the final result to its display precision. The displays alone do not tell us whether either calculator used an exact identity.
 \end{solution}
 
 \problemgroup{Practice}
@@ -99,14 +99,18 @@ $\sqrt2 + \sqrt6$ in $\ival{1.414 + 2.449}{1.415 + 2.45} = \ival{3.863}{3.865}$;
 Using the margin fact, with $\varepsilon = 0.01$, what can be established about $x = \tfrac{577}{408}$ and $y = \sqrt2$? About $x = \tfrac{7}{5}$ and $y = \sqrt2$?
 \end{problem}
 \begin{solution}
-$\tfrac{577}{408}$ is within $10^{-5}$ of $\sqrt2$: we can establish $|x - y| < 0.01$. For $\tfrac75$, $\sqrt2 - 1.4 \approx 0.0142$: intervals of width $0.005$ separate them, establishing $x < y$ (and in fact $|x - y| < 0.01$ fails).
+Since $577^2-2\cdot408^2=1$, we have
+\[
+ 0<\frac{577}{408}-\sqrt2=\frac{1}{408^2(577/408+\sqrt2)}<10^{-5}.
+\]
+Thus both $x>y$ and $|x-y|<0.01$ hold. For the second pair, $1.41^2=1.9881<2$, so $\sqrt2>1.41=7/5+0.01$. Here $x<y$ and the distance exceeds the margin.
 \end{solution}
 
 \begin{problem}
-A number $h$ is defined as $0$ if every even number up to $10^{30}$ is a sum of two primes, and $10^{-40}$ otherwise. Is $h$'s comparison with $0$ decidable in principle? In practice?
+A number $h$ is defined as $0$ if every even number from $4$ through $10^{30}$ is a sum of two primes, and $10^{-40}$ otherwise. Is $h$'s comparison with $0$ decidable in principle? In practice?
 \end{problem}
 \begin{solution}
-In principle yes: it is a finite check. In practice the check is far beyond any computer (up to $10^{30}$ even numbers). Decidable is not the same as feasible.
+In principle yes: it is a finite check. The direct exhaustive check involves roughly $5\cdot10^{29}$ cases. Even at a trillion cases per second it could take over $10^{10}$ years. A mathematical shortcut might do better. Decidable is not the same as feasible.
 \end{solution}
 
 \begin{problem}
@@ -117,10 +121,10 @@ $\sqrt2 \approx 1.41421$ is far from the half-way points $1.405$ and $1.415$, so
 \end{solution}
 
 \begin{problem}
-The whole part of $x$, written $\lfloor x \rfloor$, is the largest whole number at most $x$. Find $\lfloor \sqrt{50} \rfloor$ and $\lfloor \sqrt2 \times \sqrt2 \rfloor$, and say which can be found from intervals alone.
+The whole part of $x$, written $\lfloor x \rfloor$, is the largest integer at most $x$. Find $\lfloor \sqrt{50} \rfloor$ and $\lfloor \sqrt2 \times \sqrt2 \rfloor$, and say which can be found from intervals alone.
 \end{problem}
 \begin{solution}
-$\sqrt{50}$ is in $\ival{7.07}{7.08}$, so $\lfloor\sqrt{50}\rfloor = 7$, from intervals. $\sqrt2 \times \sqrt2 = 2$ so the whole part is $2$, but every interval straddles $2$, so intervals alone leave $1$ or $2$.
+$\sqrt{50}$ is in $\ival{7.07}{7.08}$, so $\lfloor\sqrt{50}\rfloor = 7$, from intervals. $\sqrt2 \times \sqrt2 = 2$ so the whole part is $2$, but every raw product of rational brackets for $\sqrt2$ straddles $2$, so narrowing these products alone leaves $1$ or $2$.
 \end{solution}
 
 \problemgroup{Challenge}
@@ -168,10 +172,10 @@ For program $e$ let $g_e=2^{-t}$ if it first halts at step $t$, and $0$ if it ru
 \end{solution}
 
 \begin{problem}
-The table-maker's dilemma: to round $e^{x}$ to $k$ digits, one may need many more digits. Explain why for most inputs $x$ a few extra digits suffice, but no fixed number of extra digits works for all inputs unless one knows something more.
+The table-maker's dilemma: to round $e^{x}$ to $k$ digits, one may need many more digits. Explain why for most outputs (assuming uniform position within a rounding cell) a few extra digits suffice, but no fixed number of extra digits works for all inputs unless one knows something more.
 \end{problem}
 \begin{solution}
-A computed interval decides the rounding unless it contains a half-way point. A random value lies within $10^{-k-m}$ of a half-way point with probability about $10^{-m}$, so $m$ extra digits usually suffice. But some inputs land very near half-way points, and without a theorem bounding how near, no fixed $m$ works for all.
+A computed interval decides the rounding unless it contains a half-way point. For rounding to $k$ decimal places and $m\ge1$, the danger strip of radius $10^{-k-m}$ around each boundary occupies a fraction $2\cdot10^{-m}$ of a cell of width $10^{-k}$. This gives the probability under the stated assumption. But some inputs land very near half-way points, and without a theorem bounding how near, no fixed $m$ works for all.
 \end{solution}
 
 \problemgroup{Applications}
@@ -180,11 +184,11 @@ A computed interval decides the rounding unless it contains a half-way point. A 
 A bank compares two interest offers: $\ival{4.98}{5.02}\%$ and $\ival{5.01}{5.05}\%$. Can it say which is better? What would settle it?
 \end{problem}
 \begin{solution}
-No; the intervals overlap. Narrower rate information (for instance, exact quoted rates) would settle it, or the bank could report that they are within $0.07\%$.
+No; the intervals overlap. Narrower rate information (for instance, exact quoted rates) would settle it, or the bank could report that they are within $0.07$ percentage points.
 \end{solution}
 
 \begin{problem}
-A sprinter's time is $\ival{9.981}{9.983}$~s and another's is $\ival{9.982}{9.984}$~s. Timing rules round to hundredths. Explain why both are recorded as $9.98$ and whether a tie is declared.
+A sprinter's time is $\ival{9.981}{9.983}$~s and another's is $\ival{9.982}{9.984}$~s. Suppose the rule ranks runners solely by times rounded to the nearest hundredth. Explain why both are recorded as $9.98$ and whether a tie is declared.
 \end{problem}
 \begin{solution}
 Both intervals lie within $\ival{9.975}{9.985}$, so both round to $9.98$. The intervals overlap, so the race cannot separate them; a tie at the official precision is declared (some rules use thousandths to break ties).
@@ -194,7 +198,7 @@ Both intervals lie within $\ival{9.975}{9.985}$, so both round to $9.98$. The in
 A computer program tests \texttt{if x == 0.3} after computing \texttt{x = 0.1 + 0.2} in floating point and gets ``false''. Explain why, and suggest a better test.
 \end{problem}
 \begin{solution}
-In binary floating point $0.1$ and $0.2$ are rounded, and their sum is $0.30000000000000004$. Test with a margin: $|x - 0.3| < 10^{-12}$. Or use exact fractions.
+With usual binary64 rounding $0.1$ and $0.2$ are rounded, and their sum is $0.30000000000000004$. Test with a margin: $|x - 0.3| < 10^{-12}$. Or use exact fractions.
 \end{solution}
 
 \begin{problem}
@@ -208,7 +212,7 @@ No; the interval straddles $500$. A rule ``at least $499.5$~g'' (a margin) is ce
 An election is decided by a margin of $0.01\%$ with a measurement error (miscounts) of about $0.02\%$. Why do many jurisdictions require recounts in such cases?
 \end{problem}
 \begin{solution}
-The interval for the true margin includes $0$, so the outcome is undecided at the current precision; a recount narrows the interval.
+The interval for the true margin includes $0$, so the outcome is undecided at the current precision; a more accurate recount could narrow the interval.
 \end{solution}
 
 \begin{problem}
@@ -229,5 +233,5 @@ Near $20^\circ$, the sensor cannot decide which side, and the heater would flick
 A machine-learning model outputs a probability, and the decision rule is ``approve if above $0.5$''. Explain why outputs like $0.50001$ deserve a human review when the model's uncertainty is about $\pm 0.01$.
 \end{problem}
 \begin{solution}
-The output's interval $\ival{0.49}{0.51}$ straddles the threshold, so the comparison is undecided; a margin rule sends such cases to review.
+The output's interval $\ival{0.49001}{0.51001}$ straddles the threshold, so the comparison is undecided; a margin rule sends such cases to review.
 \end{solution}

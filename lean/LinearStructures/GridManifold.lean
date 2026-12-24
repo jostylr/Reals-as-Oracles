@@ -2,7 +2,7 @@ import LinearStructures.Grids
 import LinearStructures.Gluing
 
 /-!
-# Grids and topological manifolds (Section 11.5)
+# Grids and topological manifolds (Section 4 of `spacetime.tex`)
 
 `gridSpace` puts the coordinate walls at rational levels on any set with injective coordinates
 that take values densely.  It satisfies the conditions of the grid theorem, so its space of

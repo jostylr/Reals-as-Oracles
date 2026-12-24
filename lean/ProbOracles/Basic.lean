@@ -2,7 +2,7 @@ import Mathlib
 
 /-!
 # Generators, oracles and the one-half threshold
-(Sections 2 to 4 of `probabilistic_oracles.tex`)
+(Sections 2 to 4 of `probabilistic-oracles.tex`)
 
 Encoding.  A real number `x` is taken in Mathlib's `ℝ`; by fact (F5) of the paper a rational
 interval `a ∣ b` is an `x`-interval exactly when `a ≤ x ≤ b`.  A random procedure is a function

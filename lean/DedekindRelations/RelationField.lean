@@ -26,7 +26,7 @@ def tup3 {α : Type*} (x y z : α) : V3 → α
 
 namespace Relation
 
-open Expr
+open _root_.DedekindRelations.Expr
 
 section Identities
 

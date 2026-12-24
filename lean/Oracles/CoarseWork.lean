@@ -1,7 +1,7 @@
 import Oracles.Coarse
 
 /-!
-# Working with coarse oracles (Section 7 of `oracles_short.tex`)
+# Working with coarse oracles (Section 7 of `oracles.tex`)
 
 Single-interval oracles, comparison, arithmetic, and functions with a modulus.
 -/

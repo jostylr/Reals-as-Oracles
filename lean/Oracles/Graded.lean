@@ -1,7 +1,7 @@
 import Oracles.CoarseWork
 
 /-!
-# Graded oracles (Section 8 of `oracles_short.tex`) and the measurement and budget examples
+# Graded oracles (Section 8 of `oracles.tex`) and the measurement and budget examples
 of Section 9
 -/
 

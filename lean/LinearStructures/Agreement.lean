@@ -1,7 +1,7 @@
 import LinearStructures.Observers
 
 /-!
-# Numbers from agreement (Section 11.8)
+# Numbers from agreement (Section 8 of `spacetime.tex`)
 
 Given `n + 1` chains of which any `n` are coordinates, a numbering of the chains is acceptable if
 each level function passes the test against the other `n`.  For `n ≥ 2` two acceptable numberings

@@ -3,7 +3,7 @@ import LinearStructures.Splicing
 import Mathlib.Topology.Order.DenselyOrdered
 
 /-!
-# Neighborhoods, open sets and convergence (Sections 2 and 6.4 of `linear_structures.tex`)
+# Neighborhoods, open sets and convergence (Sections 2 and 6.4 of `linear-structures.tex`)
 
 Maudlin's recovery of a topology from the lines.  A set `U` is a neighborhood of `p ∈ U` if every
 line with endpoint `p` has a segment with endpoint `p` inside `U`, and it is open if it is a

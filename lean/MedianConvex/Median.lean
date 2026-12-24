@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Median algebras (Section 2 of `median_convex.tex`)
+# Median algebras (Section 2 of `median-convex.tex`)
 
 The axioms (M1) to (M3), intervals, projections, and the standard facts (F1) to (F6) that the
 paper quotes from the literature.  Here they are derived from the axioms.

@@ -26,7 +26,7 @@
 
 \begin{document}\maketitle
 \begin{abstract}
-The rational betweenness relations of \Dref{} complete a dense linear betweenness space by taking maximal families of pairwise intersecting intervals that narrow to a point. Two features of the line make this work: finitely many pairwise intersecting intervals have a common point, and a single point splits an interval in two. This paper explores two ways of leaving the line, each of which keeps one of the two features. In a median algebra the middle of three points need not be one of them; intervals become boxes, pairwise intersection is still enough, and the generation theorem of the linear case holds without change once the condition that a family narrows to a point is stated correctly. For a product of lines the completion is the product of the completions. In the affine space $\mathbb{Q}^n$ with its convex polytopes, pairwise intersection must be replaced by intersection $n+1$ at a time, and the wall that splits a polytope is a hyperplane. The same generation theorem holds, the relations are the points of $\mathbb{R}^n$, and the Separation property takes a recursive form: a hyperplane puts the point on one side, or on the other, or the point lies on the hyperplane, which is a space of the same kind and one dimension lower. Being rooted becomes the bottom of a scale, the dimension of the smallest rational flat containing the point. Once two families are bracketing, crosswise pairwise intersection suffices to compare them in every dimension. We also characterize consistent assignments of sides to all rational hyperplanes.
+The rational betweenness relations of \Dref{} complete a dense linear betweenness space by taking maximal families of pairwise intersecting intervals that narrow to a point. Two features of the line make this work: finitely many pairwise intersecting intervals have a common point, and a single point splits an interval in two. This paper explores two ways of leaving the line, each of which keeps one of the two features. In a median algebra the middle of three points need not be one of them; intervals become boxes, pairwise intersection is still enough, and the generation theorem of the linear case holds without change once the condition that a family narrows to a point is stated correctly. For a product of lines the completion is the product of the completions. In the affine space $\mathbb{Q}^n$ with its convex polytopes, pairwise intersection must be replaced by intersection $n+1$ at a time, and the wall that splits a polytope is a hyperplane. The same generation theorem holds, the relations are the points of $\mathbb{R}^n$, and the Separation property takes a recursive form: a hyperplane puts the point on one side, or on the other, or the point lies on the hyperplane, which is a space of the same kind and one dimension lower. Being rooted becomes the bottom of a scale, the dimension of the smallest rational flat containing the point. Once two families are bracketing, crosswise pairwise intersection suffices to compare them in every dimension. We characterize consistent assignments of sides to all rational hyperplanes and show that the smallest flat controls which functions extend from rational data and which derivatives can be tested within accepted polytopes.
 \end{abstract}
 
 \section{Introduction}
@@ -62,7 +62,7 @@ A \textbf{median algebra} is a set $M$ with a ternary operation $\med$ such that
     \item[(M2)] $\med(a, b, c)$ is unchanged by permuting $a, b, c$,
     \item[(M3)] $\med(\med(a, b, c), d, e) = \med(a, \med(b, d, e), \med(c, d, e))$.
 \end{enumerate}
-See Isbell \cite{isbell1980}, Bandelt and Hedl\'ikov\'a \cite{BandeltHedlikova1983}, Roller \cite{roller}, or Bowditch \cite{bowditch} for the general theory; the equivalence of the various axiom systems is discussed in \cite{BandeltHedlikova1983}. The examples to keep in mind are these.
+For background see Isbell \cite{isbell1980}, Bandelt and Hedl\'ikov\'a \cite{BandeltHedlikova1983}, Roller \cite{roller}, or Bowditch \cite{bowditch}. The equivalence of the various axiom systems is discussed in \cite{BandeltHedlikova1983}. The examples to keep in mind are these.
 \begin{itemize}
     \item \emph{Lines.} A linear betweenness space in the sense of \Dref{}, with $\med(a,b,c)$ the middle of $a, b, c$ when they are distinct and the repeated element otherwise. The Four-point condition of \Dref{} is what makes this a median algebra \cite{BirkhoffKiss1947, Sholander1954}. Here the median of three points is always one of the three. By \cite{CouceiroMarichalTeheux2016}, a median algebra with that property and at least five elements is a line.
     \item \emph{Products.} If $M_1, \ldots, M_n$ are median algebras, so is $M_1 \times \cdots \times M_n$ with the median taken in each coordinate. In particular $\Qspace$ is a median algebra. The median of three points of $\mathbb{Q}^2$ is usually not one of them: $\med((0,0), (1,2), (2,1)) = (1,1)$.
@@ -89,7 +89,7 @@ Three consequences are needed, and since they are used constantly their short pr
 \end{lemma}
 
 \begin{proof}
-    A point of $a \rint b$ has the form $\med(a,b,t)$ by \ref{F:retract}, and $\varphi(\med(a,b,t)) = \med(\varphi(a), \varphi(b), \varphi(t))$ by \ref{F:hom}, which is in $\varphi(a) \rint \varphi(b)$ by \ref{F:retract}. Conversely, let $y \in \varphi(a) \rint \varphi(b)$. Since $\varphi(a)$ and $\varphi(b)$ are in the convex set $c \rint d$, so is $y$, and $\varphi(y) = y$. Then $\varphi(\med(a,b,y)) = \med(\varphi(a), \varphi(b), y) = y$, so $y$ is the image of a point of $a \rint b$.
+    Each $x\in a \rint b$ equals $\med(a,b,t)$ by \ref{F:retract}, and $\varphi(\med(a,b,t)) = \med(\varphi(a), \varphi(b), \varphi(t))$ by \ref{F:hom}, which is in $\varphi(a) \rint \varphi(b)$ by \ref{F:retract}. Conversely, let $y \in \varphi(a) \rint \varphi(b)$. Since $\varphi(a)$ and $\varphi(b)$ are in the convex set $c \rint d$, so is $y$, and $\varphi(y) = y$. Then $\varphi(\med(a,b,y)) = \med(\varphi(a), \varphi(b), y) = y$, so $y$ is the image of a point of $a \rint b$.
 \end{proof}
 
 \begin{lemma}\label{lem:intersect}
@@ -355,7 +355,61 @@ In terms of Theorem~\ref{thm:aff-points}, the three cases for $H = \{\ell = t\}$
 
 In the plane, $(\sqrt{2}, 0)$ and $(\sqrt{2}, \sqrt{2})$ and $(\sqrt{2}, 1 - \sqrt{2})$ each lie on exactly one rational line and are completion points of that line. The point $(\sqrt{2}, \sqrt{3})$ lies on no rational line. The point $(\frac{1}{2}, \frac{1}{3})$ is rooted. So where the line has two kinds of points, rooted and not, $\Qspace$ has $n + 1$ kinds, indexed by the dimension of $L(x)$.
 
-This scale is also the scale of what cannot be decided. For a real number given by a procedure, whether it equals a given rational is not decidable in general; this is the subject of \Oref{}, where it is handled by giving each question a tolerance. For a point of $\Rspace$, the corresponding question is whether it lies on a given rational hyperplane, that is, whether its coordinates satisfy a given rational affine relation. A procedure can answer the question ``on which side of $H$'' with a tolerance, by answering for a slab around $H$, and the third case of Theorem~\ref{thm:hyperplane} is the one that no finite computation confirms.
+This scale is also the scale of what cannot be decided. For a real number given by a procedure, whether it equals a given rational is not decidable in general; this is the subject of \Oref{}, where it is handled by giving each question a tolerance. For a point of $\Rspace$, the corresponding question is whether it lies on a given rational hyperplane, that is, whether its coordinates satisfy a given rational affine relation. A procedure can answer the question ``on which side of $H$'' with a tolerance, by answering for a slab around $H$, and the equality case of Theorem~\ref{thm:hyperplane} cannot in general be confirmed from arbitrarily accurate approximations alone.
+
+\subsection{What a function can know from polytopes}\label{sec:flat-functions}
+
+Consider the question $s=t$ in the plane. At $(\sqrt2,\sqrt2)$ no pair of rational intervals, one about each coordinate, can certify equality. One accepted segment of the diagonal does certify it. The distinction is present even though the boxes alone generate the point.
+
+For $u\in\Rspace$ put $L_u=L(x_u)$ and let $F_u$ be its real affine span. Say $f:\Qspace\to\mathbb Q$ is \textbf{compatible at $u$} if for every $\varepsilon>0$ there is $P\in x_u$ with $f(P)$ in a rational interval of width less than $\varepsilon$. This uses exact positive answers to polytope questions. Such output intervals have a unique common real point since the input polytopes are centered and the widths can be arbitrarily small. Denote it by $\bar f(u)$. The same definition using boxes gives the interval test of \Dref{} over the rationals.
+
+\begin{proposition}[Continuity on the smallest flat]\label{prop:flat-functions}
+A function $g:\Rspace\to\mathbb R$ is the everywhere defined extension of such a rational-valued $f$ if and only if it takes rational points to rational values and, for every $u$, the restriction $g|_{F_u}$ is continuous at $u$.
+\end{proposition}
+\begin{proof}
+Every $P\in x_u$ contains a relative neighborhood of $u$ in $F_u$ after passing to $P_{\mathbb R}$. Indeed, write $P_{\mathbb R}$ by finitely many weak rational linear inequalities. Each one tight at $u$ is an equality throughout $F_u$, and the others stay strict nearby. Conversely every relative neighborhood contains $P_{\mathbb R}$ for some $P\in x_u$. Intersect $L_u$ with a sufficiently small closed rational box having $u$ in its interior. This works also for a zero-dimensional flat.
+
+Suppose $g=\bar f$. Singletons give $g(q)=f(q)$ at old points. If $f(P)\subseteq J$ for a closed rational interval $J$, then $g(v)\in J$ for every $v\in P_{\mathbb R}$ since $P\in x_v$. Choose $J$ as narrow as desired and use the first neighborhood assertion. Conversely take $f$ to be the restriction of $g$. Given a narrow rational interval containing $g(u)$ strictly inside it, relative continuity and the second assertion supply $P\in x_u$ mapped into that interval. Arbitrarily narrow such intervals prove compatibility and identify the extension.
+\end{proof}
+
+For boxes the identical proof fixes just the coordinates of $u$ that are rational. With all rational polytopes it fixes every rational affine equation true at $u$. Thus the indicator of the diagonal is compatible for polytopes everywhere and fails the box test at $(\sqrt2,\sqrt2)$. At points on no rational hyperplane the test is ordinary continuity. The possible discontinuities therefore lie in a countable union of hyperplanes. No accepted polytope certifies avoidance of the entire union, since each contains a rational point.
+
+On any compact full-dimensional rectangle where the extension is bounded it is Riemann integrable. The same holds for boxes as tests. Indeed, the countable union of exceptional hyperplanes can be covered in the rectangle by open slabs of arbitrarily small total volume. Assign the $j$th hyperplane a budget $\varepsilon 2^{-j}$ and shrink its slab, slicing along a coordinate with nonzero coefficient. Off these slabs take neighborhoods of oscillation below $\varepsilon$. Just as in the interval argument of \Dref{}, a sufficiently fine grid is subordinate to a finite subcover. For $|g|\le M$ the upper and lower sums differ by at most $2M\varepsilon$ plus $\varepsilon$ times the volume. This also explains why the indicator of the diagonal has integral zero over a square, though its restriction to the diagonal is identically one.
+
+\paragraph{Changing or composing tests.}
+If one demands the corresponding relative continuity in every translated rational frame, it is ordinary continuity. Indeed, for fixed $u$ choose a translation for which $u$ avoids all the translated rational hyperplanes, possible since a countable union of hyperplanes has measure zero. Here only the continuity requirement is varied. Requiring rational outputs on every translated base would be a different condition.
+
+Even in one variable compatibility need not survive composition. Both $q\mapsto q^2$ and the test for $q\geq2$ are compatible on the rational base. Their composite jumps at $\sqrt2$ and cannot extend there. The first map can trap its output near $2$ without supplying the exact singleton the second map might use.
+
+\begin{proposition}[Preserving all compatible tests]\label{prop:flat-compose}
+Let $g:\mathbb R^n\to\mathbb R^m$ have compatible components in the sense of Proposition~\ref{prop:flat-functions}. The composite $h\circ g$ satisfies that proposition for every compatible scalar extension $h$ if and only if for each $u$ there is a relative neighborhood of $u$ in $F_u$ mapped into $F_{g(u)}$.
+\end{proposition}
+\begin{proof}
+Under the neighborhood condition, apply relative continuity first to $h$ and then to $g$. Rational points still have rational images. Conversely, write $F_{g(u)}$ as the intersection of finitely many rational hyperplanes. The indicator of each such hyperplane $H$ is compatible. At a point of $H$ its smallest flat lies in $H$, and away from $H$ the indicator is locally zero. Each composite indicator is therefore continuous at $u$ on $F_u$ and takes value one there. It stays one on a relative neighborhood. Intersect these finitely many neighborhoods.
+\end{proof}
+Rational affine maps satisfy the condition because every rational affine equation at the image pulls back to one at the source. For the box version take only the coordinate hyperplanes fixing rational coordinates. In one dimension the condition asks exactly for local constancy at irrational inputs with rational output.
+
+\paragraph{Which derivatives can a polytope detect?}
+Return to the diagonal. The functions $s$ and $t$ agree on every segment of it. At $(\sqrt2,\sqrt2)$ such a segment can determine how either function changes along the diagonal. No amount of shrinking that segment reveals which function we have on the plane.
+
+Write $T_u=F_u-u$ for the vector space parallel to the smallest flat. Let $g=\bar f$ be an everywhere compatible extension. Given a linear functional $A$ on $T_u$, ask for each $\varepsilon>0$ for a polytope $P\in x_u$, contained in $L_u$, such that
+\begin{equation}\label{eq:flat-derivative}
+ |f(q)-g(u)-A(q-u)|\leq\varepsilon\|q-u\|
+ \qquad(q\in P).
+\end{equation}
+We may also insist that $P_{\mathbb R}$ be as small as we please.
+
+\begin{proposition}[First order information]\label{prop:flat-derivative}
+The test holds exactly when $g|_{F_u}$ is differentiable at $u$ with derivative $A$. Replacing $P$ by all rational points of an open ball about $u$ and taking $A$ on $\Rspace$ tests ordinary differentiability there.
+\end{proposition}
+\begin{proof}
+Differentiability gives the estimate on a relative ball, in which we can fit an accepted polytope as in Proposition~\ref{prop:flat-functions}. For the converse take any $v$ in a relative neighborhood of $u$ contained in $P_{\mathbb R}$. The rational equations defining $F_u$ still hold at $v$, so $F_v\subseteq F_u$. Choose rational points in $F_v$ tending to $v$. Such points exist by rational elimination, and eventually belong to $P$ if we take the neighborhood open in $F_u$. Their values converge to $g(v)$ by compatibility at $v$. Hence \eqref{eq:flat-derivative} holds with $v$ in place of $q$ and $g$ in place of $f$. This is the derivative estimate. For an open ball the same proof uses $F_v$ at every point of the ball.
+\end{proof}
+
+Thus the possible loss is exactly the transverse directions. At a rational point $T_u=\{0\}$ and the first test says nothing about slopes. At a point on no rational hyperplane the two tests coincide. At intermediate points the indicator of a rational hyperplane through $u$ has zero relative derivative there and can even fail to be continuous in the ambient space.
+
+The composition condition of Proposition~\ref{prop:flat-compose} now has a differential meaning. If $g$ and $h$ have relative derivatives at $u$ and $g(u)$ and $g$ satisfies that condition, then $D(g|_{F_u})_u$ maps $T_u$ into $T_{g(u)}$, since all nearby displacements within $F_u$ have images differing by vectors in this closed subspace. The ordinary chain rule on the two flats gives the relative derivative of $h\circ g$. The example $g(q)=q^2$ at $\sqrt2$ shows why the intermediate space matters. The inner slope is $2\sqrt2$, but the outer test at $2$ has only the zero space to act on. For estimates comparing \emph{pairs} of nearby points and the resulting $C^1$ structure see \cite[Sections~5--6]{taylor26physics}.
+
 
 \section{Dimension}\label{sec:dimension}
 

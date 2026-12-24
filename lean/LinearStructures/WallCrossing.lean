@@ -47,6 +47,7 @@ def coords (S : Set (ι → ℝ)) : S → ι → ℝ := Subtype.val
 /-- The coefficients of a signed coordinate. -/
 def sgn [DecidableEq ι] (b : Bool) (k : ι) : ι → ℚ := Pi.single k (if b then 1 else -1)
 
+omit [Fintype ι] in
 theorem sgn_ne [DecidableEq ι] (b : Bool) (k : ι) : sgn b k ≠ 0 := by
   cases b
   · exact single_ne k (by simp)
@@ -83,7 +84,7 @@ theorem coords_room [Nontrivial ι] (hS : Tails S) (L : Set ℝ) : Room (coords 
   simp only [sgn, lin_single, Pi.single_apply] at h2
   have hk : k' = k := by
     by_contra hk
-    rw [if_neg hk, mul_zero] at h2
+    rw [ite_eq_right hk, mul_zero] at h2
     cases b <;> simp at h2 <;> first | exact hr.ne h2 | exact hr.ne' h2
   subst hk
   have hb : b = b' ∧ r = 1 := by
@@ -259,7 +260,7 @@ theorem strict_offsets {b : Bool} {k : ℕ} {s : ℚ} {b' : Bool} {k' : ℕ} {u 
       first
         | (refine ⟨s, ?_⟩; simp; done)
         | (refine ⟨s + 1, ?_⟩; simp; done)
-        | (refine ⟨s - 1, ?_⟩; simp; done)
+        | exact ⟨s - 1, by simp⟩
 
 theorem cFG_room : Room cFG ratLevels := by
   refine Slope.room (σ := fun b k x => sl b k x) (d := fun b k x => of b k x) ⟨?_, ?_⟩ ?_

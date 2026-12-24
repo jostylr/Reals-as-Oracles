@@ -34,14 +34,14 @@ $\ival{3.64}{3.66}$ and $\ival{0.81}{0.83}$.
 Trap $\sqrt2 \times \sqrt5$ with the same intervals, and compare with a direct trap of $\sqrt{10}$ from Chapter~4.
 \end{problem}
 \begin{solution}
-$\ival{3.1443}{3.1808}$. Directly, $\sqrt{10}$ is in $\ival{3.16}{3.17}$, which is inside, as it must be.
+$\ival{3.1443}{3.1808}$. Directly, $\sqrt{10}$ is in $\ival{3.16}{3.17}$, which happens to be inside. In general only overlap is guaranteed.
 \end{solution}
 
 \begin{problem}
 Find the width of $\ival{2}{2.1} \times \ival{3}{3.1}$ and compare with $2 \times 0.1 + 3 \times 0.1$.
 \end{problem}
 \begin{solution}
-$\ival{6}{6.51}$, width $0.51$. The estimate $|y|u + |x|v$ with widths gives $3 \cdot 0.1 + 2 \cdot 0.1 = 0.5$; the extra $0.01$ is the product of the widths.
+$\ival{6}{6.51}$, width $0.51$. The linear terms using lower endpoints and widths give $3 \cdot 0.1 + 2 \cdot 0.1 = 0.5$. The extra $0.01$ is the product of the widths.
 \end{solution}
 
 \begin{problem}
@@ -71,7 +71,7 @@ $2r \le 10^{-6}$, so $r \le 5 \times 10^{-7}$.
 Plan the precision needed for $\sqrt3 \times \sqrt5$ to within $0.001$, then carry it out.
 \end{problem}
 \begin{solution}
-Need $2.24u + 1.74v + uv \le 0.001$; $u = v = 0.0002$ works. $\sqrt3$ in $\ival{1.7320}{1.7321}$, $\sqrt5$ in $\ival{2.2360}{2.2361}$; product in $\ival{3.87275}{3.87315}$. So $\sqrt{15} \approx 3.873$.
+It suffices to have $2.24u + 1.74v + uv \le 0.001$; $u = v = 0.0002$ works. $\sqrt3$ in $\ival{1.7320}{1.7321}$, $\sqrt5$ in $\ival{2.2360}{2.2361}$; product in $\ival{3.87275}{3.87315}$. So $\sqrt{15} \approx 3.873$.
 \end{solution}
 
 \begin{problem}
@@ -92,7 +92,7 @@ Plain: $\ival{1}{9} - \ival{2}{6} = \ival{-5}{7}$. Rewritten: $(x-1)$ in $\ival{
 Explain why every \Yes\ interval of $\sqrt3 \times \sqrt3$ contains $3$, and conclude that $\sqrt3 \times \sqrt3 = 3$.
 \end{problem}
 \begin{solution}
-Two \Yes\ intervals of $\sqrt3$ overlap in a \Yes\ interval $\ival{a}{b}$, and $a^2 \le 3 \le b^2$ (for positive ends). Their product contains $\ival{a^2}{b^2}$, so it contains $3$. These products also become as narrow as we like. So the oracle of the product says \Yes\ exactly to intervals containing $3$, which is the oracle of $3$.
+Intersect both \Yes\ intervals with each other and with $\ival12$. By Chapter~7 the result $\ival ab$ is still \Yes, with $1\le a\le b\le2$. Thus $a^2\le3\le b^2$. The original product contains $\ival{a^2}{b^2}$, so every product contains $3$. Since we can make the products arbitrarily narrow, any closed interval missing $3$ misses some product. The resulting oracle is exactly that of $3$.
 \end{solution}
 
 \begin{problem}
@@ -140,17 +140,17 @@ The oracle of $0$ says \Yes\ exactly to intervals containing $0$. Since $x \ne 0
 \end{solution}
 
 \begin{problem}
-For $x$ with \Yes\ interval $\ival{a}{b}$, $0 < a$, find the width of $1/\ival{a}{b}$ and explain why the reciprocal is badly behaved when $a$ is close to $0$.
+For $x$ with \Yes\ interval $\ival{a}{b}$, $0 < a\le b$, find the width of $1/\ival{a}{b}$ and explain why the reciprocal is badly behaved when $a$ is close to $0$.
 \end{problem}
 \begin{solution}
-Width $\tfrac1a - \tfrac1b = \tfrac{b-a}{ab}$. When $a$ is small, $\tfrac{1}{ab}$ is large, magnifying the input width.
+Width $\tfrac1a - \tfrac1b = \tfrac{b-a}{ab}$. When $a$ is small and $b$ stays bounded, $\tfrac{1}{ab}$ is large, magnifying the input width.
 \end{solution}
 
 \begin{problem}
 Prove that $\sqrt2 + \sqrt8 = \sqrt{18}$ using oracles: show every sum of \Yes\ intervals overlaps every \Yes\ interval of $\sqrt{18}$. (Hint: $\sqrt8 = 2\sqrt2$ and $\sqrt{18} = 3\sqrt2$.)
 \end{problem}
 \begin{solution}
-If $\ival{a}{b}$ traps $\sqrt2$ then $\ival{2a}{2b}$ traps $\sqrt8$ (squares $4a^2 \le 8 \le 4b^2$) and $\ival{3a}{3b}$ traps $\sqrt{18}$. The sum $\ival{a}{b} + \ival{2a}{2b} = \ival{3a}{3b}$. Any \Yes\ interval of $\sqrt8$ overlaps $\ival{2a}{2b}$, and so on; every sum interval contains $3$ times a common point of the $\sqrt2$ intervals, so all overlap, and the two oracles agree.
+Take arbitrary \Yes\ brackets $I,J,K$ for $\sqrt2,\sqrt8,\sqrt{18}$ respectively. By the direct root test, $I,J/2,K/3$ all trap $\sqrt2$ (first intersect each rescaled bracket with $\ival12$ to work with positive endpoints). Their common intersection is \Yes\ and contains a fraction $p$. Then $p+2p=3p$ lies in both $I+J$ and $K$. The generated brackets overlap crosswise, and each family has arbitrarily narrow brackets, so the numbers agree.
 \end{solution}
 
 \begin{problem}
@@ -161,10 +161,10 @@ True range $\ival{0.16}{0.24}$ (the function increases on this interval). Plain:
 \end{solution}
 
 \begin{problem}
-A number is computed as $x = \sqrt2 \times \sqrt2 - 2$. Explain why interval arithmetic can never certify $x \ge 0$, nor $x \le 0$, but can certify $|x| < 10^{-k}$ for every $k$.
+A number is computed as $x = \sqrt2 \times \sqrt2 - 2$. Explain why direct interval evaluation of this expression from rational brackets for $\sqrt2$ can never certify $x \ge 0$, nor $x \le 0$, but can certify $|x| < 10^{-k}$ for every $k$.
 \end{problem}
 \begin{solution}
-Every interval for $x$ straddles $0$ (it contains $0$ and is not a single point), so neither side is ever certified. But the widths shrink to zero, so for any $k$, narrow enough inputs give an interval inside $\ival{-10^{-k}}{10^{-k}}$.
+Every input bracket contains $\sqrt2$ strictly inside it. Its intersection with any other input bracket still contains points just above and below $\sqrt2$, so every raw product extends to both sides of $2$, so neither side is ever certified. But the widths shrink to zero, so for any $k$, narrow enough inputs give an interval inside $\ival{-10^{-k}}{10^{-k}}$.
 \end{solution}
 
 \begin{problem}
@@ -175,16 +175,16 @@ For $x + s$ and $y + t$ with $|s| \le u$, $|t| \le v$: $(x+s)(y+t) - xy = xt + y
 \end{solution}
 
 \begin{problem}
-Explain why the decimal digits of $\tfrac{1}{81}$ cannot in general be produced left to right from the digits of $\tfrac19$, but the digits of $\tfrac19 + \tfrac19$ almost can. When can a carry spoil a sum's digits?
+What can go wrong if you try to print the decimal digits of a sum or product as soon as you have read the corresponding input digits? Contrast two known copies of $\tfrac19$ with two unknown decimals whose sum may be exactly one.
 \end{problem}
 \begin{solution}
-In a product, many digit pairs feed each position, so far-right digits can carry far to the left. In a sum, only the digits in the same position and a single carry matter; a carry propagates only through runs of $9$'s. So $0.111\ldots + 0.111\ldots = 0.222\ldots$ is safe, but $0.4999\ldots + 0.5000\ldots$ cannot decide its first digit until the run ends, possibly never.
+Knowing the repeating rule gives $\tfrac19+\tfrac19=\tfrac29$ and $(\tfrac19)^2=\tfrac1{81}$ by fraction arithmetic. With prefixes alone, a carry can propagate through a run of nines. Any finite prefixes of $0.4999\ldots$ and $0.5000\ldots$ allow sums just below one and sums at least one. For products use two prefixes of $\sqrt2$ whose possible continuations give squares on opposite sides of two.
 \end{solution}
 
 \problemgroup{Applications}
 
 \begin{problem}
-A rectangle is $\ival{3.2}{3.3}$~m by $\ival{4.1}{4.2}$~m. Trap its diagonal using $\sqrt{}$ of the interval for $\ell^2 + w^2$.
+A rectangle is $\ival{3.2}{3.3}$~m by $\ival{4.1}{4.2}$~m. Trap its diagonal using the square root of the interval for $\ell^2 + w^2$.
 \end{problem}
 \begin{solution}
 $\ell^2 + w^2$ in $\ival{27.05}{28.53}$. $5.2^2 = 27.04$, $5.35^2 = 28.6225$, so the diagonal is in about $\ival{5.2}{5.35}$~m. (Tighter: $5.2009^2 < 27.05$ and $5.342^2 > 28.53$, so $\ival{5.2009}{5.342}$.)
@@ -194,21 +194,21 @@ $\ell^2 + w^2$ in $\ival{27.05}{28.53}$. $5.2^2 = 27.04$, $5.35^2 = 28.6225$, so
 A resistor of $\ival{98}{102}$ ohms carries a current of $\ival{0.49}{0.51}$ amperes. Trap the voltage $V = IR$ and the power $P = I^2 R$.
 \end{problem}
 \begin{solution}
-$V$ in $\ival{48.02}{52.02}$ volts. $P$ in $\ival{0.2401 \cdot 98}{0.2601 \cdot 102} \approx \ival{23.53}{26.53}$ watts.
+$V$ in $\ival{48.02}{52.02}$ volts. $P$ in $\ival{0.2401 \cdot 98}{0.2601 \cdot 102} \approx \ival{23.52}{26.54}$ watts.
 \end{solution}
 
 \begin{problem}
 Two resistors $R_1 = \ival{99}{101}$ and $R_2 = \ival{199}{201}$ in parallel give $R = \tfrac{R_1R_2}{R_1 + R_2}$. Compute with plain interval arithmetic and with the equivalent form $\tfrac{1}{1/R_1 + 1/R_2}$. Which is tighter, and why?
 \end{problem}
 \begin{solution}
-Plain: $\tfrac{\ival{19701}{20301}}{\ival{298}{302}} \approx \ival{65.24}{68.12}$. Rewritten: $\tfrac1{R_1} + \tfrac1{R_2}$ in $\ival{0.014876}{0.015127}$, reciprocal $\approx \ival{66.11}{67.22}$. The second is tighter because each resistance appears once.
+Plain division gives $\ival{19701/302}{20301/298}$, enclosed by $\ival{65.23}{68.13}$. In the reciprocal form each resistance occurs once and the output increases with either one. Thus the exact range is $\ival{19701/298}{20301/302}$, enclosed by $\ival{66.11}{67.23}$ ohms.
 \end{solution}
 
 \begin{problem}
 A car travels $\ival{119}{121}$~km in $\ival{1.45}{1.55}$~hours. Trap its average speed.
 \end{problem}
 \begin{solution}
-$\ival{119/1.55}{121/1.45} \approx \ival{76.8}{83.4}$~km/h.
+$\ival{119/1.55}{121/1.45} \approx \ival{76.7}{83.5}$~km/h.
 \end{solution}
 
 \begin{problem}
@@ -229,7 +229,7 @@ $(1.004)^{12} \approx 1.04907$ and $(1.0045)^{12} \approx 1.05535$. So $\ival{1.
 A satellite dish's area is $\pi r^2$ with $r$ in $\ival{0.59}{0.61}$~m and $\pi$ in $\ival{3.1415}{3.1416}$. Trap the area. Which input contributes most to the width?
 \end{problem}
 \begin{solution}
-$r^2$ in $\ival{0.3481}{0.3721}$; area in about $\ival{1.0936}{1.1690}$~m$^2$. The radius dominates: its relative uncertainty is about $1.7\%$, the $\pi$ interval's about $0.002\%$.
+$r^2$ in $\ival{0.3481}{0.3721}$; area in about $\ival{1.0935}{1.1690}$~m$^2$. The radius dominates: its relative uncertainty is about $1.7\%$, the $\pi$ interval's about $0.002\%$.
 \end{solution}
 
 \begin{problem}
@@ -243,7 +243,7 @@ $\ival{9}{11}$, a relative uncertainty of about $10\%$, though each input was kn
 A pharmacist mixes $\ival{49.5}{50.5}$~mL of a $\ival{1.98}{2.02}$~mg/mL solution with $\ival{99}{101}$~mL of water. Trap the concentration of the mixture.
 \end{problem}
 \begin{solution}
-Drug $\ival{98.01}{102.01}$~mg; volume $\ival{148.5}{151.5}$~mL. Concentration in $\ival{98.01/151.5}{102.01/148.5} \approx \ival{0.6469}{0.6869}$~mg/mL. (Volume appears twice, so this is slightly wide.)
+Drug $\ival{98.01}{102.01}$~mg; volume $\ival{148.5}{151.5}$~mL. Concentration in $\ival{98.01/151.5}{102.01/148.5} \approx \ival{0.6469}{0.6870}$~mg/mL. (Volume appears twice, so this is slightly wide.)
 \end{solution}
 
 \begin{problem}

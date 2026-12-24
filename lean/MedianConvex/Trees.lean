@@ -1,7 +1,7 @@
 import MedianConvex.Examples
 
 /-!
-# Trees (Section 2 of `median_convex.tex`)
+# Trees (Section 2 of `median-convex.tex`)
 
 The vertices of a tree form a median algebra of rank `1`, the median of `a, b, c` being the only
 common vertex of the three paths that join them.

@@ -1,6 +1,6 @@
 \chapter{Comparing Numbers}
 
-Which is bigger, $\sqrt2 + \sqrt3$ or $\pi$? Is $0.999\ldots$ equal to $1$? Is a number computed by a long program exactly zero? This chapter shows how oracles answer such questions, and finds the one place where they cannot: questions that demand exactness at a single point. Questions with a margin of error, however tiny, can always be settled.
+Which is bigger, $\sqrt2 + \sqrt3$ or $\pi$? Is $0.999\ldots$ equal to $1$? Is a number computed by a long program exactly zero? An exact oracle can test zero directly. Given only narrower and narrower brackets, exact comparisons may stall. We will see how to ask questions with enough overlap to guarantee an answer.
 
 \section{Order}
 
@@ -16,7 +16,7 @@ $\sqrt2 + \sqrt3 < \pi$? From Chapter~8, $\sqrt2 + \sqrt3$ is in $\ival{3.146}{3
 For any real numbers $x$ and $y$, exactly one of $x < y$, $x = y$, $y < x$ holds.
 \end{fact}
 
-\noindent\emph{Why.} If $x$ and $y$ are different oracles, Chapter~7 showed they have disjoint \Yes\ intervals, and one of them lies to the left. Both $x < y$ and $y < x$ cannot hold, since then a \Yes\ interval of $x$ would lie on both sides of \Yes\ intervals of $y$, and two \Yes\ intervals of $y$ would be disjoint. And if $x = y$, all their \Yes\ intervals overlap. \qed
+\noindent\emph{Why.} If $x$ and $y$ are different oracles, Chapter~7 showed they have disjoint \Yes\ intervals, and one of them lies to the left. Both $x < y$ and $y < x$ cannot hold, since the two witnessing \Yes\ intervals of $x$ overlap, and their common point would separate the two \Yes\ intervals of $y$. And if $x = y$, all their \Yes\ intervals overlap. \qed
 
 This fact is true, but it does not say we can always \emph{find out} which case holds. That distinction is the subject of the rest of the chapter.
 
@@ -34,10 +34,10 @@ Suppose first that we have refinement procedures. To search for a strict compari
   \item If $I$ is entirely left of $J$, then $x < y$. If entirely right, $y < x$.
   \item If they overlap, narrow both and repeat.
 \end{enumerate}
-If $x \ne y$, this eventually stops, because narrow enough intervals are disjoint. If $x = y$, it never stops: the intervals keep overlapping forever, and at no stage do we learn that they always will.
+If $x \ne y$, this eventually stops, because narrow enough intervals are disjoint. If $x=y$, this particular loop never stops because it tests only for separation. Some inputs, such as two identical singleton brackets, reveal equality by other tests.
 
 \begin{keyidea}
-Inequality can be confirmed in finitely many steps. Equality, in general, cannot: no finite amount of narrowing distinguishes ``equal'' from ``not yet separated''.
+Inequality can be confirmed in finitely many steps. Equality, in general, cannot: no fixed amount of narrowing always distinguishes ``equal'' from ``not yet separated''.
 \end{keyidea}
 
 Often we can settle equality another way, by algebra. We know $\sqrt2 \times \sqrt2 = 2$ by the argument of Chapter~8, not by narrowing. But algebra is not always available.
@@ -48,7 +48,7 @@ Here is a perfectly good real number. Goldbach's conjecture says that every even
 \[
   g = \begin{cases}
     0 & \text{if Goldbach's conjecture is true,}\\
-    \left(\tfrac12\right)^{n} & \text{if $n$ is the first even number that is not a sum of two primes.}
+    \left(\tfrac12\right)^{n} & \text{if $n$ is the first even number at least $4$ that is not a sum of two primes.}
   \end{cases}
 \]
 This defines a rational value in either case. What can we compute from the description? For $a\le b$ consider the following tests.

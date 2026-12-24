@@ -41,7 +41,7 @@ About $35$, $10$ and $7$ years.
 Compute $e^{0.1}$ to seven decimal places using the series, with a tail bound.
 \end{problem}
 \begin{solution}
-$1 + 0.1 + 0.005 + 0.000166667 + 0.0000041667 \approx 1.1051708$ (rounded down). The tail after $\tfrac{x^4}{4!}$ is less than $\tfrac{0.1^5}{120} \cdot \tfrac{1}{1 - 0.1/6} \approx 8.5 \times 10^{-8}$. So $e^{0.1}$ is in $\ival{1.1051708}{1.1051710}$.
+Through $x^5/5!$ the exact sum is $13262051/12000000$. The tail is positive and below $10^{-6}/(720(1-0.1/7))$. These give $\ival{1.105170916}{1.105170919}$, so the seven-place answer is $1.1051709$.
 \end{solution}
 
 \begin{problem}
@@ -75,10 +75,10 @@ $U_5 = (1.2)^6 = 2.985984 < 3$, and the fact says $L_n < U_5$.
 \end{solution}
 
 \begin{problem}
-How large must $n$ be so that $\ival{L_n}{U_n}$ has width less than $0.001$? Compare with the series.
+Give a sufficient $n$ so that $\ival{L_n}{U_n}$ has width less than $0.001$? Compare with the series.
 \end{problem}
 \begin{solution}
-Width $\tfrac{L_n}{n} < \tfrac3n$, so $n = 3000$ is enough (since $L_n > 2$, $n$ must be at least $2000$). The series reaches width $0.001$ at $k = 6$: $\tfrac{1}{720 \cdot 6} \approx 0.00023$.
+Width $\tfrac{L_n}{n} < \tfrac3n$, so $n = 3000$ is enough (since $L_n \ge 2$, $n$ must exceed $2000$). The series first gets below width $0.001$ at $k = 6$: $\tfrac{1}{720 \cdot 6} \approx 0.00023$.
 \end{solution}
 
 \begin{problem}
@@ -89,10 +89,10 @@ Need $\tfrac{1}{k!\,k} < 10^{-15}$. $16! \cdot 16 \approx 3.3 \times 10^{14}$ is
 \end{solution}
 
 \begin{problem}
-Show that $\ln 3$ is in $\ival{1.098}{1.099}$, given $e^{1.098} \approx 2.99816$ and $e^{1.099} \approx 3.00116$. What does the oracle for $\ln 3$ say?
+Show that $\ln 3$ is in $\ival{1.098}{1.099}$, given the following values rounded to five places: $e^{1.098} \approx 2.99816$ and $e^{1.099} \approx 3.00116$. What does the oracle for $\ln 3$ say?
 \end{problem}
 \begin{solution}
-The oracle: $\ln 3$ is in $\ival{a}{b}$ exactly when $e^a \le 3 \le e^b$. Here $2.99816 \le 3 \le 3.00116$, so \Yes.
+The oracle: $\ln 3$ is in $\ival{a}{b}$ exactly when $e^a \le 3 \le e^b$. Here $2.99816+0.000005 < 3 < 3.00116-0.000005$, so \Yes.
 \end{solution}
 
 \begin{problem}
@@ -106,14 +106,14 @@ Reciprocals reverse order: $\ival{\tfrac{1}{2.71829}}{\tfrac{1}{2.71828}} \appro
 Trap $e^{0.5}$ using the series through $\tfrac{x^5}{5!}$ and the tail bound.
 \end{problem}
 \begin{solution}
-The partial sum is $1.6486979$. The tail is less than $\tfrac{0.5^6}{720} \cdot \tfrac{1}{1 - 0.5/7} \approx 0.0000234$. So $e^{0.5}$ is in $\ival{1.648697}{1.648722}$.
+The partial sum rounds to $1.6486979$. The tail is less than $\tfrac{0.5^6}{720} \cdot \tfrac{1}{1 - 0.5/7} \approx 0.0000234$. So $e^{0.5}$ is in $\ival{1.648697}{1.648722}$.
 \end{solution}
 
 \begin{problem}
-At $5\%$ compounded yearly, $1.05^{14} \approx 1.97993$ and $1.05^{15} \approx 2.07893$. Between which whole years does the money double? Compare with continuous compounding.
+At $5\%$ compounded yearly, $1.05^{14} \approx 1.97993$ and $1.05^{15} \approx 2.07893$. When is the first annual payment that at least doubles the money? Compare with continuous compounding.
 \end{problem}
 \begin{solution}
-Between $14$ and $15$ years (the exact time is $\tfrac{\ln 2}{\ln 1.05} \approx 14.21$). Continuous: $\tfrac{\ln 2}{0.05}$ in $\ival{13.86}{13.88}$, a little faster.
+At year $15$ (interpolating the balance as $1.05^t$ gives $\tfrac{\ln 2}{\ln 1.05} \approx 14.21$). Continuous: $\tfrac{\ln 2}{0.05}$ in $\ival{13.86}{13.88}$, a little faster.
 \end{solution}
 
 \begin{problem}
@@ -124,10 +124,10 @@ Monthly gives about $1.0511619$; continuous is in $\ival{1.0512708}{1.0512711}$.
 \end{solution}
 
 \begin{problem}
-The \emph{rule of 72} is used for yearly compounding. At $8\%$, compare $\tfrac{72}{8}$ with the true doubling time, given $1.08^9 \approx 1.99900$ and $1.08^{9.01} \approx 2.00054$.
+The \emph{rule of 72} is used for yearly compounding. At $8\%$, compare $\tfrac{72}{8}$ with the interpolated doubling time, given $1.08^9 \approx 1.99900$ and $1.08^{9.01} \approx 2.00054$.
 \end{problem}
 \begin{solution}
-$\tfrac{72}{8} = 9$. The true time is in $\ival{9}{9.01}$ (about $9.006$), so the rule of 72 is excellent at $8\%$. Yearly compounding is slower than continuous, which is why $72$ beats $70$ here.
+$\tfrac{72}{8} = 9$. The interpolated time is in $\ival{9}{9.01}$ (about $9.006$), so the rule of 72 is excellent at $8\%$. Yearly compounding is slower than continuous, which is why $72$ beats $70$ here.
 \end{solution}
 
 \problemgroup{Challenge}
@@ -175,7 +175,7 @@ $\ln 4$ is in $\ival{2a}{2b}$ exactly when $e^{2a} \le 4 \le e^{2b}$. Taking squ
 \end{solution}
 
 \begin{problem}
-Show that the intervals $\ival{(1 - \tfrac1n)^n}{(1 - \tfrac1n)^{n-1}}$ trap $\tfrac1e$, and compute them for $n = 100$.
+For $n\ge2$ show that the intervals $\ival{(1 - \tfrac1n)^n}{(1 - \tfrac1n)^{n-1}}$ trap $\tfrac1e$, and compute them for $n = 100$.
 \end{problem}
 \begin{solution}
 $(1 - \tfrac1n)^{n-1} = \bigl(\tfrac{n-1}{n}\bigr)^{n-1} = \tfrac{1}{L_{n-1}}$ and $(1 - \tfrac1n)^n = \bigl(\tfrac{n-1}{n}\bigr)^{n} = \tfrac{1}{U_{n-1}}$. So the interval is the reciprocal of $\ival{L_{n-1}}{U_{n-1}}$, which traps $e$. For $n = 100$: $\ival{0.36603}{0.36973}$.
@@ -196,7 +196,7 @@ Write $T_k = S_k + \tfrac{1}{k!\,k}$. We need $L_n \le T_k$ and $S_k \le U_n$ fo
 \[
   L_m \ge \sum_{j=0}^{k} \frac{1}{j!}\Bigl(1 - \frac1m\Bigr)\cdots\Bigl(1 - \frac{j-1}{m}\Bigr) \ge \sum_{j=0}^{k} \frac{1}{j!}\Bigl(1 - \frac{j(j-1)}{2m}\Bigr),
 \]
-using $(1 - a_1)\cdots(1 - a_r) \ge 1 - (a_1 + \cdots + a_r)$ for $0 \le a_i \le 1$. The subtracted part is $\tfrac{1}{2m}\sum_{j=2}^{k} \tfrac{1}{(j-2)!} \le \tfrac{3}{2m}$, since that sum is $S_{k-2} < 3$. So $S_k \le L_m + \tfrac{3}{2m} \le U_n + \tfrac{3}{2m}$ for every $m \ge k$ (the last step by the fact in the chapter). A fixed fraction $S_k - U_n$ that is at most $\tfrac{3}{2m}$ for every large $m$ cannot be positive. So $S_k \le U_n$.
+using $(1 - a_1)\cdots(1 - a_r) \ge 1 - (a_1 + \cdots + a_r)$ for $0 \le a_i \le 1$. The subtracted part is $\tfrac{1}{2m}\sum_{j=2}^{k} \tfrac{1}{(j-2)!} \le \tfrac{3}{2m}$, since the sum is empty for $k=1$ and otherwise is $S_{k-2}<3$ (use $j!\ge2^{j-1}$ for $j\ge1$ and sum the finite geometric bound). So $S_k \le L_m + \tfrac{3}{2m} \le U_n + \tfrac{3}{2m}$ for every $m \ge k$ (the last step by the fact in the chapter). A fixed fraction $S_k - U_n$ that is at most $\tfrac{3}{2m}$ for every large $m$ cannot be positive. So $S_k \le U_n$.
 \end{fullproof}
 
 \problemgroup{Applications}
@@ -223,17 +223,17 @@ $24$ doublings: $2^{24} = 16{,}777{,}216$.
 \end{solution}
 
 \begin{problem}
-Carbon-14 has a half-life of about $5730$ years. A sample has $30\%$ of its original carbon-14. Trap its age: $t = 5730 \cdot \tfrac{\ln(1/0.3)}{\ln 2}$, with $\ln(1/0.3)$ in $\ival{1.2039}{1.2040}$ and $\ln 2$ in $\ival{0.6931}{0.6932}$.
+Carbon-14 has a half-life of about $5730$ years. A sample has $30\%$ of its original carbon-14. Treat the half-life as exact for this model. Trap its age: $t = 5730 \cdot \tfrac{\ln(1/0.3)}{\ln 2}$, with $\ln(1/0.3)$ in $\ival{1.2039}{1.2040}$ and $\ln 2$ in $\ival{0.6931}{0.6932}$.
 \end{problem}
 \begin{solution}
-$t$ in $\ival{5730 \cdot \tfrac{1.2039}{0.6932}}{5730 \cdot \tfrac{1.2040}{0.6931}} \approx \ival{9951}{9954}$ years. The half-life itself is only known to about $\pm 40$ years, which matters far more.
+$t$ in $\ival{5730 \cdot \tfrac{1.2039}{0.6932}}{5730 \cdot \tfrac{1.2040}{0.6931}} \approx \ival{9951}{9954}$ years. If the half-life were uncertain by $40$ years either way, this alone would contribute about $69$ years either way.
 \end{solution}
 
 \begin{problem}
-World population (about $8.1$ billion) grows about $0.9\%$ a year. Estimate the doubling time, and say why the answer should not be trusted far.
+Suppose a population grows at a continuous rate of $0.9\%$ a year. Estimate the doubling time, and say why the answer should not be trusted far.
 \end{problem}
 \begin{solution}
-$\tfrac{69.3}{0.9} \approx 77$ years. Growth rates have been falling for decades, so a constant-rate model fails over that span.
+$\tfrac{69.3}{0.9} \approx 77$ years. Small changes in the rate over that span can shift the answer appreciably.
 \end{solution}
 
 \begin{problem}
@@ -265,7 +265,7 @@ Need $70 e^{-0.05t} = 40$, so $t = \tfrac{\ln 1.75}{0.05}$ in $\ival{11.192}{11.
 \end{solution}
 
 \begin{problem}
-Early in an epidemic, cases double every $3$ days. Find the daily growth rate and the factor over $30$ days. Why do such forecasts fail?
+Early in an epidemic, cases double every $3$ days. Find the continuous rate per day and the factor over $30$ days. Why do such forecasts fail?
 \end{problem}
 \begin{solution}
 Rate $\tfrac{\ln 2}{3} \approx 0.231$ per day; factor $2^{10} = 1024$. Behaviour changes, immunity builds and testing changes, so the rate does not stay constant.

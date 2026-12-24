@@ -1,23 +1,23 @@
-# Lean check of `dedekind-relations.tex`
+# Lean proofs for the seven papers
 
-The first library implements the foundations of *Real Numbers as Betweenness Relations*.
+The first library, `DedekindRelations`, implements the foundations of [Real Numbers as Betweenness Relations](../papers/betweenness-relations.tex). The integration argument is outside the Lean library.
 The files below map statements to their Lean counterparts. An ordered encoding verifies
 the corresponding statements, leaving the order-free arguments in the paper to be read
 on their own. The characterization of roots via the real isomorphism also leaves the
-book's direct five-rule verification as a separate proof.
+book's direct five-rule verification as a separate proof. The characterization of inner functions preserving every compatible test is a written argument.
 
-The library `Oracles` treats *Real Numbers from Oracles*. See
+The library `Oracles` treats [Real Numbers from Oracles](../papers/oracles.tex). See
 [`Oracles/README.md`](Oracles/README.md) for its findings and its map of statements.
 
 Four further libraries check the later papers. Each uses only Mathlib and has its own README
 with findings, the encoding, a map of statements, and a list of what is not formalized:
 
 - [`MetricBalls/README.md`](MetricBalls/README.md) for *metric.tex* (including Lipschitz extension).
-- [`MedianConvex/README.md`](MedianConvex/README.md) for *median_convex.tex* (both parts,
+- [`MedianConvex/README.md`](MedianConvex/README.md) for *median-convex.tex* (both parts,
   with the quoted facts about polytopes proved for `ℚⁿ`).
-- [`LinearStructures/README.md`](LinearStructures/README.md) for *linear_structures.tex*
-  (every numbered statement and the worked examples).
-- [`ProbOracles/README.md`](ProbOracles/README.md) for *probabilistic_oracles.tex*.
+- [`LinearStructures/README.md`](LinearStructures/README.md) for *linear-structures.tex*
+  and *spacetime.tex*, with a shared map of statements and scope.
+- [`ProbOracles/README.md`](ProbOracles/README.md) for *probabilistic-oracles.tex*.
 
 `lake build` builds all six libraries.
 
@@ -30,6 +30,18 @@ with findings, the encoding, a map of statements, and a list of what is not form
 
 Lean `v4.37.1` and Mathlib `v4.37.1` are pinned in `lean-toolchain` and `lake-manifest.json`.
 Mathlib is fetched into `lean/.lake/`, which is ignored by git. Nothing external is committed.
+
+## When verification runs
+
+[Verify Lean proofs](../.github/workflows/lean.yml) runs on pushes to `main` and pull
+requests targeting `main` when Lean sources, the toolchain, Lake configuration,
+the dependency manifest or the workflow itself change. Edits only to manuscripts,
+the book or documentation skip verification. The PDF release workflow runs
+separately on request or on a `papers-*` tag.
+
+For a manual check, open **Actions → Verify Lean proofs → Run workflow** and
+choose the branch to check. The workflow builds all six libraries, then runs
+`Audit.lean` to check which axioms the declarations use.
 
 ## What was found
 

@@ -1,11 +1,11 @@
 import LinearStructures.Gluing
 
 /-!
-# Light cones as walls (Section 11.3)
+# Light cones as walls (Section 2 of `spacetime.tex`)
 
 `Causal M` lists the facts (C1)-(C4) about the relations `≤` and `≪` of a globally hyperbolic
 space-time that the paper uses.  The walls on a dense set `S` of events are the future and past
-cones at events of `S`.  Theorem 14: the space of locating families is `M`.
+cones at events of `S`.  Theorem 1: the space of locating families is `M`.
 -/
 
 namespace LinearStructures.Guarded
@@ -379,7 +379,7 @@ theorem dia_mem_F {u a b : M} (ha : a ∈ S) (hb : b ∈ S) (hau : 𝒞.ll a u) 
   exact ⟨dia_mem_box ha hb (𝒞.ll_trans hau hub) (closure_nonempty_iff.1 ⟨u, h1⟩).of_image le_rfl,
     h1⟩
 
-/-- Theorem 14, first step: `F u` is a locating family. -/
+/-- Theorem 1, first step: `F u` is a locating family. -/
 theorem F_loc (u : M) : (𝒞.sp S).Loc (𝒞.F S u) where
   boxes := fun _ h => h.1
   existence := by
@@ -446,7 +446,7 @@ theorem exists_accepted : ∃ u, (∀ a ∈ S, 𝒞.ll a u → Witness x (𝒞.c
   obtain ⟨l, hl, h4⟩ := h2 z.1 (subset_closure ⟨z, hz, rfl⟩)
   exact h4 (hz' _ (List.mem_map_of_mem hl))
 
-/-- Theorem 14, second step: every locating family is some `F u`. -/
+/-- Theorem 1, second step: every locating family is some `F u`. -/
 theorem exists_eq_F : ∃ u, x = 𝒞.F S u := by
   obtain ⟨u, h1, h2⟩ := exists_accepted hx
   have hcut : ∀ K ∈ x, ∀ a ∈ S, ∀ a' ∈ S, ∀ b' ∈ S, ∀ b ∈ S, 𝒞.ll a a' → 𝒞.ll a' u → 𝒞.ll u b' →
@@ -545,8 +545,26 @@ theorem F_mem_U {u : M} {l : Lab M} (hl : l.pt ∈ S) :
       obtain ⟨r, hr, h1, h2⟩ := key 𝒞.rev p hu
       exact ⟨fut r, hr, .fp h2, by rw [op_fut]; exact h1⟩
 
+/-- Chronology on the completion has a single old event as witness. -/
+theorem chronology_iff {u v : M} :
+    𝒞.ll u v ↔ ∃ a ∈ S,
+      (⟨_, F_loc hS u⟩ : Fam (𝒞.sp S)) ∈ U (𝒞.sp S) (𝒞.cut S (past a)) ∧
+      (⟨_, F_loc hS v⟩ : Fam (𝒞.sp S)) ∈ U (𝒞.sp S) (𝒞.cut S (fut a)) := by
+  constructor
+  · intro h
+    obtain ⟨a, ha, hu, hv⟩ := exists_between hS h
+    refine ⟨a, ha, (F_mem_U hS (𝒞 := 𝒞) (l := past a) ha).2 ?_, (F_mem_U hS (𝒞 := 𝒞) (l := fut a) ha).2 ?_⟩
+    · rw [op_past]; exact hu
+    · rw [op_fut]; exact hv
+  · rintro ⟨a, ha, hu, hv⟩
+    have h₁ := (F_mem_U hS (𝒞 := 𝒞) (l := past a) ha).1 hu
+    have h₂ := (F_mem_U hS (𝒞 := 𝒞) (l := fut a) ha).1 hv
+    rw [op_past] at h₁
+    rw [op_fut] at h₂
+    exact 𝒞.ll_trans (q := a) h₁ h₂
+
 variable (𝒞) in
-/-- **Theorem 14** (completion by light cones). -/
+/-- **Theorem 1** (completion by light cones). -/
 theorem completion : ∃ Φ : M ≃ₜ Fam (𝒞.sp S), (∀ u, (Φ u).1 = 𝒞.F S u) ∧
     ∀ p : S, (Φ p.1).1 = pointFam (𝒞.sp S) p := by
   have := 𝒞.t2

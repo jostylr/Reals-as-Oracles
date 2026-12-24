@@ -3,7 +3,7 @@ import ProbOracles.Rounded
 import Mathlib.Probability.Independence.InfinitePi
 
 /-!
-# Oracle to generator as one random procedure (Theorem 3.6 of `probabilistic_oracles.tex`)
+# Oracle to generator as one random procedure (Theorem 3.6 of `probabilistic-oracles.tex`)
 
 A confident oracle answers from a random seed `s : Seed` with law `ν`.  Fresh randomness for every
 run means that the bisection has an independent seed for each step and each half, so it is a

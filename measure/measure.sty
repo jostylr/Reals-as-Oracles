@@ -95,7 +95,8 @@
 \newif\ifsolutions
 \newcounter{problem}[chapter]
 \renewcommand{\theproblem}{\thechapter.\arabic{problem}}
-\newcommand{\problemsheading}{\section*{Problems}\addcontentsline{toc}{section}{Problems}}
+\newcommand{\problemsheading}{%
+  \ifsolutions\else\section*{Problems}\addcontentsline{toc}{section}{Problems}\fi}
 \newcommand{\problemgroup}[1]{\par\medskip\noindent{\sffamily\bfseries\color{mteal}#1}\par\nopagebreak\smallskip}
 \newenvironment{plist}[1]{\begin{list}{}{\setlength{\leftmargin}{2.6em}\setlength{\labelwidth}{2.4em}\setlength{\labelsep}{0.2em}\setlength{\topsep}{0.25em}}\item[#1]}{\end{list}}
 \NewEnviron{problem}{%

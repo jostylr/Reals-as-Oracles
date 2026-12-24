@@ -1,7 +1,7 @@
 import DedekindRelations.FunctionExamples
 
 /-!
-# Two remarks of `dedekind-relations.tex`
+# Two remarks of `betweenness-relations.tex`
 
 * Section 3, end: other ways to distribute the work among the rules.  Given symmetry and
   Consistency, "a cut retains at least one half" together with Inward says exactly that a rejected
@@ -134,7 +134,7 @@ theorem compatible_step2 (x : Bool → Relation F) : ∃ hc : Compatible step2 x
       rintro (_ | _)
       · exact hx
       · exact hab
-    rw [hx', if_neg (lt_irrefl _)]
+    rw [hx', ite_eq_right (lt_irrefl _)]
     refine ext_const_on_box hI fun p hp => ?_
     have : p false = 0 := bet_self_iff.1 (hp false)
     simp [step2, step, this]
@@ -144,10 +144,10 @@ theorem compatible_step2 (x : Bool → Relation F) : ∃ hc : Compatible step2 x
       · exact hcd
       · exact hab
     by_cases hlt : x false < Relation.ofPoint 0
-    · rw [if_pos hlt]
+    · rw [ite_eq_left hlt]
       exact ext_const_on_box hI fun p hp => by
         simp [step2, step, (hside _ (hp false)).2 hlt]
-    · rw [if_neg hlt]
+    · rw [ite_eq_right hlt]
       exact ext_const_on_box hI fun p hp => by
         have : ¬ p false < 0 := fun h => hlt ((hside _ (hp false)).1 h)
         simp [step2, step, this]

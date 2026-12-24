@@ -64,7 +64,7 @@ $\bigl(\tfrac{41}{29}\bigr)^2 - 2 = -\tfrac{1}{841}$ and $\bigl(\tfrac{99}{70}\b
 Run the mediant method for $\sqrt5$ for ten tests and read off the first run lengths.
 \end{problem}
 \begin{solution}
-$\tfrac11, \tfrac21$ up; $\tfrac31, \tfrac52, \tfrac73, \tfrac94$ down; $\tfrac{11}{5}, \tfrac{20}{9}, \tfrac{29}{13}, \tfrac{38}{17}$ up. Runs $2, 4, 4, \ldots$; indeed $\sqrt5 = [2; 4, 4, 4, \ldots]$.
+$\tfrac11, \tfrac21$ up; $\tfrac31, \tfrac52, \tfrac73, \tfrac94$ down; $\tfrac{11}{5}, \tfrac{20}{9}, \tfrac{29}{13}, \tfrac{38}{17}$ up. The first ten moves give runs of lengths $2,4,4$. This agrees with $\sqrt5 = [2; 4, 4, 4, \ldots]$.
 \end{solution}
 
 \begin{problem}
@@ -103,10 +103,10 @@ $\tfrac11$ up, $\tfrac21$ down, $\tfrac32$ up, $\tfrac53$ down, $\tfrac85$ up, $
 \end{solution}
 
 \begin{problem}
-\label{p:golden-slow}Explain why, of all numbers, the golden ratio makes the mediant method shrink intervals most slowly in terms of the denominators reached. (Hint: compare how fast the denominators grow.)
+\label{p:golden-slow}Compare denominator growth per individual test with growth per completed run. In which sense does the golden ratio give slow growth? Use the recurrence for convergents given in the full proof below, or derive it by following one run.
 \end{problem}
 \begin{solution}
-Count individual tests and runs separately. Alternating sides replaces the older, smaller denominator each time, giving fast growth per test (the Fibonacci recurrence). A long run adds the same denominator repeatedly, giving linear growth within that run. Per continued-fraction convergent the comparison reverses. In $q_{k+1}=a_{k+1}q_k+q_{k-1}$, all ones give the smallest growth for fixed initial denominators.
+Count individual tests and runs separately. Alternating sides replaces the older, smaller denominator each time, giving maximal growth per test from denominators $(1,1)$. Indeed, from $a\le b$ the sorted pair $(b,a+b)$ dominates $(a,a+b)$ in both entries. Repeating this choice gives the Fibonacci recurrence. A long run adds the same denominator repeatedly, giving linear growth within that run. Per continued-fraction convergent the comparison reverses. In $q_{k+1}=a_{k+1}q_k+q_{k-1}$, all ones give the smallest growth for fixed initial denominators.
 \end{solution}
 
 \begin{problem}
@@ -117,7 +117,7 @@ The endpoints are Farey neighbours, and Problem~\ref{p:neighbours-lowest} shows 
 \end{solution}
 
 \begin{problem}
-Using the width formula, show that after reaching neighbours $\tfrac pq$ and $\tfrac rs$ around a number $x$, the endpoint $\tfrac pq$ satisfies $\bigl|x - \tfrac pq\bigr| < \tfrac{1}{q^2}$ if $s \ge q$.
+Using the width formula, show that after reaching neighbours $\tfrac pq$ and $\tfrac rs$ strictly enclosing a number $x$, the endpoint $\tfrac pq$ satisfies $\bigl|x - \tfrac pq\bigr| < \tfrac{1}{q^2}$ if $s \ge q$.
 \end{problem}
 \begin{solution}
 $\bigl|x - \tfrac pq\bigr| \le \tfrac{1}{qs} \le \tfrac{1}{q^2}$, and the first inequality is strict when $x$ is not an endpoint.
@@ -133,17 +133,17 @@ Write $(x,y)=u(p,q)+v(r,s)$ in the two neighbour vectors. Initially $(u,v)=(y,x)
 \end{solution}
 
 \begin{problem}
-Show that the number of tests the mediant method needs to reach a fraction $\tfrac{x}{y}$ is the sum of its continued fraction terms (written so that the last term is at least $2$). Check for $\tfrac{7}{5} = [1; 2, 2]$ and $\tfrac53 = [1; 1, 2]$.
+Show that the number of tests the mediant method needs to reach a fraction $\tfrac{x}{y}$ is the sum of its continued fraction terms (use $[1]$ for $1$, otherwise take the last term at least $2$). Check for $\tfrac{7}{5} = [1; 2, 2]$ and $\tfrac53 = [1; 1, 2]$.
 \end{problem}
 \begin{solution}
-Each test after the first is one move along the path, and the path to $\tfrac xy$ is made of runs whose lengths are the terms, except that the last run is one move short, since the last test lands on the fraction instead of passing it. So the number of moves is the sum of the terms minus one, and the number of tests is one more. For $\tfrac75$ the tests are $\tfrac11, \tfrac21, \tfrac32, \tfrac43, \tfrac75$: five, and $1 + 2 + 2 = 5$. For $\tfrac53$: $\tfrac11, \tfrac21, \tfrac32, \tfrac53$, four, and $1 + 1 + 2 = 4$.
+In the coefficient pair of Problem~\ref{p:mediant-finds}, each miss subtracts the smaller entry from the larger one. Grouping these subtractions gives Euclidean division, whose quotients are the continued fraction terms by repeated inversion of the fractional remainder. The last division stops at equality, one subtraction before zero. Each test after the first is one move along the path, and the path to $\tfrac xy$ is made of runs whose lengths are the terms, except that the last run is one move short, since the last test lands on the fraction instead of passing it. So the number of moves is the sum of the terms minus one, and the number of tests is one more. For $\tfrac75$ the tests are $\tfrac11, \tfrac21, \tfrac32, \tfrac43, \tfrac75$: five, and $1 + 2 + 2 = 5$. For $\tfrac53$: $\tfrac11, \tfrac21, \tfrac32, \tfrac53$, four, and $1 + 1 + 2 = 4$.
 \end{solution}
 
 \begin{problem}
-Describe how to skip a whole run in one computation. If the current neighbours are $\tfrac pq$ (below the root) and $\tfrac rs$ (above), and the next $k$ moves are all ``down'', then the new right endpoint is $\tfrac{r + kp}{s + kq}$. Show how to find $k$ by a single comparison for $\sqrt{a}$, or by trying $k = 1, 2, 4, 8, \ldots$ and bisecting.
+Describe how to skip a long run efficiently. If the current neighbours are $\tfrac pq$ (below the root) and $\tfrac rs$ (above), and the next $k$ moves are all ``down'', then the new right endpoint is $\tfrac{r + kp}{s + kq}$. For an irrational target $\sqrt a$, show how to find $k$ by trying $k = 1, 2, 4, 8, \ldots$ and bisecting.
 \end{problem}
 \begin{solution}
-The candidates $\tfrac{r + jp}{s + jq}$ for $j = 1, 2, \ldots$ decrease toward $\tfrac pq$. The run ends at the last $j$ for which the candidate is still above the root. Doubling $j$ until a candidate falls below, then bisecting on $j$, finds $k$ with about $2\log_2 k$ tests instead of $k$. This is the continued fraction algorithm. See the full proof below.
+The candidates $\tfrac{r + jp}{s + jq}$ for $j = 1, 2, \ldots$ decrease toward $\tfrac pq$. The run ends at the last $j$ for which the candidate is still above the root. Doubling $j$ until a candidate falls below, then bisecting on $j$, finds $k$ with about $2\log_2 k$ tests instead of $k$. This finds a continued fraction term without testing each intermediate fraction. See the full proof below.
 \end{solution}
 \begin{fullproof}{Mediant runs and continued fractions}
 Let $x > 0$ not be a fraction, and let $\tfrac{p_{-1}}{q_{-1}} = \tfrac10$, $\tfrac{p_{-2}}{q_{-2}} = \tfrac01$. Define $a_0, a_1, \ldots$ as the run lengths of the mediant path to $x$ (with the first run, of ``up'' moves, having length $a_0 = \lfloor x \rfloor$; if $x < 1$, $a_0 = 0$). During run $k$, one endpoint is the turning point $\tfrac{p_{k-1}}{q_{k-1}}$ and the other moves through $\tfrac{p_{k-2} + j p_{k-1}}{q_{k-2} + j q_{k-1}}$ for $j = 1, \ldots, a_k$. Setting $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$ gives the next turning point, and these are the standard recurrences for the convergents $[a_0; a_1, \ldots, a_k]$. One checks by induction that $[a_0; a_1, \ldots, a_{k-1}, t] = \tfrac{t p_{k-1} + p_{k-2}}{t q_{k-1} + q_{k-2}}$ for every $t > 0$, which identifies the mediant path with the continued fraction of $x$.
@@ -160,21 +160,21 @@ The path ends only when a mediant equals the root, which requires the root to be
 \label{p:convergent-pm}Prove that the convergents of $\sqrt2$, the turning points $\tfrac11, \tfrac32, \tfrac75, \tfrac{17}{12}, \ldots$, satisfy $p^2 - 2q^2 = \pm1$, alternating in sign.
 \end{problem}
 \begin{solution}
-The recurrence for runs of length $2$ is $(p, q) \to (2p + p', 2q + q')$ where $\tfrac{p'}{q'}$ is the previous convergent; equivalently $(p, q) \to (p + 2q, p + q)$. Then $(p + 2q)^2 - 2(p+q)^2 = -p^2 + 2q^2 = -(p^2 - 2q^2)$, and the sign flips each time starting from $1 - 2 = -1$.
+The recurrence for runs of length $2$ is $(p, q) \to (2p + p', 2q + q')$ where $\tfrac{p'}{q'}$ is the previous convergent; or, starting at $(1,1)$ and checking the first step and the recurrence by substitution, $(p, q) \to (p + 2q, p + q)$. Then $(p + 2q)^2 - 2(p+q)^2 = -p^2 + 2q^2 = -(p^2 - 2q^2)$, and the sign flips each time starting from $1 - 2 = -1$.
 \end{solution}
 
 \begin{problem}
-A fraction $\tfrac pq$ is a \emph{best approximation} to $x$ if every fraction closer to $x$ has a larger denominator. Show that each endpoint of each mediant interval is a best approximation from its side: no fraction between it and $x$ has a smaller or equal denominator.
+A fraction $\tfrac pq$ is a \emph{best approximation} to $x$ if every fraction closer to $x$ has a larger denominator. Show that each endpoint of each finite mediant bracket strictly containing $x$ is a best approximation from its side: no fraction between it and $x$ has a smaller or equal denominator.
 \end{problem}
 \begin{solution}
 Any fraction strictly between the two neighbours has denominator at least $q + s$, which exceeds both $q$ and $s$. A fraction between $\tfrac pq$ and $x$ lies strictly between the neighbours, so its denominator is larger than $q$.
 \end{solution}
 
 \begin{problem}
-Compare the mediant method and bisection for the golden ratio: after $10$ tests, which has the narrower interval?
+Compare the mediant method and bisection for the golden ratio: after $10$ midpoint tests from $\ival12$ or $10$ mediant tests from the initial markers, which has the narrower interval?
 \end{problem}
 \begin{solution}
-Bisection from $\ival{1}{2}$: width $\tfrac{1}{1024}$ after $10$ tests (or $\tfrac{1}{512}$ counting the start differently). Mediants: after $10$ tests the endpoints are consecutive Fibonacci ratios $\tfrac{55}{34}$ and $\tfrac{89}{55}$, width $\tfrac{1}{34 \cdot 55} = \tfrac{1}{1870}$. The mediant method wins slightly, even for the golden ratio, with much simpler fractions.
+Bisection from $\ival{1}{2}$: width $\tfrac{1}{1024}$ after $10$ tests from the given bracket. Mediants: after $10$ tests the endpoints are consecutive Fibonacci ratios $\tfrac{55}{34}$ and $\tfrac{89}{55}$, width $\tfrac{1}{34 \cdot 55} = \tfrac{1}{1870}$. The mediant method wins slightly, in this comparison, with much simpler fractions.
 \end{solution}
 
 \problemgroup{Applications}
@@ -183,7 +183,7 @@ Bisection from $\ival{1}{2}$: width $\tfrac{1}{1024}$ after $10$ tests (or $\tfr
 A gear train must approximate the ratio $\sqrt2$ using gears with at most $50$ teeth. Using the mediant table, which pair of tooth counts is best?
 \end{problem}
 \begin{solution}
-The best approximations with denominators up to $50$ are the convergents $\tfrac{41}{29}$ (error about $0.00042$) and $\tfrac{17}{12}$. With numerator also at most $50$, $\tfrac{41}{29}$ is best: $41$ and $29$ teeth.
+The neighbours $\tfrac{41}{29}$ and $\tfrac{17}{12}$ straddle $\sqrt2$. Any fraction strictly between has numerator at least $41+17=58$, by applying the denominator bound to the reciprocals. Of the endpoints, $\tfrac{41}{29}$ is closer (error about $0.00042$, against $0.00245$). Use $41$ and $29$ teeth.
 \end{solution}
 
 \begin{problem}
@@ -208,10 +208,10 @@ $\bigl(\tfrac32\bigr)^{12} = \tfrac{531441}{4096} \approx 129.75$, versus $2^7 =
 \end{solution}
 
 \begin{problem}
-A screen's aspect ratio is $\sqrt2 : 1$ (like A4 paper). A designer wants a pixel grid with whole numbers of pixels at most $100$ on the short side. Which grid best matches?
+A screen's aspect ratio is $\sqrt2 : 1$ (like A4 paper). A designer wants a pixel grid with whole numbers of pixels at most $100$ on the short side. Which grid minimizes the absolute error in the ratio of long to short side?
 \end{problem}
 \begin{solution}
-Convergents of $\sqrt2$ with denominator at most $100$: $\tfrac{99}{70}$ is best. A $99 \times 70$ grid.
+The neighbours $\tfrac{140}{99}$ and $\tfrac{99}{70}$ straddle $\sqrt2$, since $140^2-2\cdot99^2=-2$ and $99^2-2\cdot70^2=1$. A fraction between them needs denominator at least $169$. Their midpoint is $\tfrac{19601}{13860}$ and $19601^2=2\cdot13860^2+1$, so the midpoint is just above $\sqrt2$. The $140\times99$ grid wins by a tiny margin. Looking only at convergents misses it.
 \end{solution}
 
 \begin{problem}
@@ -225,14 +225,14 @@ Convergents of $\sqrt3$: $\tfrac21, \tfrac53, \tfrac74, \tfrac{19}{11}, \tfrac{2
 Explain why, to cut a strip of length $\sqrt2$ from whole-centimetre marks using a fold ratio $\tfrac{p}{q}$, mediants give the most economical choices.
 \end{problem}
 \begin{solution}
-Economy means small $q$ for a given accuracy. Mediant endpoints are best approximations, so no smaller $q$ is more accurate.
+Economy means small $q$ for a given accuracy. Each finite endpoint is best from its own side. For a two-sided tolerance, compare both endpoints or stop at the first tested fraction inside the tolerance band. Every discarded side was outside the band.
 \end{solution}
 
 \begin{problem}
-An orbit has period ratio $1.6180$ to another (approximately the golden ratio). Explain, using Problem~\ref{p:golden-slow}, why such orbits avoid repeated close alignments (resonances).
+An orbit has period ratio $1.6180$ to another (approximately the golden ratio). Explain, using Problem~\ref{p:golden-slow}, why the exact golden ratio avoids very close low-order resonances. Does that conclusion hold at every scale for the exact decimal $1.6180$?
 \end{problem}
 \begin{solution}
-Resonance happens when the ratio is close to a fraction with small denominator, so the bodies line up regularly. The golden ratio is badly approximated by fractions (all continued fraction terms are $1$), so there are no unusually good small-denominator approximations, and alignments do not repeat regularly.
+For $\varphi$ and $1<p/q<2$, $|p^2-pq-q^2|\ge1$. Factoring gives $|p/q-\varphi|\ge1/(q^2|p/q+1/\varphi|)>1/(3q^2)$. Thus close agreement requires large denominators. The exact decimal is $809/500$, so it has an exact repeat. Actual orbital dynamics require more information.
 \end{solution}
 
 \begin{problem}

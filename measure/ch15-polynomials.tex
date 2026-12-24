@@ -1,6 +1,6 @@
 \chapter{Real Roots of Polynomials}
 
-Square roots and $n$-th roots are roots of the simplest polynomials, $x^n - a$. This bonus chapter collects a toolkit for the roots of any polynomial with fraction coefficients: how to find out how many real roots there are, where they are, how to trap each one in an interval as narrow as you like, and what the trapped roots tell you about the polynomial itself. Everything is done with fractions, so every step can be checked exactly.
+Square roots and $n$-th roots are roots of the simplest polynomials, $x^n - a$. This bonus chapter collects a toolkit for the roots of any nonconstant polynomial with fraction coefficients: how to find out how many real roots there are, where they are, how to trap each one in an interval as narrow as you like, and what the trapped roots tell you about the polynomial itself. Everything is done with fractions, so every step can be checked exactly.
 
 Our main example is the cubic Newton himself used:
 \[
@@ -15,7 +15,7 @@ Polynomials do not jump: if $p(a)$ and $p(b)$ have opposite signs, then $p$ has 
 Suppose $r$ is the only root of $p$ in $\ival{c}{d}$, and $p(c)$, $p(d)$ have opposite signs. Then for $c \le a \le b \le d$, $r$ is in $\ival{a}{b}$ exactly when $p(a)$ and $p(b)$ do not have the same strict sign, that is, when $p(a)\,p(b) \le 0$.
 \end{fact}
 
-So once a root is \emph{isolated}, alone in a known interval with a sign change, the sign test is its oracle, and bisection narrows it exactly as in Chapter~4. The work of this chapter is getting there: removing repeated roots, which hide from the sign test, and finding intervals that hold exactly one root each.
+To test a general bracket, first intersect with $\ival{c}{d}$ and reject an empty intersection. So once a root is \emph{isolated}, alone in a known interval with a sign change, the sign test is its oracle, and bisection narrows it exactly as in Chapter~4. The work of this chapter is getting there: removing repeated factors, since roots of even multiplicity hide from the sign test, and finding intervals that hold exactly one root each.
 
 \section{Dividing polynomials}
 
@@ -38,7 +38,7 @@ The last number is the remainder and the others are the quotient: $x^3 - 2x - 5 
 Dividing $p(x)$ by $x - a$ leaves the remainder $p(a)$. In particular $a$ is a root exactly when $x - a$ divides $p(x)$.
 \end{fact}
 
-Synthetic division is also the fastest way to evaluate $p(a)$ by hand (it is called Horner's method): one multiplication and one addition per coefficient.
+Synthetic division is also an efficient way to evaluate $p(a)$ by hand (it is called Horner's method): one multiplication and one addition per coefficient.
 
 \section{Re-expanding at a point}
 
@@ -77,7 +77,7 @@ The coefficient $c_1$ is the slope of $p$ at $a$: the \emph{derivative} $p'(a)$.
 \[
   p(x) = x^3 - 2x - 5, \qquad p'(x) = 3x^2 - 2, \qquad p'(2) = 10 .
 \]
-Newton's step from $a$ is $a - \tfrac{p(a)}{p'(a)}$. Appendix~A explains why the derivative is the slope.
+Newton's step from $a$ with $p'(a)\ne0$ is $a - \tfrac{p(a)}{p'(a)}$. Appendix~A explains why the derivative is the slope.
 
 \section{Repeated roots}
 
@@ -124,9 +124,9 @@ The last nonzero remainder is $-2x + 2 = -2(x - 1)$. A gcd is only fixed up to a
 \end{example}
 
 \begin{keyidea}
-Divide $p$ by $\gcd(p, p')$. The result has the same roots, each simple, so every root shows up as a sign change.
+Divide $p$ by $\gcd(p, p')$. The result has the same roots, each simple, so every real root shows up as a sign change.
 \end{keyidea}
-
+Indeed if $p=(x-r)^m h$ with $h(r)\ne0$, its derivative has exactly $m-1$ copies of $x-r$, since the coefficient left after removing them is $mh(r)$ at $r$. The gcd takes the smaller multiplicity. Euclid's same divisions work over the reals even when $r$ is irrational.
 This must be done exactly, with fractions. A computer working with rounded decimals cannot tell a double root from two roots very close together, or from no roots at all, since a tiny change in a coefficient can turn any of these into another. This is Chapter~9's lesson again: exact equality is a question only exact arithmetic can answer.
 
 \section{Where the roots can be}
@@ -150,7 +150,7 @@ all positive, so every root is below $3$. Trying a few values of $a$ quickly giv
 \subsection*{Descartes' rule of signs}
 
 \begin{fact}[Descartes, 1637]
-The number of positive roots of $p$ (counted with repetition) is the number of sign changes in its list of coefficients, or less than that by an even number.
+The number of positive roots of $p$ (counted with repetition) is the number of sign changes in its list of nonzero coefficients, or less than that by an even number.
 \end{fact}
 
 For $x^3 - 2x - 5$ the signs are $+, -, -$: one change, so exactly one positive root. For negative roots, look at $p(-x) = -x^3 + 2x - 5$: signs $-, +, -$, two changes, so two negative roots or none. Since $p(x) = (x^3 - 2x) - 5$ and $x^3 - 2x \le \tfrac{4\sqrt2}{3\sqrt3} < 1.1$ for negative $x$ (its largest value on that side), $p$ is negative for all negative $x$. No negative roots.
@@ -176,17 +176,17 @@ step & $x$ & $p(x)$ \\
 $0$ & $2$ & $-1$ \\
 $1$ & $2.1$ & $0.061$ \\
 $2$ & $2.0945681\ldots$ & $0.000186$ \\
-$3$ & $2.0945514817\ldots$ & $1.7 \times 10^{-9}$ \\
+$3$ & $2.0945514816\ldots$ & $1.7 \times 10^{-9}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 To certify: $p(2.09455) \approx -1.65 \times 10^{-5} < 0$ and $p(2.09456) \approx 9.51 \times 10^{-5} > 0$. So the root is in $\ival{2.09455}{2.09456}$, by the sign test.
 
 \begin{sidebar}
-\textbf{When to trust Newton.} If $p'$ and $p''$ keep the same sign on an isolating interval (the graph is steadily rising or falling and bends one way), Newton started at the end where $p$ has the same sign as $p''$ approaches the root from that side without overshooting, and the sign test at a nearby point gives the other side. Appendix~A explains this with pictures. In practice, it is simpler to step and then certify by signs, as above: a bad step is caught by the check.
+\textbf{When to trust Newton.} If $p'$ and $p''$ each keep a fixed nonzero sign on an isolating interval (the graph is steadily rising or falling and bends one way), Newton started at the end where $p$ has the same sign as $p''$ approaches the root from that side without overshooting, and the sign test at a nearby point gives the other side. The tangent stays below a convex graph and above a concave one, so its crossing is between that endpoint and the root. In practice, it is simpler to step and then certify by signs, as above: a bad step is caught by the check.
 \end{sidebar}
 
-For $q(x) = x^4 - 3x + 1$, Newton from $0$ and from $1.5$ gives the roots $0.33766677\ldots$ and $1.30748610\ldots$, certified by $q(0.3376) > 0 > q(0.3377)$ and $q(1.3074) < 0 < q(1.3075)$.
+For $q(x)=x^4-3x+1$, Newton from $0$ and $1.5$ suggests $0.337666766$ and $1.307486101$. Substituting fractions gives $q(0.337666765)>0>q(0.337666766)$ and $q(1.307486100)<0<q(1.307486101)$.
 
 \section{Approximate factoring}
 
@@ -194,21 +194,21 @@ A root $r$ gives a factor $x - r$. With only an interval for $r$, we choose a fr
 \[
   p(x) = (x - \tilde r)\,\tilde q(x) + p(\tilde r) .
 \]
-This is an exact identity. The remainder $p(\tilde r)$ is tiny because $\tilde r$ is close to a root, so $p(x) \approx (x - \tilde r)\,\tilde q(x)$, with a known, constant error.
+This is an exact identity. The remainder $p(\tilde r)$ tends to zero as $\tilde r$ tends to a root. Check its actual size by substitution. Thus $p(x) \approx (x - \tilde r)\,\tilde q(x)$, with a known, constant error.
 
 \begin{example}
 With $\tilde r = 2.094551$, synthetic division gives
 \[
-  x^3 - 2x - 5 = (x - 2.094551)(x^2 + 2.094551x + 2.387144) - 0.0000054 \quad\text{(rounded)}.
+  x^3-2x-5=(x-2.094551)(x^2+2.094551x+2.387143891601)-0.000005374703233849.
 \]
-The quadratic has discriminant $2.094551^2 - 4 \times 2.387144 \approx -5.16 < 0$, so it has no real roots. The cubic is, very nearly, a line times a quadratic that never crosses zero.
+The quadratic has discriminant $2.094551^2 - 4 \times 2.387143891601 \approx -5.16 < 0$, so it has no real roots. The cubic is, very nearly, a line times a quadratic that never crosses zero.
 \end{example}
 
 \begin{fact}
 Every nonzero real polynomial is its leading coefficient times a product (with multiplicities) of linear factors $x - r$ (one for each real root) and quadratic factors $x^2 + bx + c$ with $b^2 < 4c$ (one for each pair of non-real roots).
 \end{fact}
 
-This is a consequence of the fundamental theorem of algebra, which is beyond this book. In practice, once all real roots are found and divided out, what is left has no real roots. If it is a quadratic, we are done. For a quartic such as what remains of $q$, the two real roots give the factor $x^2 - 1.645153x + 0.441495$ (sum and product of the roots), and dividing gives the other factor:
+This is a consequence of the fundamental theorem of algebra, which is beyond this book. In practice, once all real roots are found and divided out, what is left has no real roots. If it is a quadratic, we are done. For the quartic $q$, the two real roots give the approximate factor $x^2 - 1.645153x + 0.441495$ (sum and product of the roots), and dividing gives the other factor:
 \[
   x^4 - 3x + 1 \approx (x^2 - 1.645153x + 0.441495)(x^2 + 1.645153x + 2.265033) .
 \]

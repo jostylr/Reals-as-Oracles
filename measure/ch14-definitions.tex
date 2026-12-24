@@ -4,7 +4,7 @@ Most textbooks define real numbers in one of three ways: as infinite decimals, a
 
 \section{Infinite decimals}
 
-An infinite decimal such as $1.41421356\ldots$ is a list of digits. Each finite piece names an interval: knowing $1.4142$ means the number is in $\ival{1.4142}{1.4143}$. The pieces give a shrinking, overlapping family of intervals, each a tenth the width of the one before.
+For nonnegative numbers an infinite decimal such as $1.41421356\ldots$ is a list of digits. Each finite piece names an interval: knowing $1.4142$ means the number is in $\ival{1.4142}{1.4143}$. The pieces give a shrinking, overlapping family of intervals, each a tenth the width of the one before. For a negative number negate the prefix intervals, swapping their ends.
 
 \begin{definition}[Decimals as an oracle]
 A decimal $d_0.d_1d_2d_3\ldots$ answers \Yes\ to $\ival{a}{b}$ exactly when $\ival{a}{b}$ overlaps every interval $\ival{d_0.d_1\ldots d_k}{d_0.d_1\ldots d_k + 10^{-k}}$.
@@ -22,7 +22,7 @@ Two decimals can name the same number: $0.999\ldots$ and $1.000\ldots$. Both giv
 
 Richard Dedekind (1872) defined a real number as a cut of the fractions into two groups: a lower group $L$ and an upper group $U$, with everything in $L$ below everything in $U$. For $\sqrt2$, $L$ holds the fractions whose square is less than $2$ (and all negatives) and $U$ holds the positive fractions whose square is more than $2$.
 
-The translation is short. Let $L$ be the fractions below the number and $U$ the fractions above it (a fraction equal to the number goes in neither).
+We use the two strict sides of a cut. Both groups are nonempty. The lower group is closed downward with no greatest member, the upper group closed upward with no least member, and at most one fraction is left out. Thus between any two distinct ordered fractions the smaller belongs to $L$ or the larger to $U$ (possibly both). Indeed, otherwise every fraction strictly between them would be left out. Let $L$ be the fractions below the number and $U$ the fractions above it (a fraction equal to the number goes in neither).
 \begin{center}
 \begin{tabular}{p{0.42\textwidth}p{0.48\textwidth}}
 \toprule
@@ -82,7 +82,7 @@ $\tfrac1n$ has limit $0$: given $\varepsilon$, take $N$ to be any whole number a
 \end{example}
 
 \begin{example}
-The Fibonacci ratios have limit $\varphi$: the ratio $\tfrac{F_{n+1}}{F_n}$ and the next one are Farey neighbours on opposite sides of $\varphi$ (Chapter~13), so $\tfrac{F_{n+1}}{F_n}$ is within $\tfrac{1}{F_{n+1}F_n}$ of $\varphi$. For $\varepsilon = 10^{-6}$ we need $F_{n+1}F_n > 10^6$. Since $987 \cdot 610 = 602{,}070$ is too small and $1597 \cdot 987 = 1{,}576{,}239$ is enough, every ratio from $\tfrac{1597}{987}$ on is within $10^{-6}$ of $\varphi$.
+The Fibonacci ratios have limit $\varphi$: the ratio $\tfrac{F_{n+1}}{F_n}$ and the next one are Farey neighbours on opposite sides of $\varphi$ (Chapter~13), so $\tfrac{F_{n+1}}{F_n}$ is within $\tfrac{1}{F_{n+1}F_n}$ of $\varphi$. For $\varepsilon = 10^{-6}$ it suffices to have $F_{n+1}F_n > 10^6$. Since $987 \cdot 610 = 602{,}070$ is too small and $1597 \cdot 987 = 1{,}576{,}239$ is enough, every ratio from $\tfrac{1597}{987}$ on is within $10^{-6}$ of $\varphi$.
 \end{example}
 
 We can test a proposed limit $L$ against the definition or prove existence without naming it, using the Cauchy condition. A rate lets us turn the latter argument into a calculation when the terms are computable.
@@ -108,7 +108,7 @@ For $f(y) = y^2$ near $x = \sqrt2$: if $y$ is in $\ival{1.41421}{1.41422}$ then 
 \end{example}
 
 A continuous function can be constant at a noncomputable number. Continuity by itself gives neither an algorithm for the values nor an effective choice of $\delta$. Given a usable uniform modulus on an enclosing interval and a way to approximate values at fractions there, we can enclose $f(x)$ to any positive width. Use a nearby fraction, allowing for both its distance from $x$ through the modulus and the error in the computed value. Even then a test for membership in $\ival{2}{3}$ can stall for $f(t)=t^2$, $x=\sqrt2$.
-
+\subsection*{Which jumps can an interval detect?} Call a real function \emph{compatible} here if for every $x$ and every output interval containing $f(x)$ strictly inside, some closed input interval with fraction endpoints contains $x$ and maps into that output interval. Compare this with continuity above. At an irrational $x$ the input must contain $x$ strictly inside, so continuity is required. At a fraction $x$ one can always take $\ival{x}{x}$. Thus a jump at $0$ is allowed and a jump at $\sqrt2$ is forbidden. If we allow endpoints only from a different dense set, the same argument moves the possible exceptions to that set. This is a property of the intervals we accept. Finding a suitable interval by an algorithm is a further question.
 The derivative, the central limit of calculus, is the limit of difference quotients $\tfrac{f(x + h) - f(x)}{h}$ as $h$ shrinks. Appendix~A uses it to explain Newton's method.
 
 \section{How each description determines the number}

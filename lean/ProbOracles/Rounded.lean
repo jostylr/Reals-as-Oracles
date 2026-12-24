@@ -3,7 +3,7 @@ import ProbOracles.Basic
 
 /-!
 # A uniform sampling budget for rounded Gaussian readings (Section 8.2 of
-`probabilistic_oracles.tex`)
+`probabilistic-oracles.tex`)
 
 Readings are `x + e` rounded to the nearest multiple of `h`, with independent centered Gaussian
 errors of known variance `v > 0`.  They give a confident generator for `x` of resolution zero, and

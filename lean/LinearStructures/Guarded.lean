@@ -1,7 +1,7 @@
 import LinearStructures.WallCompare
 
 /-!
-# Walls with specified guards (Section 11.3)
+# Walls with specified guards (Section 1 of `spacetime.tex`)
 
 In Section 8 every containment of a closed side in a strict side of another wall is a guard.
 Here only some of these containments count, and Singular and Refinement refer to them alone.

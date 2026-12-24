@@ -8,7 +8,7 @@ Take a circle of diameter $1$. Its circumference is, by definition, $\pi$. A reg
 \[
   \text{(inside perimeter)} \;\le\; \pi \;\le\; \text{(outside perimeter)}.
 \]
-Each pair of polygons gives a \Yes\ interval for $\pi$.
+The perimeters may be irrational. Enclose them from below and above by fractions to get a \Yes\ interval for $\pi$.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.6]
@@ -39,9 +39,9 @@ $96$ & $3.1410$ & $3.1428$ & $0.0018$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-Archimedes stopped at $96$ sides and stated $3\tfrac{10}{71} < \pi < 3\tfrac17$, that is, $3.1408 < \pi < 3.1429$. The upper bound $\tfrac{22}{7}$ is still the most famous fraction for $\pi$.
+Archimedes stopped at $96$ sides and stated $3\tfrac{10}{71} < \pi < 3\tfrac17$, so in particular $3.1408 < \pi < 3.1429$. The upper bound $\tfrac{22}{7}$ is still the most famous fraction for $\pi$.
 
-Each doubling cuts the width by about $4$. That is slow next to Newton's method, but it is completely reliable: every step gives a certified interval.
+For a guarantee, observe that $b_n\le b_{2n}\le a_{2n}\le a_n$ by the two means. Hence $a_{2n}-b_{2n}\le a_{2n}-b_n=b_n(a_n-b_n)/(a_n+b_n)\le(a_n-b_n)/2$. The exact widths therefore shrink to zero. In practice each doubling cuts the width by about $4$. That is slow next to Newton's method, but it is completely reliable: every step gives a certified interval.
 
 \subsection*{Keeping it honest}
 
@@ -49,16 +49,16 @@ The table shows decimals, but each square root in the recipe is itself only know
 
 \section{An oracle for pi}
 
-The polygons give an oracle:
+At stage $k$ double $k$ times from the hexagon. Compute a rational bracket $I_k$ by enclosing $b_n$ from below and $a_n$ from above, each to within $2^{-k}$. If rounding has left too much uncertainty, rerun this finite calculation more finely. This always works since the operations are continuous and the divisors are bounded away from zero. The bracket widths still tend to zero.
 \begin{center}
-\emph{Answer \Yes\ for $\ival{c}{d}$ when, for some $n$, the interval $\ival{b_n}{a_n}$ lies inside $\ival{c}{d}$; answer \No\ when some $\ival{b_n}{a_n}$ lies outside it.}
+\emph{Answer \Yes\ for $\ival{c}{d}$ when, for some $k$, the interval $I_k$ lies inside $\ival{c}{d}$; answer \No\ when some $I_k$ is disjoint from it.}
 \end{center}
-Since $\pi$ is not a fraction (a fact proved by Lambert in 1761, harder than our proof for $\sqrt2$), it is never an endpoint, and every question is eventually settled. So $\pi$ is a real number in the sense of Chapter~7, defined by a procedure we can run.
+Since $\pi$ is not a fraction (we use Lambert's irrationality theorem without proof), it is never an endpoint, and every question is eventually settled. So $\pi$ is a real number in the sense of Chapter~7, defined by a procedure we can run.
 
 Faster procedures exist. The series of Chapter~13 and modern formulas such as the Chudnovsky formula, which produces about $14$ digits per term, are what computers use for records of hundreds of trillions of digits. All of them are strategies for the same oracle.
 
 \begin{keyidea}
-Pi is the oracle whose \Yes\ intervals include every interval from an inside polygon's perimeter to an outside polygon's perimeter, for a circle of diameter $1$.
+Pi is the oracle whose \Yes\ intervals include all the rational brackets $I_k$ made above, for a circle of diameter $1$.
 \end{keyidea}
 
 \section{Area of a circle}
@@ -70,10 +70,10 @@ The same polygons trap the area of a circle of radius $1$. A regular polygon aro
 Lengths built with a straightedge and compass from a unit length are called \emph{constructible}. The Pythagorean theorem gives square roots: from $1$ and $\sqrt2$, a right triangle gives $\sqrt3$, then $\sqrt4 = 2$, $\sqrt5$, and so on. Nested roots appear too.
 
 \begin{example}
-A regular octagon inscribed in a circle of radius $1$ has side $s = \sqrt{2 - \sqrt2}$. An oracle for $s$: for $0 < p < q$, answer \Yes\ when $p^2 \le 2 - \sqrt2 \le q^2$, that is, when $2 - q^2 \le \sqrt2 \le 2 - p^2$. The last condition is a question about $\sqrt2$, answered by squaring: is $\sqrt2$ in $\ival{2 - q^2}{2 - p^2}$? For $\ival{0.76}{0.77}$: $2 - 0.77^2 = 1.4071$ and $2 - 0.76^2 = 1.4224$, and $\sqrt2$ is in $\ival{1.4071}{1.4224}$. So $s$ is in $\ival{0.76}{0.77}$.
+A regular octagon inscribed in a circle of radius $1$ has side $s = \sqrt{2 - \sqrt2}$. For this and the other positive lengths, order the endpoints, reject if $q<0$, and replace $p$ by $\max(p,0)$. An oracle for $s$: for $0 \le p \le q$, answer \Yes\ when $p^2 \le 2 - \sqrt2 \le q^2$, that is, when $2 - q^2 \le \sqrt2 \le 2 - p^2$. The last condition is a question about $\sqrt2$, answered by the full sign and square test of Chapter~4. Is $\sqrt2$ in $\ival{2 - q^2}{2 - p^2}$? For $\ival{0.76}{0.77}$: $2 - 0.77^2 = 1.4071$ and $2 - 0.76^2 = 1.4224$, and $\sqrt2$ is in $\ival{1.4071}{1.4224}$. So $s$ is in $\ival{0.76}{0.77}$.
 \end{example}
 
-Every constructible length has an oracle of this kind: unwind the construction one square root at a time, turning each question into a question about an earlier length.
+For general constructions the algebra can be harder. Coordinates obtained by intersecting lines and circles solve linear or quadratic equations over earlier coordinates. Starting from fractions, this gives algebraic numbers, so the polynomial method of Chapter~15 applies once a polynomial and a bracket isolating the desired root are known.
 
 \section{The golden ratio in the pentagon}
 
@@ -81,7 +81,7 @@ In a regular pentagon with side $1$, each diagonal has length $\varphi$, and sim
 \[
   \varphi = 1 + \frac{1}{\varphi}, \quad\text{that is,}\quad \varphi^2 = \varphi + 1 .
 \]
-So $\varphi$ is the positive solution of $x^2 = x + 1$, namely $\tfrac{1 + \sqrt5}{2} \approx 1.618$. An oracle: for $0 < p < q$, \Yes\ when $p^2 - p - 1 \le 0 \le q^2 - q - 1$. Chapter~5 found the mediant path of $\varphi$ (all runs of length $1$, Fibonacci ratios), and Chapter~13 returns to it.
+So $\varphi$ is the positive solution of $x^2 = x + 1$, namely $\tfrac{1 + \sqrt5}{2} \approx 1.618$. An oracle: for $0 \le p \le q$, \Yes\ when $p^2 - p - 1 \le 0 \le q^2 - q - 1$. Chapter~5 found the mediant path of $\varphi$ (all runs of length $1$, Fibonacci ratios), and Chapter~13 returns to it.
 
 \section{What compass and straightedge cannot do}
 

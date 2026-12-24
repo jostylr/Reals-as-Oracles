@@ -8,17 +8,19 @@ A self-study course on real numbers for high school through early college, built
 
 Build with `latexmk -pdf measure.tex` and `latexmk -pdf solutions.tex` (needs texlive-latex-extra and texlive-fonts-extra).
 
-Status: all fifteen chapters and Appendices A and B are drafted, each chapter with about 25 math problems and 10 applications. Not yet proofread end to end.
+[Review notes](REVIEW.md) give the chapter-by-chapter findings. The fifteen chapters, both appendices and the solutions have had a content review. The current draft has 520 problems and nine extended proof boxes. The new explorations at the ends of Chapters 14 and 15 connect exact intervals to compatibility, correlated coordinates, area by strips and crossings, and Sturm's rule.
 
 ## Checking the worked examples
 
-Run `python3 measure/check_examples.py` from the paper repository with Python 3.9+
+Run `python3 measure/check-examples.py` from the paper repository with Python 3.9+
 and Bun installed. The script reads the typeset inputs and answers, checks the
 polygon and factorial tables with rational bounds, and replays each tagged expression
 through the sibling RatCalc CLI. For a separate checkout, pass the path to
 `apps/calc/index.js` as the first argument.
 
-Run `python3 measure/check_arithmetic.py` (no other tools needed) to recompute every
-purely numerical statement in the text, problems and solutions, such as
-`$1.41^2 = 1.9881$`. It reports the file and line of each one that fails. It does not
-read words or formulas with letters, so it cannot judge a proof or a Yes or No answer.
+Run `python3 measure/check-arithmetic.py` to recompute numerical statements recognized by the parser.
+It skips unsupported notation and does not judge prose or proofs.
+
+Run `python3 measure/check-book.py` to compare chapter order and titles, check for a nonempty
+solution after each problem, and test selected answers with exact fractions. These include the
+screen ratio, compound interest, exponential tails, series bounds, a loan rounding cell, polynomial evaluations and the Appendix B integral. These checks complement reading the explanations and exercise solutions.

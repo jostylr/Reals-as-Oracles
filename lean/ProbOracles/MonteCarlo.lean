@@ -2,7 +2,7 @@ import ProbOracles.Hoeffding
 import ProbOracles.Bayes
 
 /-!
-# Monte Carlo integration (Section 8.1 of `probabilistic_oracles.tex`)
+# Monte Carlo integration (Section 8.1 of `probabilistic-oracles.tex`)
 
 The Lipschitz bound for the midpoint sum, and the Hoeffding bound for the average of the values
 at `k` independent uniformly chosen cells.  The function is taken on the real line with a global

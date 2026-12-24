@@ -2,7 +2,7 @@ import MedianConvex.Containers
 import LinearStructures.HullAffine
 
 /-!
-# Rational polytopes (Sections 7 and 9 of `median_convex.tex`)
+# Rational polytopes (Sections 7 and 9 of `median-convex.tex`)
 
 The facts (P1), (P2), (P3), (P4) for the polytopes of `ℚⁿ`, proved inside the rationals where
 possible.  So the Generation Theorem and Hyperplane Separation of `Containers.lean` hold for `ℚⁿ`

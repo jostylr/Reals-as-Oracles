@@ -1,7 +1,7 @@
 import Oracles.Graded
 
 /-!
-# Oracles without distance (Section 11 of `oracles_short.tex`)
+# Oracles without distance (Section 11 of `oracles.tex`)
 
 Here the base is any linear dense betweenness space that is unblocked.  There is no order in
 the statements, so an interval is given by a pair of ends in either order, as in

@@ -3,7 +3,7 @@ import Mathlib.Analysis.Fourier.Inversion
 import Mathlib.Probability.Independence.CharacteristicFunction
 
 /-!
-# The average of Cauchy errors (Section 8.3 of `probabilistic_oracles.tex`)
+# The average of Cauchy errors (Section 8.3 of `probabilistic-oracles.tex`)
 
 The average of `k` independent Cauchy errors of scale `c` has the same distribution as one of
 them.  The proof computes the characteristic function `exp (-c |t|)` by Fourier inversion.

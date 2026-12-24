@@ -2,7 +2,7 @@ import LinearStructures.Hulls
 import LinearStructures.Carriers
 
 /-!
-# Hulls in rational affine space (Section 6 of `linear_structures.tex`)
+# Hulls in rational affine space (Section 6 of `linear-structures.tex`)
 
 Part (b) of Theorem 2 and Propositions 6.5 and 6.6.  The points are the members of a set `S` of
 rational points, and the lines are the rational straight lines traced on `S`.

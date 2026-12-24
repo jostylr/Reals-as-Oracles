@@ -1,6 +1,8 @@
-# Lean check of `oracles_short.tex`
+# Lean check of `oracles.tex`
 
-The library `Oracles` states and proves the results of *oracles_short.tex* (complete, proto,
+The new integration argument in this manuscript is a written proof outside the Lean library.
+
+The library `Oracles` states and proves the results of *oracles.tex* (complete, proto,
 coarse, graded and guarded oracles). It builds on the library `DedekindRelations` in this same
 project, which is the Lean version of the relations paper, and uses its results wherever the
 oracles paper quotes that paper. See the project README for build and verification instructions.

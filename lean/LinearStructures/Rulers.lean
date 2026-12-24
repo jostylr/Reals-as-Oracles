@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# A differentiable structure from ruled chains (Section 11.6)
+# A differentiable structure from ruled chains (Section 5 of `spacetime.tex`)
 
 `Passes A e f x` is the test of the paper: near `x`, differences of `f` between old points are,
 to within any `ε`, a linear function of the differences of the coordinates `e`.  For a

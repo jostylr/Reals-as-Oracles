@@ -4,7 +4,7 @@ Chapter~12 trapped $e$ with a sum whose leftover part had a bound. This chapter 
 
 \section{Geometric sums}
 
-A \emph{geometric sum} adds powers of one ratio $r$:
+A \emph{geometric sum} adds powers of one rational ratio $r$:
 \[
   G_n = 1 + r + r^2 + \cdots + r^{n-1} .
 \]
@@ -18,7 +18,7 @@ When $0 < r < 1$, the powers $r^n$ shrink toward zero, and every $G_n$ is just b
 For $0 < r < 1$, the intervals $\ival{G_n}{\tfrac{1}{1-r}}$ all contain $\tfrac{1}{1-r}$, and their widths $\tfrac{r^n}{1-r}$ shrink to zero. The infinite sum $1 + r + r^2 + \cdots$ names the fraction $\tfrac{1}{1-r}$.
 \end{fact}
 
-With $r = \tfrac12$: $1 + \tfrac12 + \tfrac14 + \cdots = 2$, and after $n$ terms we are short by $\tfrac{1}{2^{n-1}}$. This is the oldest infinite sum: Zeno's runner who covers half the remaining distance, then half again.
+With $r = \tfrac12$: $1 + \tfrac12 + \tfrac14 + \cdots = 2$, and after $n$ terms we are short by $\tfrac{1}{2^{n-1}}$. Think of Zeno's runner covering half the remaining distance, then half again.
 
 \subsection*{Repeating decimals}
 
@@ -32,7 +32,7 @@ The same calculation with $0.\overline{9}$ gives $\tfrac{9}{10} \cdot \tfrac{10}
 
 \section{The recipe: partial sums and tail bounds}
 
-Suppose all the terms $t_1, t_2, \dots$ are positive, and after $n$ terms we can bound what is left:
+Suppose all the terms $t_1, t_2, \dots$ are positive fractions and our bounds are rational, and after $n$ terms we can bound what is left:
 \[
   t_{n+1} + t_{n+2} + \cdots + t_{m} \le T_n \quad\text{for every } m > n .
 \]
@@ -56,19 +56,19 @@ Letting $m$ tend to infinity gives a tail between $\tfrac{1}{n+1}$ and $\tfrac1n
 \[
   \text{the sum is in } \ival{S_n + \tfrac{1}{n+1}}{S_n + \tfrac{1}{n}}, \quad\text{width } \tfrac{1}{n(n+1)} .
 \]
-\begin{center}
+The partial sums below are rounded to nearest. Both bounds are rounded outward.\begin{center}
 \begin{tabular}{rccc}
 \toprule
 $n$ & $S_n$ & $S_n + \tfrac{1}{n+1}$ & $S_n + \tfrac1n$ \\
 \midrule
-$5$ & $1.463611$ & $1.630278$ & $1.663611$ \\
-$10$ & $1.549768$ & $1.640677$ & $1.649768$ \\
-$100$ & $1.634984$ & $1.644885$ & $1.644984$ \\
-$1000$ & $1.6439346$ & $1.6449336$ & $1.6449346$ \\
+$5$ & $1.463611$ & $1.630277$ & $1.663612$ \\
+$10$ & $1.549768$ & $1.640676$ & $1.649768$ \\
+$100$ & $1.634984$ & $1.6448848$ & $1.6449840$ \\
+$1000$ & $1.6439346$ & $1.6449335$ & $1.6449346$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-The plain partial sums creep up slowly (a thousand terms give only two digits), but with the tail bounds the same thousand terms give six. In 1734 Euler found that the sum is exactly $\tfrac{\pi^2}{6} \approx 1.6449341$. His argument is beyond this book, but we can check it against our intervals: with $\pi$ in $\ival{3.14159}{3.14160}$, $\tfrac{\pi^2}{6}$ is in $\ival{1.644931}{1.644942}$, which overlaps $\ival{1.6449336}{1.6449346}$.
+The plain partial sums creep up slowly (the first thousand terms still miss by about $0.001$), but with the tail bounds the same thousand terms fix six leading digits. Euler found that the sum is exactly $\tfrac{\pi^2}{6} \approx 1.6449341$. His argument is beyond this book, but we can check it against our intervals: with $\pi$ in $\ival{3.14159}{3.14160}$, $\tfrac{\pi^2}{6}$ is in $\ival{1.644931}{1.644942}$, which overlaps $\ival{1.6449335}{1.6449346}$.
 
 \section{A sum that names nothing}
 
@@ -76,7 +76,7 @@ The \emph{harmonic sum} $1 + \tfrac12 + \tfrac13 + \tfrac14 + \cdots$ has terms 
 \[
   1 + \tfrac12 + \Bigl(\tfrac13 + \tfrac14\Bigr) + \Bigl(\tfrac15 + \cdots + \tfrac18\Bigr) + \Bigl(\tfrac19 + \cdots + \tfrac1{16}\Bigr) + \cdots
 \]
-Each bracket has at least half: $\tfrac13 + \tfrac14 > \tfrac14 + \tfrac14 = \tfrac12$, the next four terms are each at least $\tfrac18$, and so on. So after $2^m$ terms the total is at least $1 + \tfrac{m}{2}$. The partial sums pass every bound, slowly: a hundred terms give only about $5.19$, and to pass $100$ takes more than $10^{43}$ terms.
+Each bracket has at least half: $\tfrac13 + \tfrac14 > \tfrac14 + \tfrac14 = \tfrac12$, the next four terms are each at least $\tfrac18$, and so on. So after $2^m$ terms the total is at least $1 + \tfrac{m}{2}$. The partial sums pass every bound, slowly: a hundred terms give only about $5.19$, and even $2^{98}$ terms cannot pass $100$, since each doubled block adds at most $1$.
 
 There is no tail bound, no upper end to any interval, and no real number. Shrinking terms are not enough; the tail must shrink too.
 
@@ -86,15 +86,15 @@ The alternating sum
 \[
   1 - \tfrac12 + \tfrac13 - \tfrac14 + \tfrac15 - \cdots
 \]
-behaves differently. Its partial sums go up, down, up, down, each step smaller than the one before. So each partial sum after a plus step is above everything that follows, and each after a minus step is below:
+behaves differently. Its partial sums go up, down, up, down, each step smaller than the one before. So each partial sum after a plus step is above everything that follows, and each after a minus step is below. Here the two columns are rounded outward:
 \begin{center}
 \begin{tabular}{rcc}
 \toprule
 $n$ & $S_n$ (after a minus) & $S_{n+1}$ (after a plus) \\
 \midrule
-$4$ & $0.583333$ & $0.783333$ \\
-$10$ & $0.645635$ & $0.736544$ \\
-$20$ & $0.668771$ & $0.716390$ \\
+$4$ & $0.583333$ & $0.783334$ \\
+$10$ & $0.645634$ & $0.736545$ \\
+$20$ & $0.668771$ & $0.716391$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -110,7 +110,7 @@ Overlap with Chapter~12's bracket for $\ln 2$ checks the arithmetic. Here is an 
 integrate from $0$ to $1$. The left side gives $\ln 2$, the sum gives our first $N$ terms and the final integral has absolute value at most $\int_0^1 t^N\,dt=1/(N+1)$. That tends to zero. Chapter~12's series is much faster.
 
 \begin{sidebar}
-\textbf{Order matters.} Rearranging the terms of an alternating sum can change its value. Take two positive terms for each negative one: $1 + \tfrac13 - \tfrac12 + \tfrac15 + \tfrac17 - \tfrac14 + \cdots$. This uses the same numbers, yet it adds up to $\tfrac32 \ln 2$. Riemann showed a rearrangement can reach any value at all. The intervals depend on the order you add, so the order is part of the definition.
+\textbf{Order matters.} Rearranging the terms of an alternating sum can change its value. Take two positive terms for each negative one: $1 + \tfrac13 - \tfrac12 + \tfrac15 + \tfrac17 - \tfrac14 + \cdots$. This uses the same numbers, yet it adds up to $\tfrac32 \ln 2$. Indeed after $m$ groups the sum equals $S_{4m}+\tfrac12 S_{2m}$, where $S$ denotes the original alternating partial sums. The additional term cancels the negative terms with even denominators from $2m+2$ through $4m$. Incomplete final groups contribute vanishingly little. For this conditionally convergent series Riemann showed a rearrangement can reach any value at all. The intervals depend on the order you add, so the order is part of the definition.
 \end{sidebar}
 
 \section{The golden ratio, four ways}
@@ -129,7 +129,7 @@ These are the mediant intervals of Chapter~5. The Stern--Brocot path to $\varphi
 \[
   \varphi = 1 + \cfrac{1}{1 + \cfrac{1}{1 + \cfrac{1}{1 + \cdots}}}
 \]
-and that makes $\varphi$ the slowest number to trap with mediants (Problem~\ref{p:golden-slow}).
+giving the slowest denominator growth per convergent but the fastest growth per individual mediant test from the pair $(1,1)$ (Problem~\ref{p:golden-slow}).
 
 \subsection*{Repeating a function}
 
@@ -139,7 +139,7 @@ Take square roots of $\varphi^2 = 1 + \varphi$ instead: $\varphi = \sqrt{1 + \va
 \[
   1,\ \ \sqrt2 \approx 1.41421,\ \ \sqrt{1 + \sqrt2} \approx 1.55377,\ \ 1.59805,\ \ 1.61185,\ \ 1.61612,\ \ 1.61744,\ \dots
 \]
-These increase toward $\varphi$ from below, never passing it: if $x < \varphi$ then $g(x) < g(\varphi) = \varphi$. Starting from $2$ instead gives numbers that decrease toward $\varphi$ from above. Running both together gives intervals. This is the general shape of a fixed-point method: an increasing function that pulls points together, started on both sides.
+These increase toward $\varphi$ from below, never passing it: if $x < \varphi$ then $g(x) < g(\varphi) = \varphi$. Starting from $2$ instead gives numbers that decrease toward $\varphi$ from above. Running both together gives intervals. Their widths at least halve at every step, since $g(y)-g(x)=(y-x)/(g(y)+g(x))$ for $1\le x\le y\le2$. This is the general shape of a fixed-point method: an increasing function that pulls points together, started on both sides.
 
 \subsection*{The number it is}
 
@@ -153,7 +153,7 @@ A sequence of numbers is a list $x_1, x_2, x_3, \dots$. Saying ``the sequence ap
 A sequence on its own is not a number. Knowing $x_{1000} = 1.6449$ tells you nothing about where the sequence ends up. To name a number, a sequence must come with a guarantee: a tail bound, a partner sequence on the other side, or an alternating pattern that traps it.
 \end{keyidea}
 
-Standard textbooks state that every increasing sequence with an upper bound has a limit. That is true, and it is one of the axioms of the usual real numbers. But it does not tell you how to find a narrow interval: an increasing sequence might sit at $0.9$ for a billion steps and then jump to $0.99$. In this book we always ask for the second side. Every example in this chapter came with one.
+Standard textbooks state that every increasing sequence with an upper bound has a limit. That is true, and it is one of the axioms of the usual real numbers. But it does not tell you how to find a narrow interval: an increasing sequence might sit at $0.9$ for a billion steps and then jump to $0.99$. In this book we always ask for the second side. Every convergent example here came with one.
 
 \teachingit
 

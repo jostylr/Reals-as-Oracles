@@ -64,21 +64,21 @@ $\ival{28.269}{28.287}$~cm$^2$.
 Build an oracle for $\sqrt{2 + \sqrt2}$ and decide whether it is in $\ival{1.84}{1.85}$.
 \end{problem}
 \begin{solution}
-For $0 < p < q$: \Yes\ when $p^2 - 2 \le \sqrt2 \le q^2 - 2$, a question about $\sqrt2$. $1.84^2 - 2 = 1.3856$ and $1.85^2 - 2 = 1.4225$; $\sqrt2$ is in $\ival{1.3856}{1.4225}$. \Yes.
+After clipping as in the chapter, for $0 \le p \le q$: \Yes\ when $p^2 - 2 \le \sqrt2 \le q^2 - 2$, a question about $\sqrt2$. $1.84^2 - 2 = 1.3856$ and $1.85^2 - 2 = 1.4225$; $\sqrt2$ is in $\ival{1.3856}{1.4225}$. \Yes.
 \end{solution}
 
 \begin{problem}
 Build an oracle for $\sqrt{3 - \sqrt3}$ and trap it to two decimals.
 \end{problem}
 \begin{solution}
-\Yes\ for $\ival{p}{q}$ when $3 - q^2 \le \sqrt3 \le 3 - p^2$. Try $\ival{1.12}{1.13}$: $3 - 1.13^2 = 1.7231$, $3 - 1.12^2 = 1.7456$, and $1.7231^2 \approx 2.969 < 3 < 3.047 \approx 1.7456^2$. \Yes.
+After clipping, \Yes\ for $\ival{p}{q}$ when $3 - q^2 \le \sqrt3 \le 3 - p^2$. Try $\ival{1.12}{1.13}$: $3 - 1.13^2 = 1.7231$, $3 - 1.12^2 = 1.7456$, and $1.7231^2 \approx 2.969 < 3 < 3.047 \approx 1.7456^2$. \Yes.
 \end{solution}
 
 \begin{problem}
 Show that the harmonic mean $\tfrac{2ab}{a + b}$ of two positive numbers lies between them, and is at most the geometric mean $\sqrt{ab}$.
 \end{problem}
 \begin{solution}
-It is the reciprocal of the average of $\tfrac1a$ and $\tfrac1b$. That average lies between $\tfrac1a$ and $\tfrac1b$, so its reciprocal lies between $a$ and $b$. And $\tfrac{2ab}{a+b} \le \sqrt{ab}$ is $2\sqrt{ab} \le a + b$, the AM--GM inequality.
+It is the reciprocal of the average of $\tfrac1a$ and $\tfrac1b$. That average lies between $\tfrac1a$ and $\tfrac1b$, so its reciprocal lies between $a$ and $b$. And $\tfrac{2ab}{a+b} \le \sqrt{ab}$ is $2\sqrt{ab} \le a + b$, which follows by expanding $(\sqrt a-\sqrt b)^2\ge0$.
 \end{solution}
 
 \begin{problem}
@@ -89,10 +89,10 @@ $b_{2n} = \sqrt{a_{2n} b_n}$ lies between $b_n$ and $a_{2n}$ provided $b_n \le a
 \end{solution}
 
 \begin{problem}
-The widths in the chapter's table shrink by about $4$ per doubling. How many more doublings past $96$ sides would give $\pi$ to $6$ decimal places?
+The widths in the chapter's table shrink by about $4$ per doubling. Estimate the number of additional doublings past $96$ sides needed for width below $10^{-6}$.
 \end{problem}
 \begin{solution}
-Width $0.0018$ at $96$; need about $10^{-6}$. $0.0018 / 4^k < 10^{-6}$ needs $4^k > 1800$, $k = 6$ ($4^6 = 4096$): $6144$ sides.
+Width $0.0018$ at $96$; need about $10^{-6}$. $0.0018 / 4^k < 10^{-6}$ needs $4^k > 1800$, $k = 6$ ($4^6 = 4096$): $6144$ sides. This estimate does not guarantee six correctly rounded places. Check the new bracket against the rounding boundaries.
 \end{solution}
 
 \begin{problem}
@@ -157,10 +157,10 @@ The side is $2\sin 15^\circ$ and $4\sin^2 15^\circ = 2(1 - \cos 30^\circ) = 2 - 
 \end{solution}
 
 \begin{problem}
-Show that the diagonal of a pentagon with side $1$ satisfies $\varphi = 1 + \tfrac{1}{\varphi}$ by similar triangles. (Draw two diagonals from one vertex.)
+Show that the diagonal of a pentagon with side $1$ satisfies $\varphi = 1 + \tfrac{1}{\varphi}$ by similar triangles. (Label the vertices $A,B,C,D,E$ in order. Draw $AC,AD,BD$ and mark $P=AC\cap BD$.)
 \end{problem}
 \begin{solution}
-Two diagonals from a vertex cut the pentagon into an isosceles triangle with sides $\varphi, \varphi, 1$ and two others. The diagonals cross, and the crossing divides a diagonal into pieces $1$ and $\varphi - 1$. The triangle with sides $\varphi, \varphi, 1$ is similar to the triangle with sides $1, 1, \varphi - 1$ (angles $72^\circ, 72^\circ, 36^\circ$), so $\tfrac{\varphi}{1} = \tfrac{1}{\varphi - 1}$, giving $\varphi^2 - \varphi = 1$.
+Each side subtends $36^\circ$ at a vertex on the opposite arc. In $ABP$ the angles at $A,B$ are $36^\circ,72^\circ$, so $AP=AB=1$ and $PC=\varphi-1$. In $PCD$ the angles at $C,D$ are $72^\circ,36^\circ$, so $PD=CD=1$. Thus $ACD$ (apex $A$) and $DCP$ (apex $D$) are similar, each with apex angle $36^\circ$. Comparing equal sides and bases gives $\varphi/1=1/(\varphi-1)$.
 \end{solution}
 
 \begin{problem}
@@ -218,14 +218,14 @@ Each tile has area $150\sqrt3 \approx 259.8$~cm$^2$, so about $\tfrac{10000}{259
 A cylindrical can of radius $3.3$~cm and height $12.2$~cm holds $\pi r^2 h$. Trap the volume with radius $\pm 0.05$, height $\pm 0.05$, and $\pi$ in $\ival{3.141}{3.142}$.
 \end{problem}
 \begin{solution}
-$r^2$ in $\ival{10.5625}{11.2225}$, $h$ in $\ival{12.15}{12.25}$; volume in $\ival{3.141 \cdot 10.5625 \cdot 12.15}{3.142 \cdot 11.2225 \cdot 12.25} \approx \ival{403.1}{431.9}$~cm$^3$. (A standard can holds about $355$~mL of liquid with headspace and a narrower top.)
+$r^2$ in $\ival{10.5625}{11.2225}$, $h$ in $\ival{12.15}{12.25}$; volume in $\ival{3.141 \cdot 10.5625 \cdot 12.15}{3.142 \cdot 11.2225 \cdot 12.25} \subseteq \ival{403.0}{432.0}$~cm$^3$. (A standard can holds about $355$~mL of liquid with headspace and a narrower top.)
 \end{solution}
 
 \begin{problem}
 A satellite orbits $400$~km above the Earth (radius $6371$~km). Trap the orbit's length with the radius known to $\pm 1$~km.
 \end{problem}
 \begin{solution}
-Orbit radius $\ival{6770}{6772}$~km; length $2\pi r$ in about $\ival{42537}{42550}$~km.
+Orbit radius $\ival{6770}{6772}$~km; length $2\pi r$ using $\pi\in\ival{3.14159}{3.14160}$ lies in $\ival{42537}{42550}$~km.
 \end{solution}
 
 \begin{problem}
@@ -239,12 +239,12 @@ $\tfrac1\varphi = \varphi - 1$ in $\ival{0.6180}{0.6181}$, so $\ival{61.80}{61.8
 A carpenter cuts a circular tabletop of diameter $1.2$~m and wants edge banding with $5$~cm extra. How long a strip, to the centimetre?
 \end{problem}
 \begin{solution}
-$1.2\pi$ in $\ival{3.7698}{3.7700}$, plus $0.05$: about $3.82$~m.
+$1.2\pi$ in $\ival{3.7698}{3.7700}$, plus $0.05$: $3.82$~m suffices, and $3.81$~m is too short.
 \end{solution}
 
 \begin{problem}
 An archaeologist finds that a monument's perimeter divided by twice its height is $3.1416$. Is this evidence its builders knew $\pi$? Discuss using intervals for the measurements ($\pm 0.5\%$).
 \end{problem}
 \begin{solution}
-With $\pm 0.5\%$ on each measurement, the ratio is known to about $\pm 1\%$: $\ival{3.11}{3.17}$. Many simple constructions (such as rolling a drum) give ratios near $\pi$, so the coincidence is weak evidence on its own.
+With $\pm 0.5\%$ on each measurement, the ratio is known to about $\pm 1\%$: $3.1416\cdot\ival{0.995/1.005}{1.005/0.995}\subseteq\ival{3.110}{3.174}$. Many simple constructions (such as rolling a drum) give ratios near $\pi$, so the coincidence is weak evidence on its own.
 \end{solution}

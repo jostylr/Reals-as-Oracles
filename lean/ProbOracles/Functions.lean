@@ -2,7 +2,7 @@ import ProbOracles.Combine
 
 /-!
 # Products, reciprocals and functions as instances of the union bound (Section 5.1 of
-`probabilistic_oracles.tex`)
+`probabilistic-oracles.tex`)
 
 `IsGen.eval` restates Theorem 5.1 for generators in place of single runs.  The rest of the
 file verifies its hypotheses for the operations listed after the theorem.

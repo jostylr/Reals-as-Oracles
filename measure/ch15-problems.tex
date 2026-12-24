@@ -38,7 +38,7 @@ Signs $+, -, +$: two or zero positive roots. $p(-x) = -x^3 + 3x + 1$: signs $-, 
 \end{solution}
 
 \begin{problem}
-Find the root bound from the formula for $x^3 - 3x + 1$, and isolate all three roots with sign checks at whole numbers.
+Find the root bound from the formula for $x^3 - 3x + 1$, and isolate all three roots with sign checks at integers.
 \end{problem}
 \begin{solution}
 $1 + 3 = 4$, so roots are in $\ival{-4}{4}$. $p(-2) = -1$, $p(-1) = 3$, $p(0) = 1$, $p(1) = -1$, $p(2) = 3$. Roots in $\ival{-2}{-1}$, $\ival{0}{1}$, $\ival{1}{2}$.
@@ -92,14 +92,14 @@ $p'(x) = 3x^2 - 3$. From $0$: $0 - \tfrac{1}{-3} = \tfrac13$. Then $p(\tfrac13) 
 Find the real roots of $x^3 - 3x^2 + x + 1$, given that $1$ is a root.
 \end{problem}
 \begin{solution}
-Dividing by $x - 1$ gives $x^2 - 2x - 1$, with roots $1 \pm \sqrt2$. So the roots are $1$, $1 + \sqrt2 \approx 2.414$ and $1 - \sqrt2 \approx -0.414$, each with the $\sqrt2$ oracle shifted by $1$.
+Dividing by $x - 1$ gives $x^2 - 2x - 1$, with roots $1 \pm \sqrt2$. So the roots are $1$, $1 + \sqrt2 \approx 2.414$ and $1 - \sqrt2 \approx -0.414$, the last two obtained by shifting $\sqrt2$ and its negative by $1$.
 \end{solution}
 
 \begin{problem}
 Show that $x^2 - x - 1$ has the golden ratio as a root, and use Newton from $2$ to trap it to four places.
 \end{problem}
 \begin{solution}
-Newton: $x' = x - \tfrac{x^2 - x - 1}{2x - 1} = \tfrac{x^2 + 1}{2x - 1}$. From $2$: $\tfrac53$, then $\tfrac{34}{21} \approx 1.61905$, then $\tfrac{1597}{987} \approx 1.618034$. Signs: $1.618^2 - 1.618 - 1 < 0 < 1.6181^2 - 1.6181 - 1$. So $\varphi$ is in $\ival{1.618}{1.6181}$. (The Newton steps jump along the Fibonacci ratios.)
+By Chapter~11, $\varphi^2=\varphi+1$. Newton: $x' = x - \tfrac{x^2 - x - 1}{2x - 1} = \tfrac{x^2 + 1}{2x - 1}$. From $2$: $\tfrac53$, then $\tfrac{34}{21} \approx 1.61905$, then $\tfrac{1597}{987} \approx 1.618034$. Signs: $1.618^2 - 1.618 - 1 < 0 < 1.6181^2 - 1.6181 - 1$. So $\varphi$ is in $\ival{1.618}{1.6181}$. Since $1.61805^2-1.61805-1>0$, the fourth-place rounding is $1.6180$. (The Newton steps jump along the Fibonacci ratios.)
 \end{solution}
 
 \begin{problem}
@@ -120,16 +120,16 @@ The discriminant is $r^2 - 4(r^2 - 2) = 8 - 3r^2$. With $r \ge 2.09455$, $3r^2 \
 Explain why the quotient when dividing $p$ by $x - r$ is $x^2 + rx + (r^2 - 2)$ for $p = x^3 - 2x - 5$.
 \end{problem}
 \begin{solution}
-Synthetic division with $r$: $1$; $0 + r = r$; $-2 + r \cdot r = r^2 - 2$; remainder $-5 + r(r^2 - 2) = p(r) = 0$.
+For a root $r$, synthetic division with $r$: $1$; $0 + r = r$; $-2 + r \cdot r = r^2 - 2$; remainder $-5 + r(r^2 - 2) = p(r) = 0$.
 \end{solution}
 
 \problemgroup{Challenge}
 
 \begin{problem}
-Prove the root bound: if $M = \max |\tfrac{a_i}{a_n}|$ and $|x| \ge 1 + M$, then $p(x) \ne 0$.
+Prove the root bound: if $M = \max_{0\le i<n} |\tfrac{a_i}{a_n}|$ and $|x| \ge 1 + M$, then $p(x) \ne 0$.
 \end{problem}
 \begin{solution}
-$|a_{n-1}x^{n-1} + \cdots + a_0| \le M|a_n|(|x|^{n-1} + \cdots + 1) = M|a_n| \tfrac{|x|^n - 1}{|x| - 1} < |a_n||x|^n$, since $\tfrac{M}{|x| - 1} \le 1$. So the leading term outweighs the rest and $p(x) \ne 0$.
+If $M=0$ then $p(x)=a_nx^n$ and $|x|\ge1$. Otherwise $|x|>1$ and the lower terms have total absolute value at most $M|a_n|(|x|^n-1)/(|x|-1)\le |a_n|(|x|^n-1)<|a_n||x|^n$. In both cases the leading term wins.
 \end{solution}
 
 \begin{problem}
@@ -154,7 +154,7 @@ In powers of $x - r$, $p$ has no constant or first-power term, since $(x - r)^2$
 \end{solution}
 
 \begin{problem}
-Show that Newton's method for $(x - 1)^2$ halves the distance to $1$ at each step.
+Show that Newton's method for $(x - 1)^2$ halves the distance to $1$ at each step before reaching the root.
 \end{problem}
 \begin{solution}
 $x' = x - \tfrac{(x-1)^2}{2(x-1)} = x - \tfrac{x - 1}{2}$, so $x' - 1 = \tfrac{x - 1}{2}$.
@@ -164,7 +164,7 @@ $x' = x - \tfrac{(x-1)^2}{2(x-1)} = x - \tfrac{x - 1}{2}$, so $x' - 1 = \tfrac{x
 Prove Descartes' rule for quadratics $x^2 + bx + c$ with $c \ne 0$.
 \end{problem}
 \begin{solution}
-If $c < 0$, there is one sign change whatever $b$ is, and the roots have product $c < 0$, so exactly one is positive. If $c > 0$, the product is positive, so real roots have the same sign, which is the sign of their sum $-b$. If $b < 0$ there are two changes and the roots are positive or not real (zero positive roots); if $b > 0$ there are no changes and no positive roots.
+If $c < 0$, there is one sign change whatever $b$ is, and the roots have product $c < 0$, so exactly one is positive. If $c > 0$, the product is positive, so real roots have the same sign, which is the sign of their sum $-b$. If $b < 0$ there are two changes and the roots are positive or not real (zero positive roots); if $b > 0$ there are no changes and no positive roots. When $b=0$ and $c>0$, the two nonzero coefficients are positive and there are no real roots.
 \end{solution}
 
 \begin{problem}
@@ -178,7 +178,7 @@ $|p(\tilde r)| < 6 \times 10^{-6}$ and $p(x) \ge p(3) = 16$ on $\ival{3}{4}$ ($p
 For $x^4 - 3x + 1$, use the two real roots to find the quadratic factor with those roots, then divide to get the other factor. Check by multiplying.
 \end{problem}
 \begin{solution}
-Roots $0.337667$ and $1.307486$: sum $1.645153$, product $0.441495$, so $x^2 - 1.645153x + 0.441495$. The other factor must be $x^2 + 1.645153x + c$ (to kill the $x^3$ term) with $0.441495\,c = 1$, so $c \approx 2.265033$. Multiplying, the $x^2$ coefficient is $c - 1.645153^2 + 0.441495 \approx 0$ and the $x$ coefficient is $1.645153(0.441495 - 2.265033) \approx -3.0000$.
+Using the nine-place brackets in the chapter, the exact sum $s$ and product $t$ round to $1.645153$ and $0.441495$. Multiply $(x^2-sx+t)(x^2+sx+c)$ and compare coefficients. We need $c=s^2-t=1/t$. Using the unrounded bounds gives $c\approx2.265033$. With the three displayed rounded coefficients, the coefficients of $x^2,x,1$ are within $0.000003$ of $0,-3,1$ respectively. Taking the reciprocal after rounding $t$ loses digits.
 \end{solution}
 
 \problemgroup{Applications}
@@ -194,7 +194,7 @@ $4x^3 - 100x^2 + 600x - 1000 = 0$, or $x^3 - 25x^2 + 150x - 250 = 0$, with $0 < 
 An investment of $\$1000$ returns $\$400$ at the end of each of three years. The yearly return $i$ satisfies $1000(1 + i)^3 = 400\bigl((1 + i)^2 + (1 + i) + 1\bigr)$. Trap $i$.
 \end{problem}
 \begin{solution}
-With $y = 1 + i$: $10y^3 - 4y^2 - 4y - 4 = 0$. Descartes: one positive root. Signs: $y = 1.09$ gives about $-0.16$ and $y = 1.10$ gives $0.07$; Newton gives $y \approx 1.0970$. So $i$ is about $9.7\%$.
+With $y = 1 + i$: $10y^3 - 4y^2 - 4y - 4 = 0$. Descartes: one positive root. Signs: $y = 1.09$ gives about $-0.16$ and $y = 1.10$ gives $0.07$; Newton gives $y \approx 1.0970$. The signs trap $i$ between $9\%$ and $10\%$, with estimate $9.7\%$.
 \end{solution}
 
 \begin{problem}
@@ -208,7 +208,7 @@ $4.9t^2 - 20t - 1.5 = 0$; the positive root is $\tfrac{20 + \sqrt{400 + 29.4}}{9
 A spherical tank of radius $1$~m is filled to depth $h$, holding $\tfrac{\pi h^2(3 - h)}{3}$. For which depth is it a quarter full? This gives $h^2(3 - h) = 1$, or $h^3 - 3h^2 + 1 = 0$. Find $h$.
 \end{problem}
 \begin{solution}
-Roots of $h^3 - 3h^2 + 1$ in $\ival{0}{2}$: $p(0.6) = 0.136$, $p(0.7) = -0.127$. Newton gives $h \approx 0.6527$~m.
+Roots of $h^3 - 3h^2 + 1$ in $\ival{0}{2}$: $p(0.6) = 0.136$, $p(0.7) = -0.127$. The derivative $3h(h-2)$ is negative inside this physical range, so the answer is unique. Newton gives $h \approx 0.6527$~m.
 \end{solution}
 
 \begin{problem}
@@ -244,4 +244,13 @@ In the population model $x_{\text{next}} = 2.5\,x(1 - x)$, a steady state satisf
 \end{problem}
 \begin{solution}
 $x = 0$, or dividing by $x$, $1 = 2.5(1 - x)$, so $x = 0.6$. (A quadratic with a known root $0$: divide it out first.)
+\end{solution}
+
+\problemgroup{Further exploration}
+
+\begin{problem}
+Use Sturm's rule from the toolkit to count the roots of $f(x)=x^3-3x+1$ in $(-2,2)$ and in $(0,2)$. Why is it safe to replace each negative remainder by a positive multiple of itself?
+\end{problem}
+\begin{solution}
+Divide by $3x^2-3$. The remainder is $-2x+1$, so take $2x-1$ next. Dividing $3x^2-3$ by $2x-1$ leaves $-9/4$, so finish with $9/4$. The signs at $-2,0,2$ are respectively $(-,+,-,+)$, $(+,-,-,+)$ and $(+,+,+,+)$. Thus the counts are $3-0=3$ and $2-0=2$. Positive rescaling preserves each sign. Scaling the dividend scales its remainder the same way and scaling the divisor leaves the remainder unchanged, so later signs are preserved too.
 \end{solution}

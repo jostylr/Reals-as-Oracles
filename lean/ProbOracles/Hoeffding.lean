@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Hoeffding's inequality in the form quoted in Section 2.2 of `probabilistic_oracles.tex`
+# Hoeffding's inequality in the form quoted in Section 2.2 of `probabilistic-oracles.tex`
 
 If `S` is the sum of `k` independent random variables with values in an interval of length
 `b - a`, then `P(S - E S ≥ s) ≤ exp(-2 s² / (k (b - a)²))`, and the same for the lower tail.

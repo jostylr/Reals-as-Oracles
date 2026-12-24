@@ -1,6 +1,6 @@
 \chapter{Partial Fractions with Approximate Factors}
 
-In calculus, a fraction of polynomials such as $\tfrac{1}{x^3 - 2x - 5}$ is integrated by breaking it into simple pieces, called \emph{partial fractions}. Textbooks choose examples whose denominators factor nicely. Real problems rarely do. This appendix shows how the approximate factors of Chapter~15 make the method work for any denominator, and how to keep track of the error.
+In calculus, a fraction of polynomials such as $\tfrac{1}{x^3 - 2x - 5}$ is integrated by breaking it into simple pieces, called \emph{partial fractions}. Textbooks choose examples whose denominators factor nicely. Real problems rarely do. This appendix shows how the approximate factors of Chapter~15 work for a cubic away from its zeros, and how to keep track of the error.
 
 \section{The pieces and their integrals}
 
@@ -9,7 +9,7 @@ The method rests on two integrals from calculus:
   \int \frac{dx}{x - r} = \ln|x - r|, \qquad
   \int \frac{dx}{(x + u)^2 + k^2} = \frac1k \arctan\frac{x + u}{k} .
 \]
-(Each can be checked by taking the derivative of the right side.) A linear factor in the denominator leads to a logarithm. A quadratic factor with no real roots, written by completing the square as $(x + u)^2 + k^2$, leads to a logarithm and an arctangent, since
+Here $k>0$, intervals avoid poles, and constants of integration are understood. (Each can be checked by taking the derivative of the right side.) A linear factor in the denominator leads to a logarithm. A quadratic factor with no real roots, written by completing the square as $(x + u)^2 + k^2$, leads to a logarithm and an arctangent, since
 \[
   \frac{Bx + C}{x^2 + bx + c} = \frac{B}{2}\cdot\frac{2x + b}{x^2 + bx + c} + \frac{C - Bb/2}{x^2 + bx + c},
 \]
@@ -29,7 +29,7 @@ The coefficient $\tfrac{1}{2\sqrt2} \approx 0.353553$ and the roots $\pm\sqrt2$ 
 If $r$ is a simple root of $p$, the coefficient of $\tfrac{1}{x - r}$ in the partial fractions of $\tfrac1{p(x)}$ is $\tfrac{1}{p'(r)}$.
 \end{fact}
 
-For $x^2 - 2$, $p'(x) = 2x$, so the coefficients are $\tfrac{1}{2\sqrt2}$ and $\tfrac{1}{-2\sqrt2}$, as above.
+To see why, write $p(x)=(x-r)q(x)$. Multiply the decomposition by $x-r$ and set $x=r$. The surviving coefficient is $1/q(r)=1/p'(r)$. For $x^2 - 2$, $p'(x) = 2x$, so the coefficients are $\tfrac{1}{2\sqrt2}$ and $\tfrac{1}{-2\sqrt2}$, as above.
 
 \section{The cubic}
 
@@ -42,7 +42,7 @@ The cover-up rule gives $A = \tfrac{1}{3r^2 - 2} \approx 0.0895942$. Comparing c
   \int \frac{dx}{x^3 - 2x - 5}
   = A\ln|x - r| - \frac{A}{2}\ln(x^2 + rx + c) - \frac{3Ar}{2k}\arctan\frac{2x + r}{2k},
 \]
-with $\tfrac{3Ar}{2k} \approx 0.2478031$. From $3$ to $4$ this gives $0.0351131$, which agrees with a direct numerical integration to all digits shown.
+with $\tfrac{3Ar}{2k} \approx 0.2478031$. From $3$ to $4$ this suggests $0.0351131$. Here is an independent check of the rounding.
 
 \begin{keyidea}
 Every number in the answer ($r$, $c$, $A$, $k$) is a real number known through intervals, computed from the root interval with the arithmetic of Chapter~8. Narrowing the root narrows everything.
@@ -58,9 +58,30 @@ Write $\tilde p(x) = (x - \tilde r)\tilde q(x) = p(x) - p(\tilde r)$. Partial fr
 \[
   \frac{1}{\tilde p(x)} - \frac{1}{p(x)} = \frac{p(\tilde r)}{p(x)\,\tilde p(x)} .
 \]
-On $\ival{3}{4}$, $p(x) \ge 16$ and $|p(\tilde r)| < 6 \times 10^{-6}$ for $\tilde r = 2.094551$, so this difference is less than $\tfrac{6 \times 10^{-6}}{16 \times 15.9} < 3 \times 10^{-8}$, and so is the error in the integral over an interval of length $1$. The bound is simple because the error in the factorization is a constant.
+On $\ival{3}{4}$, $p(x) \ge 16$ and $|p(\tilde r)| < 6 \times 10^{-6}$ for $\tilde r = 2.094551$, so the absolute value of this difference is less than $\tfrac{6 \times 10^{-6}}{16 \times 15.9} < 3 \times 10^{-8}$, and so is the error in the integral over an interval of length $1$. The bound is simple because the error in the factorization is a constant.
 
 Near a root of $p$ the bound fails, as it should: there $\tfrac1p$ is enormous and its integral across the root does not exist.
+
+\section{Certifying the integral without factoring}
+
+Put $f=1/p$ for the original cubic on $\ival34$. Since $p\ge16$, $|p'|\le46$ and $|p''|\le24$, we have
+\[
+ |f''|=\left|\frac{2(p')^2}{p^3}-\frac{p''}{p^2}\right|
+ \le\frac{2\cdot46^2}{16^3}+\frac{24}{16^2}<2 .
+\]
+In a strip of width $h$ with midpoint $m$, Taylor's theorem bounds the error in replacing $f(x)$ by its tangent at $m$ by $(x-m)^2$. The slope term integrates to zero by symmetry. The error in the rectangle $hf(m)$ is thus at most $h^3/12$, by integrating that square. With $n$ equal strips the total error is at most $1/(12n^2)$.
+
+Here is the whole numerical check, using only integer arithmetic. Take $n=4096$, $b=2n$ and $a_j=3b+2j+1$, so the midpoint of strip $j$ is $a_j/b$. Round each height down to ten decimal places by integer division and add the resulting integers:
+\[
+ T=\sum_{j=0}^{n-1}\left\lfloor
+     \frac{10^{10}b^3}{a_j^3-2a_j b^2-5b^3}
+     \right\rfloor=1438231945862 .
+\]
+Start a running total at zero. For each $j$ add the quotient, discarding the remainder. The average height differs from $T/(n\,10^{10})$ by less than $10^{-10}$. Allowing also for the strip error gives
+\[
+  0.035113079 < \int_3^4 \frac{dx}{x^3-2x-5} < 0.035113090 .
+\]
+Both ends round to $0.0351131$. The check uses neither the approximate root nor a numerical logarithm.
 
 \section{Repeated and nearly repeated factors}
 
@@ -74,14 +95,14 @@ This is where Chapter~15's exact gcd step matters. Suppose rounding turned the d
 \[
   \frac{1}{(x - 1)(x - 1 - \varepsilon)} = \frac{1}{\varepsilon}\Bigl(\frac{1}{x - 1 - \varepsilon} - \frac{1}{x - 1}\Bigr):
 \]
-two huge coefficients $\pm\tfrac1\varepsilon$ that nearly cancel. Any error in them is magnified by $\tfrac1\varepsilon$. Finding repeated factors exactly first, and only then approximating the simple roots, avoids this.
+two huge coefficients $\pm\tfrac1\varepsilon$ that nearly cancel. Relative errors in these coefficients can produce absolute errors of order the relative error divided by $\varepsilon$. The amplification factor can thus be $\tfrac1\varepsilon$. Finding repeated factors exactly first, and only then approximating the simple roots, avoids this.
 
 \section{The recipe}
 
 \begin{enumerate}
-\item Remove repeated factors exactly with $\gcd(p, p')$ (Chapter~15); they give powers in the partial fractions.
+\item Identify repeated factors exactly with $\gcd(p, p')$ (Chapter~15); they give powers in the partial fractions.
 \item Trap each real root and divide it out; what remains splits into quadratics with no real roots.
 \item Find each coefficient: the cover-up rule $\tfrac{1}{p'(r)}$ for simple real roots, comparing coefficients for the rest.
-\item Integrate: logarithms for linear factors, a logarithm plus an arctangent for each quadratic.
+\item Simple factors give logarithms and arctangents as above. Higher powers may also give rational terms. For a repeated quadratic put $D=z^2+k^2$ and $I_j=\int D^{-j}\,dz$. Differentiating $z/D^{j-1}$ gives $2(j-1)k^2 I_j=z/D^{j-1}+(2j-3)I_{j-1}$ for $j>1$. A numerator proportional to $z$ is handled by substitution.
 \item For one synthetic division using the exact quotient, the residual is the constant $p(\tilde r)$. For several approximate factors compute the full polynomial $E=p-\tilde p$. If $|E|\le B$, $|p|\ge m>0$ and $|\tilde p|\ge n>0$ on a segment of length $L$, the integral error is at most $LB/(mn)$ by subtracting the reciprocals. Add certified errors for evaluating the logarithms, arctangents and other terms before claiming a final enclosure.
 \end{enumerate}

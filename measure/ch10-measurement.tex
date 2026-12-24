@@ -4,7 +4,7 @@ Chapter~1 began with a ruler, and Chapter~7 ended with an idealized oracle that 
 
 \section{Coarse oracles}
 
-A real instrument cannot answer every interval question. A kitchen scale reading to the gram cannot say whether a bag of flour weighs more or less than $500.3$~g. Near the edges of an interval it cannot tell.
+A real instrument cannot answer every interval question. A kitchen scale reading to the gram may be unable to say whether a bag of flour weighs more or less than $500.3$~g. Near the edges of an interval it cannot tell.
 
 Here is a simple model. An instrument has a \emph{resolution} $\eta$, a positive number. Asked ``is the quantity in $\ival{a}{b}$?'', it answers
 \begin{itemize}
@@ -12,7 +12,7 @@ Here is a simple model. An instrument has a \emph{resolution} $\eta$, a positive
   \item \No\ if the quantity is at least $\eta$ outside $\ival{a}{b}$,
   \item \emph{can't tell} otherwise.
 \end{itemize}
-We call this a \emph{coarse oracle}. It follows versions of the five rules with a margin of $\eta$: \Yes\ intervals have width at least $2\eta$, any two of them overlap by at least $2\eta$, and so on. The research version of this idea, with more careful rules, is developed in the companion paper on coarse oracles.
+We call this an idealized \emph{coarse oracle}. Its \Yes\ intervals have width at least $2\eta$ and any two overlap by at least $2\eta$. Splitting a \Yes\ interval at the true value can leave both halves undecided. \emph{Real Numbers from Oracles} uses a different protocol in which each question specifies its own tolerance.
 
 This model is itself idealized: its \Yes\ intervals all contain one bracket of radius $\eta$ around the true value. A real instrument can instead supply a certified enclosure, answering by containment or disjointness and declining whenever neither applies.
 \begin{keyidea}
@@ -60,12 +60,12 @@ Here are three reasons to use exact real numbers as an idealization even with li
 
 Floating-point arithmetic hides its uncertainty, and occasionally that matters.
 \begin{itemize}
-  \item In 1991, a Patriot missile battery's clock counted time in tenths of a second. In the binary arithmetic it used, $0.1$ cannot be stored exactly, and after $100$ hours of operation the accumulated error was about a third of a second, enough to misjudge an incoming missile's position by hundreds of metres.
-  \item In the early 1980s the Vancouver Stock Exchange started an index at $1000$ and truncated it (rather than rounding) after each of thousands of daily updates. After about two years it stood near $520$ when the correctly computed value was near $1100$.
+  \item In the \href{https://www.gao.gov/products/imtec-92-26}{1991 Patriot incident}, the battery's clock counted time in tenths of a second. In the binary arithmetic it used, $0.1$ cannot be stored exactly, and after $100$ hours of operation the accumulated error was about a third of a second, enough to misjudge an incoming missile's position by hundreds of metres.
+  \item In the early 1980s the \href{https://www5.in.tum.de/~huckle/Vancouv.pdf}{Vancouver Stock Exchange} started an index at $1000$ and truncated it (rather than rounding) after each of thousands of daily updates. After about two years it stood near $520$ when the correctly computed value was near $1100$.
   \item Subtracting nearly equal numbers, as in Problem~\ref{p:cancel}, can turn $16$ correct digits into none.
 \end{itemize}
 
-Modern computers make the honest alternative affordable. Exact fractions and interval arithmetic, which this book uses throughout, cost more per operation but are routine for a laptop. Interval methods have been used to give computer-assisted proofs: for example, the existence of the strange attractor in the Lorenz weather equations was settled this way in 2002. Calculators like RatMath show their uncertainty instead of hiding it.
+Modern computers make the honest alternative affordable. Exact fractions and interval arithmetic, which this book uses throughout, cost more per operation but are routine for a laptop. Interval methods have been used to give computer-assisted proofs: for example, the existence of the strange attractor in the Lorenz weather equations is proved in \href{https://doi.org/10.1007/s002080010018}{Warwick Tucker's 2002 paper}. Calculators like RatMath show their uncertainty instead of hiding it.
 
 \begin{keyidea}
 The traditional real numbers were a good idealization for a world where measurement limited everything. With cheap exact and interval computation, we can now carry the uncertainty along honestly and know exactly what we have computed.
@@ -73,13 +73,13 @@ The traditional real numbers were a good idealization for a world where measurem
 
 \section{Naming the idealization}
 
-So what is a real number, physically? The honest answer is that a physical quantity is known through coarse oracles, and a real number is the idealization of answering finer and finer. Statements about real numbers are statements about what would hold no matter how fine the measurement. When we say ``the diagonal of the unit square is $\sqrt2$'', we mean: every sufficiently good measurement of a sufficiently perfect square gives an interval that contains $\sqrt2$, and the direct test of Chapter~4 says which intervals those are.
+A physical quantity can be modeled through coarse oracles, with a real number as the ideal limit of finer and finer answers. The diagonal of an ideal unit square is $\sqrt2$. A real tile may differ slightly from that square. Improving the ruler alone could reveal that its diagonal differs from $\sqrt2$. A bracket for the ideal diagonal must allow for both the measurement error and departures from the model.
 
 This view makes three things clear that are often left vague.
 \begin{enumerate}
   \item The infinite precision of a real number is a property of the mathematical model, not of any object.
-  \item Every computation with real numbers is really a computation with intervals, and can report how good it is.
-  \item Questions that demand exact equality (Chapter~9) are idealized questions. Their physical versions always come with a margin, and are always decidable.
+  \item An interval computation with rigorous input bounds and outward rounding can report a guaranteed enclosure.
+  \item Questions that demand exact equality (Chapter~9) are idealized questions. Overlapping alternatives become decidable if measurements can be made finer than the overlap. An actual instrument may never get there.
 \end{enumerate}
 
 \teachingit

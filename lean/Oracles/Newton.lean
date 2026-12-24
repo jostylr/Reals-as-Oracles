@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Newton's method and the series for `e` (Section 4.4 of `oracles_short.tex`)
+# Newton's method and the series for `e` (Section 4.4 of `oracles.tex`)
 
 `x` is the root `ⁿ√q` as a real number and `q = xⁿ`; the iterates are rational when the start
 and `q` are.

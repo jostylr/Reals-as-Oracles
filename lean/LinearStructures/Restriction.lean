@@ -2,7 +2,7 @@ import Mathlib
 
 /-!
 # Relations and restriction to a segment, order-free
-(Sections 3 and 4.1 of `linear_structures.tex`)
+(Sections 3 and 4.1 of `linear-structures.tex`)
 
 The intervals of a line are given here by a predicate `P` on sets of points with the few
 properties that the arguments use (`IvSys`): an interval is not empty, its points are

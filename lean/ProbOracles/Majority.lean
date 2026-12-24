@@ -1,7 +1,7 @@
 import ProbOracles.Basic
 
 /-!
-# The majority hull and amplification (Section 6 of `probabilistic_oracles.tex`)
+# The majority hull and amplification (Section 6 of `probabilistic-oracles.tex`)
 -/
 
 namespace ProbOracles

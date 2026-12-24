@@ -3,10 +3,10 @@ import LinearStructures.WallOmega
 import LinearStructures.Circle
 
 /-!
-# Examples for Sections 11.3 and 11.4
+# Examples for Sections 2 and 3 of `spacetime.tex`
 
 Flat space-time over any proper normed group satisfies (C1) to (C4).  With a circle as space
-this is the cylinder of Example 11.2.  `NullInfinity` is Example 11.3, `Fork` is Example 11.4,
+this is the cylinder of Example 2.1.  `NullInfinity` is Example 2.2, `Fork` is Example 3.1,
 and `no_wall_on_circle` shows that a circle with its arcs has no walls.
 -/
 
@@ -79,7 +79,7 @@ def flat : Causal (ℝ × E) where
     rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Real.dist_eq, dist_eq_norm, abs_lt]
     exact ⟨⟨by linarith, by linarith⟩, by linarith⟩
 
-/-- Theorem 14 for flat space-time: any dense set of events gives back all of it. -/
+/-- Theorem 1 for flat space-time: any dense set of events gives back all of it. -/
 theorem flat_completion {S : Set (ℝ × E)} (hS : Dense S) :
     Nonempty (ℝ × E ≃ₜ Fam ((flat E).sp S)) :=
   let ⟨Φ, _⟩ := (flat E).completion hS; ⟨Φ⟩
@@ -111,7 +111,7 @@ theorem norm_eq_one {x : AddCircle (2 : ℝ)} (h : ‖x‖ = 1) : x = ((1 : ℝ)
   · have := AddCircle.coe_add_period (2 : ℝ) (-1)
     rw [← this]; norm_num
 
-/-- Example 11.2: every event but `(1, 1)` is in the strict future of `(0, 0)` or the strict past
+/-- Example 2.1: every event but `(1, 1)` is in the strict future of `(0, 0)` or the strict past
 of `(2, 0)`. -/
 theorem cylinder_cover (z : ℝ × AddCircle (2 : ℝ)) :
     ¬ cyl.ll (0, 0) z ∧ ¬ cyl.ll z (2, 0) ↔ z = (1, ((1 : ℝ) : AddCircle (2 : ℝ))) := by
@@ -127,7 +127,7 @@ theorem cylinder_cover (z : ℝ × AddCircle (2 : ℝ)) :
       rw [(AddCircle.norm_coe_eq_abs_iff (2 : ℝ) two_ne_zero).2 (by norm_num)]; norm_num
     simp only [this]; norm_num
 
-/-- Example 11.2: with the event deleted, the two closed sides have no event in common, yet the
+/-- Example 2.1: with the event deleted, the two closed sides have no event in common, yet the
 family of the deleted event has members in both.  So this pair cannot be used as a guard. -/
 theorem cylinder_guard {S : Set (ℝ × AddCircle (2 : ℝ))} (hS : Dense S)
     (h1 : (1, ((1 : ℝ) : AddCircle (2 : ℝ))) ∉ S) (h0 : ((0, 0) : ℝ × AddCircle (2 : ℝ)) ∈ S)
@@ -264,7 +264,7 @@ def LL (p q : ℝ × ℝ × ℝ) : Prop :=
 def LE (p q : ℝ × ℝ × ℝ) : Prop :=
   0 ≤ q.1 - p.1 ∧ (q.2.1 - p.2.1) ^ 2 + (q.2.2 - p.2.2) ^ 2 ≤ (q.1 - p.1) ^ 2
 
-/-- The set `K` of Example 11.3. -/
+/-- The set `K` of Example 2.2. -/
 def K : Set (ℝ × ℝ × ℝ) := {z | LE z (0, 0, 1) ∧ LE z (0, 0, -1) ∧ ¬ LL z (0, 0, 3) ∧
   ¬ LL z (0, 0, -3) ∧ ¬ LL z (0, 1, 0)}
 
@@ -336,7 +336,7 @@ theorem enters {z k r : ℝ × ℝ × ℝ} (hk0 : 0 < k.1)
   · have := hN s ((le_max_left _ _).trans_lt hs)
     simp only; nlinarith
 
-/-- Example 11.3: every timelike or lightlike line meets `K` in a bounded set. -/
+/-- Example 2.2: every timelike or lightlike line meets `K` in a bounded set. -/
 theorem bounded_on_lines {z k : ℝ × ℝ × ℝ} (hz : z ∈ K) (hk0 : 0 < k.1)
     (hk : k.2.1 ^ 2 + k.2.2 ^ 2 ≤ k.1 ^ 2) : ∃ N : ℝ, ∀ s, N < |s| →
       (z.1 + s * k.1, z.2.1 + s * k.2.1, z.2.2 + s * k.2.2) ∉ K := by
@@ -502,7 +502,7 @@ theorem lt_of_nhd {q : ℚ} {N : Set (Fam (Space.ofWalls (lineSpace ℚ)))}
       · exact (line_good.old_mem_U (Walls.up_mem r)).2 (not_le.2 ((le_max_right _ _).trans_lt hp))
       · exact h5 p ((le_max_left _ _).trans_lt hp) hp' C hC
 
-/-- Example 11.4: the two lines agree. -/
+/-- Example 3.1: the two lines agree. -/
 theorem agree : P.Agree := by
   constructor
   · intro b b' (p : ℚ) (q : ℚ) h
@@ -535,12 +535,12 @@ theorem agree : P.Agree := by
     obtain rfl : p' = q' := e_eq h'
     exact hs
 
-/-- Example 11.4: the two origins are different old points. -/
+/-- Example 3.1: the two origins are different old points. -/
 theorem origins_ne : P.old (e false 0) ≠ P.old (e true 0) := fun h => by
   have := congrArg (fun z : S => z.1.2) (agree.old_injective h)
   simp [e] at this
 
-/-- Example 11.4: the glued space is not Hausdorff. -/
+/-- Example 3.1: the glued space is not Hausdorff. -/
 theorem not_t2 : ¬ T2Space P.Glued := by
   intro h
   have hne : P.ι false ((P.good false).old (0 : ℚ)) ≠ P.ι true ((P.good true).old (0 : ℚ)) := by

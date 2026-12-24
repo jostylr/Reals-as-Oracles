@@ -9,10 +9,10 @@ Recall from Chapter~2 that the mediant of $\tfrac{p}{q}$ and $\tfrac{r}{s}$ is $
 \begin{enumerate}
   \item Start with the neighbours $\tfrac{0}{1}$ and $\tfrac{1}{0}$. (Think of $\tfrac10$ as ``infinity''. It is never tested; it only serves as a starting endpoint.)
   \item Form the mediant $\tfrac{p+r}{q+s}$ of the current endpoints and test it.
-  \item Keep the half that contains the root, and repeat.
+  \item If the test gives equality, stop. Otherwise replace the endpoint on the same side of the target as the mediant and repeat.
 \end{enumerate}
 
-For an $n$-th root of a whole number $a$, testing $\tfrac{u}{v}$ means comparing $\bigl(\tfrac{u}{v}\bigr)^n$ with $a$, which is the same as comparing the whole numbers $u^n$ and $a\,v^n$. No fractions are ever divided.
+For an $n$-th root of a positive whole number $a$, testing $\tfrac{u}{v}$ means comparing $\bigl(\tfrac{u}{v}\bigr)^n$ with $a$, which is the same as comparing the whole numbers $u^n$ and $a\,v^n$. No fractions are ever divided.
 
 \begin{example}
 The mediant method for $\sqrt2$. ``Up'' means the mediant is too small and becomes the new left endpoint; ``down'' means it is too big and becomes the new right endpoint.
@@ -50,7 +50,7 @@ Each interval $\ival{\tfrac{p}{q}}{\tfrac{r}{s}}$ with finite endpoints produced
 Between finite Farey neighbours the mediant has the least denominator among fractions \emph{strictly between} them. At the initial unbounded end, $1/0$ is a marker. Beside $p/1$ the next test is $(p+1)/1$, the least integer above $p$.
 \end{fact}
 
-So the mediant method never wastes effort on complicated fractions. Every fraction it tests is the simplest one that could still be the answer. In particular, if the root \emph{is} a fraction, the method will hit it exactly. For $\sqrt{\tfrac{25}{9}}$ it tests $\tfrac11$, $\tfrac21$, $\tfrac32$, $\tfrac53$ and stops, where bisection would run forever.
+So the mediant method never wastes effort on complicated fractions. Every fraction it tests is the simplest one that could still be the answer. Once both endpoints are finite, each miss increases the positive integer $qs$ by at least one, so the widths tend to zero on every infinite path. If the root \emph{is} a fraction, the method will hit it exactly. For $\sqrt{\tfrac{25}{9}}$ it tests $\tfrac11$, $\tfrac21$, $\tfrac32$, $\tfrac53$ and stops, where bisection would run forever.
 
 \section{The tree of all fractions}
 
@@ -84,7 +84,7 @@ The path for $\sqrt2$ has a striking pattern: one step right, then pairs of step
 \[
   \sqrt2 \;\longleftrightarrow\; 1, 2, 2, 2, 2, \ldots
 \]
-This list is called the \emph{continued fraction} of $\sqrt2$, and is usually written $[1; 2, 2, 2, \ldots]$. The fractions at which the path turns, $\tfrac11, \tfrac32, \tfrac75, \tfrac{17}{12}, \tfrac{41}{29}, \tfrac{99}{70}, \ldots$, are called \emph{convergents}. They alternate sides of $\sqrt2$ and are extraordinarily good approximations: no fraction with a smaller denominator comes closer.
+This list is called the \emph{continued fraction} of $\sqrt2$, and is usually written $[1; 2, 2, 2, \ldots]$. The fractions at which the path turns, $\tfrac11, \tfrac32, \tfrac75, \tfrac{17}{12}, \tfrac{41}{29}, \tfrac{99}{70}, \ldots$, are called \emph{convergents}. For a positive rational target the last run stops at equality. Add one to that last run length to recover the final continued fraction term, using $[1]$ for the root of the tree and an initial $0$ for targets below one. The convergents of $\sqrt2$ alternate sides of $\sqrt2$ and are extraordinarily good approximations: no fraction with a smaller denominator comes closer.
 
 The name comes from another way of writing the same information,
 \[
@@ -92,7 +92,7 @@ The name comes from another way of writing the same information,
 \]
 which we will not need here; the runs in the tree carry the same information, and Chapter~13 returns to it.
 
-Every number has a path, and so a continued fraction. A fraction's path ends; this is the Euclidean algorithm in disguise. Square roots of whole numbers that are not squares have paths that eventually repeat. Other numbers, like the cube root of $2$, show no repeating pattern at all.
+Every positive number has a path, and so a continued fraction. A fraction's path ends; this is the Euclidean algorithm in disguise. Square roots of whole numbers that are not squares have paths that eventually repeat. Other numbers, like the cube root of $2$, show no repeating pattern at all.
 
 \begin{example}
 The mediant method for $\sqrt[3]{2}$ compares $u^3$ with $2v^3$. It tests $\tfrac11$ (up), $\tfrac21$, $\tfrac32$, $\tfrac43$ (down three times), $\tfrac54$ (up), then $\tfrac97, \tfrac{14}{11}, \tfrac{19}{15}, \tfrac{24}{19}, \tfrac{29}{23}$ (down five times), $\tfrac{34}{27}$ (up), $\tfrac{63}{50}$ (down), and $\tfrac{97}{77}, \tfrac{160}{127}$ (up). So far the runs are $1, 3, 1, 5, 1, 1, \ldots$ and the root is in $\ival{\tfrac{160}{127}}{\tfrac{63}{50}}$, of width $\tfrac{1}{6350}$.
@@ -104,7 +104,7 @@ Splitting at mediants keeps the endpoints as Farey neighbours. Each interval has
 
 \section{Comparing with bisection}
 
-Bisection gains exactly one binary digit per test, no matter what. The mediant method can be faster or slower. A long run, like the five ``down'' steps for $\sqrt[3]{2}$, means many tests that each shrink the interval only a little. On the other hand, its fractions are as simple as possible, and when a convergent is reached the approximation is excellent for its size. For $\sqrt2$, the runs are all short and the method is very efficient. A refinement, which skips through long runs in a single step, turns the mediant method into the continued fraction algorithm; the solutions manual describes it.
+Each continuing bisection test halves the width. The mediant method can be faster or slower. A long run, like the five ``down'' steps for $\sqrt[3]{2}$, means many tests that each shrink the interval only a little. On the other hand, its fractions are as simple as possible, and when a convergent is reached the approximation is excellent for its size. For $\sqrt2$, the runs are all short and the method is very efficient. A refinement, which searches for the end of a long run by doubling and halving, turns the mediant method into the continued fraction algorithm; the solutions manual describes it.
 
 \teachingit
 

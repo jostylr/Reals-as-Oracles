@@ -1,7 +1,7 @@
 import LinearStructures.Relative
 
 /-!
-# Line systems (Section 2 of `linear_structures.tex`)
+# Line systems (Section 2 of `linear-structures.tex`)
 
 A line system is a set `Λ` of sets of points with (L1) and (L2).  A linear betweenness on a
 line is given by a linear order of the line, which is the same thing up to reversal.  The

@@ -1,7 +1,7 @@
 import ProbOracles.Basic
 
 /-!
-# Combining confidence (Section 5 of `probabilistic_oracles.tex`)
+# Combining confidence (Section 5 of `probabilistic-oracles.tex`)
 -/
 
 namespace ProbOracles

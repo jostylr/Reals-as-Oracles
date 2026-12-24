@@ -3,7 +3,7 @@ import ProbOracles.Majority
 
 /-!
 # Sharpness, bisection, no certification, and the computations of Sections 8 and 9
-(`probabilistic_oracles.tex`)
+(`probabilistic-oracles.tex`)
 -/
 
 namespace ProbOracles

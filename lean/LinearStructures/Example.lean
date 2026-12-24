@@ -1,7 +1,7 @@
 import LinearStructures.Completion
 
 /-!
-# The basic example (Example 2.1 of `linear_structures.tex`)
+# The basic example (Example 2.1 of `linear-structures.tex`)
 
 A linear order with the convex subsets that have at least two points is a line system, and it is
 dense when the order is.  So the definitions are not vacuous and the theorem on completion along

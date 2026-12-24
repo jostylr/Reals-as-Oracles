@@ -196,7 +196,7 @@ theorem Doubled.lw_mono {j k : Doubled 𝒮 φ} (h : j ≤ k) : j.lw ≤ k.lw :=
 
 /-- The old points sit in the doubled completion with their order. -/
 noncomputable def Doubled.oldEmb (𝒮 : Space S) (φ : I → S) : I ↪o Doubled 𝒮 φ :=
-  OrderEmbedding.ofMapLEIff (Doubled.old 𝒮 φ) fun a b =>
+  OrderEmbedding.ofMapLEIff (Doubled.old 𝒮 φ) fun _ _ =>
     ⟨fun h => LowerSet.Iic_le.1 (Doubled.lw_mono h),
       fun h => Doubled.le_of_false rfl (LowerSet.Iic_le.2 h)⟩
 

@@ -1,7 +1,7 @@
 import MedianConvex.Boxes
 
 /-!
-# Lattices, trees and the rank (Sections 2 and 5 of `median_convex.tex`)
+# Lattices, trees and the rank (Sections 2 and 5 of `median-convex.tex`)
 -/
 
 namespace MedianConvex

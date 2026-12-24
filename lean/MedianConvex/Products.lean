@@ -1,7 +1,7 @@
 import MedianConvex.Bracketing
 
 /-!
-# Lines and products (Proposition 3.1 and Section 5 of `median_convex.tex`)
+# Lines and products (Proposition 3.1 and Section 5 of `median-convex.tex`)
 -/
 
 namespace MedianConvex

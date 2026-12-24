@@ -3,7 +3,7 @@ import LinearStructures.Common
 import LinearStructures.Completion
 
 /-!
-# Gaps that share a side (Section 6.3 of `linear_structures.tex`)
+# Gaps that share a side (Section 6.3 of `linear-structures.tex`)
 
 Proposition 6.3: the intervals of two gaps lie in a common hull relation exactly when the gaps
 share a side.

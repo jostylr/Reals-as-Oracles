@@ -1,7 +1,7 @@
 import Oracles.Proto
 
 /-!
-# The certain case (Proposition 3.4 of `probabilistic_oracles.tex`)
+# The certain case (Proposition 3.4 of `probabilistic-oracles.tex`)
 
 A `(0, 0)`-oracle for `x` that never declines, that is, an oracle-type all of whose runs are good
 for `x` at every tolerance, is a complete oracle in the sense of the oracles paper, and its

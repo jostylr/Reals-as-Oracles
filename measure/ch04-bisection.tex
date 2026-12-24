@@ -19,13 +19,13 @@ Notice what the test needs: two powers and two comparisons of fractions. No know
 
 \section{Bisection}
 
-Start with any interval that passes the test. For $a > 1$, the interval $\ival{1}{a}$ always does, since $1^n = 1 < a \le a^n$. Then repeat:
+Check the endpoints for equality first. For $a=1$ the answer is $1$. Otherwise start with any positive bracket that passes the test. For $a > 1$, the interval $\ival{1}{a}$ always does, since $1^n = 1 < a \le a^n$. Then repeat:
 \begin{enumerate}
   \item Find the midpoint $m$ of the current interval $\ival{p}{q}$.
   \item If $m^n = a$, stop: the root is the fraction $m$.
   \item If $m^n < a$, the root is in $\ival{m}{q}$. Otherwise it is in $\ival{p}{m}$.
 \end{enumerate}
-Each step halves the width. After $k$ steps from a starting width $w$, the width is $w / 2^k$.
+Each continuing step halves the width. After $k$ steps from a starting width $w$, the width is $w / 2^k$.
 
 \begin{example}
 Bisection for $\sqrt{2}$, starting from $\ival{1}{2}$.
@@ -45,7 +45,7 @@ step & interval & midpoint $m$ & $m^2$ & keep \\
 \bottomrule
 \end{tabular}
 \end{center}
-After seven steps, $\sqrt2$ is in $\ival{1.4140625}{1.421875}$, of width $\tfrac{1}{128}$. Three more steps give $\ival{\tfrac{181}{128}}{\tfrac{1449}{1024}} = \ival{1.4140625}{1.4150390625}$, of width $\tfrac{1}{1024}$: we have pinned down $1.41$ and most of the next digit.
+After seven steps, $\sqrt2$ is in $\ival{1.4140625}{1.421875}$, of width $\tfrac{1}{128}$. Three more steps give $\ival{\tfrac{181}{128}}{\tfrac{1449}{1024}} = \ival{1.4140625}{1.4150390625}$, of width $\tfrac{1}{1024}$: we have pinned down $1.41$ but the next digit could still be $4$ or $5$ on this information alone.
 \end{example}
 
 Each continuing step halves the width. Ten steps buy a factor of $1024$. This measures progress even when the endpoints straddle a rounding boundary. Neither the number of settled decimal places nor the reduced denominators need change at a fixed rate.
@@ -61,10 +61,10 @@ This is how the decimal digits of a number come from the test. Each digit is the
 Nothing changes for cube roots and beyond except the power.
 
 \begin{example}
-For $\sqrt[3]{2}$, bisection from $\ival{1}{2}$ gives midpoints $\tfrac32$ (cube $3.375$, keep lower), $\tfrac54$ (cube $1.953$, keep upper), $\tfrac{11}{8}$ (cube $2.600$, lower), $\tfrac{21}{16}$ (cube $2.260$, lower), $\tfrac{41}{32}$ (cube $2.103$, lower), $\tfrac{81}{64}$ (cube $2.027$, lower), reaching $\ival{\tfrac54}{\tfrac{81}{64}} = \ival{1.25}{1.265625}$ after six steps. Decimal search is quicker to read: $1.25^3 = 1.953125$ and $1.26^3 = 2.000376$, so $\sqrt[3]{2}$ is in $\ival{1.25}{1.26}$.
+For $\sqrt[3]{2}$, bisection from $\ival{1}{2}$ gives the following midpoints, with cubes rounded to three decimal places for display. Use $\tfrac32$ (cube $3.375$, keep lower), $\tfrac54$ (cube $1.953$, keep upper), $\tfrac{11}{8}$ (cube $2.600$, lower), $\tfrac{21}{16}$ (cube $2.261$, lower), $\tfrac{41}{32}$ (cube $2.103$, lower), $\tfrac{81}{64}$ (cube $2.027$, lower), reaching $\ival{\tfrac54}{\tfrac{81}{64}} = \ival{1.25}{1.265625}$ after six steps. Decimal search is quicker to read: $1.25^3 = 1.953125$ and $1.26^3 = 2.000376$, so $\sqrt[3]{2}$ is in $\ival{1.25}{1.26}$.
 \end{example}
 
-The cost grows with $n$: testing a midpoint means raising it to the $n$-th power. With exact fractions, $m^n$ has a numerator with about $n$ times as many digits as $m$. That is no problem for a computer and a real nuisance by hand, which is one reason the methods of the next two chapters matter.
+The cost grows with $n$: testing a midpoint means raising it to the $n$-th power. With exact fractions, $m^n$ has a numerator with about $n$ times as many digits as $m$. Very high powers can be expensive even on a computer.
 
 \begin{keyidea}
 The direct test answers any question about an $n$-th root with a few multiplications. Bisection repeats the test to halve the interval each time: reliable, simple, and slow.

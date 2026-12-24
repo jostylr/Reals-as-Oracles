@@ -4,7 +4,7 @@ Every interval in this book has fractions for endpoints. Before we chase numbers
 
 \section{Comparing fractions}
 
-A fraction is a number $\tfrac{p}{q}$ with $p$ and $q$ whole numbers and $q \neq 0$. We will usually take $q$ positive, moving any minus sign to the top. Different-looking fractions can be equal: $\tfrac{2}{4} = \tfrac{1}{2}$. A fraction is in \emph{lowest terms} when $p$ and $q$ have no common factor larger than $1$.
+A fraction is a number $\tfrac{p}{q}$ with $p$ and $q$ integers and $q \neq 0$. We will usually take $q$ positive, moving any minus sign to the top. Different-looking fractions can be equal: $\tfrac{2}{4} = \tfrac{1}{2}$. A fraction is in \emph{lowest terms} when $p$ and $q$ have no common factor larger than $1$.
 
 To compare two fractions with positive denominators, cross-multiply:
 \[
@@ -16,7 +16,7 @@ The reason is that multiplying both sides by the positive number $qs$ does not c
 
 Between any two different fractions there is another one: their average. If $a < b$ then $a < \tfrac{a+b}{2} < b$, as Problem~\ref{p:midpoint} showed. Repeating the argument, between $a$ and the average there is another, and so on. So between any two different fractions there are infinitely many fractions. We say the fractions are \emph{dense}.
 
-Density means no interval of positive width, however narrow, is free of fractions. Between $0.3141$ and $0.3142$ lie $0.31415$, $0.314159$ and infinitely many more. Finding a fraction with a \emph{small denominator} in a given narrow interval is a more interesting problem, and averaging does not help with it: averages of fractions tend to have larger denominators. The mediant does better.
+Density means no interval of positive width, however narrow, is free of fractions. Between $0.3141$ and $0.3142$ lie $0.31415$, $0.314159$ and infinitely many more. Finding a fraction with a \emph{small denominator} in a given narrow interval is a more interesting problem, and averaging does not help with it: averages of fractions tend to have larger denominators. For certain pairs the mediant gives the smallest possible denominator.
 
 \section{The mediant}
 
@@ -24,7 +24,7 @@ The \emph{mediant} of $\tfrac{p}{q}$ and $\tfrac{r}{s}$ (with $q, s > 0$) is
 \[
   \frac{p + r}{q + s},
 \]
-the fraction you get by adding tops and adding bottoms. Every student has been told this is the wrong way to add fractions. It is the wrong way to add, but it is a wonderful way to find a fraction in between.
+the fraction you get by adding tops and adding bottoms. Every student has been told this is the wrong way to add fractions. The result depends on the representatives chosen. Replacing $\frac12$ by $\frac24$ changes its mediant with $\frac23$ from $\frac35$ to $\frac47$. We use lowest terms unless the counts themselves matter.
 
 \begin{example}
 The mediant of $\tfrac{1}{2}$ and $\tfrac{2}{3}$ is $\tfrac{3}{5} = 0.6$, which lies between $0.5$ and $0.667$. The mediant of $\tfrac{3}{5}$ and $\tfrac{2}{3}$ is $\tfrac{5}{8} = 0.625$, between $0.6$ and $0.667$ again.
@@ -48,7 +48,7 @@ The mediant is at its best when the two fractions are \emph{neighbours}.
 Two fractions $\tfrac{p}{q} < \tfrac{r}{s}$ (with $q, s > 0$) are \emph{Farey neighbours} if $rq - ps = 1$.
 \end{definition}
 
-For instance $\tfrac{1}{2}$ and $\tfrac{2}{3}$ are neighbours, since $2 \cdot 2 - 1 \cdot 3 = 1$. So are $\tfrac{0}{1}$ and $\tfrac{1}{1}$, and $\tfrac{1}{1}$ and $\tfrac{1}{0}$, if we allow ourselves the symbol $\tfrac10$ as a stand-in for ``infinity'' (it is not a number, but it obeys the bookkeeping). Neighbours have three pleasant properties, each checked by a line of algebra.
+For instance $\tfrac{1}{2}$ and $\tfrac{2}{3}$ are neighbours, since $2 \cdot 2 - 1 \cdot 3 = 1$. So are $\tfrac{0}{1}$ and $\tfrac{1}{1}$, and $\tfrac{1}{1}$ and $\tfrac{1}{0}$, if we allow ourselves the symbol $\tfrac10$ as a stand-in for ``infinity'' (it is not a number, but it obeys the bookkeeping). For the next three properties take both denominators positive.
 
 \begin{enumerate}
   \item \textbf{Their gap is as simple as it can be.} $\dfrac{r}{s} - \dfrac{p}{q} = \dfrac{rq - ps}{qs} = \dfrac{1}{qs}$.
@@ -60,7 +60,7 @@ The third property deserves an example before an argument. Between the neighbour
 
 \noindent\emph{Why (sketch).} Suppose $\tfrac{p}{q} < \tfrac{x}{y} < \tfrac{r}{s}$. Then $xq - py \ge 1$ and $ry - xs \ge 1$, because each is a positive whole number. Multiply the first by $s$ and the second by $q$ and add: $y(rq - ps) \ge s + q$, that is, $y \ge q + s$. \qed
 
-Repeatedly inserting mediants between neighbours, starting from $\tfrac01$ and $\tfrac11$, produces every fraction between $0$ and $1$ exactly once, in lowest terms. The first few rounds are
+Repeatedly inserting mediants between neighbours, starting from $\tfrac01$ and $\tfrac11$, introduces every fraction strictly between $0$ and $1$ exactly once, in lowest terms. The challenge problems prove this. The first few rounds are
 \[
 \begin{array}{ccccccccccccccccc}
 \tfrac01 &&&&&&&& \tfrac11\\[2pt]
@@ -71,7 +71,7 @@ Repeatedly inserting mediants between neighbours, starting from $\tfrac01$ and $
 \]
 Chapter~5 turns this into a method for trapping square roots.
 
-\section{Decimals are fractions}
+\section{Terminating and repeating decimals}
 
 A terminating decimal is a fraction whose denominator is a power of $10$: $0.375 = \tfrac{375}{1000} = \tfrac{3}{8}$. A repeating decimal is also a fraction. Write $0.\overline{36}$ for $0.363636\ldots$; then $100 \times 0.\overline{36} - 0.\overline{36} = 36$, so $0.\overline{36} = \tfrac{36}{99} = \tfrac{4}{11}$.
 

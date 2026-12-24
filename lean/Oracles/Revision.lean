@@ -2,7 +2,7 @@ import Oracles.CoarseWork
 import Oracles.Examples
 
 /-!
-# Claims added to `oracles_short.tex` in the December revision
+# Claims added to `oracles.tex` in the December revision
 
 * Theorem on complete oracles, part (c): there are uncountably many fine families, already for the
   number `0`.

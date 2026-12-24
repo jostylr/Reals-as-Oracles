@@ -13,7 +13,7 @@ $\ival{210}{215}$: $2.3$ and $2.7$ to spare, \Yes. $\ival{212}{213}$: only $0.3$
 What is the narrowest \Yes\ interval a coarse oracle with resolution $\eta$ can give?
 \end{problem}
 \begin{solution}
-Width at least $2\eta$, since the quantity must have $\eta$ to spare on each side.
+The limiting width is $2\eta$. With real endpoints take $\ival{q-\eta}{q+\eta}$. With fraction endpoints this minimum is attained only if both ends are fractions. Otherwise round outward as finely as desired.
 \end{solution}
 
 \begin{problem}
@@ -45,7 +45,7 @@ $2^{53} \approx 9.0 \times 10^{15}$, so $53$ bits distinguish about $10^{16}$ va
 \end{solution}
 
 \begin{problem}
-Write $0.1$ in binary to $8$ places. Why does it not terminate?
+Truncate $0.1$ in binary to $8$ places. Why does it not terminate?
 \end{problem}
 \begin{solution}
 $0.1 = 0.0001100110011\ldots_2$; to $8$ places $0.00011001$. Its denominator $10 = 2 \cdot 5$ has a factor $5$, so (as in Chapter~2 with base $2$) the binary expansion repeats instead of ending.
@@ -55,7 +55,7 @@ $0.1 = 0.0001100110011\ldots_2$; to $8$ places $0.00011001$. Its denominator $10
 The speed of light is exactly $299{,}792{,}458$~m/s by definition. Is the length of a metre stick in your classroom exact? Explain.
 \end{problem}
 \begin{solution}
-No. The definition makes the unit exact, but any physical stick is measured, so its length is an interval.
+No. The definition makes the unit exact, but any physical stick is measured, so we generally know its length only within an interval.
 \end{solution}
 
 \problemgroup{Practice}
@@ -99,25 +99,25 @@ About $580$~m, enough to put it outside the region where the radar looked for it
 An index of $1000$ is updated $3000$ times per day; each update truncates to three decimals, losing on average $0.0005$. Estimate the loss over $22$ months of $21$ trading days each.
 \end{problem}
 \begin{solution}
-$3000 \times 21 \times 22 \times 0.0005 \approx 693$ points. (The real loss was a little over $500$; the number of updates varied.)
+$3000 \times 21 \times 22 \times 0.0005 \approx 693$ points. (This additive model ignores how later updates affect earlier errors.)
 \end{solution}
 
 \begin{problem}
-Explain why rounding to the nearest instead of truncating nearly removes the drift in the previous problem.
+Assume discarded parts are independent and uniformly distributed within one unit of the last retained place. Explain why rounding to the nearest instead of truncating nearly removes the drift in the previous problem.
 \end{problem}
 \begin{solution}
 Rounding errors are as likely to be positive as negative, so they mostly cancel; truncation errors are always in the same direction and add up.
 \end{solution}
 
 \begin{problem}
-A circle has radius $6.4 \times 10^6$~m (the Earth). How many digits of $\pi$ are needed to compute its circumference to within $1$~mm?
+An ideal circle has radius exactly $6.4\times10^6$~m. How many correctly rounded decimal places of $\pi$ are needed to compute its circumference to within $1$~mm?
 \end{problem}
 \begin{solution}
-Circumference $2\pi r \approx 4 \times 10^7$~m. An error $\delta$ in $\pi$ gives $2r\delta \approx 1.28 \times 10^7 \delta$, which must be below $10^{-3}$: $\delta < 8 \times 10^{-11}$, about $10$ or $11$ decimals.
+An error $\delta$ in $\pi$ gives error $2r\delta$ in the circumference. We need $\delta<10^{-3}/(1.28\times10^7)=7.8125\times10^{-11}$. Ten decimal places suffice by the half-unit error bound. Nine give $3.141592654$, off by more than $4\times10^{-10}$.
 \end{solution}
 
 \begin{problem}
-Compare the cost of $314$ trillion digits of $\pi$ ($4{,}300$~kWh) with a household's yearly electricity use of about $10{,}000$~kWh.
+Suppose a computation uses $4{,}300$~kWh. Compare that with a household's yearly electricity use of $10{,}000$~kWh.
 \end{problem}
 \begin{solution}
 About $43\%$ of a household's annual use, or roughly five months.
@@ -126,10 +126,10 @@ About $43\%$ of a household's annual use, or roughly five months.
 \problemgroup{Challenge}
 
 \begin{problem}
-Design a coarse oracle for $\sqrt2$ with resolution $10^{-6}$: describe how it decides \Yes, \No\ or can't tell using only one Newton step from a stored guess.
+Design the chapter's coarse oracle for $\sqrt2$ with resolution $\eta=10^{-6}$ and rational endpoints. Can a single stored bracket and containment tests alone always give the prescribed answer?
 \end{problem}
 \begin{solution}
-Store $\ival{1.4142135}{1.4142136}$, which traps $\sqrt2$ with width $10^{-7}$. For a question $\ival{a}{b}$: \Yes\ if $a \le 1.4142135 - 10^{-6}$ and $b \ge 1.4142136 + 10^{-6}$; \No\ if $b < 1.4142135 - 10^{-6}$ or $a > 1.4142136 + 10^{-6}$; can't tell otherwise. Since the true value lies in the stored interval, these answers obey the margin rules.
+Test $a+\eta\le\sqrt2\le b-\eta$ for \Yes, and $\sqrt2\le a-\eta$ or $\sqrt2\ge b+\eta$ for \No. Otherwise report “can't tell”. Compare each rational threshold with $\sqrt2$ by checking its sign and, if nonnegative, squaring. Every positive-width stored rational bracket around $\sqrt2$ contains a rational threshold strictly between its lower end and $\sqrt2$. Make this $a+\eta$ and take $b=3$. The correct answer is \Yes, but containment of the stored bracket cannot certify it.
 \end{solution}
 
 \begin{problem}
@@ -147,10 +147,10 @@ Relative precision compares instruments across scales (clocks, masses). Absolute
 \end{solution}
 
 \begin{problem}
-Explain why the digits of $\pi$ beyond the $40$th place cannot be ``measured'' from any physical circle, but are still perfectly definite.
+Suppose a circle's diameter is $1\pm10^{-10}$~m, with exact circumference. Can these data determine $\pi$ to forty places? Why are the mathematical digits still definite?
 \end{problem}
 \begin{solution}
-No physical circle is perfect at the scale of $10^{-40}$ of its size; atoms are far larger. The digits are determined by the mathematical oracle for $\pi$ (Chapter~11), which answers every interval question by computation, not measurement.
+Even this generous model gives possible ratios from $C/(1+10^{-10})$ to $C/(1-10^{-10})$ with $C$ the circumference in metres, a spread of about $6.3\times10^{-10}$. Chapter~11 encloses the ideal ratio by geometry, independently of this measurement.
 \end{solution}
 
 \begin{problem}
@@ -171,7 +171,7 @@ For any sufficiently good measurements, the diagonal's interval lies above the s
 Is the claim ``this rod is exactly $1$~m long'' ever decidable by measurement? What claims about it are?
 \end{problem}
 \begin{solution}
-No: exact equality is never decided by intervals of positive width (Chapter~9). Claims with a margin, such as ``within $10^{-6}$~m of $1$~m'', can be decided.
+A single positive-width bracket can rule equality out if it misses $1$. If it contains $1$, it cannot certify equality by itself. A tolerance band can be certified by containment or refuted by disjointness. A bracket straddling a boundary leaves even that question open.
 \end{solution}
 
 \problemgroup{Applications}
@@ -198,7 +198,7 @@ $\tfrac{0.01}{50} = 2 \times 10^{-4}$, about $4$ digits.
 \end{solution}
 
 \begin{problem}
-A pharmacist's balance reads to $0.1$~mg. A dose of $5$~mg is weighed. What is the relative precision? Would $16$-digit computer arithmetic ever be the limiting factor in dosage calculations?
+A pharmacist's balance reads to $0.1$~mg. A dose of $5$~mg is weighed. What is the relative precision? Would rounding to $16$ significant digits limit this measurement?
 \end{problem}
 \begin{solution}
 $\tfrac{0.1}{5} = 2\%$ (using the full width as $0.1$). No: the measurement is $14$ digits worse than the arithmetic.
@@ -208,14 +208,14 @@ $\tfrac{0.1}{5} = 2\%$ (using the full width as $0.1$). No: the measurement is $
 In a spreadsheet, enter $0.1$ ten times and sum. Many show $1$, but the stored value may differ from $1$. Explain why the display hides it.
 \end{problem}
 \begin{solution}
-Each $0.1$ is stored with a tiny error, and the sum is about $0.9999999999999999$. Spreadsheets display about $15$ digits, which rounds to $1$.
+In straightforward left-to-right binary64 addition, the sum is $0.9999999999999999$. A 15-digit display rounds this to $1$. Other summation algorithms can give $1$ exactly.
 \end{solution}
 
 \begin{problem}
-Weather forecasts use measured initial conditions with about $3$ digits. Why do forecasts beyond about two weeks lose skill even with perfect arithmetic?
+Model relative initial uncertainty by $10^{-3}$ and suppose it doubles every $1.5$ days. When does it reach order one, even with perfect arithmetic?
 \end{problem}
 \begin{solution}
-The equations amplify small differences in initial conditions (chaos), roughly doubling them every day or two. The initial intervals grow until they cover all plausible weather; more arithmetic precision cannot help when the inputs are coarse.
+After ten doublings, or fifteen days, $2^{10}\cdot10^{-3}=1.024$. This illustrates a limit on prediction in a chaotic system. Actual growth rates depend on the system and the quantity being forecast.
 \end{solution}
 
 \begin{problem}

@@ -3,7 +3,7 @@ import LinearStructures.Recognize
 import LinearStructures.Carriers
 
 /-!
-# Completing the rational circle (Proposition 4.5 of `linear_structures.tex`)
+# Completing the rational circle (Proposition 4.5 of `linear-structures.tex`)
 
 The rational circle with all its arcs satisfies (L3) and (L4).  Its completion along lines is the
 real circle with the arcs convex in a chart cut at a rational point, and this system has neither

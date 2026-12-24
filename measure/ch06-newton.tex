@@ -1,13 +1,13 @@
 \chapter{Newton's Method for Roots}
 
-The two methods so far test one candidate at a time and learn one bit from each test. This chapter's method learns far more from each step. It rests on a simple rule about \emph{partners}, which we will state, use and check on examples before explaining why it is true.
+The two methods so far test one candidate at a time and make one choice of side at each miss. This chapter's method learns far more from each step. It rests on a simple rule about \emph{partners}, which we will state, use and check on examples before explaining why it is true.
 
 \section{Guesses and their partners}
 
 Suppose we want $\sqrt{2}$ and we guess $x = \tfrac32$. Since $\tfrac32 \times \tfrac43 = 2$, the number $\tfrac43$ is the guess's \emph{partner}: the two multiply to $2$. If the guess were exactly right, the partner would equal it. Since it is not, one is too big and one too small.
 
 \begin{mrule}[Partner rule for square roots]
-For any positive fraction $x$, the square root of $a$ lies between $x$ and its partner $\dfrac{a}{x}$.
+For positive fractions $a$ and $x$, the square root of $a$ lies between $x$ and its partner $\dfrac{a}{x}$.
 \end{mrule}
 
 Let us check the rule on several guesses for $\sqrt2$, using the direct test of Chapter~4.
@@ -29,7 +29,7 @@ Every time, one square is above $2$ and the other below. Try a few guesses of yo
 For higher roots the partner is what is left over when the guess is used $n-1$ times:
 
 \begin{mrule}[Partner rule]
-For a positive fraction $x$, the $n$-th root of $a$ lies between $x$ and its partner $y = \dfrac{a}{x^{n-1}}$.
+For positive fractions $a,x$ and an integer $n\ge2$, the $n$-th root of $a$ lies between $x$ and its partner $y = \dfrac{a}{x^{n-1}}$.
 \end{mrule}
 
 The partner is chosen so that $x \cdot x \cdots x \cdot y$ (with $n - 1$ copies of $x$) equals $a$. Checking on the cube root of $2$:
@@ -39,7 +39,7 @@ The partner is chosen so that $x \cdot x \cdots x \cdot y$ (with $n - 1$ copies 
   \item $x = 1$, $y = 2$. Cubes $1$ and $8$. \Yes.
 \end{itemize}
 
-\noindent\emph{Why the rule holds.} Suppose $x^n > a$, so $x$ is above the root. Then $x^{n-1}$ is above $a^{(n-1)/n}$, and dividing $a$ by something larger gives something smaller, so $y$ is below the root. To see this using only fractions, raise $y$ to the $n$-th power: $y^n = \dfrac{a^n}{x^{n(n-1)}}$, and since $x^n > a$ we have $x^{n(n-1)} > a^{n-1}$, so $y^n < \dfrac{a^n}{a^{n-1}} = a$. If instead $x^n < a$, every inequality flips. \qed
+\noindent\emph{Why the rule holds.} Suppose $x^n > a$, so $x$ is above the root. Then $x^{n-1}$ is above $a^{(n-1)/n}$, and dividing $a$ by something larger gives something smaller, so $y$ is below the root. To see this using only fractions, raise $y$ to the $n$-th power: $y^n = \dfrac{a^n}{x^{n(n-1)}}$, and since $x^n > a$ we have $x^{n(n-1)} > a^{n-1}$, so $y^n < \dfrac{a^n}{a^{n-1}} = a$. If instead $x^n < a$, every inequality flips. If $x^n=a$, the partner equals $x$ and the bracket is a singleton. \qed
 
 \begin{keyidea}
 Every positive guess comes with a free interval. One division produces the partner, and the root is trapped between guess and partner.
@@ -64,7 +64,7 @@ $\tfrac{665857}{470832}$ & $\tfrac{941664}{665857}$ & $\approx 3.2 \times 10^{-1
 \bottomrule
 \end{tabular}
 \end{center}
-Three steps from $\tfrac32$ trap $\sqrt2$ to about twelve decimal places. Bisection would need about forty steps.
+Three steps from $\tfrac32$ trap $\sqrt2$ in a bracket narrower than $4\cdot10^{-12}$. Bisection would need about forty steps.
 
 Look at the last column. Every new guess has $x^2 - 2$ positive: the average always lands \emph{above} the root, never below. And the numbers $\tfrac14, \tfrac1{144}, \tfrac1{166464}$ are perfect squares: $\bigl(\tfrac12\bigr)^2, \bigl(\tfrac1{12}\bigr)^2, \bigl(\tfrac{1}{408}\bigr)^2$. Here is the reason, which is just algebra. If $x \cdot y = a$ and $x' = \tfrac{x+y}{2}$, then
 \[
@@ -114,18 +114,18 @@ For two numbers the inequality is the identity we already found: $\bigl(\tfrac{c
 Now apply it to the $n$ numbers $x, x, \ldots, x, y$ ($n-1$ copies of $x$). Their product is $x^{n-1} y = a$, so the $n$-th root of the product is exactly the root we want. Their average is $\tfrac{(n-1)x + y}{n} = x'$. So $x'$ is at least the root, and equals it only if $x = y$, that is, only if $x$ was already exact. \qed
 
 \begin{keyidea}
-After one step of Newton's method, the guess $x'$ is always above the root and its partner $\tfrac{a}{x'^{\,n-1}}$ is below it. Each step gives a guaranteed interval, and its width shrinks roughly like the square of the previous width.
+After one step of Newton's method, the guess $x'$ is always at or above the root and its partner $\tfrac{a}{x'^{\,n-1}}$ is at or below it. Each step gives a guaranteed interval, and near the root its width shrinks roughly like the square of the previous width.
 \end{keyidea}
 
 \section{Putting it together}
 
-Here is a complete procedure for trapping $\sqrt[n]{a}$ to any desired width $w$.
+Here is a complete procedure for trapping $\sqrt[n]{a}$ to any desired positive width $w$.
 \begin{enumerate}
   \item Choose any positive fraction $x$.
   \item Compute the partner $y = \tfrac{a}{x^{n-1}}$. The root is in $\ival{x}{y}$. If the width $|x - y|$ is at most $w$, stop.
   \item Replace $x$ by $\tfrac{(n-1)x + y}{n}$ and go back to step 2.
 \end{enumerate}
-In practice, round $x'$ to a nearby fraction with a short decimal before computing the partner: the partner rule works for \emph{any} guess, so rounding costs nothing in reliability and keeps the numbers small. For example, after $\tfrac{375047}{297675}$, use $x = 1.259921$ instead.
+Why must this stop? After the first step $x\ge y$ and each continuing step reduces $x$ by $(x-y)/n>w/n$. The positive guesses cannot keep dropping by this fixed amount forever. In practice, round $x'$ to a nearby fraction with a short decimal before computing the partner: the partner rule works for \emph{any} guess, so rounding costs nothing in reliability and keeps the numbers small. For example, after $\tfrac{375047}{297675}$, use $x = 1.259921$ instead. Keep the rounded guess positive and compute its partner exactly. A fixed precision can stall. Increase precision or return to exact steps if the bracket stops improving.
 
 \section{Comparing the three methods}
 
@@ -135,9 +135,9 @@ In practice, round $x'$ to a nearby fraction with a short decimal before computi
 & bisection & mediants & Newton \\
 \midrule
 per step & one $n$-th power & one $n$-th power, whole numbers only & one $(n-1)$-th power and one division \\
-gain per step & one binary digit & varies with the number & doubles the correct digits \\
-fractions used & powers of $2$ in the denominator & simplest possible & grow fast unless rounded \\
-works for & any \Yes/\No\ test & any \Yes/\No\ test & roots (and smooth equations, Appendix~A) \\
+gain per step & one binary digit & varies with the number & roughly doubles the digits near the root \\
+fractions used & dyadic from integer ends & simplest possible & grow fast unless rounded \\
+works for & a comparison test & a comparison test & roots (and smooth equations, Appendix~A) \\
 \bottomrule
 \end{tabular}
 \end{center}

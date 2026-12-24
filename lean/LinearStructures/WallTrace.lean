@@ -81,10 +81,10 @@ theorem axis_segIn : SegIn (affSpace Plane) axis where
 theorem axis_open {C : Cut Plane} (hC : C ∈ (affSpace Plane).W) :
     @IsOpen Q0 (Preorder.topology Q0) (axis ⁻¹' C.oppᶜ) := by
   obtain ⟨a, _, s, rfl⟩ := hC
-  letI : TopologicalSpace Q0 := Preorder.topology Q0
-  haveI : OrderTopology Q0 := ⟨rfl⟩
+  let : TopologicalSpace Q0 := Preorder.topology Q0
+  have : OrderTopology Q0 := ⟨rfl⟩
   have hc : Continuous (Subtype.val : Q0 → ℚ) :=
-    (Subtype.mono_coe _).continuous_of_denseRange (by
+    (Subtype.val_monotone _).continuous_of_denseRange (by
       have : range (Subtype.val : Q0 → ℚ) = {0}ᶜ := by ext q; simp
       rw [DenseRange, this]; exact dense_compl_singleton 0)
   have : axis ⁻¹' (hcut Plane a s).oppᶜ = {q | (a 0 : ℝ) * ((q.1 : ℚ) : ℝ) < s} := by
