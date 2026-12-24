@@ -1,6 +1,6 @@
 \chapter{The Diagonal of a Square}
 
-\section{A length we can draw but cannot name}
+\section{A length we can draw but cannot express as a fraction}
 
 Take a square tile with sides $1$ unit long and draw its diagonal. By the Pythagorean theorem the diagonal $d$ satisfies
 \[
@@ -26,17 +26,17 @@ Let us look. $\tfrac{3}{2}$ squared is $\tfrac{9}{4} = 2.25$, too big. $\tfrac{7
 There is no fraction $\tfrac{p}{q}$ with $\bigl(\tfrac{p}{q}\bigr)^2 = 2$.
 \end{fact}
 
-\noindent\emph{Proof.} Suppose there were one, and write it in lowest terms, so $p$ and $q$ are whole numbers with no common factor. Then $p^2 = 2q^2$. The right side is even, so $p^2$ is even, and so $p$ is even (the square of an odd number is odd). Write $p = 2k$. Then $4k^2 = 2q^2$, so $q^2 = 2k^2$, and by the same reasoning $q$ is even. Now $p$ and $q$ are both even, contradicting lowest terms. \qed
+\noindent\emph{Proof.} Suppose there were one, and write it in lowest terms, so $p$ and $q$ are positive integers with no common factor larger than one (take the absolute value of the fraction). Then $p^2 = 2q^2$. The right side is even, so $p^2$ is even, and so $p$ is even (the square of an odd number is odd). Write $p = 2k$. Then $4k^2 = 2q^2$, so $q^2 = 2k^2$, and by the same reasoning $q$ is even. Now $p$ and $q$ are both even, contradicting lowest terms. \qed
 
 Here is a second proof, worth knowing because it generalizes. In $p^2 = 2q^2$, count the factors of $2$ on each side. However many $2$'s divide $p$, twice as many divide $p^2$: an even number. On the right, $q^2$ also has an even number of $2$'s, and the extra factor makes the count odd. An even number cannot equal an odd number. \qed
 
 The second proof works for any whole number that is not a perfect square: $\sqrt{3}$, $\sqrt{5}$, $\sqrt{6}$, $\sqrt{8}$ are not fractions, because some prime appears an odd number of times in the number. Counting prime factors and asking whether each count is a multiple of $3$ shows that the cube root of $2$ is not a fraction, and in general:
 
 \begin{fact}
-If $a$ is a whole number that is not a perfect $n$-th power, then no fraction raised to the power $n$ equals $a$.
+For a positive integer $n$, if $a$ is a whole number that is not a perfect $n$-th power, then no fraction raised to the power $n$ equals $a$.
 \end{fact}
 
-The solutions manual has a complete proof. The Greek mathematicians knew the result for square roots around 400~BC, and legend has it that the discovery was unwelcome.
+The solutions manual has a complete proof. The proof uses the uniqueness of prime factorization.
 
 \section{But we can still answer questions}
 
@@ -44,7 +44,7 @@ So the diagonal is not a fraction. What, then, is it? Rather than answer directl
 \[
   d \text{ is in } \ival{a}{b} \quad\text{exactly when}\quad a^2 \le 2 \le b^2 .
 \]
-This works because for positive numbers, larger numbers have larger squares. If $d$ were bigger than $b$, then $d^2 = 2$ would be bigger than $b^2$, and similarly at the other end.
+This works because for positive numbers, larger numbers have larger squares. If $d$ were bigger than $b$, then $d^2 = 2$ would be bigger than $b^2$, and similarly at the other end. For arbitrary endpoints, put them in increasing order and discard the negative part of the interval before testing. If nothing remains, answer \No.
 
 \begin{example}
 Is $d$ in $\ival{1.41}{1.42}$? Compute $1.41^2 = 1.9881$ and $1.42^2 = 2.0164$. Since $1.9881 \le 2 \le 2.0164$, the answer is \Yes. Is $d$ in $\ival{1.42}{1.43}$? Since $1.42^2 = 2.0164 > 2$, the answer is \No.
@@ -72,7 +72,7 @@ In each case the number is described by a question we can always answer, even th
 
 Begin by having students hunt for a fraction whose square is $2$, by trial. Let them get close. The proof lands better after the search has failed a few times. The parity proof is short enough to reconstruct as a group, and asking ``does the same proof work for $\sqrt{4}$? where does it break?'' is a good check of understanding.
 
-Some students resist the conclusion: ``but $1.41421356\ldots$ is right there on my calculator.'' That is a good moment to ask what the calculator actually shows. It shows a fraction, $\tfrac{141421356}{100000000}$, whose square is not $2$. The calculator gives an interval in disguise.
+Some students resist the conclusion: ``but $1.41421356\ldots$ is right there on my calculator.'' That is a good moment to ask what the calculator actually shows. It shows a fraction, $\tfrac{141421356}{100000000}$, whose square is not $2$. If we know the calculator rounds correctly, half a unit in the last place on either side supplies an interval.
 
 \inratmath
 

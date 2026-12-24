@@ -61,7 +61,7 @@ $\tfrac{2}{1.4142} \approx 1.4142271$. Width about $0.0000271$.
 \problemgroup{Practice}
 
 \begin{problem}
-Start the Babylonian method for $\sqrt2$ at the bad guess $x = 10$. List the first five guesses (to four decimals). How many steps before the method ``catches on''?
+Start the Babylonian method for $\sqrt2$ at the bad guess $x = 10$. List the starting guess and the next five guesses (to four decimals). How many steps before the method ``catches on''?
 \end{problem}
 \begin{solution}
 $10, 5.1, 2.7461, 1.7372, 1.4442, 1.4145$. The early steps roughly halve the guess; once close, the digits start doubling. About four steps to get going.
@@ -85,7 +85,7 @@ The partner is below the root, so $x'$, the average of $x$ and the partner, is b
 Do two Newton steps for $\sqrt[5]{2}$ from $x = 1$. Round the second guess to three decimals before computing its partner, and give the final interval.
 \end{problem}
 \begin{solution}
-$y = 2$, $x' = \tfrac{4 + 2}{5} = \tfrac65$. Partner $\tfrac{2}{(6/5)^4} = \tfrac{625}{648} \approx 0.9645$. $x'' = \tfrac{4 \cdot 1.2 + 0.9645}{5} \approx 1.1529$; round to $x = 1.153$. Partner $\tfrac{2}{1.153^4} \approx 1.1317$, so $\ival{1.1316}{1.153}$. (A third step from $1.153$ gives $\ival{1.1485}{1.1488}$.)
+$y = 2$, $x' = \tfrac{4 + 2}{5} = \tfrac65$. Partner $\tfrac{2}{(6/5)^4} = \tfrac{625}{648} \approx 0.9645$. $x'' = \tfrac{4 \cdot 1.2 + 625/648}{5} \approx 1.1529$; round to $x = 1.153$. Partner $\tfrac{2}{1.153^4} \approx 1.1317$, so $\ival{1.1316}{1.153}$. (A third step from $1.153$ gives $\ival{1.1485}{1.1488}$.)
 \end{solution}
 
 \begin{problem}
@@ -117,16 +117,16 @@ Start below the root with $1.41421$, whose square is $1.9999899241$. Its partner
 \end{solution}
 
 \begin{problem}
-Newton's method for the reciprocal $\tfrac1a$ without division: show that if $x$ is a guess for $\tfrac1a$, then $x' = x(2 - ax)$ is a better guess, and test it for $a = 7$, $x = 0.1$.
+Newton's method for the reciprocal $\tfrac1a$ without division: show that if $a>0$ and the guess satisfies $0<\lvert 1-ax\rvert<1$, then $x' = x(2 - ax)$ is a better guess, and test it for $a = 7$, $x = 0.1$.
 \end{problem}
 \begin{solution}
-If $x = \tfrac{1}{a}(1 - e)$, then $ax = 1 - e$ and $x' = \tfrac1a(1-e)(1+e) = \tfrac1a(1 - e^2)$: the error is squared. For $a = 7$: $x' = 0.1 \cdot 1.3 = 0.13$, then $0.13 \cdot 1.09 = 0.1417$, then $0.1417 \cdot (2 - 0.9919) \approx 0.142848$, close to $\tfrac17 \approx 0.142857$.
+If $x = \tfrac{1}{a}(1 - e)$, then $ax = 1 - e$ and $x' = \tfrac1a(1-e)(1+e) = \tfrac1a(1 - e^2)$: the relative error is squared. This improves it only when $0<\lvert e\rvert<1$. For instance, $ax=3$ gives a worse guess. For $a = 7$: $x' = 0.1 \cdot 1.3 = 0.13$, then $0.13 \cdot 1.09 = 0.1417$, then $0.1417 \cdot (2 - 0.9919) \approx 0.142848$, close to $\tfrac17 \approx 0.142857$.
 \end{solution}
 
 \problemgroup{Challenge}
 
 \begin{problem}
-Prove the AM--GM inequality for four numbers using the two-number case twice. Then deduce it for three numbers by using four numbers $c_1, c_2, c_3, m$ where $m$ is the average of the three.
+Prove the AM--GM inequality for four numbers using the two-number case in two stages. Then deduce it for three numbers by using four numbers $c_1, c_2, c_3, m$ where $m$ is the average of the three.
 \end{problem}
 \begin{solution}
 For four: $\tfrac{c_1 + c_2 + c_3 + c_4}{4} = \tfrac12\bigl(\tfrac{c_1 + c_2}{2} + \tfrac{c_3 + c_4}{2}\bigr) \ge \sqrt{\tfrac{c_1+c_2}{2}\cdot\tfrac{c_3+c_4}{2}} \ge \sqrt{\sqrt{c_1c_2}\sqrt{c_3c_4}}$. For three: with $m = \tfrac{c_1+c_2+c_3}{3}$, the average of $c_1, c_2, c_3, m$ is $m$, so $m \ge \sqrt[4]{c_1c_2c_3 m}$, so $m^4 \ge c_1c_2c_3 m$, so $m^3 \ge c_1c_2c_3$. See the full proof below for all $n$.
@@ -154,21 +154,21 @@ After one step $x \ge$ root, so $x^n \ge a$ and $y \le x$; then $x' = \tfrac{(n-
 \end{solution}
 
 \begin{problem}
-The Babylonian guesses for $\sqrt2$ from $\tfrac32$ are $\tfrac32, \tfrac{17}{12}, \tfrac{577}{408}, \ldots$. These are every other convergent from Chapter~5, but only some of them. Which convergents appear, and why do they all satisfy $p^2 - 2q^2 = 1$?
+The Babylonian guesses for $\sqrt2$ from $\tfrac32$ are $\tfrac32, \tfrac{17}{12}, \tfrac{577}{408}, \ldots$. These are some convergents from Chapter~5. Which convergents appear, and why do they all satisfy $p^2 - 2q^2 = 1$?
 \end{problem}
 \begin{solution}
-They are the convergents $\tfrac{p}{q}$ with $p^2 - 2q^2 = +1$, at positions $2, 4, 8, \ldots$ in the list $\tfrac11, \tfrac32, \tfrac75, \tfrac{17}{12}, \ldots$. From $x = \tfrac pq$ with $p^2 - 2q^2 = 1$, the step gives $\tfrac{p^2 + 2q^2}{2pq}$, and $(p^2 + 2q^2)^2 - 2(2pq)^2 = (p^2 - 2q^2)^2 = 1$.
+Number the convergents from $1/1$ at position one. By Chapter~5 their successive pairs are the coefficients of $(1+\sqrt2)^j=p_j+q_j\sqrt2$, since multiplication by $1+\sqrt2$ sends $(p,q)$ to $(p+2q,p+q)$. The Babylonian step gives $(p^2+2q^2)/(2pq)$, the ratio for the square of this expression. Hence the index doubles, giving $2,4,8,16,\ldots$. The identity $(p^2+2q^2)^2-2(2pq)^2=(p^2-2q^2)^2=1$ proves the sign claim and ensures lowest terms.
 \end{solution}
 
 \begin{problem}
 Show that rounding the guess before computing the partner never breaks the method's guarantee, but can slow it down. What is a sensible amount of rounding?
 \end{problem}
 \begin{solution}
-The partner rule holds for every positive guess, so any rounded guess still yields a valid interval. Rounding adds an error about the size of the rounding, so round to about twice as many digits as the current interval guarantees: that keeps the doubling.
+The partner rule holds for every positive guess, so any positive rounded guess still yields a valid interval. Rounding adds an error about the size of the rounding, so round to about twice as many digits as the current interval guarantees: that keeps the doubling.
 \end{solution}
 
 \begin{problem}
-Newton's method applies to any equation $f(x) = 0$ with a formula from calculus (Appendix~A). For $f(x) = x^n - a$ the formula gives $x' = x - \tfrac{x^n - a}{n x^{n-1}}$. Show that this is the same as the weighted average in the chapter.
+Newton's method can be tried on a differentiable equation $f(x) = 0$ with a formula from calculus (Appendix~A). For $f(x) = x^n - a$ the formula gives $x' = x - \tfrac{x^n - a}{n x^{n-1}}$. Show that this is the same as the weighted average in the chapter.
 \end{problem}
 \begin{solution}
 $x - \tfrac{x^n - a}{nx^{n-1}} = \tfrac{nx^n - x^n + a}{nx^{n-1}} = \tfrac{(n-1)x}{n} + \tfrac{a}{nx^{n-1}} = \tfrac{(n-1)x + y}{n}$.
@@ -182,7 +182,7 @@ The equation is equivalent (for $x > 0$) to $x = 1 + \tfrac1x$. Partners: $x = 1
 \end{solution}
 
 \begin{problem}
-Explain why Newton's method, started at a fraction that is not the root, never lands exactly on the root, even when the root is a fraction such as $\tfrac32 = \sqrt{\tfrac94}$. Compare with the mediant method.
+Explain why Newton's method, for positive $n$-th roots ($n\ge2$), started at a positive fraction that is not the root, never lands exactly on the root, even when the root is a fraction such as $\tfrac32 = \sqrt{\tfrac94}$. Compare with the mediant method.
 \end{problem}
 \begin{solution}
 By AM--GM, the new guess equals the root only when $x = y$, that is, only when the old guess was already the root. So from any other starting point every guess differs from the root, although the intervals close in on it very fast. The mediant method, by contrast, lands exactly on a fraction root after finitely many tests (Problem~\ref{p:mediant-finds}).
@@ -194,14 +194,14 @@ By AM--GM, the new guess equals the root only when $x = y$, that is, only when t
 Before calculators, engineers found square roots by the Babylonian method. Find $\sqrt{30}$ to four decimal places starting from $x = 5.5$.
 \end{problem}
 \begin{solution}
-Partner $\tfrac{30}{5.5} \approx 5.4545$, $x' \approx 5.47727$, partner $\approx 5.47718$. So $\sqrt{30}$ is in $\ival{5.47718}{5.47728}$, about $5.4772$.
+The first average is $\tfrac{241}{44}$, with partner $\tfrac{1320}{241}$. This gives $\ival{5.47717}{5.47728}$ after rounding outward. One more step gives a bracket inside $\ival{5.4772255}{5.4772256}$, so the four-place answer is $5.4772$.
 \end{solution}
 
 \begin{problem}
 A square field has area $2000$~m$^2$. Use one Babylonian step from $45$ to trap its side.
 \end{problem}
 \begin{solution}
-Partner $\tfrac{2000}{45} \approx 44.444$; $x' \approx 44.722$; partner $\approx 44.721$. Side in $\ival{44.720}{44.723}$~m.
+Partner $\tfrac{2000}{45} \approx 44.444$; $x' \approx 44.722$; partner $\approx 44.7205$. Side in $\ival{44.720}{44.723}$~m.
 \end{solution}
 
 \begin{problem}
@@ -215,14 +215,14 @@ $x' = 0.7(1.5 - 0.49) = 0.707$. $x'' = 0.707(1.5 - 0.499849) \approx 0.7071068$,
 A bank quotes an annual rate that compounds to $1.2$ times the money in $3$ years. Find the yearly factor $\sqrt[3]{1.2}$ with one Newton step from $1.06$.
 \end{problem}
 \begin{solution}
-$y = \tfrac{1.2}{1.06^2} \approx 1.06800$; $x' = \tfrac{2 \cdot 1.06 + 1.068}{3} \approx 1.062667$; partner $\tfrac{1.2}{1.062667^2} \approx 1.062642$, so the factor is in $\ival{1.062641}{1.062667}$. So about $6.27\%$ per year.
+Using the exact partner $y=1.2/1.06^2$, the average is $x'=(2\cdot1.06+y)/3\approx1.06266524$. Its partner is approximately $1.06264522$, giving $\ival{1.062645}{1.062666}$. A further step gives $\ival{1.06265856}{1.06265858}$, or about $6.27\%$ growth per year.
 \end{solution}
 
 \begin{problem}
 The geometric mean of growth rates gives the average growth. A city grew by factors $1.10$, $1.02$, $1.05$ over three years. Find the average factor $\sqrt[3]{1.10 \cdot 1.02 \cdot 1.05}$ and compare with the arithmetic mean. Which inequality guarantees which is larger?
 \end{problem}
 \begin{solution}
-Product $1.1781$. Arithmetic mean $1.0567$. Newton from $1.0567$: $y = \tfrac{1.1781}{1.0567^2} \approx 1.05506$, $x' \approx 1.05615$, partner $\approx 1.056154$. Geometric mean about $1.0561$, smaller, as AM--GM guarantees.
+Product $1.1781$. Arithmetic mean about $1.0567$. Newton from $1.0567$: $y = \tfrac{1.1781}{1.0567^2} \approx 1.05506$, $x' \approx 1.05615$, partner $\approx 1.056154$. Geometric mean about $1.05615$, smaller, as AM--GM guarantees.
 \end{solution}
 
 \begin{problem}
@@ -236,7 +236,7 @@ Area $3600$, side exactly $60$~cm. (The partner of $60$ is $60$: a perfect squar
 A box with square base and height equal to the base side must hold $5$~L ($5000$~cm$^3$). Find the side to $0.1$~mm with Newton's method from $17$.
 \end{problem}
 \begin{solution}
-$\sqrt[3]{5000}$: $y = \tfrac{5000}{289} \approx 17.301$, $x' \approx 17.1003$, partner $\approx 17.0986$. Side in $\ival{17.098}{17.101}$, about $17.10$~cm. One more step settles the tenth of a millimetre at $17.0998$.
+$\sqrt[3]{5000}$: $y = \tfrac{5000}{289} \approx 17.301$, $x' \approx 17.1003$, partner $\approx 17.0986$. Side in $\ival{17.098}{17.101}$, about $17.10$~cm. The whole bracket already rounds to $171.0$~mm. A further step gives about $17.0998$~cm.
 \end{solution}
 
 \begin{problem}
@@ -257,5 +257,5 @@ $\sqrt{10000} = 100$~mm, versus the arithmetic mean $125$~mm.
 A sound engineer needs the frequency ratio $2^{1/12}$. Starting from $1.06$, do one Newton step for the 12th root of $2$, using $1.06^{11} \approx 1.8983$.
 \end{problem}
 \begin{solution}
-$y = \tfrac{2}{1.8983} \approx 1.05357$; $x' = \tfrac{11 \cdot 1.06 + 1.05357}{12} \approx 1.059464$. Partner would need $x'^{11}$; the interval from the first pair is $\ival{1.05357}{1.06}$, and $x' \approx 1.05946$ is already correct to five decimals ($2^{1/12} \approx 1.059463$).
+Using the full power, $y=2/1.06^{11}\approx1.05357505$ and $x'=(11\cdot1.06+y)/12\approx1.05946459$. Its partner $2/(x')^{11}\approx1.05944667$ gives the outward bracket $\ival{1.059446}{1.059465}$. More precision in the final answer needs another check.
 \end{solution}

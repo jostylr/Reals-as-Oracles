@@ -4,7 +4,7 @@ This appendix explains, for readers who know some calculus, where Newton's metho
 
 \section{Newton's method as following a tangent line}
 
-To solve $f(x) = 0$, start from a guess $x$. Near $x$, the graph of $f$ is close to its tangent line, which passes through $(x, f(x))$ with slope $f'(x)$. The tangent line crosses zero at
+To solve $f(x) = 0$, start from a guess $x$. Near $x$, the graph of $f$ is close to its tangent line, which passes through $(x, f(x))$ with slope $f'(x)$. Provided $f'(x)\ne0$, the tangent line crosses zero at
 \[
   x' = x - \frac{f(x)}{f'(x)} .
 \]
@@ -22,7 +22,7 @@ Newton's method takes this crossing as the next guess.
 \end{tikzpicture}
 \end{center}
 
-For $f(x) = x^n - a$, the derivative is $f'(x) = n x^{n-1}$ and
+For $a,x>0$ and integer $n\ge2$, take $f(x) = x^n - a$. The derivative is $f'(x) = n x^{n-1}$ and
 \[
   x' = x - \frac{x^n - a}{n x^{n-1}} = \frac{(n-1)\,x}{n} + \frac{a}{n\,x^{n-1}} = \frac{(n-1)\,x + y}{n},
 \]
@@ -34,11 +34,11 @@ The curve $f(x) = x^n - a$ is convex for $x > 0$ (its second derivative $n(n-1)x
 
 \section{Why the digits double}
 
-Let $r$ be the root and write $e = x - r$ for the error. Taylor's theorem gives $f(r) = f(x) - f'(x)\,e + \tfrac12 f''(\xi)\,e^2$ for some $\xi$ between $r$ and $x$. Since $f(r) = 0$,
+Assume $f$ is twice continuously differentiable near a simple root $r$ with $f'(r)\ne0$ and write $e = x - r$ for the error. Taylor's theorem gives $f(r) = f(x) - f'(x)\,e + \tfrac12 f''(\xi)\,e^2$ for some $\xi$ between $r$ and $x$. Since $f(r) = 0$,
 \[
   x' - r = x - \frac{f(x)}{f'(x)} - r = e - \frac{f(x)}{f'(x)} = \frac{f''(\xi)}{2 f'(x)}\, e^2 .
 \]
-So the new error is a constant times the square of the old one. When the error is $10^{-k}$, the next is about $10^{-2k}$: the number of correct digits roughly doubles. For $\sqrt2$, the constant is about $\tfrac{2}{2 \cdot 2\sqrt2} \approx 0.35$.
+Near $r$ the multiplier tends to $f''(r)/(2f'(r))$. Thus the new absolute error is bounded by a constant times the square of the old one. When the error is $10^{-k}$, the next is about $10^{-2k}$: the number of correct digits roughly doubles. For $\sqrt2$, the constant is about $\tfrac{2}{2 \cdot 2\sqrt2} \approx 0.35$.
 
 \section{Newton's method with guaranteed intervals}
 

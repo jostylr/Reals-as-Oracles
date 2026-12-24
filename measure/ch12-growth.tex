@@ -23,7 +23,7 @@ $8760$ (hourly) & $2.71813$ & $2.71844$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-More frequent payments give more money, but the gains shrink. The second column, $U_n$, is the first multiplied by one more factor $1 + \tfrac1n$, and it \emph{decreases}. Every number in the first column is below every number in the second.
+The table gives nearest approximations, so use the exact powers for bounds. More frequent payments give more money, but the gains shrink. The upper column, $U_n$, is the lower column multiplied by one more factor $1 + \tfrac1n$, and it \emph{decreases}. Every number in the lower column is below every number in the upper column.
 
 \begin{fact}
 $L_n$ increases with $n$, $U_n$ decreases with $n$, and $L_n < U_m$ for all $n, m$.
@@ -33,7 +33,7 @@ $L_n$ increases with $n$, $U_n$ decreases with $n$, and $L_n < U_m$ for all $n, 
 
 \section{The oracle for \texorpdfstring{$e$}{e}}
 
-So the intervals $\ival{L_n}{U_n}$ all overlap, and their widths $U_n - L_n = \tfrac{L_n}{n} < \tfrac{3}{n}$ shrink to zero. By Chapter~7 they define a real number.
+So the intervals $\ival{L_n}{U_n}$ all overlap, and their widths $U_n - L_n = \tfrac{L_n}{n} < \tfrac{3}{n}$ shrink to zero. Here $L_n<U_5=(6/5)^6<3$. By Chapter~7 they define a real number.
 
 \begin{definition}
 The number $e$ is the real number whose \Yes\ intervals are those that overlap every $\ival{L_n}{U_n}$.
@@ -47,7 +47,7 @@ Expanding $\bigl(1 + \tfrac1n\bigr)^n$ by the binomial theorem and letting $n$ g
 \[
   e = 1 + 1 + \frac{1}{2!} + \frac{1}{3!} + \frac{1}{4!} + \cdots,
 \]
-where $k! = 1 \times 2 \times \cdots \times k$. To turn this into intervals, we need to bound what is left after stopping. If we stop after the term $\tfrac{1}{k!}$, the rest is
+where $0!=1$ and $k! = 1 \times 2 \times \cdots \times k$. To turn this into intervals, we need to bound what is left after stopping. For $k\ge1$, if we stop after the term $\tfrac{1}{k!}$, the rest is
 \[
   \frac{1}{(k+1)!} + \frac{1}{(k+2)!} + \cdots
   = \frac{1}{k!}\Bigl(\frac{1}{k+1} + \frac{1}{(k+1)(k+2)} + \cdots\Bigr)
@@ -78,10 +78,10 @@ At an interest rate $r$ (as a fraction per year), compounded $n$ times, \$$1$ gr
 \[
   e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots
 \]
-gives intervals in the same way. For $0 < x \le 1$ the tail after the term $\tfrac{x^k}{k!}$ is less than $\tfrac{x^{k+1}}{(k+1)!} \cdot \tfrac{1}{1 - x/(k+2)}$, by the same geometric comparison.
-
+gives intervals in the same way. For $x>0$ take $k$ large enough that $k+2>x$. After $x^k/k!$ the tail lies between zero and $\frac{x^{k+1}}{(k+1)!}/(1-x/(k+2))$, by geometric comparison. For $x<0$ take the reciprocal of the bracket for $-x$. At zero the answer is $1$.
+\par Why does the series give the right power? For $x=p/q>0$ expand $(1+x/n)^n$. Each term is at most $x^j/j!$ and, for fixed $j$, approaches it as the factors $1-i/n$ approach $1$. First cut off the series where the tail bound is small, then take $n$ large for those finitely many terms. This proves convergence to the series. Along $n=pm$ the same amounts are $L_{qm}^{p/q}$, approaching $e^{p/q}$ by continuity of positive roots. For negative $x$, the absolute tail is bounded by the positive tail for $|x|$, so the expansion still converges to the series. For $x=-p/q$ and $n=pm$ with $qm>1$, the amounts are $(1/U_{qm-1})^{p/q}$ and hence approach $e^{-p/q}$.
 \begin{example}
-$e^{0.05}$, the growth factor for one year at $5\%$ compounded continuously: $1 + 0.05 + 0.00125 + 0.0000208 = 1.0512708$, with tail less than $3 \times 10^{-7}$. So $e^{0.05}$ is in $\ival{1.0512708}{1.0512711}$, compared with $1.05$ for yearly compounding.
+For $5\%$ continuous growth, put $x=1/20$. The sum through $x^3/3!$ is $50461/48000$ and the remaining tail is below $(1/20)^4/(24(1-1/100))$. Thus $e^{0.05}$ lies in $\ival{1.0512708}{1.0512711}$, compared with $1.05$ for yearly compounding.
 \end{example}
 
 \section{Doubling times and logarithms}
@@ -90,7 +90,7 @@ How long does it take money at $5\%$ continuous interest to double? We need $t$ 
 \[
   \ln 2 \text{ is in } \ival{a}{b} \quad\text{exactly when}\quad e^a \le 2 \le e^b,
 \]
-since $e^x$ increases. Using the series: $e^{0.69} \approx 1.99372 < 2$ and $e^{0.7} \approx 2.01375 > 2$, so $\ln 2$ is in $\ival{0.69}{0.70}$. Narrower: $e^{0.693} \approx 1.99971$ and $e^{0.694} \approx 2.00171$, so $\ln 2$ is in $\ival{0.693}{0.694}$.
+using the familiar fact that the exponential is continuous and strictly increasing from zero to arbitrarily large values. This specifies the exact answers mathematically. Comparing by successive brackets alone terminates when both endpoint powers differ from $2$. For $\ln 2$ equality at a rational endpoint $p/q>0$ would require $e^p=2^q$, excluded by the classical theorem that $e$ is transcendental (beyond this book). Irrationality alone would not suffice for this argument. Using the series: $e^{0.69} \approx 1.99372 < 2$ and $e^{0.7} \approx 2.01375 > 2$, so $\ln 2$ is in $\ival{0.69}{0.70}$. Narrower: $e^{0.693} \approx 1.99971$ and $e^{0.694} \approx 2.00171$, so $\ln 2$ is in $\ival{0.693}{0.694}$.
 
 The doubling time is $\tfrac{\ln 2}{r}$, about $\tfrac{0.693}{r}$. With $r$ in percent, that is about $\tfrac{69.3}{\text{percent}}$, which bankers round to the \emph{rule of 70}: at $5\%$, money doubles in about $14$ years.
 

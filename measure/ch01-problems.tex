@@ -150,7 +150,7 @@ $\tfrac1x$ is in $\ival{\tfrac14}{\tfrac12}$. For $x - \tfrac1x$: as $x$ increas
 If $x$ is in $\ival{1}{2}$, trapping $x - x$ by treating the two copies of $x$ separately gives $\ival{-1}{1}$, although $x - x = 0$. Explain what went wrong and what it suggests about rewriting expressions before computing with intervals.
 \end{problem}
 \begin{solution}
-The rule ``smallest minus largest'' assumes the two inputs can vary independently. Here they are the same number, so the true range is just $0$. Simplifying an expression so each uncertain quantity appears once gives the tightest intervals. This is called the dependency problem and returns in Chapter~8.
+The rule ``smallest minus largest'' assumes the two inputs can vary independently. Here they are the same number, so the true range is just $0$. Combining repeated occurrences of the same input can give a much tighter interval. This is called the dependency problem and returns in Chapter~8.
 \end{solution}
 
 \begin{problem}
@@ -164,7 +164,7 @@ Suppose $a \le b$ and let $m = \tfrac{a+b}{2}$. Then $m - a = \tfrac{b-a}{2} \ge
 In a twenty-questions game on lengths between $0$ and $1$, a player may ask about any interval, not just halves. Is there any strategy that pins the length to width $\tfrac{1}{100}$ in fewer than $7$ questions, no matter what the answers are? Explain.
 \end{problem}
 \begin{solution}
-No. Each answer at best splits the current set of possibilities into two parts, one of which the answerer can choose. After $6$ questions, some sequence of answers leaves a set of total length at least $\tfrac{1}{2^6} = \tfrac{1}{64} > \tfrac{1}{100}$, too much to fit in an interval of width $\tfrac1{100}$. A careful version of this argument counts the widths: if a question splits an interval into two parts of widths $u$ and $v$ with $u + v$ at least the starting width, the worse answer leaves at least half.
+No. Six questions give at most $2^6=64$ answer sequences, even if each question depends on previous answers. If each sequence guaranteed a final bracket of width at most $\tfrac1{100}$, those brackets together could cover at most $64/100$ of the unit interval. This argument still works when a \No\ answer leaves two separate pieces.
 \end{solution}
 
 \begin{problem}
@@ -184,7 +184,7 @@ A reading of $250$ to the nearest $5$~g means the mass is in $\ival{247.5}{252.5
 \end{solution}
 
 \begin{problem}
-A car's speedometer reads $60$~mph and is accurate to within $3\%$. Write the true speed as an interval. How long, in minutes, would it take to travel $30$~miles at that speed?
+A car's speedometer reads $60$~mph and is accurate to within $3\%$ of the displayed speed. Write the true speed as an interval. How long, in minutes, would it take to travel $30$~miles at that speed?
 \end{problem}
 \begin{solution}
 Speed in $\ival{58.2}{61.8}$~mph. Time is distance over speed, which decreases as speed increases: between $30/61.8$ and $30/58.2$ hours, that is about $\ival{29.13}{30.93}$ minutes.
@@ -215,11 +215,11 @@ Area in $\ival{15.12}{15.91}$~m$^2$. To be sure, cover $15.91$: $15.91/1.5 \appr
 A runner's 400~m lap is timed by hand as $62.4$~s, and hand timing is good to $\pm 0.2$~s. Trap the runner's average speed in m/s.
 \end{problem}
 \begin{solution}
-Time in $\ival{62.2}{62.6}$~s, so speed in $\ival{400/62.6}{400/62.2}$, about $\ival{6.390}{6.431}$~m/s.
+Time in $\ival{62.2}{62.6}$~s, so speed in $\ival{400/62.6}{400/62.2}$, rounded outward to $\ival{6.389}{6.431}$~m/s.
 \end{solution}
 
 \begin{problem}
-Two thermometers in the same room read $21.4 \pm 0.3^\circ$C and $22.0 \pm 0.2^\circ$C. Are they consistent? If so, what is the best interval for the temperature?
+Two thermometers measuring the same temperature read $21.4 \pm 0.3^\circ$C and $22.0 \pm 0.2^\circ$C. Are they consistent? If so, what is the best interval for the temperature?
 \end{problem}
 \begin{solution}
 The intervals are $\ival{21.1}{21.7}$ and $\ival{21.8}{22.2}$. They do not overlap, so at least one thermometer is off by more than claimed.
@@ -233,15 +233,15 @@ Measuring eastward from the first point: the first says $\ival{-5}{5}$, the seco
 \end{solution}
 
 \begin{problem}
-A sheet of paper is $0.1$~mm thick, to within $0.005$~mm. A ream has $500$ sheets. Trap the height of the ream. Then explain how measuring the ream gives a better interval for one sheet than measuring one sheet directly.
+A sheet of paper is $0.1$~mm thick, to within $0.005$~mm. A ream has $500$ sheets. Trap the height of the ream. Then explain how measuring the ream can give a better interval for the average thickness. Ignore air gaps and compression.
 \end{problem}
 \begin{solution}
-Height in $\ival{47.5}{52.5}$~mm. Conversely, if the ream is measured with a ruler as $\ival{50}{51}$~mm, one sheet is in $\ival{0.100}{0.102}$~mm, a width of $0.002$~mm, far better than any ruler gives for one sheet. Measuring many copies and dividing narrows the interval.
+Height in $\ival{47.5}{52.5}$~mm. Conversely, if the ream is measured with a ruler as $\ival{50}{51}$~mm, the average thickness is in $\ival{0.100}{0.102}$~mm, a width of $0.002$~mm, far better than any ruler gives for one sheet. This bounds each sheet individually only if the sheets have equal thickness.
 \end{solution}
 
 \begin{problem}
-A survey finds a field's length to be $\ival{100.0}{100.5}$~m. The plan needs the length to within $0.1$~m. Suggest how the surveyor might narrow the interval, and explain why repeated measurements with the same tool can only help if they are combined by overlap.
+A survey finds a field's length to be $\ival{100.0}{100.5}$~m. The plan needs the length to within $0.1$~m. Suggest how the surveyor might narrow the interval, and explain why intersecting repeated guaranteed brackets may help or may leave the width unchanged.
 \end{problem}
 \begin{solution}
-Use a finer instrument or measure in shorter sections and add them. With repeated honest measurements, the true length lies in every interval, hence in their common overlap. The overlap can be narrower than any single reading when the readings are offset from one another.
+Use a finer instrument with a total error bound of $0.1$~m or less. Adding uncertain sections adds their widths, so subdivision alone gives no guarantee. With repeated honest measurements, the true length lies in every interval, hence in their common overlap. The overlap can be narrower than any single reading when the readings are offset from one another.
 \end{solution}

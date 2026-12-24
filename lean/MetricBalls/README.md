@@ -6,6 +6,8 @@ Spaces with Families of Balls). It uses only Mathlib. See the project README for
 Statement numbers are those of the built PDF: theorems are numbered 1 to 8 through the paper;
 propositions, lemmas and corollaries each have their own counter within a section.
 
+The local test allowing exceptions at selected roots is a written argument.
+
 ## What was found
 
 The mathematics holds up. One statement needed a change of wording, made in the `.tex` in this

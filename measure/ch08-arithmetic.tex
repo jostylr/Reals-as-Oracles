@@ -32,7 +32,7 @@ Since $\sqrt2$ is in $\ival{1.41}{1.42}$ and $\sqrt3$ is in $\ival{1.73}{1.74}$,
 The oracle of $x + y$ answers \Yes\ for $\ival{a}{b}$ exactly when $\ival{a}{b}$ overlaps $I + J$ for every \Yes\ interval $I$ of $x$ and every \Yes\ interval $J$ of $y$.
 \end{definition}
 
-Generate differences and products similarly. For division use only denominator intervals excluding zero. For a nonzero denominator, refinement eventually finds one, after which we can intersect every later enclosure with it. Any two evaluations overlap by choosing one common rational in the two intervals for each input. On bounded inputs the width of a product tends to zero with the input widths, and reciprocation away from zero multiplies widths by at most $1/m^2$ when absolute values are at least $m>0$. This gives the same construction at every stage of a defined expression.
+Generate differences and products similarly. For division use only denominator intervals excluding zero. For a nonzero denominator, refinement eventually finds one, after which we can intersect every later enclosure with it. Any two evaluations overlap by choosing one common rational in the two intervals for each input. The proof of Problem~\ref{p:family-real} works for any such family with arbitrarily small widths. Every step there uses only individual brackets and the availability of a narrow enough one. On bounded inputs the width of a product tends to zero with the input widths, and reciprocation away from zero multiplies widths by at most $1/m^2$ when absolute values are at least $m>0$. This gives the same construction at every stage of a defined expression.
 
 The definition is clean, but how do we \emph{use} it? In practice:
 \begin{itemize}
@@ -47,26 +47,26 @@ Is $\sqrt2 + \sqrt3$ in $\ival{3.14}{3.15}$? From $\ival{1.41}{1.42}$ and $\ival
 
 \section{When an irrational times itself is rational}
 
-For two \Yes\ intervals of $\sqrt2$, their intersection is \Yes. Its square contains $2$ by the direct test, so the product of the original intervals contains $2$. Products shrink arbitrarily far, hence any closed interval missing $2$ misses some product. This proves $\sqrt2\times\sqrt2=2$. Ordinary brackets straddling the root can still give products straddling $2$ forever, leaving the question about $\ival{2}{3}$ open to narrowing alone.
+Intersect two \Yes\ intervals of $\sqrt2$ with each other and with $\ival12$. This gives a positive \Yes\ interval. Its square contains $2$ by the direct test, so the product of the original intervals contains $2$. Products shrink arbitrarily far, hence any closed interval missing $2$ misses some product. This proves $\sqrt2\times\sqrt2=2$. The proof uses the root equation as well as the widths.
 
 But notice what the practical method does with the question ``is $\sqrt2 \times \sqrt2$ in $\ival{2}{3}$?''. Every product interval straddles $2$, so it is never inside $\ival{2}{3}$ and never disjoint from it. The finite method never finishes, even though the answer (\Yes) is certain. Here we know the answer by algebra; in general we may not. Chapter~9 takes this seriously.
 
 \section{How much accuracy do the inputs need?}
 
-Uncertainty grows when we compute, so it pays to plan. Suppose $x$ is known to within $u$ (its interval has radius $u$) and $y$ to within $v$.
+Uncertainty can grow when we compute. Let $x,y$ denote the centers of the two brackets and $u,v$ their radii.
 \begin{itemize}
   \item $x + y$ and $x - y$ are known to within $u + v$.
-  \item $x \times y$ is known to within about $|y|\,u + |x|\,v$, plus the small term $uv$.
-  \item $1/x$ is known to within about $u / x^2$, when $x$ is not near $0$.
+  \item $x \times y$ is known to within $|y|\,u + |x|\,v$, plus the term $uv$.
+  \item $1/x$ as an estimate for the reciprocal has error at most $u/(|x|(|x|-u))$ when $|x|>u$, by subtracting the reciprocals. For small $u/|x|$ this is about $u/x^2$.
 \end{itemize}
 
 \begin{example}
-Take $u=v=0.0001$. Multiplying $\ival{1.4142}{1.4143}$ by $\ival{1.7320}{1.7321}$ gives $\ival{2.4493944}{2.44970903}$. Its width is below $0.0005$, yet it straddles the rounding boundary $2.4495$. Since $2.4495^2=6.00005025>6$, we can now certify that $\sqrt6$ rounds to $2.449$.
+Take widths $0.0001$, so $u=v=0.00005$. Multiplying $\ival{1.4142}{1.4143}$ by $\ival{1.7320}{1.7321}$ gives $\ival{2.4493944}{2.44970903}$. Its width is below $0.0005$, yet it straddles the rounding boundary $2.4495$. Since $2.4495^2=6.00005025>6$, we can now certify that $\sqrt6$ rounds to $2.449$.
 \end{example}
 
 \section{Why decimals are awkward}
 
-Try squaring $\tfrac19 = 0.111\ldots$ in decimals. Using two places, $0.11^2 = 0.0121$. Using three, $0.111^2 = 0.012321$. Using four, $0.012343\ldots$. The true answer is $\tfrac{1}{81} = 0.012345679012\ldots$, and each truncation changes digits we had already written down. You cannot write the decimal of the product from left to right, because a later digit of the inputs can carry into an earlier digit of the result.
+Try squaring $\tfrac19 = 0.111\ldots$ in decimals. Using two places, $0.11^2 = 0.0121$. Using three, $0.111^2 = 0.012321$. Using four, $0.1111^2=0.01234321$. The true answer is $\tfrac{1}{81} = 0.012345679012\ldots$, and each truncation changes digits we had already written down. You can print a digit as soon as the whole enclosure guarantees it. No fixed number of extra input places always suffices, since later digits can change an earlier output digit at a boundary.
 
 Intervals make the situation honest. From $\ival{0.111}{0.112}$ we get $\ival{0.012321}{0.012544}$: we know $0.012$ and not yet the next digit. And with fractions there is no problem at all: $\tfrac19 \times \tfrac19 = \tfrac{1}{81}$ exactly. This is one reason this book prefers fractions and intervals over long decimals.
 
@@ -74,7 +74,7 @@ Intervals make the situation honest. From $\ival{0.111}{0.112}$ we get $\ival{0.
 
 Interval arithmetic treats each appearance of a number as independent. For $x$ in $\ival{1}{2}$, it computes $x - x$ as $\ival{1}{2} - \ival{1}{2} = \ival{-1}{1}$, although $x - x = 0$. The answer is still correct (it contains $0$) but wasteful. Similarly $x(1 - x)$ with $x$ in $\ival{0}{1}$ gives $\ival{0}{1} \times \ival{0}{1} = \ival{0}{1}$, while the true range is $\ival{0}{\tfrac14}$.
 
-Two remedies: rewrite the expression so each uncertain number appears once ($x(1-x) = \tfrac14 - (x - \tfrac12)^2$), or split the input interval into pieces and combine the results. Either way, narrowing the inputs always narrows the output, so for real numbers (which have arbitrarily narrow \Yes\ intervals) the dependency problem costs work but never correctness.
+Two remedies: rewrite the expression so each uncertain number appears once ($x(1-x) = \tfrac14 - (x - \tfrac12)^2$), or split the input interval into pieces and combine the results. Use the true square range when the argument crosses zero. Shrinking nested inputs cannot enlarge the output bracket and may leave it unchanged. As all input widths tend to zero, so does the width of every defined expression, so for real numbers (which have arbitrarily narrow \Yes\ intervals) the dependency problem costs work but never correctness.
 
 \section{The laws of arithmetic}
 

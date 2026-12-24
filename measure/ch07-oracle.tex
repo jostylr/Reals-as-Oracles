@@ -36,7 +36,7 @@ If some singleton $\ival{q}{q}$ is \Yes, the real number is \emph{rational} and 
 Each rule says something we already believe about a single quantity.
 \begin{itemize}
   \item \emph{Existence}: the number is somewhere. We can start the search.
-  \item \emph{Consistency}: a wider net still catches it. This is what lets us stop worrying about large intervals: once we know a small one, we know all the big ones.
+  \item \emph{Consistency}: a wider net still catches it. This is what lets us stop worrying about large intervals: once we know a small one, we know all its supersets among the intervals.
   \item \emph{Separation}: cutting a \Yes\ interval at a point tells us which side the number is on, unless the number is the cut point itself. This is the step that every method in Part~II used.
   \item \emph{Singular}: the number is not two fractions at once.
   \item \emph{Inward}: if the number is not the endpoint $a$, then it is genuinely away from $a$; some fraction fits between them. This rules out ``a number infinitely close to $a$ but not equal to it''.
@@ -75,7 +75,7 @@ To see that every rule is needed, here are rules that break exactly one of them.
   \item[No Inward.] ``\Yes\ when $a \le 0 < b$'' (with $a < b$). So $\ival{-1}{1}$ is \Yes, $\ival{0}{1}$ is \Yes, but $\ival{0}{0}$ is \No, and no $\ival{c}{1}$ with $c > 0$ is \Yes. This rule describes a number that is bigger than $0$ but smaller than every positive fraction, an ``infinitesimal''. Inward is the rule that keeps such things out.
 \end{description}
 
-The solutions manual checks that each fake rule satisfies the other four rules.
+The solutions manual checks the remaining rules. Remember that either endpoint can play the role of $a$ in Inward.
 
 \section{What the rules give us}
 
@@ -100,7 +100,7 @@ For the second assertion see the proof in the solutions. Once a disjoint pair ex
 
 \section{From methods to oracles}
 
-Part~II produced \emph{sequences} of shrinking intervals: bisection's halves, the mediant intervals, Newton's guess--partner pairs. Each sequence has every interval overlapping every other, with widths going to zero. Any such sequence defines an oracle:
+Part~II produced \emph{sequences} of shrinking intervals: bisection's halves, the mediant intervals, Newton's guess--partner pairs. Drop the initial infinity marker and repeat a singleton forever if a method stops at equality. Each sequence has every interval overlapping every other, with widths going to zero. Any such sequence defines an oracle:
 \begin{center}
   \emph{Answer \Yes\ for $\ival{a}{b}$ exactly when $\ival{a}{b}$ overlaps every interval in the sequence.}
 \end{center}

@@ -48,7 +48,7 @@ $2^3 = 8$, $2.2^3 = 10.648$, $2.1^3 = 9.261$: $\ival{2.1}{2.2}$. $2.15^3 \approx
 Flip the interval $\ival{1.41}{1.42}$ for $\sqrt2$ to get an interval for $\tfrac{1}{\sqrt2}$. Check it with the direct test for $\sqrt{0.5}$.
 \end{problem}
 \begin{solution}
-$\ival{\tfrac{1}{1.42}}{\tfrac{1}{1.41}} \approx \ival{0.70423}{0.70922}$. Squares: $\tfrac{1}{1.42^2} = \tfrac{1}{2.0164} < 0.5$ and $\tfrac{1}{1.41^2} = \tfrac{1}{1.9881} > 0.5$, \Yes.
+$\ival{\tfrac{1}{1.42}}{\tfrac{1}{1.41}} \approx \ival{0.70422}{0.70922}$. Squares: $\tfrac{1}{1.42^2} = \tfrac{1}{2.0164} < 0.5$ and $\tfrac{1}{1.41^2} = \tfrac{1}{1.9881} > 0.5$, \Yes.
 \end{solution}
 
 \begin{problem}
@@ -103,7 +103,7 @@ Two tests reduce the width by a factor of $3$, so each test buys a factor $\sqrt
 \end{solution}
 
 \begin{problem}
-Decimal search uses up to $9$ tests per digit (often fewer). Bisection gains a digit in about $3.3$ tests. Explain where $3.3$ comes from.
+Decimal search uses up to $9$ tests per digit (often fewer). Bisection reduces the width by a factor of ten in about $3.3$ tests. Explain where $3.3$ comes from.
 \end{problem}
 \begin{solution}
 A digit is a factor of $10$. Each bisection test is a factor of $2$, and $2^k = 10$ when $k = \log_2 10 \approx 3.32$.
@@ -161,10 +161,10 @@ Test the sign of $g(m) = m^2 - m - 1$: negative means the solution is above $m$ 
 \end{solution}
 
 \begin{problem}
-A machine can only answer ``is the root less than $m$?'' for a given $m$. Show that this is enough to run bisection, and to answer ``is the root in $\ival{p}{q}$?''.
+A machine can answer only whether an unknown positive number is strictly below a given fraction $m$. Show that this suffices for bisection from a known bracket. Can it always decide membership in the closed interval $\ival{p}{q}$ with $p<q$? What if the number is known to be irrational?
 \end{problem}
 \begin{solution}
-Bisection only needs to know on which side of $m$ the root is. For the interval question with $p < q$: the root is in $\ival{p}{q}$ exactly when it is not less than $p$ and it is less than or equal to $q$. For a root that is not a fraction, ``less than or equal to $q$'' is the same as ``less than $q$''. A careful treatment of the case when the root equals an endpoint needs one extra question about equality.
+Keep the lower half on \Yes\ and the upper half on \No, allowing equality at the new lower end. For an irrational target two queries suffice. Require \No\ at $p$ and \Yes\ at $q$. In general suppose the target is $q>0$. After finitely many questions, a slightly larger number below every queried value greater than $q$ gives the same answers but lies outside. So no finite strategy works in all cases. For a specified algebraic root the defining equation may supply a separate equality test.
 \end{solution}
 
 \begin{problem}
@@ -178,7 +178,7 @@ $h(2) = -1$, $h(3) = 16$: a sign change, and $h$ increases on $\ival{2}{3}$. $h(
 Suppose each multiplication of two fractions takes time proportional to the product of their digit counts. Explain why squaring $\tfrac{u}{2^k}$ gets more expensive as $k$ grows, and roughly how the cost of step $k$ grows.
 \end{problem}
 \begin{solution}
-$u$ and $2^k$ have about $0.3k$ decimal digits. Squaring costs about $(0.3k)^2$, so step $k$ costs roughly proportional to $k^2$, and $k$ steps cost roughly proportional to $k^3$. For $n$-th powers the cost grows faster still.
+$u$ and $2^k$ have about $0.3k$ decimal digits. Squaring costs about $(0.3k)^2$, so step $k$ costs roughly proportional to $k^2$, and $k$ steps cost roughly proportional to $k^3$. For fixed $n$, repeated multiplication changes the constant, while the same powers of $k$ describe the growth.
 \end{solution}
 
 \problemgroup{Applications}
@@ -201,7 +201,7 @@ $1.07^{10} \approx 1.967$, $1.08^{10} \approx 2.159$; then $1.071^{10} \approx 1
 A spherical tank must hold $10$~m$^3$, so its radius satisfies $\tfrac43\pi r^3 = 10$. Using $\pi$ in $\ival{3.14}{3.15}$, trap $r^3$, then trap $r$ to two decimals.
 \end{problem}
 \begin{solution}
-$r^3 = \tfrac{30}{4\pi}$ is in $\ival{\tfrac{30}{12.6}}{\tfrac{30}{12.56}} \approx \ival{2.381}{2.389}$. $1.33^3 \approx 2.3526$, $1.34^3 \approx 2.4061$, so $r$ is in $\ival{1.33}{1.34}$~m.
+$r^3 = \tfrac{30}{4\pi}$ is in $\ival{\tfrac{30}{12.6}}{\tfrac{30}{12.56}} \approx \ival{2.380}{2.389}$. $1.33^3 \approx 2.3526$, $1.34^3 \approx 2.4061$, so $r$ is in $\ival{1.33}{1.34}$~m.
 \end{solution}
 
 \begin{problem}
@@ -212,10 +212,10 @@ $1.048^2 = 1.098304$, $1.049^2 = 1.100401$. So $1 + i$ is in $\ival{1.048}{1.049
 \end{solution}
 
 \begin{problem}
-A pendulum's period is $T = 2\pi\sqrt{L/g}$. For a period of $2$~s with $g = 9.8$, show $L = 9.8/\pi^2$. Using $\pi$ in $\ival{3.14}{3.15}$, trap $L$.
+In the small-angle model a pendulum's period is $T = 2\pi\sqrt{L/g}$. For a period of $2$~s with $g = 9.8$, show $L = 9.8/\pi^2$. Using $\pi$ in $\ival{3.14}{3.15}$, trap $L$.
 \end{problem}
 \begin{solution}
-$\sqrt{L/g} = \tfrac{1}{\pi}$, so $L = \tfrac{g}{\pi^2}$. $\pi^2$ is in $\ival{9.8596}{9.9225}$, so $L$ is in $\ival{0.9877}{0.9940}$~m.
+$\sqrt{L/g} = \tfrac{1}{\pi}$, so $L = \tfrac{g}{\pi^2}$. $\pi^2$ is in $\ival{9.8596}{9.9225}$, so $L$ is in $\ival{0.9876}{0.9940}$~m.
 \end{solution}
 
 \begin{problem}
@@ -250,5 +250,5 @@ $1$~ms $/ 2^{30} \approx 9.3 \times 10^{-10}$~ms, times $300$~km/ms gives about 
 An A-series paper sheet has width $w$ and length $\sqrt2\,w$, and A0 has area $1$~m$^2$. Show $w^2 = \tfrac{1}{\sqrt2}$, so $w^4 = \tfrac12$, and trap $w$ in millimetres to the nearest millimetre.
 \end{problem}
 \begin{solution}
-$w \cdot \sqrt2 w = 1$ gives $w^2 = \tfrac1{\sqrt2}$ and $w^4 = \tfrac12$. Test $0.840^4 \approx 0.4979$ and $0.841^4 \approx 0.5002$. So $w$ is in $\ival{840}{841}$~mm; A0 is listed as $841$~mm wide.
+$w \cdot \sqrt2 w = 1$ gives $w^2 = \tfrac1{\sqrt2}$ and $w^4 = \tfrac12$. Test $0.840^4 \approx 0.4979$ and $0.841^4 \approx 0.5002$. So $w$ is in $\ival{840}{841}$~mm; since $0.8405^4<0.5$, its width rounds to $841$~mm.
 \end{solution}

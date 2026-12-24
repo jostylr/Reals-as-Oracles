@@ -1,7 +1,9 @@
 # Lean check of `median_convex.tex`
 
 The library covers Part I, the abstract container arguments of Part II, and Part II for the
-polytopes of `ℚⁿ`.
+polytopes of `ℚⁿ`. The subsection on functions gives written proofs of relative continuity
+on the smallest flat, integrability, preservation under composition and the derivative
+test. These arguments are outside the Lean library.
 
 Statement numbers are those of the built PDF: theorems are numbered 1 to 6 through the paper;
 propositions, lemmas and corollaries each have their own counter within a section.

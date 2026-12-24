@@ -52,7 +52,7 @@ $|f(y) - f(x)| = 3|y - x|$, so $\delta = \tfrac\varepsilon3$.
 \end{solution}
 
 \begin{problem}
-A sequence has rate $N(k) = k^2$ (terms after $x_{k^2}$ are within $\tfrac1k$ of each other). Which term gives an interval of width $0.02$, and what is the interval?
+A sequence has rate $N(k) = k^2$ (terms starting at $x_{k^2}$ are within $\tfrac1k$ of each other). Which term gives an interval of width $0.02$, and what is the interval?
 \end{problem}
 \begin{solution}
 Width $\tfrac2k = 0.02$ needs $k = 100$, so use $x_{10000}$ and the interval $\ival{x_{10000} - 0.01}{x_{10000} + 0.01}$.
@@ -85,7 +85,7 @@ If a \Yes\ interval $\ival{a}{b}$ has $q < a$, then $q < a \le \sqrt2$. If $q < 
 Give a Cauchy sequence with a rate for $\sqrt2$ using Newton's method (Chapter~6), and state the rate.
 \end{problem}
 \begin{solution}
-$x_1 = 2$, $x_{n+1} = \tfrac{x_n + 2/x_n}{2}$. The partner interval $\ival{2/x_n}{x_n}$ contains $\sqrt2$ and all later terms; its width at least squares down from step to step. A safe rate: the width after step $n$ is below $2^{-2^{n-2}}$ for $n \ge 2$, so $N(k)$ = the first $n$ with $2^{2^{n-2}} > k$.
+$x_1 = 2$, $x_{n+1} = \tfrac{x_n + 2/x_n}{2}$. The partner interval $\ival{2/x_n}{x_n}$ contains $\sqrt2$ and all later terms; its width at least squares down from step to step. A safe rate: the width after step $n$ is below $2^{-2^{n-2}}$ for $n \ge 2$, so $N(k)$ = the first $n\ge2$ with $2^{2^{n-2}} > k$.
 \end{solution}
 
 \begin{problem}
@@ -136,7 +136,7 @@ $x_n = 0$ for all $n$; $y_n = 0$ for $n \le 10^6$ and $y_n = 1$ after. Both are 
 Prove that if $x_n \to L$ and $y_n \to M$ (with rates), then $x_n + y_n \to L + M$, and give a rate.
 \end{problem}
 \begin{solution}
-Given $\varepsilon$, choose $N_1$ for $x$ with $\tfrac\varepsilon2$ and $N_2$ for $y$ with $\tfrac\varepsilon2$. For $n \ge \max(N_1, N_2)$, $|x_n + y_n - L - M| \le |x_n - L| + |y_n - M| < \varepsilon$. In interval language: interval widths add.
+Given $\varepsilon$, choose $N_1$ for $x$ with $\tfrac\varepsilon2$ and $N_2$ for $y$ with $\tfrac\varepsilon2$. For $n \ge \max(N_1, N_2)$, $|x_n + y_n - L - M| \le |x_n - L| + |y_n - M| < \varepsilon$. In the chapter's Cauchy convention use $N(k)=\max(N_x(2k),N_y(2k))$. The two differences are then at most $1/(2k)$ each.
 \end{solution}
 
 \begin{problem}
@@ -153,14 +153,16 @@ Show that the cut and oracle translations are inverse: starting from an oracle, 
 See the full proof below.
 \end{solution}
 \begin{fullproof}{Cuts and oracles match}
-Let $x$ be the number of the oracle. By the Practice problem for $\sqrt2$ (whose argument works for any oracle), $L = \{q : q < x\}$ and $U = \{q : q > x\}$, where ``$q < x$'' means some \Yes\ interval lies above $q$. The oracle built from the cut says $\ival{a}{b}$ (with $a \le b$) is \Yes\ when $a \notin U$ and $b \notin L$, that is, when no \Yes\ interval lies below $a$ and none lies above $b$. If the original oracle says \Yes\ to $\ival{a}{b}$, then every \Yes\ interval overlaps $\ival{a}{b}$ (Chapter~7), so none lies entirely below $a$ or above $b$. Conversely, if the original oracle says \No\ to $\ival{a}{b}$, bisect a \Yes\ interval until a \Yes\ interval is found that misses $\ival{a}{b}$ (this is possible by Separation and narrowing, as in Chapter~7); it lies entirely below $a$ or entirely above $b$, so the new oracle also says \No.
+Let $x$ be the number of the oracle. By the Practice problem for $\sqrt2$ (whose argument works for any oracle), $L = \{q : q < x\}$ and $U = \{q : q > x\}$, where ``$q < x$'' means some \Yes\ interval lies above $q$. The oracle built from the cut says $\ival{a}{b}$ (with $a \le b$) is \Yes\ when $a \notin U$ and $b \notin L$, that is, when no \Yes\ interval lies below $a$ and none lies above $b$. If the original oracle says \Yes\ to $\ival{a}{b}$, then every \Yes\ interval overlaps $\ival{a}{b}$ (Chapter~7), so none lies entirely below $a$ or above $b$. Conversely, if the original oracle says \No\ to $\ival{a}{b}$, bisect a \Yes\ interval until a \Yes\ interval is found that misses $\ival{a}{b}$ (the proof of separation of disagreeing oracles in Chapter~7 gives a disjoint bracket for this very query, so sufficiently narrow brackets also miss it); it lies entirely below $a$ or entirely above $b$, so the new oracle also says \No.
+
+In the reverse direction choose a lower endpoint in $L$ and an upper one in $U$. Bisect repeatedly, moving a tested fraction to its own side. If a midpoint belongs to neither side, use that singleton forever. The shrinking brackets give an oracle by Chapter~7. Given $q\in L$, choose $q'\in L$ above it. Every upper endpoint is above $q'$, so eventually the whole bracket is above $q$. Conversely if $q\notin L$, every lower endpoint is at most $q$, so no passing interval can lie strictly above $q$ (it must meet every bracket). Likewise for $U$. This recovers both strict sides, hence also the cut's original interval answers by the first direction.
 \end{fullproof}
 
 \begin{problem}
 Suppose a Cauchy sequence with a known rate stays in an interval on which $f$ has a supplied uniform modulus $\delta(\varepsilon)>0$. Give a rate for its image.
 \end{problem}
 \begin{solution}
-Given $\varepsilon$, let $\delta(\varepsilon)$ be the continuity formula and choose $N$ from the rate of $x_n$ for tolerance $\delta$. Then for $m, n \ge N$, $|x_m - x_n| < \delta$, so $|f(x_m) - f(x_n)| < \varepsilon$.
+For each $k$ choose an integer $j>1/\delta(1/k)$. After and including $N_x(j)$, input terms differ by at most $1/j<\delta(1/k)$ and output terms by less than $1/k$. Use $N_f(k)=N_x(j)$.
 \end{solution}
 
 \begin{problem}
@@ -181,7 +183,7 @@ Given a program, put $x_n=1$ if it has halted by step $n$ and $0$ otherwise. An 
 Given a refinement procedure and the promise that $x$ is no terminating decimal, how can you compute its digits? Why can this still be slow?
 \end{problem}
 \begin{solution}
-To get each digit, bisect until a \Yes\ interval lies between two consecutive cut points $\tfrac{m}{10^k}$ and $\tfrac{m+1}{10^k}$. Since $x$ is not a cut point, it is strictly between two, and narrow enough intervals eventually fit. But if $x$ is very close to a cut point, the narrowing needed is very fine, and nothing bounds it in advance.
+To get each digit, request finer brackets for the absolute value until a \Yes\ interval lies between two consecutive cut points $\tfrac{m}{10^k}$ and $\tfrac{m+1}{10^k}$. Since $x$ is not a cut point, it is strictly between two, and narrow enough intervals eventually fit. But if $x$ is very close to a cut point, the narrowing needed is very fine, and there is no uniform precision bound depending only on $k$. Recover the sign separately by narrowing until zero is excluded.
 \end{solution}
 
 \problemgroup{Applications}
@@ -190,14 +192,14 @@ To get each digit, bisect until a \Yes\ interval lies between two consecutive cu
 A machinist must make a shaft whose cross-section area $\pi r^2$ is within $0.5$~mm$^2$ of $100$~mm$^2$. Find a tolerance $\delta$ for the radius.
 \end{problem}
 \begin{solution}
-$r = \sqrt{100/\pi} \approx 5.642$~mm. $|\pi r'^2 - \pi r^2| = \pi |r' + r||r' - r| \approx 35.5\,|r' - r|$ near $r$. So $\delta \approx \tfrac{0.5}{35.5} \approx 0.014$~mm; take $0.01$~mm to be safe.
+$r = \sqrt{100/\pi} \approx 5.642$~mm. $|\pi r'^2 - \pi r^2| = \pi |r' + r||r' - r| \approx 35.5\,|r' - r|$ near $r$. So $\delta \approx \tfrac{0.5}{35.5} \approx 0.014$~mm; take $0.01$~mm. Indeed $r<6$ and $\pi<4$ give error below $4(12.01)(0.01)=0.4804$~mm$^2$.
 \end{solution}
 
 \begin{problem}
-A pharmacist measures a dose $d$ and the dose per kilogram is $\tfrac{d}{m}$ for patient mass $m = 70 \pm 1$~kg. To keep the dose per kilogram within $2\%$, how precisely must $d$ be measured?
+A model uses a positive quantity $d$ and the ratio is $\tfrac{d}{m}$ for mass $m = 70 \pm 1$~kg. To keep the ratio within $2\%$ of its nominal value at $70$~kg, what symmetric relative error in $d$ is allowed?
 \end{problem}
 \begin{solution}
-Mass is uncertain by about $1.4\%$, leaving about $0.6\%$ for $d$. (Relative errors roughly add for quotients.)
+With fractional error at most $u$ the ratio divided by its nominal value ranges from $70(1-u)/71$ to $70(1+u)/69$. Requiring the first to be at least $0.98$ gives $u\le0.42/70$. Requiring the second to be at most $1.02$ gives $u\le0.38/70$. Thus $0.54\%$ works, while $0.6\%$ fails at the small mass.
 \end{solution}
 
 \begin{problem}
@@ -208,7 +210,7 @@ $\tfrac1{10}$ has an infinite repeating binary expansion, so the stored value is
 \end{solution}
 
 \begin{problem}
-GPS position is computed from signal travel times. If times are known to $10$ nanoseconds, what is the position tolerance? (Light travels about $30$~cm per nanosecond.)
+GPS position is computed from signal travel times. If times are known to $10$ nanoseconds, what is the tolerance in a single satellite range? (Light travels about $30$~cm per nanosecond.)
 \end{problem}
 \begin{solution}
 About $3$~m per satellite range: the $\delta$ in time ($10$~ns) gives an $\varepsilon$ in distance of $10 \times 0.3 = 3$~m.
@@ -229,10 +231,10 @@ Near $20^\circ$C a noisy reading may cross the threshold repeatedly. Two distinc
 \end{solution}
 
 \begin{problem}
-A loan calculator shows monthly payments to the cent. To guarantee the cent is right, how precisely must the interest rate be known? Use the earlier loan problem ($P = 20000$, $60$ months) and the fact that changing the yearly rate by $0.01\%$ changes the payment by about $\$0.09$.
+For the Chapter~13 loan, how can a lender certify the nearest cent? Use the formula there with monthly rate equal to the nominal yearly rate divided by $12$. Test the annual rate interval from $5.99999\%$ to $6.00001\%$.
 \end{problem}
 \begin{solution}
-To keep the error below half a cent, the rate must be known to about $\tfrac{0.005}{0.09} \times 0.01\% \approx 0.0006\%$. Banks avoid this by fixing the rate as an exact fraction.
+The sum of the $60$ discount factors decreases with rate, so the payment increases. Substitution of the two fractional rates gives payments between \$386.6559 and \$386.6562, both strictly inside the rounding cell from \$386.655 to \$386.665. Thus \$386.66 is secure. Even an error below half a cent could be too large if the payment were close to a cell boundary.
 \end{solution}
 
 \begin{problem}
@@ -240,4 +242,41 @@ Climate models report a global temperature rise in a range, such as $2.5$ to $4^
 \end{problem}
 \begin{solution}
 An interval. Narrowing it needs better inputs (cloud feedbacks, aerosols) and better models, exactly as narrowing an output interval needs narrower input intervals; extra digits of computation alone do not help.
+\end{solution}
+
+\problemgroup{Further exploration}
+
+\begin{problem}
+Let $H(x)=0$ for $x<2$ and $H(x)=1$ otherwise. Are $H$, $x\mapsto x^2$, and $x\mapsto H(x^2)$ compatible with rational endpoints? Explain what happens to $H$ if endpoints must instead be noninteger fractions.
+\end{problem}
+\begin{solution}
+$H$ is constant near every point except $2$, where $\ival22$ works. Squaring is continuous everywhere. At $\sqrt2$ any accepted rational interval contains points on both sides of the jump of $H(x^2)$, so its image cannot fit in $\ival{0.9}{1.1}$. With noninteger endpoints, $2$ is itself forced into the interior of every accepted interval there, and $H$ fails for the same reason.
+\end{solution}
+
+\begin{problem}
+At $(\sqrt2,\sqrt2)$ can two separate rational brackets certify that the coordinates are equal? What changes if you may instead ask whether the point lies on the segment from $(1,1)$ to $(2,2)$?
+\end{problem}
+\begin{solution}
+The two brackets have $\sqrt2$ strictly inside each, so the first coordinate can move a little while the second stays fixed. Every point of the segment has equal coordinates. A single \Yes\ answer about the segment therefore settles equality, even though neither coordinate is known exactly from that answer.
+\end{solution}
+
+\begin{problem}
+Divide the unit square into $n$ equal vertical strips. In each strip draw one rectangle below the diagonal $y=x$ using the left height and another using the right height. How far apart are the two total areas? Find the area they trap and a rate for obtaining any desired width. How does the argument change if the height is $x^2$?
+\end{problem}
+\begin{solution}
+Each rectangle has width $1/n$ and the heights differ by $1/n$, so the totals differ by $1/n$. Adding $0,1,\ldots,n-1$ by pairing opposite terms gives lower area $(n-1)/(2n)$ and upper area $(n+1)/(2n)$. They trap $1/2$. Take $n>1/\varepsilon$ for width below $\varepsilon$.
+
+For $x^2$ the successive height differences vary, but their sum telescopes to $1^2-0^2=1$, so the same width and rate work for any increasing height from zero to one. To find the area for $x^2$ without a formula for the sum of squares, take the ends $a,b$ of one strip. Then
+\[
+ (b-a)a^2 \le \frac{b^3-a^3}{3}
+ = (b-a)\frac{a^2+ab+b^2}{3}\le (b-a)b^2 .
+\]
+The middle quantities add to $1/3$ because every interior cube cancels. This number is trapped for every $n$, so the area is $1/3$.
+\end{solution}
+
+\begin{problem}
+A walker follows the four sides of the unit square counterclockwise from the origin. Put horizontal lines at multiples of $1/n$. On each vertical edge count the levels above its lower end up to and including its upper end, with a plus sign going up and a minus sign going down. Divide the signed total by $n$. What if you first multiply each crossing by the horizontal coordinate of the walker? Try a rectangle of width $w$ and height $h$, starting at the origin with its sides on the axes.
+\end{problem}
+\begin{solution}
+The two vertical edges give $n$ and $-n$, so the signed total vanishes. Weighting gives $(1\cdot n-0\cdot n)/n=1$, the area. For the rectangle the weighted result is $w\lfloor nh\rfloor/n$. Since $\lfloor nh\rfloor\le nh<\lfloor nh\rfloor+1$, it falls short of the area by less than $w/n$ for $w>0$. Counting can measure displacement or area depending on which information we keep.
 \end{solution}

@@ -1,10 +1,12 @@
 # Lean check of `dedekind-relations.tex`
 
+The new integration argument in this manuscript is a written proof outside the Lean library.
+
 The first library implements the foundations of *Real Numbers as Betweenness Relations*.
 The files below map statements to their Lean counterparts. An ordered encoding verifies
 the corresponding statements, leaving the order-free arguments in the paper to be read
 on their own. The characterization of roots via the real isomorphism also leaves the
-book's direct five-rule verification as a separate proof.
+book's direct five-rule verification as a separate proof. The characterization of inner functions preserving every compatible test is a written argument.
 
 The library `Oracles` treats *Real Numbers from Oracles*. See
 [`Oracles/README.md`](Oracles/README.md) for its findings and its map of statements.
@@ -16,7 +18,7 @@ with findings, the encoding, a map of statements, and a list of what is not form
 - [`MedianConvex/README.md`](MedianConvex/README.md) for *median_convex.tex* (both parts,
   with the quoted facts about polytopes proved for `ℚⁿ`).
 - [`LinearStructures/README.md`](LinearStructures/README.md) for *linear_structures.tex*
-  (every numbered statement and the worked examples).
+  and *spacetime.tex*, with a shared map of statements and scope.
 - [`ProbOracles/README.md`](ProbOracles/README.md) for *probabilistic_oracles.tex*.
 
 `lake build` builds all six libraries.

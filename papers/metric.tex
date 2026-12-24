@@ -174,7 +174,7 @@ A \textbf{fine family} of $E$ is a nonempty set $\mathcal{F}$ of balls of $E$ su
     For uniqueness, let $y$ be a locating family containing $\mathcal{F}$. By Meeting, every $y$-ball meets every member of $\mathcal{F}$, so $y \subseteq x_{\mathcal{F}}$. In the other direction, for each member $\ball{a}{t}$ of $\mathcal{F}$, the ball $\ball{c}{d(c,a) + t}$ encloses it and so is a $y$-ball. Hence $\rad[y](c) \leq d(c,a) + t$ for every member, which gives $\rad[y](c) \leq \rho(c)$ by the infimum formula. So every ball $\ball{c}{r}$ with $r \geq \rho(c)$ is a $y$-ball, that is, $x_{\mathcal{F}} \subseteq y$.
 \end{proof}
 
-\begin{corollary}\label{cor:generation}
+\begin{corollary}\label{cor:generation}\leavevmode
     \begin{enumerate}[label=(\alph*)]
         \item A ball is an $x$-ball if and only if it meets every $x$-ball. If $A$ is not an $x$-ball, then some $x$-ball is separated from $A$.
         \item The locating families are exactly the maximal fine families.
@@ -200,7 +200,7 @@ Part (a) is the reason for calling the fifth property Closed: an $x$-ball is one
 
 In practice a point is given by a fine family and not by its full locating family. Here are three standard sources.
 
-\emph{Cauchy sequences.} Let $(p_n)$ be a Cauchy sequence in $E$, and let $t_n = \sup_{m \geq n} d(p_n, p_m)$, which is finite and tends to $0$. The balls $\ball{p_n}{t_n}$ form a fine family: for $n \leq m$, $d(p_n, p_m) \leq t_n \leq t_n + t_m$. The locating family it generates is the limit of the sequence, in a sense made precise in Section~\ref{sec:complete}. Any numbers $t_n' \geq t_n$ tending to $0$ serve equally well and generate the same locating family by Corollary~\ref{cor:generation}(c), so a modulus of convergence is enough.
+\emph{Cauchy sequences.} For a Cauchy sequence $(p_n)$ in $E$ put $t_n = \sup_{m \geq n} d(p_n, p_m)$, which is finite and tends to $0$. The balls $\ball{p_n}{t_n}$ form a fine family: for $n \leq m$, $d(p_n, p_m) \leq t_n \leq t_n + t_m$. The locating family it generates is the limit of the sequence, in a sense made precise in Section~\ref{sec:complete}. Any numbers $t_n' \geq t_n$ tending to $0$ serve equally well and generate the same locating family by Corollary~\ref{cor:generation}(c), so a modulus of convergence is enough.
 
 \emph{Nested balls.} If each of the balls $A_1, A_2, \ldots$ encloses the next and the radii tend to $0$, the balls form a fine family, since a ball meets any ball it encloses.
 
@@ -330,6 +330,18 @@ so the members of $f[x]$ pairwise meet, and their radii are arbitrarily small. S
 \end{proof}
 
 Only Lipschitz maps are treated, to keep the radii explicit. A uniformly continuous map is handled in the same way, using balls $\ball{f(c)}{\varepsilon}$ for those $x$-balls $\ball{c}{r}$ such that $d(p,q) \leq 2r$ implies $d_M(f(p), f(q)) \leq \varepsilon$.
+
+\paragraph{A local test, with or without exceptions at the old points.}
+Let $f:E\to M$ be arbitrary and choose $A\subseteq E$. At each $x\in\cE$ other than roots of elements of $A$ require the following. Given $\varepsilon>0$ there is $\delta>0$ such that
+\[
+ d_M(f(c_B),f(c_C))\le\varepsilon
+ \quad\text{whenever } B,C\in x,\quad r_B,r_C<\delta .
+\]
+This is necessary and sufficient for an extension to $\overline M$ continuous at each tested point. The extension is unique, even with the exceptions.
+
+Indeed, by Theorem~\ref{thm:balls-are-balls} the centers in the test are precisely the old points at distance less than $\delta$ from $x$. This proves necessity. For sufficiency take, for every successful pair $\varepsilon,\delta$, the balls of radius $\varepsilon$ about the images of all such centers. These balls meet pairwise since a center from the smaller input neighborhood supplies an image in both. They form a fine family, determining a point by Theorem~\ref{thm:generation}. At an old point it is the prescribed value because the point itself is an available center. At excluded roots prescribe the old value directly. For continuity, take $y$ within $\delta/2$ of $x$. If $y$ is new, take an old center within $\delta/2$ of $y$ whose image is within $\varepsilon$ of the constructed value at $y$, by its defining family. If old, use $y$ itself. This image is also within $\varepsilon$ of the value at $x$. Uniqueness follows by density at the tested points and the prescription at the others.
+
+For $A=\varnothing$ this gives continuous extension without a global modulus. Squaring on $\mathbb Q$ is an example. For $A=E=\mathbb Q$ it is the compatibility criterion of \Dref{} for rational-valued functions, with the step at zero allowed. What matters here is control of all nearby centers. Two accepted balls need not share an old point at which to compare two proposed outputs.
 
 \begin{theorem}[Uniqueness of the completion]\label{thm:unique}
     Let $M$ be a complete metric space and $i \colon E \to M$ an isometry whose image is dense in $M$. Then there is a unique isometry $j$ from $\cE$ onto $M$ with $j(\qrel{p}) = i(p)$ for all $p \in E$.

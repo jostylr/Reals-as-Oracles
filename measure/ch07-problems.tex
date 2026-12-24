@@ -31,10 +31,10 @@ Exactly one of the three outcomes holds. Since $\ival{3}{3.5}$ is \No, the outco
 \end{solution}
 
 \begin{problem}
-Which rule does each fake oracle break? (a) ``\Yes\ when the interval contains $1$ or $2$.'' (b) ``\Yes\ when the interval has width at least $1$.'' (c) ``\Yes\ when $0 < a$ and $b < 0$'' (impossible for $a < b$).
+Put $a\le b$. Which rules does each fake oracle break? (a) ``\Yes\ when the interval contains $1$ or $2$.'' (b) ``\Yes\ when the interval has width at least $1$.'' (c) ``\Yes\ when $0 < a$ and $b < 0$'' (impossible for $a < b$).
 \end{problem}
 \begin{solution}
-(a) Separation (and Singular: both $\ival11$ and $\ival22$ are \Yes). (b) Separation: cutting $\ival{0}{2}$ at $1$ gives two \Yes\ halves while $\ival{1}{1}$ is \No. (c) Existence: it never says \Yes.
+(a) Separation fails on $\ival12$ cut at $3/2$, and Singular fails at the two singletons. (b) Cutting $\ival02$ at $1$ gives two \Yes\ halves and a \No\ singleton, violating Separation. Inward also fails. The interval $\ival01$ passes but moving its left endpoint inward makes the width less than one. (c) Only Existence fails because the rule always says \No.
 \end{solution}
 
 \begin{problem}
@@ -71,14 +71,14 @@ Existence: $\ival{1}{2}$. Consistency: a larger interval contains whatever the s
 Check that the ``No Inward'' fake oracle (\Yes\ when $a \le 0 < b$, writing $a < b$) satisfies Separation.
 \end{problem}
 \begin{solution}
-Let $a \le 0 < b$ and $a < c < b$. If $c > 0$: $\ival{a}{c}$ is \Yes\ and $\ival{c}{b}$ is \No\ (its left end is positive). If $c \le 0$: $\ival{c}{b}$ is \Yes; $\ival{a}{c}$ has right end $c \le 0$, so \No; and $\ival{c}{c}$ is \No. Exactly one outcome each time.
+Let $a \le 0 < b$ and $a < c < b$. If $c > 0$: $\ival{a}{c}$ is \Yes\ and $\ival{c}{b}$ is \No\ (its left end is positive). If $c \le 0$: $\ival{c}{b}$ is \Yes; $\ival{a}{c}$ has right end $c \le 0$, so \No; and $\ival{c}{c}$ is \No. Exactly one outcome each time. Also $\ival01$ passes, supersets still pass and no singleton passes.
 \end{solution}
 
 \begin{problem}
 Check that the ``No Singular'' fake oracle (\Yes\ when the interval overlaps $\ival{0}{1}$) satisfies Separation.
 \end{problem}
 \begin{solution}
-Cut a \Yes\ interval at $c$. If $0 \le c \le 1$, the singleton $\ival{c}{c}$ is \Yes, and that is the outcome (Separation's ``exactly one'' counts this as the first outcome; the pieces may both be \Yes, which is allowed only because the singleton is). If $c < 0$ or $c > 1$, the segment $\ival{0}{1}$ is entirely on one side, so exactly one piece overlaps it.
+Cut a \Yes\ interval at $c$. If $0 \le c \le 1$, the singleton $\ival{c}{c}$ is \Yes, and that is the outcome (Separation's ``exactly one'' counts this as the first outcome; the pieces may both be \Yes, which is allowed only because the singleton is). If $c < 0$ or $c > 1$, the segment $\ival{0}{1}$ is entirely on one side, so exactly one piece overlaps it. Existence and Consistency follow from overlap. For Inward, a rejected endpoint lies outside $\ival01$. Move it halfway toward any point of the overlap. The shortened interval still meets $\ival01$.
 \end{solution}
 \begin{fullproof}{Reading ``exactly one'' in Separation}
 Separation lists three outcomes and asks that exactly one holds. The second and third outcomes each include that one piece is \No, so they cannot both hold. If the singleton $\ival{c}{c}$ is \Yes, then by Consistency both pieces are \Yes, so neither the second nor the third outcome holds. Hence ``exactly one'' amounts to: either $\ival{c}{c}$ is \Yes, or exactly one of the two pieces is \Yes. For the No Singular fake oracle with $0 \le c \le 1$, the singleton is \Yes, so Separation holds.
@@ -102,14 +102,14 @@ By Consistency $\ival{1}{4}$ is \Yes. Cut at $2.5$: both $\ival{1}{2.5}$ and $\i
 If $\ival{1}{3}$ and $\ival{2}{5}$ are both \Yes, show that $\ival{2}{3}$ is \Yes.
 \end{problem}
 \begin{solution}
-Cut $\ival{1}{3}$ at $2$. If $\ival{2}{2}$ or $\ival{2}{3}$ is \Yes, we are done (by Consistency in the first case). Otherwise $\ival{1}{2}$ is \Yes\ and $\ival{2}{3}$ is \No. Now cut $\ival{2}{5}$ at $3$: $\ival{3}{3}$ \Yes\ or $\ival{2}{3}$ \Yes\ would make $\ival{2}{3}$ \Yes, so $\ival{3}{5}$ is \Yes. But $\ival{1}{2}$ and $\ival{3}{5}$ are disjoint \Yes\ intervals, which the previous problem rules out.
+Cut $\ival{1}{3}$ at $2$. If $\ival{2}{2}$ or $\ival{2}{3}$ is \Yes, we are done (by Consistency in the first case). Otherwise $\ival{1}{2}$ is \Yes\ and $\ival{2}{3}$ is \No. Now cut $\ival{2}{5}$ at $3$: $\ival{3}{3}$ \Yes\ or $\ival{2}{3}$ \Yes\ would make $\ival{2}{3}$ \Yes, so $\ival{3}{5}$ is \Yes. But $\ival{1}{2}$ and $\ival{3}{5}$ are disjoint \Yes\ intervals, which the same two cuts as in Problem~\ref{p:no-disjoint} rule out.
 \end{solution}
 
 \begin{problem}
 Explain why the ``No Consistency'' fake oracle in the chapter still gives correct answers for every interval inside $\ival{1}{2}$, and why that is not enough.
 \end{problem}
 \begin{solution}
-Inside $\ival{1}{2}$ it agrees with the true $\sqrt2$ oracle. But a real number must answer every interval, and its answers for large intervals must match; otherwise two different rules (one cut off at $\ival{1}{2}$, one at $\ival{0}{3}$) would both describe $\sqrt2$, and we could not say they are the same number.
+It agrees inside $\ival12$, so Existence holds there. Cutting or shrinking any accepted interval stays inside that window, preserving Separation and Inward. No singleton passes. But $\ival12$ passes and its superset $\ival03$ fails. This is precisely the missing Consistency condition.
 \end{solution}
 
 \begin{problem}
@@ -130,7 +130,7 @@ $\ival{0.3333}{0.3334}$, width $0.0001$.
 \label{p:point-nine}Explain why the decimal $0.999\ldots$ and the number $1$ give the same oracle, using the ``overlaps every interval'' rule with the intervals $\ival{0.9}{1}$, $\ival{0.99}{1}$, $\ival{0.999}{1}, \ldots$.
 \end{problem}
 \begin{solution}
-An interval overlaps all of $\ival{0.9}{1}, \ival{0.99}{1}, \ldots$ exactly when it contains $1$ or reaches above every $0.99\ldots9$, which for a fraction endpoint means reaching $1$. So it is \Yes\ exactly when it contains $1$: the oracle of $1$.
+Every bracket contains $1$. An interval strictly above $1$ misses even the first bracket. If the upper end $b$ is below $1$, choose $n$ with $10^{-n}<1-b$. The bracket $\ival{1-10^{-n}}1$ misses it. Thus the passing intervals are precisely those containing $1$.
 \end{solution}
 
 \problemgroup{Challenge}
@@ -153,7 +153,7 @@ Start with a \Yes\ interval of width $w$. Repeatedly cut at the midpoint and kee
 Show that the No Inward fake oracle (\Yes\ when $a \le 0 < b$, with $a < b$) would have to be a number that is bigger than $0$ but smaller than every positive fraction, and explain why no real number is like that.
 \end{problem}
 \begin{solution}
-It says \No\ to $\ival{-1}{0}$, so the number is not $0$ or below. It says \Yes\ to $\ival{-1}{p}$ for every positive fraction $p$, so the number is at most $p$. A real number above $0$ has a \Yes\ interval $\ival{c}{d}$ with $0 < c$ (by Inward applied to a \Yes\ interval with left end $0$), and then it is not below $\tfrac{c}{2}$. So no real number is below every positive fraction while being above $0$.
+It accepts $\ival01$ but rejects $\ival00$, forcing a positive value. For every positive fraction $p$ it accepts $\ival0{p/2}$, forcing a value below $p$. Yet Inward applied to $\ival01$ would produce an accepted $\ival c1$ with $c>0$, disjoint from the accepted $\ival0{c/2}$.
 \end{solution}
 
 \begin{problem}
@@ -184,16 +184,16 @@ Existence follows from the first interval, Consistency from inclusion. For Separ
 A student proposes replacing Separation by ``every \Yes\ interval contains a strictly narrower \Yes\ interval''. Give a fake oracle that satisfies this and Existence, Consistency, Singular, Inward, but fails Separation.
 \end{problem}
 \begin{solution}
-The $\sqrt2$-or-$\sqrt3$ oracle: every \Yes\ interval contains a narrower one around whichever root it contains. It fails Separation as shown in the chapter.
+The $\sqrt2$-or-$\sqrt3$ oracle: every \Yes\ interval contains a narrower one around whichever root it contains. It fails Separation as shown in the chapter. The proposed substitute also rules out genuine rational oracles because a \Yes\ singleton cannot shrink. Exempting singletons would leave this counterexample intact.
 \end{solution}
 
 \problemgroup{Applications}
 
 \begin{problem}
-A digital thermometer can answer ``is the temperature in $\ival{a}{b}$?'' only for $a, b$ that are multiples of $0.1^\circ$. Which rules of an oracle can it obey, and which does it necessarily fail as a description of the exact temperature?
+A digital thermometer can answer ``is the temperature in $\ival{a}{b}$?'' only for $a, b$ that are multiples of $0.1^\circ$. Assume its answers on this grid are exact. What changes if the temperature is itself a grid value? Can the instrument handle every rational query?
 \end{problem}
 \begin{solution}
-It can obey Existence and Consistency for its allowed intervals. It cannot narrow below $0.1^\circ$, so it fails to provide arbitrarily narrow \Yes\ intervals; it is a coarse oracle, the subject of Chapter~10.
+The restricted truth test obeys Existence, Consistency, Singular and Separation for allowed cuts. Between ticks the smallest passing bracket spans one step. On a tick a singleton can pass. In either case Inward as stated fails on a passing adjacent pair at a rejected endpoint, since no grid point is strictly between the ends. Off-grid questions are unavailable. This differs from the full rational oracle.
 \end{solution}
 
 \begin{problem}
@@ -204,31 +204,31 @@ Two \Yes\ boxes for the same moment must overlap. If the device says \Yes\ to tw
 \end{solution}
 
 \begin{problem}
-In the game of twenty questions about a hidden fraction, the answerer may only answer interval questions. Describe how the questioner can find the exact fraction, using the mediant method and the rules.
+In the game of twenty questions about a hidden positive fraction, the answerer may only answer interval questions. Describe how the questioner can find the exact fraction, using the mediant method and the rules.
 \end{problem}
 \begin{solution}
-Walk down the Stern--Brocot tree, asking about the singleton at each mediant (``is it exactly $\tfrac pq$?'') and the side otherwise. By Chapter~5 this reaches the fraction in finitely many steps.
+Walk down the Stern--Brocot tree, asking about the singleton at each mediant (``is it exactly $\tfrac pq$?'') and, on \No, whether the target lies in the interval from zero to the mediant. By Chapter~5 this reaches the fraction in finitely many steps.
 \end{solution}
 
 \begin{problem}
 A machine sorts parts by weight, answering \Yes\ if a part's weight is in a given window. A broken machine says \Yes\ to $\ival{10}{11}$ and \Yes\ to $\ival{12}{13}$ for the same part. Which rule is violated?
 \end{problem}
 \begin{solution}
-Together with Consistency, Separation and Singular: two disjoint \Yes\ intervals are impossible (Problem~\ref{p:no-disjoint}).
+At least one of Consistency, Separation and Singular fails, by the disjoint-interval argument. These two answers alone do not identify which one.
 \end{solution}
 
 \begin{problem}
-An auction uses sealed bids, and the auctioneer can only ask a bidder ``is your bid between $a$ and $b$?''. Describe how to find the highest bid to the nearest dollar with few questions.
+An auction uses whole-dollar sealed bids from zero to \$10{,}000, and the auctioneer can only ask a bidder ``is your bid between $a$ and $b$?''. Describe how to find the highest bid to the nearest dollar with few questions.
 \end{problem}
 \begin{solution}
-Bisection on each bidder's oracle. For bids up to \$$10{,}000$, about $14$ questions per bidder find each bid to the dollar.
+Bisection on each bidder's oracle. For bids up to \$$10{,}000$, at most $14$ questions per bidder find each bid to the dollar.
 \end{solution}
 
 \begin{problem}
 Explain how a speed camera's report ``between $52$ and $54$ mph'' is a single \Yes\ answer, and what further question would decide whether the driver exceeded $53$.
 \end{problem}
 \begin{solution}
-It certifies $\ival{52}{54}$. Cutting at $53$, Separation says the speed is in $\ival{52}{53}$, or in $\ival{53}{54}$, or exactly $53$; a better measurement answering $\ival{53}{54}$ (with $\ival{53}{53}$ \No) would show the excess.
+Ask whether the speed lies in $\ival{52}{53}$. Since $\ival{52}{54}$ is known, \No\ means strictly above $53$, while \Yes\ includes the tie.
 \end{solution}
 
 \begin{problem}
@@ -249,5 +249,5 @@ The first two give $\ival{9{:}30}{9{:}40}$, which is disjoint from ``before 9:20
 In quality control, a gauge says only ``in tolerance'' or ``out of tolerance'' for a fixed window. Explain why a single gauge is not an oracle in the sense of this chapter, and how a set of gauges with nested windows comes closer.
 \end{problem}
 \begin{solution}
-A single gauge answers one question, not every interval question. Nested gauges answer a sequence of narrowing questions, giving a sequence of \Yes\ intervals; with arbitrarily fine gauges this would idealize to an oracle.
+A single gauge answers one question. Nested windows can locate the part if every answer is \Yes\ and the widths tend to zero. A \No\ may leave two possibilities on opposite sides. Even infinitely many guaranteed brackets may need an extra equality test for a finite decision.
 \end{solution}

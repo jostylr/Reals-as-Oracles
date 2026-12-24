@@ -12,6 +12,7 @@ sources=(
   papers/metric.tex
   papers/median_convex.tex
   papers/linear_structures.tex
+  papers/spacetime.tex
   measure/measure.tex=taking-the-measure
   measure/solutions.tex=taking-the-measure-solutions
 )

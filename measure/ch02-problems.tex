@@ -85,7 +85,7 @@ No fraction with denominator $1$ lies strictly between, but $\tfrac12$ does, so 
 \label{p:neighbours-lowest}Show that if $\tfrac{p}{q}$ and $\tfrac{r}{s}$ are Farey neighbours, then both are in lowest terms.
 \end{problem}
 \begin{solution}
-If $d$ divides both $p$ and $q$, then $d$ divides $rq - ps = 1$, so $d = 1$. The same for $r$ and $s$.
+If a positive integer $d$ divides both $p$ and $q$, then $d$ divides $rq - ps = 1$, so $d = 1$. The same for $r$ and $s$.
 \end{solution}
 
 \begin{problem}
@@ -117,7 +117,7 @@ Mediant $\tfrac{2}{4} = \tfrac12$, average $\tfrac23$. The mediant is closer to 
 \end{solution}
 
 \begin{problem}
-Verify the weighted-average formula in the previous solution.
+Verify the identity $\frac{q}{q+s}\frac pq+\frac{s}{q+s}\frac rs=\frac{p+r}{q+s}$ for the weighted average of two fractions.
 \end{problem}
 \begin{solution}
 $\tfrac{q}{q+s}\cdot\tfrac{p}{q} + \tfrac{s}{q+s}\cdot\tfrac{r}{s} = \tfrac{p}{q+s} + \tfrac{r}{q+s} = \tfrac{p+r}{q+s}$.
@@ -157,7 +157,7 @@ Choose $n$ with $10^n > \tfrac{1}{b-a}$, so $\tfrac{1}{10^n} < b - a$. The multi
 \end{solution}
 
 \begin{problem}
-Show that the period of the decimal of $\tfrac{1}{q}$ is at most $q - 1$. Find a $q$ for which it equals $q - 1$, other than $7$.
+For a nonterminating decimal with $q>1$, show that the period of the decimal of $\tfrac{1}{q}$ is at most $q - 1$. Find a $q$ for which it equals $q - 1$, other than $7$.
 \end{problem}
 \begin{solution}
 Remainders after the first step lie in $1, \ldots, q-1$ (a remainder of $0$ would end the decimal), so they repeat within $q - 1$ steps. For $q = 17$: $\tfrac1{17} = 0.\overline{0588235294117647}$, period $16$.
@@ -167,7 +167,7 @@ Remainders after the first step lie in $1, \ldots, q-1$ (a remainder of $0$ woul
 Explain why the fraction $\tfrac{p}{q}$ and its decimal expansion give two different ways of answering ``is $\tfrac{p}{q}$ in $\ival{a}{b}$?'', and which is easier when $a$ and $b$ are decimals with many places.
 \end{problem}
 \begin{solution}
-Cross-multiplying with the fraction is a single integer comparison. Using the decimal, one computes digits of $\tfrac{p}{q}$ until it is clearly on one side, which may need as many digits as $a$ and $b$ have. Both work; the fraction is usually faster for exact questions, while the decimal is easier to read.
+Compare with both endpoints by cross-multiplication. Alternatively, for terminating decimal endpoints, carry long division through the last specified place and check the remainder. A positive remainder distinguishes equality from a strictly larger positive value with the same prefix. Handle signs first. Reading more digits alone might never certify equality. The fraction test settles both comparisons directly.
 \end{solution}
 
 \begin{problem}
@@ -229,10 +229,10 @@ The mediant is $\tfrac75 = 1.4$, between the fourth and the fifth; this is the `
 \end{solution}
 
 \begin{problem}
-A survey has $13$ of $40$ people answering yes in one town and $22$ of $60$ in another. A reporter averages the percentages. A statistician uses the combined data. Which number is each, and which is the honest overall rate?
+A survey has $13$ of $40$ people answering yes in one town and $22$ of $60$ in another. A reporter averages the percentages. A statistician uses the combined data. Which number is each, and which gives the fraction of all respondents who answered yes?
 \end{problem}
 \begin{solution}
-Percentages $32.5\%$ and $36.7\%$; their average is $34.6\%$. Combined $\tfrac{35}{100} = 35\%$, the mediant, which is the honest overall rate.
+Percentages $32.5\%$ and $36.7\%$; their average is $34.6\%$. Combined $\tfrac{35}{100} = 35\%$, the mediant, which is the rate among all respondents. The other calculation gives each town equal weight.
 \end{solution}
 
 \begin{problem}

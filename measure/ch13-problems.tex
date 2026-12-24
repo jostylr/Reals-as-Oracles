@@ -48,14 +48,14 @@ $13 \cdot 5 - 64 = 1$; $21 \cdot 8 - 169 = -1$; $34 \cdot 13 - 441 = 1$.
 Using the table, give an interval of width less than $0.0001$ for the sum of $\tfrac1{k^2}$.
 \end{problem}
 \begin{solution}
-The $n = 100$ row: $\ival{1.644885}{1.644984}$, width $\tfrac1{10100} < 0.0001$.
+The $n=100$ row gives $\ival{1.6448848}{1.6449840}$ of width $0.0000992$. Before rounding the width is $1/10100$.
 \end{solution}
 
 \begin{problem}
 Apply $g(x) = \sqrt{1+x}$ four times starting from $2$, and give the interval with the sequence started from $1$.
 \end{problem}
 \begin{solution}
-From $2$: $1.73205, 1.65289, 1.62877, 1.62135$. From $1$ after four steps: $1.61185$. So $\varphi$ is in $\ival{1.61185}{1.62135}$.
+From $2$: $1.73205, 1.65289, 1.62877, 1.62135$. From $1$ after four steps: $1.61185$. Carrying extra digits and rounding outward, $\varphi$ is in $\ival{1.61184}{1.62135}$.
 \end{solution}
 
 \problemgroup{Practice}
@@ -89,7 +89,7 @@ Terms alternate, shrink, and go to zero. Four times the partial sums: $3.04184$ 
 \end{solution}
 
 \begin{problem}
-Check that the alternating intervals $\ival{0.645635}{0.736544}$ and $\ival{0.668771}{0.716390}$ both contain Chapter~12's interval for $\ln 2$.
+Check that the alternating intervals $\ival{0.645634}{0.736545}$ and $\ival{0.668771}{0.716391}$ both contain Chapter~12's interval for $\ln 2$.
 \end{problem}
 \begin{solution}
 $\ival{0.693}{0.694}$ lies inside both.
@@ -106,7 +106,7 @@ The error after $n$ terms is less than the next term $\tfrac1{n+1}$, so $n = 999
 Show that the harmonic sum after $2^m$ terms is at least $1 + \tfrac m2$. How many terms guarantee it passes $10$?
 \end{problem}
 \begin{solution}
-The block from $\tfrac{1}{2^{j-1}+1}$ to $\tfrac1{2^j}$ has $2^{j-1}$ terms, each at least $\tfrac1{2^j}$, so the block adds at least $\tfrac12$. The first two terms give $1 + \tfrac12$, and the blocks for $j = 2, \dots, m$ add at least $\tfrac{m-1}{2}$, for a total of at least $1 + \tfrac m2$. Passing $10$: $m = 18$, so $2^{18} = 262144$ terms suffice (in fact about $12{,}367$ are needed).
+The block from $\tfrac{1}{2^{j-1}+1}$ to $\tfrac1{2^j}$ has $2^{j-1}$ terms, each at least $\tfrac1{2^j}$, so the block adds at least $\tfrac12$. The first two terms give $1 + \tfrac12$, and the blocks for $j = 2, \dots, m$ add at least $\tfrac{m-1}{2}$, for a total of at least $1 + \tfrac m2$. Each block from $j=2$ on contributes strictly more than half. Passing $10$: $m = 18$, so $2^{18} = 262144$ terms suffice (in fact about $12{,}367$ are needed).
 \end{solution}
 
 \begin{problem}
@@ -120,7 +120,7 @@ Down $2$, then up and down $2 \cdot \tfrac34 \cdot 2 \cdot (1 + \tfrac34 + \cdot
 Show $\tfrac{x}{1} - \tfrac{x^2}{2} + \tfrac{x^3}{3} - \cdots$ satisfies the alternating fact for $0 < x \le 1$, and trap it for $x = \tfrac12$ with four and five terms.
 \end{problem}
 \begin{solution}
-$\tfrac{x^k}{k}$ decreases since $x \le 1$ and $k$ grows. Four terms: $0.5 - 0.125 + 0.041667 - 0.015625 = 0.401042$; five: $+0.00625 = 0.407292$. The value $\ln 1.5 \approx 0.405465$ is inside.
+The terms $x^k/k$ decrease to zero since $0<x\le1$. The fourth sum is $77/192$ and the fifth is $77/192+1/160$. Rounding outward gives $\ival{0.401041}{0.407292}$.
 \end{solution}
 
 \begin{problem}
@@ -154,7 +154,7 @@ If $x < \varphi$ then $\tfrac1x > \tfrac1\varphi$, so $f(x) > f(\varphi) = \varp
 \end{solution}
 
 \begin{problem}
-Show that the distance from $\tfrac{F_{n+1}}{F_n}$ to $\varphi$ shrinks by a factor of about $\varphi^2 \approx 2.6$ at each step.
+Show that the distance from $\tfrac{F_{n+1}}{F_n}$ to $\varphi$ shrinks by a factor of about $\varphi^2 \approx 2.6$ at each step for large $n$.
 \end{problem}
 \begin{solution}
 $f(x) - \varphi = \tfrac1x - \tfrac1\varphi = -\tfrac{x - \varphi}{x\varphi}$. Near $\varphi$, $x\varphi \approx \varphi^2 \approx 2.618$, so the distance is divided by about $2.618$ and the sign flips.
@@ -168,7 +168,7 @@ $\tfrac{1}{k(k+1)} = \tfrac1k - \tfrac1{k+1}$, so $S_n = 1 - \tfrac{1}{n+1}$. Th
 \end{solution}
 
 \begin{problem}
-Prove the alternating fact: if $a_1 \ge a_2 \ge \cdots \ge 0$, then $S_{2m} \le S_{2m+2} \le S_{2m+1} \le S_{2m-1}$ for $S_n = a_1 - a_2 + \cdots \pm a_n$.
+Assume $a_n$ tends to zero. Prove the alternating fact: if $a_1 \ge a_2 \ge \cdots \ge 0$, then $S_{2m} \le S_{2m+2} \le S_{2m+1} \le S_{2m-1}$ for $S_n = a_1 - a_2 + \cdots \pm a_n$.
 \end{problem}
 \begin{solution}
 $S_{2m+2} - S_{2m} = a_{2m+1} - a_{2m+2} \ge 0$; $S_{2m+1} - S_{2m-1} = -a_{2m} + a_{2m+1} \le 0$; $S_{2m+1} - S_{2m+2} = a_{2m+2} \ge 0$. So the even sums rise, the odd sums fall, and every even sum is below every odd sum. The intervals $\ival{S_{2m}}{S_{2m+1}}$ are nested with width $a_{2m+1}$, which shrinks to zero.
@@ -178,14 +178,14 @@ $S_{2m+2} - S_{2m} = a_{2m+1} - a_{2m+2} \ge 0$; $S_{2m+1} - S_{2m-1} = -a_{2m} 
 The nested radical $\sqrt{2 + \sqrt{2 + \sqrt{2 + \cdots}}}$ comes from iterating $x \mapsto \sqrt{2 + x}$. Find its value and trap it after three steps from $0$ and from $3$.
 \end{problem}
 \begin{solution}
-The fixed point satisfies $x^2 = 2 + x$, so $x = 2$. From $0$: $1.41421, 1.84776, 1.96157$. From $3$: $2.23607, 2.05817, 2.01449$. So $2$ is in $\ival{1.96157}{2.01449}$.
+The fixed point satisfies $x^2 = 2 + x$, so $x = 2$. From $0$: $1.41421, 1.84776, 1.96157$. From $3$: $2.23607, 2.05817, 2.01449$. Rounding outward gives $\ival{1.96157}{2.01450}$. The two sequences converge together since the difference after a step is the old difference divided by the sum of the two new roots, at least $2\sqrt2$.
 \end{solution}
 
 \begin{problem}
 Give an increasing sequence of fractions, each below $1$, for which you cannot tell from the first million terms whether the limit is below $0.5$.
 \end{problem}
 \begin{solution}
-Let $x_n = 0.4$ for $n \le 10^6$ and $x_n = 0.6$ after. Or less artificially: $x_n = 0.4$ until the $n$-th even number fails Goldbach's test (Chapter~9), and $0.6$ from then on. No finite piece settles where it ends.
+Take $x_n=0.4-1/(10n)$ for all $n$. Another sequence agrees through $n=10^6$, then uses $0.6-1/(10n)$. Both are strictly increasing and stay below $1$. Their limits are $0.4$ and $0.6$, so the shared prefix cannot decide.
 \end{solution}
 
 \begin{problem}
@@ -226,7 +226,7 @@ $1 + 0.3 + 0.09 + \cdots = \tfrac1{0.7} \approx 1.43$.
 \end{solution}
 
 \begin{problem}
-Government spending of $\$1$ billion is re-spent at $80\%$ by each recipient. What is the total effect (the ``multiplier'')?
+Government spending of $\$1$ billion is re-spent at $80\%$ by each recipient. What is the total spending across rounds (the ``multiplier'')?
 \end{problem}
 \begin{solution}
 $\tfrac{1}{1 - 0.8} = 5$, so $\$5$ billion, in this simple model.
@@ -243,7 +243,7 @@ The overhang is half the harmonic sum, which passes every bound. It passes $1$ w
 Sunflower seed heads show $34$ and $55$ spirals. Explain the link to the golden ratio.
 \end{problem}
 \begin{solution}
-Seeds placed at angle $\tfrac{360^\circ}{\varphi^2} \approx 137.5^\circ$ apart pack evenly. The visible spirals come from the Fibonacci ratios that approximate $\varphi$: $\tfrac{55}{34}$ is one of them.
+In a simple model successive seeds differ by $1/\varphi^2$ of a turn. Since $1/\varphi^2=2-\varphi$, the approximations $55/34$ and $89/55$ to $\varphi$ give $13/34$ and $21/55$ of a turn. Steps of $34$ and $55$ seeds nearly return to the starting direction from opposite sides. This helps explain the two spiral counts.
 \end{solution}
 
 \begin{problem}
@@ -257,7 +257,7 @@ $32 + 16 + 8 + 4 + 2 + 1 = 63 = 64(\tfrac12 + \cdots + \tfrac{1}{64})$, short of
 Light dims by $10\%$ at each of a series of mirrors in a hall of mirrors. What total brightness reaches the eye from all the reflections, compared with one direct view?
 \end{problem}
 \begin{solution}
-$1 + 0.9 + 0.81 + \cdots = 10$ times, in this idealized model.
+$0.9 + 0.81 + \cdots = 9$ times, in this idealized model.
 \end{solution}
 
 \begin{problem}

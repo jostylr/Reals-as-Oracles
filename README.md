@@ -9,19 +9,20 @@ These are the active drafts. The title links to the PDF in the latest [release](
 * [Real Numbers from Oracles](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/oracles_short.pdf) ([source](papers/oracles_short.tex)) builds on the first paper. It is about the procedures, called oracles, that produce intervals for a real number, organized by how much they promise. Most of it is about coarse oracles, which work down to a fixed resolution, as actual computations do.
 * [Probabilistic Oracles for Real Numbers](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/probabilistic_oracles.pdf) ([source](papers/probabilistic_oracles.tex)) treats procedures that are right only with high probability, such as Monte Carlo estimates and measurements.
 
-Three papers take the ideas beyond the number line:
+Four papers take the ideas beyond the number line.
 
 * [Completing Metric Spaces with Families of Balls](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/metric.pdf) ([source](papers/metric.tex)) uses balls in place of intervals, with no Cauchy sequences.
-* [Betweenness Completions in Higher Dimensions: Median Algebras and Convex Sets](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/median_convex.pdf) ([source](papers/median_convex.tex)) uses boxes and convex polytopes in place of intervals.
-* [Completing Linear Structures by Lines and by Walls](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/linear_structures.pdf) ([source](papers/linear_structures.tex)) applies the completion to Tim Maudlin's Theory of Linear Structures, in which lines carry the geometry. It compares completing gaps on individual lines with locating points by finite cuts of boxes. The wall construction recovers one point at a puncture and two approaches across a deleted chord. Sections 8 and 9 develop the abstract and rational affine cases. Section 10 constructs a proper metric from countably many interpolating walls under the compact-box hypotheses and gives criteria for comparing metrics and wall systems. Section 11 compares the construction with Maudlin's locations, completes space-times with light cones as walls, and glues spaces whose walls are given only locally. It also gives conditions on the walls under which the result is a manifold, with a differentiable structure coming from rulers on the walls or from curvature bounds on the distances.
+* [Betweenness Completions in Higher Dimensions: Median Algebras and Convex Sets](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/median_convex.pdf) ([source](papers/median_convex.tex)) uses boxes and convex polytopes in place of intervals. The smallest rational flat through a point determines which continuity and derivative tests can be made with accepted polytopes.
+* [Completing Linear Structures by Lines and by Walls](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/linear_structures.pdf) ([source](papers/linear_structures.tex)) applies the completion to Tim Maudlin's Theory of Linear Structures, in which lines carry the geometry. It compares completing gaps on individual lines with locating points by finite cuts of boxes. The wall construction recovers one point at a puncture and two approaches across a deleted chord. Sections 8 and 9 develop the abstract and rational affine cases. Section 10 constructs a proper metric from countably many interpolating walls under the compact-box hypotheses and gives criteria for comparing metrics and wall systems. Section 11 compares locating families with Maudlin's locations and studies successive subdivision of a lattice.
+* [From Walls to Manifolds and Spacetime](papers/spacetime.tex) recovers events and chronology from dense samples, glues patches, and develops coordinates from chains of walls. Section 6 compares tangent lines by eventual sides of walls, integrates one-forms by weighted crossings and recovers oriented volume from a determinant of signed counts. Sections 7 and 8 ask what metric comparisons and agreement among clocks determine. The source links to the new draft. Earlier releases combined the papers.
 
 ## Book
 
-[Taking the Measure of Real Numbers](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure.pdf) ([source](measure/)) is a self-study course for high school through early college, with a separate [solutions manual](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure-solutions.pdf). All chapters are drafted.
+[Taking the Measure of Real Numbers](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure.pdf) ([source](measure/)) is a self-study course for high school through early college, with a separate [solutions manual](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure-solutions.pdf). The book and manual share 520 exercises. The [chapter review](measure/REVIEW.md) describes the revisions and numerical checks.
 
 ## Lean check
 
-The [lean](lean/) folder contains Lean 4 formalizations of the results of all six papers. They build without `sorry` and use only Lean's standard axioms. Its [README](lean/README.md) leads to the notes for each paper, which match the statements to their Lean names and say what was found and what is not covered.
+Six [Lean libraries](lean/README.md) cover results from the seven manuscripts. LinearStructures serves both geometry papers. The per-library notes identify theorem statements, hypotheses and omissions. The new compatibility and calculus arguments are written proofs. The verification workflow builds the libraries and runs the axiom audit on the revision being tested.
 
 ## Earlier versions
 
@@ -42,7 +43,7 @@ The original papers, from 2023. The arXiv versions are a little older than the P
 * [Defining Real Numbers as Oracles, v2 alpha](articles/Reals_as_Oracles_v2_alpha.pdf) (March 2024), a revision of the long paper. A third version, [Defining Real Numbers With Rational Intervals](drafts/main.tex), is an unfinished draft.
 * [Introduction to Oracles](articles/reals-as-oracles-slides-intro.pdf), slides.
 
-Partial drafts on topics the current papers do not take up:
+Earlier exploratory drafts
 
 * [Elementary Analysis with Function Oracles](articles/reals-as-oracles-functions.pdf) applies oracles to functions, using rational rectangles that bound the function over an interval. The resulting functions are continuous on the irrationals and may be discontinuous on the rationals. There is a later [source](drafts/funora.tex).
 * [Rational Mathematics Education](articles/reals-as-oracles-education.pdf) is a proposal for teaching real numbers from this point of view.

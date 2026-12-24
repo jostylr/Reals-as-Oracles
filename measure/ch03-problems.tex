@@ -110,7 +110,7 @@ If $x < \sqrt2$ then $\tfrac{2}{x} > \tfrac{2}{\sqrt2} = \sqrt2$. To avoid using
 \end{solution}
 
 \begin{problem}
-Show that the test ``$a^2 \le 2 \le b^2$'' gives \Yes\ for every interval $\ival{a}{b}$ that contains both $\tfrac{7}{5}$ and $\tfrac{3}{2}$. Why should it?
+Show that the test ``$a^2 \le 2 \le b^2$'' gives \Yes\ for every interval $\ival{a}{b}$ with $0<a<b$ that contains both $\tfrac{7}{5}$ and $\tfrac{3}{2}$. Why should it?
 \end{problem}
 \begin{solution}
 If $a \le \tfrac75$ and $b \ge \tfrac32$ (with $a > 0$), then $a^2 \le 1.96 < 2 < 2.25 \le b^2$. It should, because $\ival{\tfrac75}{\tfrac32}$ is a \Yes\ interval, and any interval containing a \Yes\ interval also traps the number.
@@ -120,7 +120,7 @@ If $a \le \tfrac75$ and $b \ge \tfrac32$ (with $a > 0$), then $a^2 \le 1.96 < 2 
 The interval $\ival{-2}{-1}$ is handed to the $\sqrt2$ test. What should the answer be, and what goes wrong if you blindly compare squares?
 \end{problem}
 \begin{solution}
-\No, since $\sqrt2$ is positive. Blindly, $(-2)^2 = 4 \ge 2 \ge 1 = (-1)^2$, which looks like \Yes. The squaring test is only valid for positive endpoints; a full test must first check signs.
+\No, since $\sqrt2$ is positive. Putting the two squares in increasing order gives $\ival{1}{4}$, which contains $2$ and would suggest \Yes. That only tests whether the interval contains a number of either sign whose square is $2$.
 \end{solution}
 
 \begin{problem}
@@ -196,7 +196,7 @@ $\sqrt{8100 + 14400} = \sqrt{22500} = 150$~cm. For $100$ by $100$, $100\sqrt2 \a
 \end{solution}
 
 \begin{problem}
-Paper sizes A4, A3, \ldots\ have sides in the ratio $1 : \sqrt2$ so that folding in half gives the same shape. A4 is $210$ by $297$~mm. Check how close $\tfrac{297}{210}$ is to $\sqrt2$ by squaring.
+Paper sizes A4, A3, \ldots\ have an ideal side ratio of $1 : \sqrt2$ so that folding in half gives the same shape. A4 is $210$ by $297$~mm. Check how close $\tfrac{297}{210}$ is to $\sqrt2$ by squaring.
 \end{problem}
 \begin{solution}
 $\tfrac{297^2}{210^2} = \tfrac{88209}{44100} \approx 2.00020$. So $\tfrac{297}{210}$ is just above $\sqrt2$, by about $0.00007$.
@@ -217,10 +217,10 @@ $16^2 + 9^2 = 337$, and $18.35^2 \approx 336.72$, $18.36^2 \approx 337.09$, so $
 \end{solution}
 
 \begin{problem}
-A camera lens's f-stops go $1.4, 2, 2.8, 4, 5.6, 8$; each lets in half the light of the one before, so each is $\sqrt2$ times the previous. Which marked values are rounded, and by how much?
+A camera lens's f-stops go $1.4, 2, 2.8, 4, 5.6, 8$; each ideal full stop lets in half the light of the one before, so each is $\sqrt2$ times the previous. Which marked values are rounded, and by how much?
 \end{problem}
 \begin{solution}
-Exact values are $\sqrt2^k$: $1.414\ldots$, $2$, $2.828\ldots$, $4$, $5.657\ldots$, $8$. The odd powers are rounded: $1.4$, $2.8$ and $5.6$ are each about $1\%$ low.
+Exact values are $(\sqrt2)^k$: $1.414\ldots$, $2$, $2.828\ldots$, $4$, $5.65685\ldots$, $8$. The odd powers are rounded: $1.4$, $2.8$ and $5.6$ are each about $1\%$ low.
 \end{solution}
 
 \begin{problem}
@@ -234,7 +234,7 @@ Height $\sqrt{24}$. $4.89^2 = 23.9121$, $4.90^2 = 24.01$, so $\ival{4.89}{4.90}$
 A cube-shaped tank must hold $2$~m$^3$. Trap its edge length to within $1$~cm.
 \end{problem}
 \begin{solution}
-$1.25^3 \approx 1.953$, $1.26^3 = 2.000376$, so $\ival{1.25}{1.26}$~m.
+$1.25^3 \approx 1.953$, $1.26^3 = 2.000376$, so $\ival{1.25}{1.26}$~m. Use the upper bound for an internal edge that guarantees sufficient capacity.
 \end{solution}
 
 \begin{problem}
@@ -255,5 +255,5 @@ $1.9895 \le 2 \le 2.0122$, so \Yes.
 A surveyor lays out a right angle with a $3$--$4$--$5$ rope triangle. Explain why a $1$--$1$--$\sqrt2$ triangle would be impractical with a knotted rope.
 \end{problem}
 \begin{solution}
-Knots are placed at whole-number spacings; $\sqrt2$ is not a fraction, so no knot spacing gives it exactly. The $3$--$4$--$5$ triangle uses whole numbers throughout.
+With equally spaced knots, lengths between knots are whole multiples of a common unit; $\sqrt2$ is not a fraction, so no knot spacing gives it exactly. The $3$--$4$--$5$ triangle uses whole numbers throughout.
 \end{solution}

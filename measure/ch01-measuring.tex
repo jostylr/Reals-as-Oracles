@@ -53,24 +53,24 @@ Suppose a second, finer ruler (one with tenths of a millimetre, say a pair of ca
 Two things should be true of measurements of the same object, and they will become the rules of the whole book.
 \begin{enumerate}
   \item \textbf{Measurements overlap.} Two honest measurements of the same length must share at least one number, because the true length is in both. If one person reports $\ival{74.3}{74.4}$ and another reports $\ival{74.6}{74.7}$, someone made a mistake.
-  \item \textbf{Measurements can be refined.} With enough care and better tools, any interval can be replaced by a narrower one inside it.
+  \item \textbf{Measurements can be refined.} With enough care and better tools, a nonsingleton bracket can ideally be narrowed to any positive width. A singleton already gives the exact answer.
 \end{enumerate}
 
 The second statement is an idealization. Real instruments stop somewhere: at the size of atoms, at the limits of a clock, at the budget of a laboratory. Chapter~10 takes stock of where the limits are today. For most of the book we imagine that refinement can always go one step further, and we will be careful to say when we are imagining.
 
 \section{Asking instead of telling}
 
-Here is the shift in point of view that drives everything that follows. Instead of asking ``what is the length?'', which has no finite answer, ask
+Here is the shift in point of view that drives everything that follows. Instead of asking ``what is the length?'', which may have no finite decimal answer, ask
 \begin{center}
   \emph{Is the length in the interval $\ival{a}{b}$?}
 \end{center}
-That question has a \Yes\ or \No\ answer, at least in principle. A good enough measurement settles it.
+That question has a \Yes\ or \No\ answer, at least in principle. A narrow enough measurement settles it when the length differs from both endpoints. If the length is exactly an endpoint, every measurement might straddle it. An exact answer in that case needs another argument.
 
 \begin{tryit}[A game]
 One person thinks of a whole number from $1$ to $1000$. The other may only ask questions of the form ``is your number in $\ival{a}{b}$?''. How many questions are needed? Asking about the lower half each time, $\ival{1}{500}$, then $\ival{1}{250}$ or $\ival{501}{750}$, and so on, cuts the possibilities roughly in half with each question. Since $2^{10} = 1024$, ten questions always suffice.
 \end{tryit}
 
-For whole numbers the game ends: after ten questions, only one number is left. For lengths it does not end. Each answer narrows the interval, but there is always a narrower question to ask. The rest of the book is about numbers that live at the end of this endless game, and the surprising news is that we can work with them without ever reaching the end.
+For whole numbers the game ends: after ten questions, only one number is left. For lengths it does not end. Halving gives arbitrarily small widths, although no finite number of halvings gives width zero. The rest of the book is about numbers that live at the end of this endless game, and the surprising news is that we can work with them without ever reaching the end.
 
 \section{Calculating with measurements}
 
@@ -78,7 +78,7 @@ A rectangular garden bed measures $\ival{2.4}{2.5}$~m by $\ival{1.1}{1.2}$~m. Ho
 
 The area is trapped the same way: at least $2.4 \times 1.1 = 2.64$ and at most $2.5 \times 1.2 = 3.00$ square metres, so the area lies in $\ival{2.64}{3.00}$.
 
-Notice what happened to the widths. Each side had width $0.1$, yet the perimeter has width $0.4$ and the area has width $0.36$. Uncertainty grows when measurements are combined. Chapter~8 studies how much, and why working with fractions rather than rounded decimals keeps that growth under control.
+Notice what happened to the widths. Each side had width $0.1$, yet the perimeter has width $0.4$ and the area has width $0.36$. Uncertainty can grow when measurements are combined. Widths in metres and square metres have different units. Chapter~8 studies how much, and why working with fractions rather than rounded decimals keeps that growth under control.
 
 \begin{keyidea}
 To trap the result of a calculation, find the smallest and largest values it can take as each input ranges over its interval. For sums, and for products of positive numbers, the extremes come from the endpoints.

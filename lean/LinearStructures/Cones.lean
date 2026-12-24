@@ -545,6 +545,24 @@ theorem F_mem_U {u : M} {l : Lab M} (hl : l.pt ∈ S) :
       obtain ⟨r, hr, h1, h2⟩ := key 𝒞.rev p hu
       exact ⟨fut r, hr, .fp h2, by rw [op_fut]; exact h1⟩
 
+/-- Chronology on the completion has a single old event as witness. -/
+theorem chronology_iff {u v : M} :
+    𝒞.ll u v ↔ ∃ a ∈ S,
+      (⟨_, F_loc hS u⟩ : Fam (𝒞.sp S)) ∈ U (𝒞.sp S) (𝒞.cut S (past a)) ∧
+      (⟨_, F_loc hS v⟩ : Fam (𝒞.sp S)) ∈ U (𝒞.sp S) (𝒞.cut S (fut a)) := by
+  constructor
+  · intro h
+    obtain ⟨a, ha, hu, hv⟩ := exists_between hS h
+    refine ⟨a, ha, (F_mem_U hS (𝒞 := 𝒞) (l := past a) ha).2 ?_, (F_mem_U hS (𝒞 := 𝒞) (l := fut a) ha).2 ?_⟩
+    · rw [op_past]; exact hu
+    · rw [op_fut]; exact hv
+  · rintro ⟨a, ha, hu, hv⟩
+    have h₁ := (F_mem_U hS (𝒞 := 𝒞) (l := past a) ha).1 hu
+    have h₂ := (F_mem_U hS (𝒞 := 𝒞) (l := fut a) ha).1 hv
+    rw [op_past] at h₁
+    rw [op_fut] at h₂
+    exact 𝒞.ll_trans (q := a) h₁ h₂
+
 variable (𝒞) in
 /-- **Theorem 14** (completion by light cones). -/
 theorem completion : ∃ Φ : M ≃ₜ Fam (𝒞.sp S), (∀ u, (Φ u).1 = 𝒞.F S u) ∧
