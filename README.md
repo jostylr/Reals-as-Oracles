@@ -56,6 +56,7 @@ Earlier exploratory drafts
 * `papers/` has the current papers, with the shared bibliography and style files.
 * `measure/` is the book.
 * `lean/` is the Lean check.
+* `reviews/` has AI-written reviews of the papers and the book from several points of view.
 * `drafts/` has unfinished and exploratory work.
 * `articles/` has the PDFs of the earlier versions.
 * `archive/` has the sources of earlier papers, the slides, and an early start on a book.
