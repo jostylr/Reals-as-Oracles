@@ -110,6 +110,7 @@ Smaller remarks, none of which affects a result:
 | Theorem 7.1 Coarse arithmetic | `evalI_sound`, `coarse_arith`, `coarse_arith_single`, `coarse_arith_common`, `pad_add_len` |
 | Lemma 7.2 | `lipschitz_intervalExt`, `compatAt_of_intervalExt`, `fbar_rel_of_intervalExt` |
 | Theorem 7.2 Coarse functions | `coarse_fn`, `coarse_fn_single`, `fnGen`, `fnGen_rel` |
+| Section 7.4, an integral from enclosures | `Integral.lean`: `integral_enclosure`, `integral_fine`, `integral_enclosure_coarse`, `coarse_sharp`, `exists_extOn`, `ext_continuousOn` |
 | Theorem 8.1 Graded oracles | `Graded.lean`: `GradedOracle.pmeet`, `grade_coarse`, `grade_coherent`, `diag_isProto`, `diag_rel`, `rel_mem_common`, `iInter_comp`, `ofProto_diag` |
 | Section 9 examples | `twoReading_*`, `budgetGraded`, `budgetGraded_rel`, `measurement` |
 | Section 10, rounding and arithmetic over `D` | `exists_round`, `FineGen.round`, `coarse_arith_round` |

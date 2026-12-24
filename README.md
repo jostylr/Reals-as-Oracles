@@ -25,7 +25,7 @@ Each title opens the LaTeX source. The PDF links download the papers from the [l
 
 ## Lean proofs
 
-[Six Lean libraries](lean/README.md) cover results from the seven manuscripts. The [LinearStructures correspondence](lean/LinearStructures/README.md) maps the two geometry papers to a single library. The new compatibility and calculus arguments are written proofs. The [Lean workflow](.github/workflows/lean.yml) builds all six libraries and runs the [axiom audit](lean/Audit.lean).
+[Six Lean libraries](lean/README.md) cover results from the seven manuscripts. The [LinearStructures correspondence](lean/LinearStructures/README.md) maps the two geometry papers to a single library. Each library lists what it leaves out. The [Lean workflow](.github/workflows/lean.yml) builds all six libraries and runs the [axiom audit](lean/Audit.lean).
 
 ## Earlier versions
 

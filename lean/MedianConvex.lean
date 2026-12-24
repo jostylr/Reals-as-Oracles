@@ -7,3 +7,4 @@ import MedianConvex.Flats
 import MedianConvex.Boxes
 import MedianConvex.Examples
 import MedianConvex.Trees
+import MedianConvex.FlatFunctions

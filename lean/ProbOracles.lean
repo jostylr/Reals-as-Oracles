@@ -15,3 +15,4 @@ import ProbOracles.Functions
 import ProbOracles.CauchyAverage
 import ProbOracles.Posterior
 import ProbOracles.Integral
+import ProbOracles.Joint

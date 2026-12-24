@@ -24,3 +24,4 @@ import DedekindRelations.FunctionExamples
 import DedekindRelations.FamilyExamples
 import DedekindRelations.Variants
 import DedekindRelations.Limits
+import DedekindRelations.InnerFunctions

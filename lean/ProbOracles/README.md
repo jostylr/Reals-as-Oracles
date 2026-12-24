@@ -109,12 +109,13 @@ Smaller remarks, none of which affects a result:
 | Theorem 9.3 | `Bayes.lean`: `posterior`, `llr`, `kl`, `posterior_gt`, `integral_obs`, `data_overwhelm_prior`, `mem_of_weight`; also `posterior_weight`, `bvm_exponent` |
 | Section 8.2 (rounded Gaussian readings) | `Rounded.lean`: `rounded_budget`, `rounded_generator` |
 | Claims added in December 2026 | `Revision.lean`: `union_attained`, `independent_product` (Section 5); `mixture_records`, `reused_coin` (Section 4); `near_bias_allocation`, `cube_midpoint` (Section 8.1); `kalman_deriv`, `kalman_asymptotic` (Section 9) |
+| Section 9.2, a joint posterior can do better | `Joint.lean`: `joint_sum` |
 | Section 9.3 | `bounded_drift`, `kalman_fixed`, `kalman_fixed_pos`, `kalman_fixed_quantity`; `Bayes.lean`: `kalman_contract`, `kalman_tendsto` |
 
 ## Not formalized
 
 - The discussion of trajectory assumptions.
-- In Section 9, the remarks on refining grids and on combining beliefs beyond the union bound.
+- In Section 9, the remarks on refining grids.
 
 Theorem 3.6 as one constructed adaptive procedure is `oracle_to_generator` in `Procedure.lean`.
 Instances of Theorem 5.1 for products, reciprocals and functions are in `Functions.lean`, the
