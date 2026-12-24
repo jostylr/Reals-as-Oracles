@@ -149,7 +149,7 @@ Then $F_u\ll_X F_v$ exactly when $u\ll v$. Moreover,
 Prove the second formula first. One direction is \ref{C:order}. In the other direction $S\cap I^+(v)$ lies in the closed set $J^+(u)$ and has $v$ in its closure by density and \ref{C:open}. Applied to old events this gives every comparison needed to form the walls, guards and boxes. By Theorem~\ref{thm:cones} the two open-set tests say $u\ll a\ll v$, sufficient by transitivity and possible whenever $u\ll v$ by the interpolation argument above. The second formula now applies to arbitrary events.
 \end{proof}
 
-Consequently a bijection of dense samples preserving and reflecting chronology induces a unique chronological homeomorphism of the completions. Transport each box and each family along the bijection. This preserves the four rules and carries the generating open sets to one another. Uniqueness follows from density and Hausdorffness. Compare Braun's extension theorem \cite[Theorem~3.3]{braun26}, which assumes causal continuity and future chronocompleteness of the target for existence, with future chronocompleteness of the source as well for an isomorphism. Here we obtain the extension by transporting the same finite tests.
+Consequently a bijection of dense samples preserving and reflecting chronology induces a unique chronological homeomorphism of the completions. Transport each box and each family along the bijection. This preserves the four rules and carries the generating open sets to one another. Uniqueness follows from density and Hausdorffness. For globally hyperbolic space-times this extension is also a case of a theorem of Braun \cite[Theorem~3.3]{braun26}. He assumes causal continuity and future chronocompleteness of the target for existence, with future chronocompleteness of the source as well for an isomorphism. Every globally hyperbolic space-time satisfies these conditions \cite[Lemma~2.10]{braun26}, and his theorem covers others besides. He extends the map by limits along chronologically increasing sequences. Here the same finite tests are carried from one sample to the other, and no sequence is chosen.
 
 Two boxes need not lie in a third here. In de Sitter space, for example, two events can be too far apart to have a common future. The proof used a compact diamond around one member and Singular for the rest.
 
@@ -371,9 +371,9 @@ For a differentiable curve $\gamma$ with $\gamma(0)=x$ and nonzero velocity $v$,
 This holds precisely when $\gamma'(0)=c\sigma'(0)$, by subtracting the two first-order expansions. It can equally be tested on all rulers, or on just one smooth grid. In particular the criterion uses no angles. At zero velocity the first-order data alone may give no line.
 
 \paragraph{When does the tangent have a straight representative?}
-If a distinguished atlas has affine changes of coordinates, the germs of straight lines in these coordinates agree on overlaps. Exactly one such unparametrized germ through $x$ represents each tangent line. With arbitrary smooth grids there need be no preferred representative. In the plane the grids $(s,t)$ and $(s,t+s^2)$ have identical first derivatives at the origin. The horizontal lines through the origin in the two grids pull back to $t=0$ and $t=-s^2$. The tangent agrees. The paths differ.
+If a distinguished atlas has affine changes of coordinates, the germs of straight lines in these coordinates agree on overlaps. Exactly one such unparametrized germ through $x$ represents each tangent line. With arbitrary smooth grids there need be no preferred representative. In the plane the grids $(y_1,y_2)$ and $(y_1,y_2+y_1^2)$ have identical first derivatives at the origin. The horizontal lines through the origin in the two grids pull back to $y_2=0$ and $y_2=-y_1^2$. The tangent agrees. The paths differ.
 
-There is a further obstruction even when old straight lines are given. With rational affine walls on $\mathbb Q^2$, each rational slope gives a straight carrier through the origin. No such carrier represents the tangent of $t=\sqrt2\,s$ at the origin. The missing direction is the limit of directions of carriers. For nonvertical vectors the slope $dt/ds$ identifies these directions with $\mathbb Q$ inside $\mathbb R$, and the second chart $ds/dt$ includes the vertical direction. Completing these two slope charts and identifying reciprocal nonzero slopes recovers the real projective line of directions. A point on no rational carrier has the same tangent space by the preceding proposition.
+There is a further obstruction even when old straight lines are given. With rational affine walls on $\mathbb Q^2$, each rational slope gives a straight carrier through the origin. No such carrier represents the tangent of $y_2=\sqrt2\,y_1$ at the origin. The missing direction is the limit of directions of carriers. For nonvertical vectors the slope $dy_2/dy_1$ identifies these directions with $\mathbb Q$ inside $\mathbb R$, and the second chart $dy_1/dy_2$ includes the vertical direction. Completing these two slope charts and identifying reciprocal nonzero slopes recovers the real projective line of directions. A point on no rational carrier has the same tangent space by the preceding proposition.
 
 \subsection{Can one recognize a tangent by sides alone?}
 
@@ -391,9 +391,17 @@ For a two-sided differentiable curve with nonzero velocity the two outgoing rays
 More generally the same proof in a smooth chart works for regular level hypersurfaces through $x$ whenever their differentials separate distinct rays by opposite strict signs. Divide the first-order expansion of each reading by the length of the secant. The remainder tends to zero, so the strict signs in the proof persist. A finite grid in dimension at least two cannot distinguish all rays by this test. Nor can even all the emission clocks of Example~\ref{ex:clocks} distinguish future timelike rays that way. Every $d\tau-u_a\cdot dz$ is positive on each of them. Their \emph{rates} do distinguish the rays.
 
 \paragraph{Finding the line without guessing it.}
-Keep a record of the strict sides on which the path eventually stays. Leave a wall unanswered whenever neither strict side is eventual, even if the path merely touches the wall repeatedly from one side. In the affine setting of Proposition~\ref{prop:side-tangent}, replace each recorded side by the \emph{closed} hemisphere of directions pointing into it or along its boundary. The path has an outgoing tangent ray exactly when these hemispheres have a single common direction.
+Keep a record of the strict sides on which the path eventually stays. Leave a wall unanswered whenever neither strict side is eventual, even if the path merely touches the wall repeatedly from one side.
 
-Indeed, every cluster direction belongs to every recorded hemisphere. There is at least one cluster direction by compactness. If there is only one common direction, all secants converge to it. Conversely, if the secants converge, each other direction is excluded by a test with opposite strict signs, as in the proof above. Equivalently, the record admits finite subcollections whose intersections have arbitrarily small diameter on the unit sphere. To see this, cover the complement of a small open cap around the unique direction by the open complements of recorded hemispheres and use compactness. This is the narrowing property of an interval family, now on directions. The finite witnesses use eventual answers. A finite initial stretch of observations cannot establish that an answer is eventual.
+\begin{proposition}[The tangent ray from the record]\label{prop:record}
+In the setting of Proposition~\ref{prop:side-tangent}, replace each recorded side by the \emph{closed} hemisphere of directions pointing into it or along its boundary. The path has an outgoing tangent ray exactly when these hemispheres have a single common direction, which is then the direction of the ray. Equivalently, the record admits finite subcollections whose intersections have arbitrarily small diameter on the unit sphere.
+\end{proposition}
+\begin{proof}
+Every cluster direction of the secants belongs to every recorded hemisphere. There is at least one cluster direction by compactness. If there is only one common direction, all secants converge to it. Conversely, if the secants converge, each other direction is excluded by a test with opposite strict signs, as in the proof of Proposition~\ref{prop:side-tangent}.
+
+For the last statement, cover the complement of a small open cap around the unique direction by the open complements of recorded hemispheres and use compactness. In the other direction, intersections of arbitrarily small diameter leave at most one common direction, and a cluster direction is common to all.
+\end{proof}
+This is the narrowing property of an interval family, now on directions. The finite witnesses use eventual answers. A finite initial stretch of observations cannot establish that an answer is eventual.
 
 Two curves through $x$ can therefore be compared directly. Take the union of the two records on their outgoing branches. If each record narrows as above, the two rays agree exactly when every finite part of the combined record admits a common unit direction. This follows by compactness again. For unoriented lines accept agreement in either of two trials, using the second record as it stands and then reversing all its sides. For example, $(t,t^2)$ and $(t,-t^2)$ for $t>0$ record opposite answers at the horizontal wall. The closed hemispheres meet there along the horizontal directions, and all the other tests select the positive horizontal ray. Requiring the two records to be identical would reject this pair.
 
@@ -404,10 +412,10 @@ There is a distinguished class of straight paths in flat space-time even before 
 
 A calibrated chain gives a scalar $\lambda$. Its differential is an exact one-form. A single regular level, at a point where $d\lambda\ne0$, specifies the tangent hyperplane $\ker d\lambda$ and, with the choice of side, a positive ray of conormals. Changing the labels by an increasing $C^1$ diffeomorphism multiplies $d\lambda$ by the positive factor $\varphi'(\lambda)$. Bare order supplies no unit. A wall with a thick middle need not define a hypersurface at all.
 
-Give a crossing toward larger readings positive sign. For mesh $h>0$ count levels $kh$ between two readings, including the larger end and excluding the smaller, then attach the sign. The signed count is
+Give a crossing toward larger readings positive sign. For mesh $h>0$ count levels $kh$ between two readings $\alpha,\beta$, including the larger end and excluding the smaller, then attach the sign. The signed count is
 \[
- N_h(a,b)=\lfloor b/h\rfloor-\lfloor a/h\rfloor,\qquad
- |hN_h(a,b)-(b-a)|\le h.
+ N_h(\alpha,\beta)=\lfloor\beta/h\rfloor-\lfloor\alpha/h\rfloor,\qquad
+ |hN_h(\alpha,\beta)-(\beta-\alpha)|\le h.
 \]
 We count changes of side on successive sample intervals. This convention handles an endpoint lying on a wall and needs no assumption that the actual crossings are finite. Missing numerical levels may be used as cuts in the completed order of labels.
 
@@ -419,20 +427,40 @@ Let $\gamma:[a,b]\to X$ be piecewise $C^1$ in a ruler domain and $u=\lambda\circ
 For partitions of vanishing mesh with $m$ subintervals and $mh\to0$, the scaled absolute counts sum in the limit to $\int_a^b|u'(t)|\,dt$. For a continuous weight $A$ on the path, the signed counts weighted at the left ends converge under the same condition to $\int_\gamma A\,d\lambda$.
 \end{proposition}
 \begin{proof}
-Signed counts telescope. Replacing the contributions by actual increments in the other sums costs at most $mh$ or $mh\sup|A|$. The absolute increments converge in sum to total variation. Indeed, split at the finitely many breaks, at cost tending to zero by continuity. On each smooth piece the mean value theorem gives Riemann sums for $|u'|$. For the weighted sum write each increment as the integral of $u'$ and use uniform continuity of $A\circ\gamma$. Errors of $o(1/m)$ uniformly in the sampled readings have vanishing total effect as well, so old points approximating the samples suffice.
+Signed counts telescope. Replacing the contributions by actual increments in the other sums costs at most $mh$ or $mh\sup|A|$. The absolute increments converge in sum to total variation. Indeed, split at the finitely many breaks, at cost tending to zero by continuity. On each smooth piece the mean value theorem gives Riemann sums for $|u'|$. For the weighted sum write each increment as the integral of $u'$ and use uniform continuity of $A\circ\gamma$.
 \end{proof}
 
-Thus every continuous one-form $\omega=\sum_i A_i\,d\ell_i$ can be integrated locally by weighted counts. The coefficients are the components of the form in the grid, so on overlaps they change by the inverse transpose of the coordinate Jacobian. The chain rule makes the paired sum invariant, and a finite subdivision of the path combines the charts. A closed path has zero net count for a global ruler. In contrast, on the positively oriented unit square $\int s\,dt=1$, since only the right edge contributes. Weighting crossings by another reading has produced area.
+Old points can replace the samples on the path. Cover the path by finitely many smooth grids and choose old points whose coordinates there are uniformly within $o(1/m)$ of those of the samples. The readings of $\lambda$ then also change by $o(1/m)$ uniformly, with vanishing total effect. For the weighted sum the weight must be readable at the old points. So let $A$ be continuous on a neighborhood of the path. Its values at the old points then differ from those at the samples by an amount tending uniformly to zero, while the scaled absolute counts have bounded sum.
+
+\begin{example}[Too many samples]\label{ex:too-many}
+Unsigned counts need the condition $mh\to0$. Take $u(t)=t^3\sin(1/t)$ on $[0,1]$ with $u(0)=0$, which is $C^1$. Among the samples include $t_k=1/((k+\frac12)\pi)$ for $1\leq k\leq K$. The signs of $u(t_k)$ alternate, so there is a change of side at the level $0$ between any two successive $t_k$, however small the values are. The scaled absolute counts therefore sum to at least $(K-1)h$, and further samples cannot lower the sum. With $K\geq h^{-2}$ it tends to infinity as $h\downarrow0$, although the total variation is finite. The signed counts at these crossings cancel.
+\end{example}
+
+Thus every continuous one-form $\omega=\sum_i A_i\,d\ell_i$ can be integrated locally by weighted counts. The coefficients are the components of the form in the grid, so on overlaps they change by the inverse transpose of the coordinate Jacobian. The chain rule makes the paired sum invariant, and a finite subdivision of the path combines the charts. A closed path has zero net count for a global ruler. In contrast, on the positively oriented unit square $\int y_1\,dy_2=1$, since only the right edge contributes. Weighting crossings by another reading has produced area.
 
 \paragraph{How fine must the walls be?}
-For signed counts with a weight of bounded variation the two meshes can tend to zero independently. Put $u_j=u(t_j)$, $A_j=A(\gamma(t_j))$ and $e_j=h\lfloor u_j/h\rfloor-u_j$. The error from replacing increments by counts is
+For signed counts with a weight of bounded variation the two meshes can tend to zero independently.
+
+\begin{proposition}[Weights of bounded variation]\label{prop:bv-weight}
+Let $\gamma$ and $u$ be as in Proposition~\ref{prop:counts}, and let the weight $A$ have bounded variation along $\gamma$. For a partition $a=t_0<\dots<t_m=b$ put $u_j=u(t_j)$ and $A_j=A(\gamma(t_j))$. Then for every $h>0$
+\[
+ \Big|\sum_{j=0}^{m-1}A_j\,hN_h(u_j,u_{j+1})-\sum_{j=0}^{m-1}A_j(u_{j+1}-u_j)\Big|
+ \le h\big(2\sup|A|+\operatorname{Var}(A\circ\gamma)\big),
+\]
+independently of $m$. So the weighted counts converge to $\int_\gamma A\,d\lambda$ when $h$ and the mesh of the partition tend to zero in any manner.
+\end{proposition}
+\begin{proof}
+Put $e_j=h\lfloor u_j/h\rfloor-u_j$, so $|e_j|\le h$. The error from replacing increments by counts is
 \[
  \sum_{j=0}^{m-1} A_j(e_{j+1}-e_j)
- = A_{m-1}e_m-A_0e_0+\sum_{j=1}^{m-1}(A_{j-1}-A_j)e_j .
+ = A_{m-1}e_m-A_0e_0+\sum_{j=1}^{m-1}(A_{j-1}-A_j)e_j ,
 \]
-Its absolute value is at most $h(2\sup|A|+\operatorname{Var}(A\circ\gamma))$, independently of $m$. This applies in particular when another $C^1$ reading supplies the weight. The cancellation uses the same rounded reading at the end of one step and the start of the next.
+which gives the bound. The second sum in the statement converges to the integral, since $A\circ\gamma$ is Riemann integrable and $u'$ is bounded and piecewise continuous.
+\end{proof}
 
-For example, along the boundary of a rectangle $[a,b]\times[c,d]$ in the $(s,t)$ grid the weighted count is exactly $(b-a)hN_h(c,d)$ with positive orientation and the corners included in the partition. Tile a larger region by such rectangles. Shared edges cancel with their reverses, leaving just the oriented boundary, including the reversed boundaries of holes. As $h$ tends to zero the answer is the sum of the cell areas. Here the differential form $ds\wedge dt$ that measures the cells and the form $s\,dt$ that measures their boundary arise from the same two families of walls.
+This applies in particular when another $C^1$ reading supplies the weight. The cancellation uses the same rounded reading at the end of one step and the start of the next.
+
+For example, along the boundary of a rectangle $[a_1,b_1]\times[a_2,b_2]$ in the $(y_1,y_2)$ grid the count weighted by $y_1$ is exactly $(b_1-a_1)hN_h(a_2,b_2)$ with positive orientation and the corners included in the partition. Tile a larger region by such rectangles. Shared edges cancel with their reverses, leaving just the oriented boundary, including the reversed boundaries of holes. As $h$ tends to zero the answer is the sum of the cell areas. Here the differential form $dy_1\wedge dy_2$ that measures the cells and the form $y_1\,dy_2$ that measures their boundary arise from the same two families of walls.
 
 \paragraph{The metric and its infinitesimal form.}
 For a finite collection of $C^1$ rulers $\lambda_i$ with positive constants $w_i$ put $d(p,q)=\sum_i w_i|\lambda_i(p)-\lambda_i(q)|$. This may be only a pseudometric. Taking the supremum of sums along partitions gives
@@ -449,30 +477,38 @@ An ordered grid supplies an oriented volume form $d\ell_1\wedge\cdots\wedge d\el
 \]
 Thus the unweighted counts agree on all overlaps exactly when the absolute transition determinants are one. A positive continuous weight in each chart works exactly when the weighted densities agree by this same formula. A relabeling of even one clock can change the volume.
 
-For a continuous scalar $f$ on a compact coordinate rectangle $R$ of positive side lengths, subdivide it into smaller rectangles $B$ of coordinate diameter at most $\delta$ and choose one old point $p_B$ in the interior of each. Density suffices, even if no corner is old. For any modulus of continuity $\omega$ of $f$ in these coordinates,
+For a continuous scalar $f$ on a compact coordinate rectangle $E$ of positive side lengths, subdivide it into smaller rectangles $B$ of coordinate diameter at most $\delta$ and choose one old point $p_B$ in the interior of each. Density suffices, even if no corner is old. For any modulus of continuity $\rho$ of $f$ in these coordinates,
 \[
- \left|\int_R f\,d\mu_\ell-\sum_B f(p_B)\prod_i\Delta_B\ell_i\right|
- \le \omega(\delta)\,\mu_\ell(R).
+ \left|\int_E f\,d\mu_\ell-\sum_B f(p_B)\prod_i\Delta_B\ell_i\right|
+ \le \rho(\delta)\,\mu_\ell(E).
 \]
-Indeed each cell contributes at most its volume times its oscillation. A uniform reading error $\eta$ in the sampled function values adds at most $\eta\mu_\ell(R)$ to the bound. A known modulus therefore turns the geometric construction into an error estimate. The same calculation works for a weighted density by sampling the product of the function and the weight.
+Indeed each cell contributes at most its volume times its oscillation. A uniform reading error $\eta$ in the sampled function values adds at most $\eta\mu_\ell(E)$ to the bound. A known modulus therefore turns the geometric construction into an error estimate. The same calculation works for a weighted density by sampling the product of the function and the weight.
 
-The volume form itself can be read from crossings. Represent $n$ velocities $v_j$ at $x$ by old points $p_j(t)$ at the same sequence of times $t\downarrow0$, as in Proposition~\ref{prop:velocity}. For $h=o(t)$ form the matrix
+The volume form itself can be read from crossings.
+
+\begin{proposition}[Volume from signed counts]\label{prop:det-counts}
+Let $\ell$ be a smooth grid near $x$. Represent $n$ velocities $v_j$ at $x$ by old points $p_j(t)$ at the same sequence of times $t\downarrow0$, as in Proposition~\ref{prop:velocity}. For $h=o(t)$ form the matrix
 \[
- C_{ij}(t)=h N_h\big(\ell_i(x),\ell_i(p_j(t))\big).
+ \Gamma_{ij}(t)=h N_h\big(\ell_i(x),\ell_i(p_j(t))\big).
 \]
 Then
 \[
- \lim_{t\downarrow0}\frac{\det C(t)}{t^n}
+ \lim_{t\downarrow0}\frac{\det\Gamma(t)}{t^n}
  = (d\ell_1\wedge\cdots\wedge d\ell_n)_x(v_1,\ldots,v_n).
 \]
-Indeed $C_{ij}(t)/t$ differs from the corresponding difference quotient by at most $h/t$. Take the determinant after passing to the entrywise limit. A common old starting point approximating $x$ to $o(t)$ in the grid gives the same answer. Parallel velocities give zero even when each crosses many walls. Counting crossings separately and multiplying the totals would miss this dependence.
+\end{proposition}
+\begin{proof}
+The entry $\Gamma_{ij}(t)/t$ differs from the corresponding difference quotient by at most $h/t$, so it tends to $(d\ell_i)_x(v_j)$. The determinant is continuous in the entries.
+\end{proof}
 
-There is also a way to treat a finite family of calibrated readings symmetrically. Suppose all $k$ are defined on a region and their differentials span at each point. Choose positive weights $w_i$ and set $g=\sum_i w_i\,d\lambda_i\otimes d\lambda_i$. This is a continuous positive definite metric tensor. In coordinates $z$ let $B$ have rows $\sqrt{w_i}\,\partial\lambda_i/\partial z$. The Cauchy--Binet identity gives its volume density
+A common old starting point approximating $x$ to $o(t)$ in the grid gives the same answer. Parallel velocities give zero even when each crosses many walls. Counting crossings separately and multiplying the totals would miss this dependence.
+
+There is also a way to treat a finite family of calibrated readings symmetrically. Suppose all $k$ are defined on a region and their differentials span at each point. Choose positive weights $w_i$ and set $g=\sum_i w_i\,d\lambda_i\otimes d\lambda_i$. This is a continuous positive definite metric tensor. In coordinates $z$ let $W$ have rows $\sqrt{w_i}\,\partial\lambda_i/\partial z$. The Cauchy--Binet identity gives its volume density
 \[
- \sqrt{\det(B^{\mathsf T}B)}\,|dz|
-   =\left(\sum_{|I|=n}(\det B_I)^2\right)^{1/2}|dz|.
+ \sqrt{\det(W^{\mathsf T}W)}\,|dz|
+   =\left(\sum_{|I|=n}(\det W_I)^2\right)^{1/2}|dz|.
 \]
-Here $B_I$ selects the indicated rows. Each minor measures an infinitesimal box of readings. This quadratic rule and the sum of absolute crossings give different lengths even for the two coordinate rulers of the plane.
+Here $W_I$ selects the indicated rows. Each minor measures an infinitesimal box of readings. This quadratic rule and the sum of absolute crossings give different lengths even for the two coordinate rulers of the plane.
 
 \paragraph{Space-time.}
 The positive definite tensor just constructed does not give the light cones. In a space-time of dimension $n\ge3$ where chronology fixes the conformal class, write $\hat g=\Omega^2g$ with $\Omega>0$. The Lorentzian volume density scales by $\Omega^n$, by taking the absolute determinant and its square root. Given a smooth positive density $\nu$, the unique representative with this volume therefore has
