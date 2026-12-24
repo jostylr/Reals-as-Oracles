@@ -1,7 +1,21 @@
 name: Verify Lean proofs
 on:
   push:
+    branches: [main]
+    paths:
+      - 'lean/**/*.lean'
+      - 'lean/lean-toolchain'
+      - 'lean/lakefile.toml'
+      - 'lean/lake-manifest.json'
+      - '.github/workflows/lean.yml'
   pull_request:
+    branches: [main]
+    paths:
+      - 'lean/**/*.lean'
+      - 'lean/lean-toolchain'
+      - 'lean/lakefile.toml'
+      - 'lean/lake-manifest.json'
+      - '.github/workflows/lean.yml'
   workflow_dispatch:
 
 permissions:

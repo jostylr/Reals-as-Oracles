@@ -31,6 +31,18 @@ with findings, the encoding, a map of statements, and a list of what is not form
 Lean `v4.37.1` and Mathlib `v4.37.1` are pinned in `lean-toolchain` and `lake-manifest.json`.
 Mathlib is fetched into `lean/.lake/`, which is ignored by git. Nothing external is committed.
 
+## When verification runs
+
+[Verify Lean proofs](../.github/workflows/lean.yml) runs on pushes to `main` and pull
+requests targeting `main` when Lean sources, the toolchain, Lake configuration,
+the dependency manifest or the workflow itself change. Edits only to manuscripts,
+the book or documentation skip verification. The PDF release workflow runs
+separately on request or on a `papers-*` tag.
+
+For a manual check, open **Actions → Verify Lean proofs → Run workflow** and
+choose the branch to check. The workflow builds all six libraries, then runs
+`Audit.lean` to check which axioms the declarations use.
+
 ## What was found
 
 The original formalization led to four changes of wording. These notes record the issues before correction.
