@@ -177,7 +177,7 @@ The single-box uniqueness criterion and its neighborhood variant in Section 10 a
 | Specified guards | `Guarded.Space`, `Guarded.Space.loc_ofWalls`; the results of Sections 8.2 to 8.4 again in `Guarded.lean` |
 | Cones are walls | `Guarded.Causal.convex` |
 | Theorem 1 (completion by light cones) | `Guarded.Causal.completion`; `F_rejects` for the two guards, `F_mem_U` for the open sets |
-| Proposition 2.1 (order formulas) | `Guarded.Causal.chronology_iff` (new proof pending build), `le_iff_old` |
+| Proposition 2.1 (order formulas) | [`Guarded.Causal.chronology_iff`](Cones.lean), `le_iff_old` |
 | Flat space-time satisfies (C1) to (C4) | `Guarded.flat`, `flat_completion` |
 | Example 2.1 (why the guards are specified) | `Guarded.cylinder_cover`, `cylinder_guard` |
 | Boxes for one dimension of space | `Guarded.bounded_of_lines` |
