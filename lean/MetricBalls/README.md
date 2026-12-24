@@ -71,6 +71,7 @@ Smaller remarks, none of which affects a result:
 | Theorem 4 (Completeness) | `complete_locatingFamily` |
 | Theorem 5 | `Complete.cauchySeq_tendsto`, `complete_of_cauchySeq_tendsto`, `complete_iff_completeSpace` |
 | Theorem 6 (Extension) | `Maps.lean`: `extend_point`, `lipschitz_extend`, `extend_unique`, `gen_map`, `isometry_extend` |
+| Section 7, a local test with exceptions | `LocalTest.lean`: `extension_iff`, `extension_unique`, `continuous_extension_iff`, `localTest_sq` |
 | Theorem 7 (Uniqueness) | `completion_unique` |
 | Theorem 8 (Contraction mapping) | `contractionFamily`, `extend_fixedFamily`, `fixedFamily_unique`, `dist_iterate_fixedFamily`, `exists_unique_fixed` |
 | Proposition 9.1 (Covering) | `covering` |

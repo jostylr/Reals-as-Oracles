@@ -1,4 +1,9 @@
-import DedekindRelations
+import DedekindRelations.FamilyExamples
+import DedekindRelations.IVTExample
+import DedekindRelations.Limits
+import DedekindRelations.RudinCuts
+import DedekindRelations.Variants
+import DedekindRelations.YSide
 import Oracles.Attr
 
 /-!

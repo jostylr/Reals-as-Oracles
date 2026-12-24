@@ -2,7 +2,7 @@
 
 One library serves [the mathematics paper](../../papers/linear-structures.tex) and [the spacetime paper](../../papers/spacetime.tex). The tables use their separate numbering. Theorems 14 through 20 of the former combined manuscript now appear as Theorems 1 through 7 in the spacetime paper. The statements below vary in scope. In particular the curvature result uses external recognition theorems.
 
-The single-box uniqueness criterion and its neighborhood variant in Section 10 are written arguments.
+Everything in the two papers that is stated as a result is proved, apart from the external theorems and the geometry listed under "Not formalized".
 
 ## What was found
 
@@ -128,10 +128,10 @@ The single-box uniqueness criterion and its neighborhood variant in Section 10 a
 | Corollary 9.6 (two approaches to a gap) | `Walls.two_approaches`, `new_point_arises` |
 | Section 9.3, failure of descent | `Walls.descent_fails` |
 | Proposition 10.1 | `Walls.Good.converges_iff`, `same_limit_iff` |
-| Lemma 10.2 (a scale from a guard) | `Walls.Good.continuous_scale`, `scale_eq_zero`, `scale_eq_one`, `scale_between`, `count_approx`, `count_symmDiff` |
+| Lemma 10.2 (a scale from a guard) | `Walls.continuous_scale`, `scale_eq_zero`, `scale_eq_one`, `scale_between`, `count_approx`, `count_symmDiff` |
 | Theorem 10 (a proper metric) | `Walls.Good.exists_metric` |
-| Corollary 10.3 | `Walls.completion_isometric`, `dist_formulas`, `rad_eq` |
-| Theorem 11 (compatibility) | `Walls.Good.compatible_tfae`, `compatible_unique` |
+| Corollary 10.3 | `Walls.Good.completion_isometric`, `dist_formulas`, `rad_eq` |
+| Theorem 11 (compatibility) | `Walls.compatible_tfae`, `compatible_unique` |
 | Theorem 12 (extending a map) | `Walls.extends_iff`, `extension_unique` |
 | Corollary 10.5 (comparing wall systems) | `Walls.homeo_iff`, `forget_walls` |
 
@@ -158,6 +158,7 @@ The single-box uniqueness criterion and its neighborhood variant in Section 10 a
 | Corollary 10.4 (lengths of split gaps) | `Walls.gap_lengths` |
 | Examples 10.1, 10.2, 10.3 | `closure_arctan`, `arctan_nat_tendsto`; `jump_dist`, `closure_jump`, `jump_no_resolution`; `opposite_directions` |
 | Examples 10.4, 10.5 | `Walls.coordinate_guards`, `two_lines` |
+| One box at a time, Section 10 | `SingleBox.lean`: `Walls.single_box_tfae`, `exists_possible`; `puncture_ambiguous` for the example; the test by neighborhoods: `Good.nhdTest_iff`, `Good.nhdTest_all` |
 | The uncountable set of walls, end of Section 10 | `Walls.no_compatible_metric` |
 
 ### Section 11
@@ -178,6 +179,8 @@ The single-box uniqueness criterion and its neighborhood variant in Section 10 a
 | Cones are walls | `Guarded.Causal.convex` |
 | Theorem 1 (completion by light cones) | `Guarded.Causal.completion`; `F_rejects` for the two guards, `F_mem_U` for the open sets |
 | Proposition 2.1 (order formulas) | [`Guarded.Causal.chronology_iff`](Cones.lean), `le_iff_old` |
+| Section 2, transport of a sample | `Transport.lean`: `Guarded.Causal.transport` |
+| Section 2, a countable set of boxes suffices | `Guarded.countable_base_iff` |
 | Flat space-time satisfies (C1) to (C4) | `Guarded.flat`, `flat_completion` |
 | Example 2.1 (why the guards are specified) | `Guarded.cylinder_cover`, `cylinder_guard` |
 | Boxes for one dimension of space | `Guarded.bounded_of_lines` |
@@ -189,15 +192,32 @@ The single-box uniqueness criterion and its neighborhood variant in Section 10 a
 | Example 3.1 (a line that forks) | `Guarded.Fork.agree`, `origins_ne`, `not_t2` |
 | Theorem 3 (coordinates from a grid) | `Guarded.grid_iff`, `gridHomeo`, `levels_closedEmbedding`; `Chain.Spans.continuous` for the levels |
 | Corollary 4.1 (manifolds) | `Guarded.Patches.Agree.locally_euclidean`, `manifold_from_grids`; `gridSpace_homeo` for one patch |
-| Example 4.2 (what observers can locate) | `Guarded.observer`, `observer_level`, `two_observers`, `two_observers_outside` |
+| Corollary 4.1, a dense sample meeting each line of the grid at most once | `Guarded.sparse_grid` |
+| Example 4.1 (lines that cross) | `Guarded.crossing_not_filled`, `crossing_not_resolved`; the completions are `two_lines` |
+| Example 4.2 (what observers can locate) | `Guarded.observers_grid` for the grid in the diamond; `Guarded.observer`, `observer_level`, `two_observers`, `two_observers_outside` |
 | Theorem 4 (the test on old points) | `Rulers.passes_iff` |
 | Theorem 5 (a manifold from rulers) | `Rulers.compat`, `ruled_manifold`, `smoothGrid_of_mem`, `maximalAtlas_eq` |
 | Example 5.1 (two rulers on one line) | `Rulers.cube_passes`, `not_passes_cube`, `not_passes_kink` |
-| Example 5.2 (clocks) | `Rulers.dclock_injective_iff`, `clocks_grid`, `clocks_manifold` |
+| Example 5.2 (clocks) | `Rulers.dclock_injective_iff`, `clocks_grid`, `clocks_manifold`; `clocks_usual` for the usual structure |
+| Section 5, a dense sample with no two events at one place | `Guarded.sparse_events` |
+| Proposition 6.1 (extending readings) | `Readings.lean`: `Rulers.extend_readings`, `extension_unique`; the examples `abs_passes_old`, `abs_fails_new`, `step_fails` |
+| Proposition 6.2 (velocities) | `Rulers.rate_ruler`, `regular_iff`, `exists_rate`, `same_velocity_iff`; `tangent_iff`, `tangent_ruler` and `rate_from_base` for the paragraphs around it |
+| When the tangent has a straight representative | `Rulers.affine_line`, `bent_deriv`, `bent_line`, `no_rational_carrier`, `slope_charts` |
+| Proposition 6.3 (a test by sides) | `SideTangent.lean`: `Sides.side_tangent`, `side_tangent_walls`, `finitely_many_tests`, `finite_not_separating`, `separating_of_dense`; the examples `cubic_sides`, `parabolas`, `slope_test` |
+| Proposition 6.4 (the ray from the record) | `Sides.record_iff`, `record_narrows`, `same_ray_iff`, `same_line_iff`; `clock_positive`, `clock_rates`, `null_iff_chain` for clocks and light |
+| Proposition 6.5 (counts) | `Counts.lean`: `Counts.signed_counts`, `closed_path`, `unsigned_counts`, `weighted_counts`, `count_eq_card`; `rate_of_piecewise` |
+| Example 6.1 (too many samples) | `Counts.wiggle_count`, `wiggle_unbounded`, `wiggle_contDiff` |
+| Proposition 6.6 (weights of bounded variation) | `Counts.bv_counts`, `bv_integrable`, `bv_counts_tendsto`; `nearby_samples` when old points replace the samples; `rectangle` |
+| The metric and its infinitesimal form | `Lengths.lean`: `Counts.length_formula`, `form_norm_iff`, `ball_polyhedral`, `form_not_quadratic`, `rules_differ` |
+| Counting boxes | `Volume.lean`: `Volume.count_cubes`, `weights_agree`, `counts_agree`, `sample_error`, `sample_rectangle`, `exists_sample` |
+| Proposition 6.7 (volume from signed counts) | `Counts.det_counts`, `det_parallel`, `cauchy_binet`, `density_eq`, `tensor_eq` |
+| Volume fixes the conformal factor | `Volume.conformal_density`, `conformal_factor`, `ratio_between`, `ratio_tendsto` |
 | Theorem 6 (flat spaces) | `FlatMetric.flat_space`, `flat_space_converse`; `Mid.exists_embedding` for the Hilbert space |
 | Theorem 7, passage to the completion | `FlatMetric.Midpoints.exists_mid`, `closed_condition_on`, `exists_ext_on` |
 | Four corners of a square in the sum metric are not flat | `FlatMetric.sum_distance_square` |
-| Proposition 7.1, the integral | `FlatMetric.crofton` |
+| Proposition 7.1 (counting lines) | `FlatMetric.crofton` for the integral; `line_count`, `crofton_counts`, `exists_integer_direction` for the counts |
+| Shortest paths in the sum metric | `FlatMetric.corner_paths` |
+| Example 7.1 (great circles) | `GreatCircles.great_circles` |
 | Section 8, `≤` read off from `≪` on old events | `Causal.le_iff_old` |
 | Proposition 8.1 (numbers from agreement) | `Rulers.relabel`; `relabel_two` for the functional equation, `partial_ne` for the partial derivatives |
 | Example 8.1 (clocks without numbers) | `Rulers.clocks_general`, `clocks_relabel`; `same_side` for one dimension of space |
@@ -218,21 +238,16 @@ extendibility (`uniquelyPointExtendible`, Section 6.4). The following arguments 
 - The remarks on rank, dimension and "ends that are not gaps", and the open questions.
 - Comparisons with the other papers that are stated in passing. The statements they rest on are
   in the other libraries.
-- In the spacetime companion, the transport and uniqueness argument following Proposition 2.1,
-  the sparse observer sample example, the countable subcover observation and all of Section 6
-  (extension of arbitrary sample readings, tangent vectors, crossing sums and densities).
-- In Section 2 of that paper, that a globally hyperbolic space-time satisfies the facts (C1) to (C4), and that
+- In Section 2 of the spacetime paper, that a globally hyperbolic space-time satisfies the facts (C1) to (C4), and that
   every event of a space-time has a globally hyperbolic neighborhood. Mathlib has no
   Lorentzian geometry, so these are the hypotheses `Causal`. They are proved for flat space-time over
   any finite-dimensional space, and for the flat cylinder.
 - The remarks on de Sitter space, periodic time, Misner's space-time and the deleted segment.
-- In Section 4 of that paper, that the walls of Example 4.1 fail the conditions in the way described, and
-  invariance of domain. The completions in Example 4.1 are those of Example 10.5 (`two_lines`).
-- In Section 5, the theorem of Whitney that a `C^1` structure contains a smooth one, the
-  manifolds without a differentiable structure, and the remark that the clocks give the usual structure.
+- In Section 4 of that paper, invariance of domain.
+- In Section 5, the theorem of Whitney that a `C^1` structure contains a smooth one, and the
+  manifolds without a differentiable structure.
 - In Section 7, the theorem of Berestovskii and Nikolaev, on which Theorem 7 rests, and the
   step from the four-point conditions to its hypotheses. Mathlib has no curvature bounds for metric
-  spaces. Also the passage in Proposition 7.1 from the integral to sums of counts, the remarks on
-  shortest paths in the sum metric, and Example 7.1 on great circles.
+  spaces.
 - In Section 8, the paragraph on clocks in curved space-time and the results cited there on what the
   time order determines.

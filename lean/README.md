@@ -1,10 +1,10 @@
 # Lean proofs for the seven papers
 
-The first library, `DedekindRelations`, implements the foundations of [Real Numbers as Betweenness Relations](../papers/betweenness-relations.tex). The integration argument is outside the Lean library.
+The first library, `DedekindRelations`, implements the foundations of [Real Numbers as Betweenness Relations](../papers/betweenness-relations.tex).
 The files below map statements to their Lean counterparts. An ordered encoding verifies
 the corresponding statements, leaving the order-free arguments in the paper to be read
 on their own. The characterization of roots via the real isomorphism also leaves the
-book's direct five-rule verification as a separate proof. The characterization of inner functions preserving every compatible test is a written argument.
+book's direct five-rule verification as a separate proof.
 
 The library `Oracles` treats [Real Numbers from Oracles](../papers/oracles.tex). See
 [`Oracles/README.md`](Oracles/README.md) for its findings and its map of statements.
@@ -165,6 +165,15 @@ The original formalization led to four changes of wording. These notes record th
   Archimedean base.
 - **The Intermediate Value family.** `isFineFamily_ivtFamily` takes `f` from an Archimedean
   ordered field to itself, strictly increasing or strictly decreasing on `a ∣ b`.
+
+## Section 10, inner functions and integrals
+
+`DedekindRelations/InnerFunctions.lean` has the paragraphs added in December 2026: which inner
+functions preserve all compatible tests (`inner_iff`), the integral of a compatible function
+(`riemann_of_knowable`, `integral_congr_off`, `reciprocal_unbounded`), the limit on algorithms that
+use evaluations only (`fool`, `no_algorithm`), and, for Section 12, the intervals of a power
+(`pow_width`, `pow_rel`, `pow_short`, `pow_generated`). An algorithm is modelled by what the argument
+uses: its output on the zero function depends on finitely many values.
 
 ## Not formalized
 

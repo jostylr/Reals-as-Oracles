@@ -69,10 +69,20 @@ Remarks, none of which affects a result:
 | Side assignments (wall labels) | `labels_iff` |
 | The triangle after Proposition 7.1 | `triangle` |
 
+| Proposition 9.1 (continuity on the smallest flat) | `FlatFunctions.lean`: `Tests.isExt_iff` with `polyTests`, and with `boxTests` for the box version; `realFlat_eq_span`, `real_near` for the flat |
+| Section 9.1, discontinuities and integrals | `continuousAt_of_generic`, `discontinuities_subset`, `no_certificate`, `riemann`, `riemann_hyper`; `diagonal` for the example; `all_frames` for translated frames |
+| Proposition 9.2 (preserving all compatible tests) | `Tests.compose_iff`; `affMap_maps`, `compose_one` for the remarks after it |
+| Proposition 9.3 (first order information) | `Tests.derivTest_iff`, `derivTest_small`, `ballTest_iff`; `direction_rat`, `derivTest_rat`, `indicator_deriv`, `hyper_not_continuousAt`, `deriv_maps`, `chain` for the paragraphs after it |
+| Section 10, descending through hyperplanes | `descend` |
+
+Section 9.1 is proved once for a structure `Tests`, which lists the facts about accepted containers
+that the arguments use, and polytopes and boxes are two instances. In Proposition 9.3 the linear map
+is defined on all of `ℝⁿ`, and only its values on the directions of the flat enter either side.
+
 Examples: `Examples.lean` has distributive lattices (`latticeMedianAlgebra`), the median on
 `Bool`, and the rank: a product of `n` lines has rank `n` (`hasRank_pi`). `Trees.lean` has the
 median of a tree (`treeMedianAlgebra`, `tree_med_iff`) and its rank (`hasRank_tree`).
 
 ## Not formalized
 
-- The questions of Section 10.
+- The open questions of Sections 5 and 10, and the comparison of notions of dimension.
