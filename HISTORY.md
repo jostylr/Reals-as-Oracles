@@ -25,3 +25,13 @@ Scope and review notes
 - `641c3b89cc` Limit automated proof checks to Lean changes on main and its pull requests
 - `379aa78cb3` Link the verified chronology proof for spacetime Proposition 2.1
 - `21297c2b6c` Resolve 40 Lean warnings across the six-library build
+
+## Restore PDF downloads beside the seven LaTeX source links
+
+Requested 2026-12-24T13:57:37Z · Review Paper Materials
+
+Keep each paper title linked to its TeX file and add a parenthesized PDF download from the latest GitHub release. Verified all seven source paths and matched their PDF filenames to uploaded assets in papers-2026-12-24-4. Only README.md changed. Future releases need to retain these filenames.
+
+### ratmath/paper · codex/current-paper-pdf-links (bundle)
+
+- `5a9b3ca479` Restore direct PDF links for all seven current papers

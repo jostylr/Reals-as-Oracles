@@ -4,20 +4,20 @@ A real number can be described by which pairs of rational numbers it lies betwee
 
 ## Current papers
 
-The titles open the current LaTeX sources. The [latest release](https://github.com/jostylr/Reals-as-Oracles/releases/latest) contains the most recently published PDFs. Earlier releases use different filenames and combine the two papers on lines and spacetime. [Build the PDFs](#building-the-pdfs) to read this revision.
+Each title opens the LaTeX source. The PDF links download the papers from the [latest release](https://github.com/jostylr/Reals-as-Oracles/releases/latest). You can also [build the PDFs locally](#building-the-pdfs).
 
 ### Real numbers and computation
 
-* [Real Numbers as Betweenness Relations](papers/betweenness-relations.tex) develops the real line from rational intervals, constructs arithmetic and proves the correspondence with Dedekind cuts. It characterizes the functions recoverable from rational data and explains when their extensions compose.
-* [Real Numbers from Oracles](papers/oracles.tex) studies procedures that answer interval questions with a tolerance. It compares coarse, proto- and complete oracles, and shows how to bound the error in an integral using interval enclosures.
-* [Probabilistic Oracles for Real Numbers](papers/probabilistic-oracles.tex) asks how much confidence to place in an answer when the evidence comes from noisy measurements or Monte Carlo estimates.
+* [Real Numbers as Betweenness Relations](papers/betweenness-relations.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/betweenness-relations.pdf)) develops the real line from rational intervals, constructs arithmetic and proves the correspondence with Dedekind cuts. It characterizes the functions recoverable from rational data and explains when their extensions compose.
+* [Real Numbers from Oracles](papers/oracles.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/oracles.pdf)) studies procedures that answer interval questions with a tolerance. It compares coarse, proto- and complete oracles, and shows how to bound the error in an integral using interval enclosures.
+* [Probabilistic Oracles for Real Numbers](papers/probabilistic-oracles.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/probabilistic-oracles.pdf)) asks how much confidence to place in an answer when the evidence comes from noisy measurements or Monte Carlo estimates.
 
 ### Geometry and spacetime
 
-* [Completing Metric Spaces with Families of Balls](papers/metric.tex) constructs completion from families of balls. It gives a local test for extending functions and allows specified exceptions to continuity at original points.
-* [Betweenness Completions in Higher Dimensions: Median Algebras and Convex Sets](papers/median-convex.tex) compares boxes with convex polytopes. The smallest rational flat through a point determines which continuity and derivative tests can be made using accepted polytopes.
-* [Completing Linear Structures by Lines and by Walls](papers/linear-structures.tex) starts with Tim Maudlin’s theory of linear structures. Completing lines separately gives a missing origin for each direction. Walls recover a single origin while distinguishing the two ends of a deleted chord. The paper also constructs metrics from walls and compares locating families with Maudlin’s locations.
-* [From Walls to Manifolds and Spacetime](papers/spacetime.tex) recovers events and chronology from a dense sample, glues patches and develops coordinates from chains of walls. Section 6 compares tangents by the sides a curve eventually occupies, integrates one-forms by weighted crossings and recovers oriented volume from a determinant of signed counts. Sections 7 and 8 examine what distances and agreement among clocks determine.
+* [Completing Metric Spaces with Families of Balls](papers/metric.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/metric.pdf)) constructs completion from families of balls. It gives a local test for extending functions and allows specified exceptions to continuity at original points.
+* [Betweenness Completions in Higher Dimensions: Median Algebras and Convex Sets](papers/median-convex.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/median-convex.pdf)) compares boxes with convex polytopes. The smallest rational flat through a point determines which continuity and derivative tests can be made using accepted polytopes.
+* [Completing Linear Structures by Lines and by Walls](papers/linear-structures.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/linear-structures.pdf)) starts with Tim Maudlin’s theory of linear structures. Completing lines separately gives a missing origin for each direction. Walls recover a single origin while distinguishing the two ends of a deleted chord. The paper also constructs metrics from walls and compares locating families with Maudlin’s locations.
+* [From Walls to Manifolds and Spacetime](papers/spacetime.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/spacetime.pdf)) recovers events and chronology from a dense sample, glues patches and develops coordinates from chains of walls. Section 6 compares tangents by the sides a curve eventually occupies, integrates one-forms by weighted crossings and recovers oriented volume from a determinant of signed counts. Sections 7 and 8 examine what distances and agreement among clocks determine.
 
 ## Book
 
