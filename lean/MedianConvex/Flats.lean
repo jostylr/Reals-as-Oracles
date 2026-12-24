@@ -2,7 +2,7 @@ import MedianConvex.Polytopes
 import DedekindRelations.Dedekind
 
 /-!
-# The flat of a relation, and side assignments (Sections 10 and 11 of `median_convex.tex`)
+# The flat of a relation, and side assignments (Sections 10 and 11 of `median-convex.tex`)
 
 * the last paragraph of Theorem 5: the polytopes of a relation inside a flat on which it lies form
   a relation of that flat (`IsRelation.restrict`);

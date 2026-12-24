@@ -1,7 +1,7 @@
 import LinearStructures.Common
 
 /-!
-# Completion along lines (Theorem 1 of `linear_structures.tex`)
+# Completion along lines (Theorem 1 of `linear-structures.tex`)
 
 The lines of the completed space are the images `ι_λ(J)` of the convex sets `J` of relations on
 a line `λ` with at least two members.  Parts (a) to (e) of the theorem are

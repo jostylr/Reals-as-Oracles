@@ -1,7 +1,7 @@
 import Oracles.Arith
 
 /-!
-# Coarse oracles and compatibility (Sections 5 and 6 of `oracles_short.tex`)
+# Coarse oracles and compatibility (Sections 5 and 6 of `oracles.tex`)
 -/
 
 namespace Oracles

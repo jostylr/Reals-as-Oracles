@@ -1,7 +1,7 @@
 import LinearStructures.ShareSide
 
 /-!
-# Point extensions (Section 6.4 of `linear_structures.tex`)
+# Point extensions (Section 6.4 of `linear-structures.tex`)
 
 Proposition 6.4: two different gaps share a side exactly when some line of the completed space
 has the two of them as point extensions at one end.

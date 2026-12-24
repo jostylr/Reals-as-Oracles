@@ -2,7 +2,7 @@ import LinearStructures.Guarded
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-!
-# Coordinates from chains of walls (Section 11.5)
+# Coordinates from chains of walls (Section 4 of `spacetime.tex`)
 
 A chain is a family of closed sides `C t`, one for each `t` in a dense set of real labels, such
 that `C s ≺ C t` is a guard whenever `s < t`.  Its level function sends a family `x` to the cut

@@ -2,7 +2,7 @@ import LinearStructures.Splicing
 import Mathlib.Topology.Instances.AddCircle.Defs
 
 /-!
-# Arcs of a circle (Proposition 4.5 of `linear_structures.tex`, first half)
+# Arcs of a circle (Proposition 4.5 of `linear-structures.tex`, first half)
 
 The circle `K/ℤ` over an ordered field, with the nontrivial arcs that are convex in the chart cut
 at some point of a set `T`.  With every point allowed as a cut the arcs form a line system with

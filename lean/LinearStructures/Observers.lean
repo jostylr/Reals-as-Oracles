@@ -3,7 +3,7 @@ import LinearStructures.Rulers
 import LinearStructures.ConeExamples
 
 /-!
-# Clocks and rulers: examples (Sections 11.5 and 11.6)
+# Clocks and rulers: examples (Sections 4 and 5 of `spacetime.tex`)
 
 An observer at rest in flat space-time gives a chain of future cones, and the level of an event
 is the time at which light has to leave the observer to reach it.  Two observers on a line

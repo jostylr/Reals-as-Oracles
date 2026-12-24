@@ -1,7 +1,7 @@
 import LinearStructures.Hulls
 
 /-!
-# Closing the collection of lines (Sections 2 and 4.4 of `linear_structures.tex`)
+# Closing the collection of lines (Sections 2 and 4.4 of `linear-structures.tex`)
 
 Maudlin's axioms (L3) and (L4), the examples of Section 2 that satisfy them, and Proposition 4.6:
 a complete line system can be enlarged, on the same points, to one with (L3) and (L4) in which

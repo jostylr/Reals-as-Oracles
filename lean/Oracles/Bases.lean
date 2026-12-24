@@ -1,7 +1,7 @@
 import Oracles.GuardHalo
 
 /-!
-# Oracles over a dense base (Section 10 of `oracles_short.tex`)
+# Oracles over a dense base (Section 10 of `oracles.tex`)
 
 The definitions and results of the earlier files are already stated over a base `D`.  This file
 adds what is specific to Section 10: Proposition 10.1 and the example bases.  Outward rounding

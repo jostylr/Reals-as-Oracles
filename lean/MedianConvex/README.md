@@ -1,4 +1,4 @@
-# Lean check of `median_convex.tex`
+# Lean check of `median-convex.tex`
 
 The library covers Part I, the abstract container arguments of Part II, and Part II for the
 polytopes of `ℚⁿ`. The subsection on functions gives written proofs of relative continuity

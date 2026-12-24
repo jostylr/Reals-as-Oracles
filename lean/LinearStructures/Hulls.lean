@@ -2,7 +2,7 @@ import LinearStructures.Example
 import LinearStructures.OneLine
 
 /-!
-# Convex sets, hulls and hull relations (Section 6 of `linear_structures.tex`)
+# Convex sets, hulls and hull relations (Section 6 of `linear-structures.tex`)
 
 Lemma 6.1, Proposition 6.2 and part (a) of Theorem 2.
 -/

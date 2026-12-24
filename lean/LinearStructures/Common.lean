@@ -1,7 +1,7 @@
 import LinearStructures.Gaps
 
 /-!
-# The Common segment lemma (Lemma 4.4 of `linear_structures.tex`)
+# The Common segment lemma (Lemma 4.4 of `linear-structures.tex`)
 -/
 
 namespace LinearStructures

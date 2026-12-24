@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Polytopes and hyperplanes, abstractly (Part II of `median_convex.tex`)
+# Polytopes and hyperplanes, abstractly (Part II of `median-convex.tex`)
 
 Part II of the paper works with rational polytopes in `ℚⁿ` and quotes five standard facts
 (P1) to (P5) about them.  The proofs of the Generation Theorem, of the properties of relations

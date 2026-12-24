@@ -6,12 +6,12 @@ cd "$(dirname "$0")"
 
 # A source may be followed by =name to give its PDF a different name.
 sources=(
-  papers/dedekind-relations.tex
-  papers/oracles_short.tex
-  papers/probabilistic_oracles.tex
+  papers/betweenness-relations.tex
+  papers/oracles.tex
+  papers/probabilistic-oracles.tex
   papers/metric.tex
-  papers/median_convex.tex
-  papers/linear_structures.tex
+  papers/median-convex.tex
+  papers/linear-structures.tex
   papers/spacetime.tex
   measure/measure.tex=taking-the-measure
   measure/solutions.tex=taking-the-measure-solutions

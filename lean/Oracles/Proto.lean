@@ -2,7 +2,7 @@ import Oracles.Oracle
 
 /-!
 # The Bisection count, the reflexive oracle, fine generators and Completion
-(Sections 3 and 4 of `oracles_short.tex`)
+(Sections 3 and 4 of `oracles.tex`)
 -/
 
 namespace Oracles

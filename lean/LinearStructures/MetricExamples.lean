@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Metrics with other completions (Examples 10.1 to 10.3 of `linear_structures.tex`)
+# Metrics with other completions (Examples 10.1 to 10.3 of `linear-structures.tex`)
 
 Each metric is given by an isometry onto a set in a complete space, so its completion is the
 closure of that set.

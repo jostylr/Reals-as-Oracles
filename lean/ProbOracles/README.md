@@ -1,6 +1,6 @@
-# Lean check of `probabilistic_oracles.tex`
+# Lean check of `probabilistic-oracles.tex`
 
-The library `ProbOracles` checks *probabilistic_oracles.tex*. It uses Mathlib, including
+The library `ProbOracles` checks *probabilistic-oracles.tex*. It uses Mathlib, including
 its measure theory and its Hoeffding inequality, and, for Proposition 3.4 only, the library
 `Oracles`. See the project README for build and verification instructions.
 

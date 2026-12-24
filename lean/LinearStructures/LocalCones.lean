@@ -1,7 +1,7 @@
 import LinearStructures.Cones
 
 /-!
-# Every Hausdorff space-time from the cones of small regions (Corollary 11.5)
+# Every Hausdorff space-time from the cones of small regions (Corollary 3.2 of `spacetime.tex`)
 -/
 
 namespace LinearStructures.Guarded
@@ -189,7 +189,7 @@ noncomputable def conePatches (hu : ∀ u, u ∈ O u) : Patches S (Σ u, O u × 
   sp i := ((𝒞 i.1).restrict i.2.1 i.2.2).sp (regS S 𝒞 i)
   good i := Causal.good (regS_dense hS hO 𝒞 i) ((𝒞 i.1).restrict_directed _ _)
 
-/-- **Corollary 11.5.**  A Hausdorff space in which every point has an open neighborhood with an
+/-- **Corollary 3.2.**  A Hausdorff space in which every point has an open neighborhood with an
 order satisfying (C1) to (C4) is recovered from any dense set by the cones of small regions. -/
 theorem local_cones [T2Space Y] (hu : ∀ u, u ∈ O u) : (conePatches hS hO 𝒞 hu).Agree ∧
     ∃ Φ : (conePatches hS hO 𝒞 hu).Glued ≃ₜ Y, ∀ s : S, Φ ((conePatches hS hO 𝒞 hu).old s) = s := by

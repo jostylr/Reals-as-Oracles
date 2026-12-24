@@ -3,7 +3,7 @@ import ProbOracles.More
 
 /-!
 # Theorem 9.3 (Data overwhelm the prior) in full, and the convergence of the Kalman variance
-(Section 9 of `probabilistic_oracles.tex`)
+(Section 9 of `probabilistic-oracles.tex`)
 
 A grid model has cells `Fin m` with prior weights `w`, a finite set `D` of data and likelihoods
 `L j d`.  The observations are random variables `d 0, …, d (k-1)` on a probability space, independent,

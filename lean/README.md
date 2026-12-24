@@ -1,25 +1,23 @@
-# Lean check of `dedekind-relations.tex`
+# Lean proofs for the seven papers
 
-The new integration argument in this manuscript is a written proof outside the Lean library.
-
-The first library implements the foundations of *Real Numbers as Betweenness Relations*.
+The first library, `DedekindRelations`, implements the foundations of [Real Numbers as Betweenness Relations](../papers/betweenness-relations.tex). The integration argument is outside the Lean library.
 The files below map statements to their Lean counterparts. An ordered encoding verifies
 the corresponding statements, leaving the order-free arguments in the paper to be read
 on their own. The characterization of roots via the real isomorphism also leaves the
 book's direct five-rule verification as a separate proof. The characterization of inner functions preserving every compatible test is a written argument.
 
-The library `Oracles` treats *Real Numbers from Oracles*. See
+The library `Oracles` treats [Real Numbers from Oracles](../papers/oracles.tex). See
 [`Oracles/README.md`](Oracles/README.md) for its findings and its map of statements.
 
 Four further libraries check the later papers. Each uses only Mathlib and has its own README
 with findings, the encoding, a map of statements, and a list of what is not formalized:
 
 - [`MetricBalls/README.md`](MetricBalls/README.md) for *metric.tex* (including Lipschitz extension).
-- [`MedianConvex/README.md`](MedianConvex/README.md) for *median_convex.tex* (both parts,
+- [`MedianConvex/README.md`](MedianConvex/README.md) for *median-convex.tex* (both parts,
   with the quoted facts about polytopes proved for `ℚⁿ`).
-- [`LinearStructures/README.md`](LinearStructures/README.md) for *linear_structures.tex*
+- [`LinearStructures/README.md`](LinearStructures/README.md) for *linear-structures.tex*
   and *spacetime.tex*, with a shared map of statements and scope.
-- [`ProbOracles/README.md`](ProbOracles/README.md) for *probabilistic_oracles.tex*.
+- [`ProbOracles/README.md`](ProbOracles/README.md) for *probabilistic-oracles.tex*.
 
 `lake build` builds all six libraries.
 

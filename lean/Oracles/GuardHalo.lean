@@ -1,7 +1,7 @@
 import Oracles.Guarded
 
 /-!
-# Guards and halos (Proposition 11.1 of `oracles_short.tex`)
+# Guards and halos (Proposition 11.1 of `oracles.tex`)
 
 Over an ordered field, guarded oracles and the oracles of Part I describe the same relations.
 

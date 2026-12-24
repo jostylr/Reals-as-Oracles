@@ -2,7 +2,7 @@ import LinearStructures.Restriction
 
 /-!
 # Relations on a linearly ordered line
-(the facts quoted at the start of Section 4 of `linear_structures.tex`)
+(the facts quoted at the start of Section 4 of `linear-structures.tex`)
 
 A line is a set `L` of points of a linearly ordered type.  Its intervals are the sets
 `Icc a b ∩ L` with ends in `L`.  They have the properties `IvSys`, so the order-free theory of

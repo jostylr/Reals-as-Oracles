@@ -1,7 +1,7 @@
 import LinearStructures.Guarded
 
 /-!
-# Gluing local walls (Section 11.4)
+# Gluing local walls (Section 3 of `spacetime.tex`)
 
 A set `S` is covered by patches, each a walled space of its own.  When the patches agree, their
 spaces of locating families glue to one space, in which each is open and `S` is dense.  Two
@@ -196,11 +196,11 @@ theorem Agree.isOpenMap_ι (ha : P.Agree) (i : I) : IsOpenMap (P.ι i) := by
     mem_tr.2 ⟨N, mem_interior_iff_mem_nhds.1 (hW hx'W).2, hNA⟩
   exact ⟨x', (hW hx'W).1, ι_eq_iff.2 (ha.eq_of_le hA.symm hx' hAx').symm⟩
 
-/-- Theorem 15: each completed patch is an open subspace of the glued space. -/
+/-- Theorem 2: each completed patch is an open subspace of the glued space. -/
 theorem Agree.isOpenEmbedding_ι (ha : P.Agree) (i : I) : IsOpenEmbedding (P.ι i) :=
   .of_continuous_injective_isOpenMap (continuous_ι i) (ι_injective i) (ha.isOpenMap_ι i)
 
-/-- Theorem 15: the glued space is locally compact. -/
+/-- Theorem 2: the glued space is locally compact. -/
 theorem Agree.locallyCompact (ha : P.Agree) : LocallyCompactSpace P.Glued := by
   refine ⟨fun z n hn => ?_⟩
   obtain ⟨i, x, rfl⟩ := exists_rep z
@@ -208,7 +208,7 @@ theorem Agree.locallyCompact (ha : P.Agree) : LocallyCompactSpace P.Glued := by
   exact ⟨_, (ha.isOpenEmbedding_ι i).image_mem_nhds.2 hK, image_subset_iff.2 h1,
     h2.image (continuous_ι i)⟩
 
-/-- Theorem 15: every point has an open Hausdorff neighborhood. -/
+/-- Theorem 2: every point has an open Hausdorff neighborhood. -/
 theorem Agree.locallyHausdorff (ha : P.Agree) (z : P.Glued) :
     ∃ U : Set P.Glued, IsOpen U ∧ z ∈ U ∧ T2Space U := by
   obtain ⟨i, x, rfl⟩ := exists_rep z
@@ -224,7 +224,7 @@ theorem Agree.old_eq (ha : P.Agree) (i : I) (p : P.T i) :
     P.old (P.e i p) = P.ι i ((P.good i).old p) :=
   ι_eq_iff.2 (ha.tr_old (P.cover (P.e i p)).choose_spec.choose_spec)
 
-/-- Theorem 15: different old points stay different. -/
+/-- Theorem 2: different old points stay different. -/
 theorem Agree.old_injective (ha : P.Agree) : Function.Injective P.old := by
   intro s s' h
   obtain ⟨i, p, rfl⟩ := P.cover s
@@ -233,7 +233,7 @@ theorem Agree.old_injective (ha : P.Agree) : Function.Injective P.old := by
   obtain ⟨q', hq', e⟩ := old_of_pure_le (h ▸ pure_le_tr i p)
   rw [← hq', (P.good j).old_injective e]
 
-/-- Theorem 15: the old points are dense. -/
+/-- Theorem 2: the old points are dense. -/
 theorem Agree.denseRange_old (ha : P.Agree) : DenseRange P.old := by
   intro z
   obtain ⟨i, x, rfl⟩ := exists_rep z
@@ -247,7 +247,7 @@ theorem Agree.denseRange_old (ha : P.Agree) : DenseRange P.old := by
 def Apart {i j : I} (x : P.X i) (y : P.X j) : Prop := ∃ N ∈ 𝓝 x, ∃ M ∈ 𝓝 y, ∀ p q,
   (P.good i).old p ∈ N → (P.good j).old q ∈ M → P.e i p ≠ P.e j q
 
-/-- Theorem 15: the test for the glued space to be Hausdorff. -/
+/-- Theorem 2: the test for the glued space to be Hausdorff. -/
 theorem Agree.t2_iff (ha : P.Agree) : T2Space P.Glued ↔
     ∀ i j (x : P.X i) (y : P.X j), P.ι i x ≠ P.ι j y → Apart x y := by
   constructor
@@ -303,7 +303,7 @@ theorem Inside.tr_eq (h : P.Inside j φ) (i : I) (x : P.X i) :
     exact ⟨_, (h.emb i).continuous.continuousAt hM, fun p hp => h1 (by
       rw [mem_preimage, ← h.old]; exact hp)⟩
 
-/-- Proposition 11.4, first part: such patches agree. -/
+/-- Proposition 3.1, first part: such patches agree. -/
 theorem Inside.agree [T2Space Y] (h : P.Inside j φ) : P.Agree := by
   constructor
   · intro i k p q e
@@ -354,7 +354,7 @@ theorem Inside.ι_eq_iff [T2Space Y] (h : P.Inside j φ) {i k : I} {x : P.X i} {
   · intro e
     rw [h.tr_eq, h.tr_eq, e]
 
-/-- Proposition 11.4, second part: gluing gives the space back. -/
+/-- Proposition 3.1, second part: gluing gives the space back. -/
 theorem Inside.homeo [T2Space Y] (h : P.Inside j φ) : ∃ Φ : P.Glued ≃ₜ Y,
     (∀ i x, Φ (P.ι i x) = φ i x) ∧ ∀ s, Φ (P.old s) = j s := by
   choose i x hx using fun z : P.Glued => exists_rep z

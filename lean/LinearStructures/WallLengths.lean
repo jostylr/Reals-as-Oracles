@@ -2,7 +2,7 @@ import LinearStructures.WallSplit
 import LinearStructures.WallMetric
 
 /-!
-# Lengths of split gaps (Corollary 10.4 of `linear_structures.tex`)
+# Lengths of split gaps (Corollary 10.4 of `linear-structures.tex`)
 -/
 
 namespace LinearStructures.Walls

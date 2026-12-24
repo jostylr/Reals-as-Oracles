@@ -2,7 +2,7 @@ import Oracles.Proto
 
 /-!
 # Interval arithmetic, interval soundness, and arithmetic of proto-oracles
-(Proposition 4.2, Lemma 7.1 and the rounding of Section 10 of `oracles_short.tex`)
+(Proposition 4.2, Lemma 7.1 and the rounding of Section 10 of `oracles.tex`)
 -/
 
 namespace Oracles

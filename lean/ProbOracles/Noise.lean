@@ -2,7 +2,7 @@ import ProbOracles.Hoeffding
 
 /-!
 # Measurement with Gaussian and with Cauchy noise
-(Sections 8.2 and 8.3 of `probabilistic_oracles.tex`)
+(Sections 8.2 and 8.3 of `probabilistic-oracles.tex`)
 -/
 
 namespace ProbOracles

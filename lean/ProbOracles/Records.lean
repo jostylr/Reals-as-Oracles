@@ -2,7 +2,7 @@ import ProbOracles.More
 
 /-!
 # The step bound of Theorem 3.6 and the records of Proposition 7.1
-(`probabilistic_oracles.tex`)
+(`probabilistic-oracles.tex`)
 -/
 
 namespace ProbOracles

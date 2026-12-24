@@ -12,15 +12,15 @@ Build with `latexmk -pdf measure.tex` and `latexmk -pdf solutions.tex` (needs te
 
 ## Checking the worked examples
 
-Run `python3 measure/check_examples.py` from the paper repository with Python 3.9+
+Run `python3 measure/check-examples.py` from the paper repository with Python 3.9+
 and Bun installed. The script reads the typeset inputs and answers, checks the
 polygon and factorial tables with rational bounds, and replays each tagged expression
 through the sibling RatCalc CLI. For a separate checkout, pass the path to
 `apps/calc/index.js` as the first argument.
 
-Run `python3 measure/check_arithmetic.py` to recompute numerical statements recognized by the parser.
+Run `python3 measure/check-arithmetic.py` to recompute numerical statements recognized by the parser.
 It skips unsupported notation and does not judge prose or proofs.
 
-Run `python3 measure/check_book.py` to compare chapter order and titles, check for a nonempty
+Run `python3 measure/check-book.py` to compare chapter order and titles, check for a nonempty
 solution after each problem, and test selected answers with exact fractions. These include the
 screen ratio, compound interest, exponential tails, series bounds, a loan rounding cell, polynomial evaluations and the Appendix B integral. These checks complement reading the explanations and exercise solutions.

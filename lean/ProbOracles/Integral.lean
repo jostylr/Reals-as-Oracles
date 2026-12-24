@@ -5,7 +5,7 @@ import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.Probability.UniformOn
 
 /-!
-# Monte Carlo integration as a confident generator (Section 8.1 of `probabilistic_oracles.tex`)
+# Monte Carlo integration as a confident generator (Section 8.1 of `probabilistic-oracles.tex`)
 
 `riemann_bounds` and `riemann_fine` identify the number: the intervals between lower and upper
 Riemann bounds of a function on the rationals contain the integral and become arbitrarily short.

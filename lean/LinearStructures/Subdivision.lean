@@ -1,7 +1,7 @@
 import LinearStructures.OneLine
 
 /-!
-# Subdividing a discrete line (Proposition 3.3 of `linear_structures.tex`)
+# Subdividing a discrete line (Proposition 3.3 of `linear-structures.tex`)
 
 The points and the links of a discrete line form a discrete line again, and repeating the step
 without end gives a dense line.

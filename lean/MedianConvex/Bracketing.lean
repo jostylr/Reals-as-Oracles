@@ -2,7 +2,7 @@ import MedianConvex.Median
 
 /-!
 # Bracketing families, generation and relations in a median algebra
-(Sections 3 and 4 of `median_convex.tex`)
+(Sections 3 and 4 of `median-convex.tex`)
 -/
 
 namespace MedianConvex

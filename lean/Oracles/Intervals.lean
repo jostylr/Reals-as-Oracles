@@ -2,7 +2,7 @@ import DedekindRelations
 import Oracles.Attr
 
 /-!
-# Intervals, lengths, distances and halos (Section 2 of `oracles_short.tex`)
+# Intervals, lengths, distances and halos (Section 2 of `oracles.tex`)
 
 The oracles paper works over the rationals, or any Archimedean ordered field, and uses order and
 distance throughout.  An interval is recorded by its two ends in increasing order.  The results

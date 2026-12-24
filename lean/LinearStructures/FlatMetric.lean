@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Curvature tests on old points (Section 11.7)
+# Curvature tests on old points (Section 7 of `spacetime.tex`)
 
 Conditions on the distances of finitely many old points pass to the completion.  In the flat case
 this gives a complete result: if the old points have approximate midpoints, any four of them can

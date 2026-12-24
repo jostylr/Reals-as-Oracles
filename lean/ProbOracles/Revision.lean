@@ -3,7 +3,7 @@ import ProbOracles.MonteCarlo
 import ProbOracles.More
 
 /-!
-# Smaller claims added to `probabilistic_oracles.tex` in the December revision
+# Smaller claims added to `probabilistic-oracles.tex` in the December revision
 
 * Section 5: the union bound is attained; the independent product differs from it only in
   second order.

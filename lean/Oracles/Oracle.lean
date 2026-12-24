@@ -1,7 +1,7 @@
 import Oracles.Intervals
 
 /-!
-# Oracles and complete oracles (Section 3 of `oracles_short.tex`)
+# Oracles and complete oracles (Section 3 of `oracles.tex`)
 
 A procedure is a function from inputs to a *set* of possible outputs.  An oracle-type over a
 base `D` is a procedure on intervals with ends in `D` and positive tolerances that always has an

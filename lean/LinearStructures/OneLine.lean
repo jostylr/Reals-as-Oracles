@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# One line: what Separation finds (Section 3 of `linear_structures.tex`)
+# One line: what Separation finds (Section 3 of `linear-structures.tex`)
 
 A line is taken with one of its two orders, so it is a linear order `Q`, and an interval is a
 set `Icc a b` with `a ≤ b`.  Every notion below (interval, filter, prime, closed, point, link)

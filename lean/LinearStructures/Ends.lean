@@ -2,7 +2,7 @@ import LinearStructures.Splicing
 import LinearStructures.Common
 
 /-!
-# Gaps as joined pairs of ends (Proposition 5.2 of `linear_structures.tex`)
+# Gaps as joined pairs of ends (Proposition 5.2 of `linear-structures.tex`)
 
 A ray is a line with exactly one endpoint, and an end is a class of rays with a common tail.  The
 two sides of a gap are ends, they do not depend on the line and the interval used to describe

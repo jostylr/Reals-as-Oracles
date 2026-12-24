@@ -1,7 +1,7 @@
 import Oracles.Bases
 
 /-!
-# Examples of oracles (Sections 3.5 and 4.4 of `oracles_short.tex`)
+# Examples of oracles (Sections 3.5 and 4.4 of `oracles.tex`)
 
 * The singular, halo and random halo oracles of a rational.
 * Testing oracles: a sign test on an interval, and the `n`-th root as an instance.

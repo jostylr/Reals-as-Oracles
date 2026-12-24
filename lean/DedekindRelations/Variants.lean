@@ -1,7 +1,7 @@
 import DedekindRelations.FunctionExamples
 
 /-!
-# Two remarks of `dedekind-relations.tex`
+# Two remarks of `betweenness-relations.tex`
 
 * Section 3, end: other ways to distribute the work among the rules.  Given symmetry and
   Consistency, "a cut retains at least one half" together with Inward says exactly that a rejected

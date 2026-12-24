@@ -1,6 +1,6 @@
 # Lean correspondence for the two geometry papers
 
-One library serves [the mathematics paper](../../papers/linear_structures.tex) and [the spacetime paper](../../papers/spacetime.tex). The tables use their separate numbering. Earlier code comments refer to the combined manuscript, whose Theorems 14 through 20 are now Theorems 1 through 7 in the spacetime paper. The statements below vary in scope. In particular the curvature result uses external recognition theorems.
+One library serves [the mathematics paper](../../papers/linear-structures.tex) and [the spacetime paper](../../papers/spacetime.tex). The tables use their separate numbering. Theorems 14 through 20 of the former combined manuscript now appear as Theorems 1 through 7 in the spacetime paper. The statements below vary in scope. In particular the curvature result uses external recognition theorems.
 
 The single-box uniqueness criterion and its neighborhood variant in Section 10 are written arguments.
 

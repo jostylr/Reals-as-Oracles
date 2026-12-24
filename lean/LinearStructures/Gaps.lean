@@ -1,7 +1,7 @@
 import LinearStructures.Systems
 
 /-!
-# Gaps and the completed space (Section 4.2 of `linear_structures.tex`)
+# Gaps and the completed space (Section 4.2 of `linear-structures.tex`)
 
 Pointed segments, their equivalence (Lemma 4.2), the completed set `S̄`, the maps `ι_λ`
 (as a relation `Inc x p`: "the relation `x` is sent to the point `p`", which does not depend on

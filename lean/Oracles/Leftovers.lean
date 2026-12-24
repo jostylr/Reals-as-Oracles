@@ -4,7 +4,7 @@ import DedekindRelations.FamilyExamples
 import DedekindRelations.Limits
 
 /-!
-# Three remarks of `oracles_short.tex`
+# Three remarks of `oracles.tex`
 
 * Section 4.4: a library that returns short rational enclosures of a real number, such as `π`, is
   a fine generator of the relation of that number.

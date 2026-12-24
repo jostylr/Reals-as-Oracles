@@ -2,7 +2,7 @@ import ProbOracles.More
 import Mathlib.Probability.Distributions.Gaussian.Real
 
 /-!
-# The Kalman update as a posterior (Section 9.3 of `probabilistic_oracles.tex`)
+# The Kalman update as a posterior (Section 9.3 of `probabilistic-oracles.tex`)
 
 The state has law `N(m, P)`, it moves by an independent `N(0, q)` step, and is read with an
 independent `N(0, ρ)` error.  Given the reading `r`, the state has law
