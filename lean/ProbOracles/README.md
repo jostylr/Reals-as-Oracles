@@ -107,7 +107,7 @@ Smaller remarks, none of which affects a result:
 | Section 8, the computations | `monteCarlo_samples`, `monteCarlo_length`, `arctan_integrand_range`, `arctan_integrand_lipschitz`, `gaussian_halfwidth`, `cauchy_exponent` |
 | Proposition 9.2 and the example after it | `calibration`, `uninformative_example` |
 | Theorem 9.3 | `Bayes.lean`: `posterior`, `llr`, `kl`, `posterior_gt`, `integral_obs`, `data_overwhelm_prior`, `mem_of_weight`; also `posterior_weight`, `bvm_exponent` |
-| Section 8.2 (rounded Gaussian readings) | `Rounded.lean`: `rounded_budget`, `rounded_generator` |
+| Section 8.2, including Proposition 8.1 (rounded Gaussian readings) | `Rounded.lean`: `rounded_budget`, `rounded_generator` |
 | Claims added in December 2026 | `Revision.lean`: `union_attained`, `independent_product` (Section 5); `mixture_records`, `reused_coin` (Section 4); `near_bias_allocation`, `cube_midpoint` (Section 8.1); `kalman_deriv`, `kalman_asymptotic` (Section 9) |
 | Section 9.2, a joint posterior can do better | `Joint.lean`: `joint_sum` |
 | Section 9.3 | `bounded_drift`, `kalman_fixed`, `kalman_fixed_pos`, `kalman_fixed_quantity`; `Bayes.lean`: `kalman_contract`, `kalman_tendsto` |

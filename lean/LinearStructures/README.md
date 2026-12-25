@@ -126,14 +126,14 @@ Everything in the two papers that is stated as a result is proved, apart from th
 | Proposition 9.5 | `Walls.roomy_iff`, `reaches_iff` |
 | Theorem 9 (lines after completion) | `Walls.lines_after_completion`, `Carriers.isLineSystem`, `Carriers.gapFree`, `Carriers.trace_iff`, `Carriers.isDense_iff` |
 | Corollary 9.6 (two approaches to a gap) | `Walls.two_approaches`, `new_point_arises` |
-| Section 9.3, failure of descent | `Walls.descent_fails` |
+| Proposition 9.7, failure of descent | `Walls.descent_fails` |
 | Proposition 10.1 | `Walls.Good.converges_iff`, `same_limit_iff` |
 | Lemma 10.2 (a scale from a guard) | `Walls.continuous_scale`, `scale_eq_zero`, `scale_eq_one`, `scale_between`, `count_approx`, `count_symmDiff` |
 | Theorem 10 (a proper metric) | `Walls.Good.exists_metric` |
 | Corollary 10.3 | `Walls.Good.completion_isometric`, `dist_formulas`, `rad_eq` |
 | Theorem 11 (compatibility) | `Walls.compatible_tfae`, `compatible_unique` |
 | Theorem 12 (extending a map) | `Walls.extends_iff`, `extension_unique` |
-| Corollary 10.5 (comparing wall systems) | `Walls.homeo_iff`, `forget_walls` |
+| Corollary 10.6 (comparing wall systems) | `Walls.homeo_iff`, `forget_walls` |
 
 | Example 2.1, (L3) and (L4); Example 2.4 | `L3_L4_line`, `cut_example` |
 | Example 2.2, (L3) fails for `n ≥ 2` | `not_L3_straight` |
@@ -158,7 +158,7 @@ Everything in the two papers that is stated as a result is proved, apart from th
 | Corollary 10.4 (lengths of split gaps) | `Walls.gap_lengths` |
 | Examples 10.1, 10.2, 10.3 | `closure_arctan`, `arctan_nat_tendsto`; `jump_dist`, `closure_jump`, `jump_no_resolution`; `opposite_directions` |
 | Examples 10.4, 10.5 | `Walls.coordinate_guards`, `two_lines` |
-| One box at a time, Section 10 | `SingleBox.lean`: `Walls.single_box_tfae`, `exists_possible`; `puncture_ambiguous` for the example; the test by neighborhoods: `Good.nhdTest_iff`, `Good.nhdTest_all` |
+| Proposition 10.5 (uniqueness from a single box) | `SingleBox.lean`: `Walls.single_box_tfae`, `exists_possible`; `puncture_ambiguous` for the example; the test by neighborhoods: `Good.nhdTest_iff`, `Good.nhdTest_all` |
 | The uncountable set of walls, end of Section 10 | `Walls.no_compatible_metric` |
 
 ### Section 11

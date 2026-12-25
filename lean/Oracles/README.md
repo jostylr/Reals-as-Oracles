@@ -1,7 +1,5 @@
 # Lean check of `oracles.tex`
 
-The new integration argument in this manuscript is a written proof outside the Lean library.
-
 The library `Oracles` states and proves the results of *oracles.tex* (complete, proto,
 coarse, graded and guarded oracles). It builds on the library `DedekindRelations` in this same
 project, which is the Lean version of the relations paper, and uses its results wherever the
@@ -85,7 +83,7 @@ Smaller remarks, none of which affects a result:
 | (H1), (H2) | `Ivl.inHalo_of_meets`, `Ivl.len_lt_of_inHalo` |
 | Section 3.1, 3.2 definitions | `Oracle.lean`: `Out`, `Proc`, `OracleType`, `Existence` ... `Closed`, `IsProto`, `IsComplete`, `IsYesIvl`, `IsNoIvl` |
 | Proposition 3.1 Prophetic Intersection | `OracleType.IsProto.pmeet` |
-| Proposition 3.2 Bisection Algorithm | `IsProto.exists_short`; step counts `bisection_count_mid` (midpoints, `n ≥ 2ℓ/ε`), `bisection_count_third` (middle third, `n ≥ 5ℓ/ε`, Section 10) |
+| Proposition 3.2 Bisection Algorithm | `IsProto.exists_short` and the geometric length bound `bisection_count`. The paper derives logarithmic counts from this bound. Lean also proves the sufficient linear counts `bisection_count_mid` (midpoints, `n ≥ 2ℓ/ε`), `bisection_count_third` (middle third, `n ≥ 5ℓ/ε`, Section 10) |
 | Corollary 3.1 | `IsProto.fine`, `OracleType.rel`, `rel_iff`, `pro_rel`, `rel_unique` |
 | Lemma 3.1 | `not_rel_of_someNo`, `rel_of_pro_subset` |
 | Theorem 3.1 | `IsComplete.isYesIvl_iff`, `IsComplete.isNoIvl_iff`, `IsComplete.yes_or_no`, `isRoot_iff`, `equiv_iff`, `equiv_iff_yes` |

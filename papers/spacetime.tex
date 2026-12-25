@@ -1,6 +1,7 @@
 \documentclass[12pt]{article}
 \usepackage{personal}
 \usepackage{realoracles}
+\usepackage{tikz}
 
 
 \newtheorem{lemma}{Lemma}[section]
@@ -24,6 +25,8 @@ If a flash of light reaches me today, which of yesterday's events could have sen
 
 Maudlin \cite{maudlin} starts with lines. In \cite{taylor26lines} we studied what happens when a point is missing from several lines at once. To decide which approaches lead to the same point we used walls. Here the walls come directly from chronological comparisons. We recall the construction so that we can specify exactly which choices enter it. Throughout, \emph{old} means present in the given set $S$, even when the events are not ordered in time.
 
+We assume exact chronological comparisons on a dense sample. A finite record can exhibit a particular comparison, but cannot by itself supply all the comparisons or the density used in the reconstruction.
+
 \paragraph{Scope of the proofs.} The accompanying Lean library starts the space-time argument from \ref{C:order}--\ref{C:small}, verified there in the flat examples. It includes the light-cone, gluing, grid, ruler, flat-space and relabeling theorems, the differential and integral constructions in Section~\ref{sec:calculus} and the passage from the Crofton integral to counts. For curvature bounds it supplies general transfer lemmas only. The discussion of curved observers and the cited geometric recognition results are written arguments. The library notes give the detailed correspondence.
 
 \subsection{Boxes and finite decisions}
@@ -31,7 +34,7 @@ A wall divides $S$ into two disjoint strict sides and a middle. Adjoining the mi
 
 We specify which sets are bounded, with every subset of a bounded set bounded. A \textbf{box} is a nonempty bounded intersection of finitely many closed sides. A \textbf{guard} $D\prec C$ is a chosen pair with $D\subseteq C^\circ$. We require $C^*\prec D^*$ as well. The guard separates $p,q$ when one is in $D$ and the other in $C^*$. The two choices, of bounded sets and of guards, will both matter.
 
-A family $x$ of boxes is on a wall if each closed side contains a member, possibly a different member on each side. Here are the four rules of \cite[Section~8]{taylor26lines} with the specified guards.
+A family $x$ of boxes is on a wall if each closed side contains a member, possibly a different member on each side. Here are the four rules of \cite[Walls]{taylor26lines} with the specified guards.
 A \textbf{locating family} $x$ is a set of boxes with four properties.
 \begin{enumerate}
 \item \textbf{Existence.} There is a member.
@@ -58,7 +61,7 @@ For later reference we list the extra hypotheses used for patches and grids.
 Guards interpolate ($D\prec C$ admits $D\prec E\prec C$).
 Each old point belongs to a box, and each $p\in C^\circ$ belongs to some $D\prec C$. Any two boxes lie inside all the $D_i$ of a finite list of guards $D_i\prec C_i$ for which $\bigcap_i C_i$ is a box. Guards separate distinct old points.
 
-Under these hypotheses the compact-box theorem of \cite[Section~8.4]{taylor26lines} gives a locally compact Hausdorff space. The family of boxes containing $p$ embeds the old points densely, $U_C\cap S=C^\circ$, and $[K]$ is the compact closure of $K$. Each point has a neighborhood in some $[K]$. The closures of $D$ and $C^*$ are disjoint for a guard, and any two distinct points have neighborhoods whose old points are separated by one guard. The proofs use only the specified guards, interpolation and the stated bounds. We prove the global light-cone result without the common bound on two boxes.
+Under these hypotheses the compact-box theorem of \cite[The space of locating families]{taylor26lines} gives a locally compact Hausdorff space. The family of boxes containing $p$ embeds the old points densely, $U_C\cap S=C^\circ$, and $[K]$ is the compact closure of $K$. Each point has a neighborhood in some $[K]$. The closures of $D$ and $C^*$ are disjoint for a guard, and any two distinct points have neighborhoods whose old points are separated by one guard. The proofs use only the specified guards, interpolation and the stated bounds. We prove the global light-cone result without the common bound on two boxes.
 
 \section{Light cones}\label{sec:cones}
 
@@ -71,7 +74,25 @@ Let $M$ be a globally hyperbolic space-time. Flat space-time $\mathbb R^{1+d}$ i
  J^-(p)&=\{z:z\leq p\},&\quad I^-(p)&=\{z:z\ll p\}.
 \end{aligned}
 \]
-The intersections $J^+(a)\cap J^-(b)$ with $a\ll b$ are the \textbf{causal diamonds}. We use the following standard facts and nothing else about $M$. The first and third make $M$ Hausdorff.
+The intersections $J^+(a)\cap J^-(b)$ with $a\ll b$ are the \textbf{causal diamonds}.
+\begin{center}
+\begin{tikzpicture}[scale=.87,font=\small]
+  \draw[->] (-3.1,0)--(3.1,0) node[right] {space};
+  \draw[->] (-2.8,-1.8)--(-2.8,1.9) node[above] {time};
+  \fill[teal!15] (0,-1.5)--(1.5,0)--(0,1.5)--(-1.5,0)--cycle;
+  \draw[dashed] (-2.5,1)--(0,-1.5)--(2.5,1) (-2.5,-1)--(0,1.5)--(2.5,-1);
+  \draw[thick] (0,-1.5)--(1.5,0)--(0,1.5)--(-1.5,0)--cycle;
+  \fill (0,-1.5) circle (2pt) node[below] {$a$}
+        (0,1.5) circle (2pt) node[above] {$b$}
+        (.35,.4) circle (2pt) node[left] {$u$}
+        (1,-.5) circle (2pt) node[below right] {$v$};
+\end{tikzpicture}
+
+\small A closed diamond in one space dimension. Time runs upward.\\
+$a\ll u\ll b$, while $v$ lies on the future light cone of $a$, so $a\leq v$ but $a\not\ll v$.
+\end{center}
+
+We use the following standard facts and nothing else about $M$. The first and third make $M$ Hausdorff.
 \begin{enumerate}[label=(C\arabic*), ref=(C\arabic*)]
 \item\label{C:order} The relation $\leq$ is a partial order. If $p\ll q$ then $p\leq q$ and $p\neq q$. If $p\leq q\ll r$ or $p\ll q\leq r$ then $p\ll r$.
 \item\label{C:open} The sets $I^\pm(p)$ are open, and $p$ is in the closure of each of them.
@@ -100,7 +121,7 @@ together with the guards $C^*\prec D^*$ obtained from these. Singular and Refine
 Let space be a circle of circumference $2$, with flat space-time over it, and let $S$ be the rational events $(t,\theta)$ other than $(1,1)$. Every event of $S$ is in the strict future of $(0,0)$ or in the strict past of $(2,0)$. Only the deleted event is in neither, since light sent both ways around the circle from $(0,0)$ meets there. So the complements of these two sets are disjoint in $S$, although both come arbitrarily near $(1,1)$. If this containment were a guard, Singular would rule out the family of the deleted event.
 \end{example}
 
-As boxes take the nonempty intersections of finitely many closed sides that are contained in a causal diamond with ends in $S$. In flat space-time with $d=1$ and straight rational lines this is the same as being bounded on lines as in \cite[Section~8]{taylor26lines}. To see this use the coordinates $t\pm z_1$. Membership in an intersection of closed sides depends only on how these compare with finitely many numbers, so an unbounded one contains a ray of a lightlike line. For $d\geq2$ the lines do not suffice.
+As boxes take the nonempty intersections of finitely many closed sides that are contained in a causal diamond with ends in $S$. In flat space-time with $d=1$ and straight rational lines this is the same as being bounded on lines as in \cite[Walls]{taylor26lines}. To see this use the coordinates $t\pm z_1$. Membership in an intersection of closed sides depends only on how these compare with finitely many numbers, so an unbounded one contains a ray of a lightlike line. For $d\geq2$ the lines do not suffice.
 
 \begin{example}[Bounded on every line]\label{ex:null-infinity}
 In $\mathbb Q^{1+2}$ with coordinates $(t,z_1,z_2)$ let $K$ be the intersection of the pasts $J^-(0,0,\pm1)$ with the complements of $I^-(0,0,\pm3)$ and $I^-(0,1,0)$. It contains the points with
@@ -124,11 +145,11 @@ For a closed side $C$ let $\widehat C$ be the open subset of $M$ defined as its 
 
 \emph{Each $F_u$ is a locating family.} A diamond about $u$ gives Existence, and Consistency is clear. Singular follows from the last remark. Let $K\in F_u$ and let $H$ be a piece of $K$ cut out by a closed side with $u\notin\overline H$. Choose $a\ll a'\ll u\ll b'\ll b$ in $S$ such that the diamond of $a,b$ misses $H$. The guards $J^+(a')\prec J^+(a)$ and $J^-(b')\prec J^-(b)$ are as required, since the diamond of $a',b'$ is a neighborhood of $u$. If $p\in S$ belongs to $\overline K$ it belongs to $K$, since closed sides are traces of closed sets. So $F_p$ is the ordinary family. Different events have disjoint diamonds about them, so the map is injective.
 
-\emph{Every family is some $F_u$.} Let $x$ be a locating family. Call $u\in M$ \emph{accepted} if $J^+(a)$ and $J^-(b)$ contain members whenever $a,b\in S$ and $a\ll u\ll b$. We show that the closure of a member $K$ has an accepted event. Otherwise every $u\in\overline K$ is in some $I^+(a)$ such that $J^+(a)$ contains no member, or in some $I^-(b)$ such that $J^-(b)$ contains no member. By compactness finitely many of these open sets cover $\overline K$. Lemma~8.3 of \cite{taylor26lines} lets us cut $K$ by all their complements, and the result is a member. But it is empty.
+\emph{Every family is some $F_u$.} Let $x$ be a locating family. Call $u\in M$ \emph{accepted} if $J^+(a)$ and $J^-(b)$ contain members whenever $a,b\in S$ and $a\ll u\ll b$. We show that the closure of a member $K$ has an accepted event. Otherwise every $u\in\overline K$ is in some $I^+(a)$ such that $J^+(a)$ contains no member, or in some $I^-(b)$ such that $J^-(b)$ contains no member. By compactness finitely many of these open sets cover $\overline K$. The successive cuts lemma of \cite{taylor26lines} lets us cut $K$ by all their complements, and the result is a member. But it is empty.
 
-Let $u$ be accepted and $a\ll a'\ll u\ll b'\ll b$ in $S$. Since $J^+(a')$ and $J^-(b')$ contain members, Proposition~8.2 of \cite{taylor26lines} shows that no member is contained in $S\setminus I^+(a)$ or in $S\setminus I^-(b)$. By Lemma~8.3 of \cite{taylor26lines} every member cut down to the diamond of $a,b$ is a member. In particular every member meets every diamond about $u$, so $x\subseteq F_u$, and every diamond about $u$ is a member by Consistency.
+Let $u$ be accepted and $a\ll a'\ll u\ll b'\ll b$ in $S$. Since $J^+(a')$ and $J^-(b')$ contain members, the separation proposition of \cite{taylor26lines} shows that no member is contained in $S\setminus I^+(a)$ or in $S\setminus I^-(b)$. By the successive cuts lemma of \cite{taylor26lines} every member cut down to the diamond of $a,b$ is a member. In particular every member meets every diamond about $u$, so $x\subseteq F_u$, and every diamond about $u$ is a member by Consistency.
 
-Let $L\in F_u$ and let $\Delta$ be a diamond about $u$. The box $\Delta\cap L$ is contained in the member $\Delta$. If it is a member then so is $L$. Otherwise Proposition~8.4 of \cite{taylor26lines} gives guards $D_i\prec C_i$ with $\Delta\cap\bigcap D_i\in x$ and $\Delta\cap L\cap\bigcap C_i=\varnothing$. Since $x\subseteq F_u$ we have $u\in\overline{D_i}\subseteq\widehat{C_i}$ for each $i$. So $\Delta\cap\bigcap C_i$ contains the old points of a neighborhood of $u$ and must meet $L$, a contradiction. Thus $x=F_u$.
+Let $L\in F_u$ and let $\Delta$ be a diamond about $u$. The box $\Delta\cap L$ is contained in the member $\Delta$. If it is a member then so is $L$. Otherwise the finite decision proposition of \cite{taylor26lines} gives guards $D_i\prec C_i$ with $\Delta\cap\bigcap D_i\in x$ and $\Delta\cap L\cap\bigcap C_i=\varnothing$. Since $x\subseteq F_u$ we have $u\in\overline{D_i}\subseteq\widehat{C_i}$ for each $i$. So $\Delta\cap\bigcap C_i$ contains the old points of a neighborhood of $u$ and must meet $L$, a contradiction. Thus $x=F_u$.
 
 \emph{The topology.} It is enough to see that $F_u\in U_C$ exactly when $u\in\widehat C$. The sets $\widehat C$ are open in $M$, and by \ref{C:small} they generate its topology. If a member of $F_u$ lies in $D\prec C$ then $u\in\overline D\subseteq\widehat C$. Conversely let $u\in I^+(p)$. Choose $q\in S$ with $p\ll q\ll u$. Then $J^+(q)\prec J^+(p)$ contains a diamond about $u$. If $u\notin J^+(q)$, then by \ref{C:closed} and \ref{C:open} there is $r\in S$ with $u\ll r$ and $q\not\leq r$. Then $J^-(r)\prec S\setminus I^+(q)$ contains a diamond about $u$. The other two cases are the same with the order reversed.
 \end{proof}
@@ -153,7 +174,7 @@ Consequently a bijection of dense samples preserving and reflecting chronology i
 
 Two boxes need not lie in a third here. In de Sitter space, for example, two events can be too far apart to have a common future. The proof used a compact diamond around one member and Singular for the rest.
 
-The construction used only the order of the events. It supplies the missing events and their topology and says nothing about durations. A clock is extra data, like the measures on walls in Section~10 of \cite{taylor26lines}. Bounding by diamonds also keeps out infinity. The points in Example~\ref{ex:null-infinity} run off toward the past along a lightlike direction, and it seems likely that admitting such boxes would add points at infinity.
+The construction used only the order of the events. It supplies the missing events and their topology and says nothing about durations. A clock is extra data, like the measures on walls in the section on metrics compatible with walls in \cite{taylor26lines}. Bounding by diamonds also keeps out infinity. The points in Example~\ref{ex:null-infinity} run off toward the past along a lightlike direction, and it seems likely that admitting such boxes would add points at infinity.
 
 \section{Local walls and gluing}\label{sec:gluing}
 
@@ -164,7 +185,7 @@ Let $S$ be a set covered by subsets $S_i$, the \textbf{patches}. Suppose each $S
 \item Each $p\in S_i\cap S_j$ is surrounded in both patches by one common region.
 \item For each common region $A$ and each guard of $S_i$ there is a finite list of guards of $S_j$ such that, if the guard separates two points of $A$, then some guard on the list separates them.
 \end{enumerate}
-Both conditions mention only old points, boxes and guards. In the first, surrounding $p$ means containing the points of $S_i$ in the strict sides $C^\circ$ of finitely many closed sides with $p\in C^\circ$. The second is the test of Theorem~12 of \cite{taylor26lines}.
+Both conditions mention only old points, boxes and guards. In the first, surrounding $p$ means containing the points of $S_i$ in the strict sides $C^\circ$ of finitely many closed sides with $p\in C^\circ$. The second is the test of the extension theorem for finite tests of \cite{taylor26lines}.
 
 \begin{theorem}[Gluing]\label{thm:gluing}
 Suppose the patches agree. Identify two points of the disjoint union of the $X_i$ when the same subsets of $S$ surround them. In the quotient $X$ each $X_i$ is an open subspace, and $S$ is embedded as a dense subset. $X$ is locally compact, and each of its points has a Hausdorff neighborhood. $X$ is Hausdorff exactly when any two points $x\in X_i$, $y\in X_j$ that are not identified have neighborhoods with no old point in common.
@@ -172,7 +193,7 @@ Suppose the patches agree. Identify two points of the disjoint union of the $X_i
 \begin{proof}
 This is an equivalence relation. No condition on three patches is needed. Two disjoint sets never surround the same point, since the old points are dense. Let $x,x'\in X_i$ be such that every set surrounding $x'$ surrounds $x$. Then $x=x'$, for otherwise the old points of disjoint neighborhoods would both surround $x$. In particular no two points of one $X_i$ are identified.
 
-\emph{Step 1.} Let a common region $A$ of $S_i$ and $S_j$ surround $x\in X_i$. Then there is $y\in X_j$ such that every set surrounding $y$ surrounds $x$. Indeed, $A$ is in a box of $S_j$, so by compactness there is $y\in X_j$ such that every neighborhood of $y$ contains points of $A$ in every neighborhood of $x$. If the old points of some open $W\ni y$ did not surround $x$, there would be another such point $y'$ outside $W$. Choose neighborhoods of $y$ and $y'$ whose old points are separated by one guard of $S_j$, and take its finite list of guards of $S_i$ for $A$. As in the proof of Theorem~12 of \cite{taylor26lines}, $x$ has a neighborhood in which no guard on the list separates two old points. This contradicts the second condition.
+\emph{Step 1.} Let a common region $A$ of $S_i$ and $S_j$ surround $x\in X_i$. Then there is $y\in X_j$ such that every set surrounding $y$ surrounds $x$. Indeed, $A$ is in a box of $S_j$, so by compactness there is $y\in X_j$ such that every neighborhood of $y$ contains points of $A$ in every neighborhood of $x$. If the old points of some open $W\ni y$ did not surround $x$, there would be another such point $y'$ outside $W$. Choose neighborhoods of $y$ and $y'$ whose old points are separated by one guard of $S_j$, and take its finite list of guards of $S_i$ for $A$. As in the proof of the extension theorem for finite tests of \cite{taylor26lines}, $x$ has a neighborhood in which no guard on the list separates two old points. This contradicts the second condition.
 
 \emph{Step 2.} If in Step 1 the region $A$ surrounds $y$ as well, then $x$ and $y$ are identified. By Step 1 for $y$ there is $x'\in X_i$ such that every set surrounding $x'$ surrounds $y$, and hence $x$. So $x'=x$.
 
@@ -191,7 +212,7 @@ Let $S$ be dense in a Hausdorff space $Y$ covered by open sets $Y_i$, and let $S
 \begin{proof}
 Let $x\in X_i$ go to $z\in Y$. The sets surrounding $x$ are those that contain $S\cap N$ for some neighborhood $N$ of $z$. So $x\in X_i$ and $y\in X_j$ are surrounded by the same sets exactly when they go to the same point, since $Y$ is Hausdorff. For $p\in S_i\cap S_j$ the points of $S$ in a box of each patch about $p$ give the first condition.
 
-For the second let the common region $A$ be in the boxes $K$ of $S_i$ and $L$ of $S_j$, and let $D\prec C$ be a guard of $S_i$. The images of $[K]\cap\overline D$ and $[K]\cap\overline{C^*}$ in $Y$ are compact and disjoint. The pairs in $[L]^2$ that go into the first and the second form a compact set disjoint from the diagonal. So finitely many guards of $S_j$ separate all pairs of old points in it, as in the proof of Theorem~12 of \cite{taylor26lines}.
+For the second let the common region $A$ be in the boxes $K$ of $S_i$ and $L$ of $S_j$, and let $D\prec C$ be a guard of $S_i$. The images of $[K]\cap\overline D$ and $[K]\cap\overline{C^*}$ in $Y$ are compact and disjoint. The pairs in $[L]^2$ that go into the first and the second form a compact set disjoint from the diagonal. So finitely many guards of $S_j$ separate all pairs of old points in it, as in the proof of the extension theorem for finite tests of \cite{taylor26lines}.
 
 Finally the induced map $X\to Y$ is a bijection, and it is a homeomorphism on each of the open sets $X_i$.
 \end{proof}
@@ -216,7 +237,7 @@ Relativity has examples too. The two standard extensions of Misner's space-time 
 What the old points and the patches decide is whether something missing is a hole. Delete a closed spacelike segment from the flat plane. Patches that reach across it, with the order of the full plane, supply it once. If the patches avoid it, with the order given by curves that miss it, then nothing is supplied.
 
 \begin{question}
-Which local orders on a set arise from the events of a space-time? Agreement gives a locally compact space, and Section~\ref{sec:grids} tells when it is a manifold. We have no condition on the order alone that supplies the grids used there. For a discrete set of events with only the order given, is there a subdivision by cones like that of Section~11.2 of \cite{taylor26lines}?
+Which local orders on a set arise from the events of a space-time? Agreement gives a locally compact space, and Section~\ref{sec:grids} tells when it is a manifold. We have no condition on the order alone that supplies the grids used there. For a discrete set of events with only the order given, is there a subdivision by cones like the lattice subdivision in \cite{taylor26lines}?
 \end{question}
 
 \section{Coordinates from chains of walls}\label{sec:grids}
@@ -258,7 +279,7 @@ The first statement combines Theorems~\ref{thm:gluing} and~\ref{thm:grid}. For t
 This tests local Euclidean structure. To obtain a topological manifold, impose the Hausdorff test and a countable subcover by grid patches. Such a subcover gives a countable base, and conversely second countability implies every open cover has a countable subcover. Here is what happens when a condition fails.
 
 \begin{example}[Lines that cross]
-Take two copies $A,B$ of $\mathbb Q$ and fix an irrational $\alpha$. Give $A(t)$ the readings $(f,g,h)=(t,t-\alpha,t)$ and $B(t)$ the readings $(t,\alpha-t,t+1)$. Cut each coordinate at rational levels. The calculation in \cite[Example~10.5]{taylor26lines} identifies each completion below with the closure of the indicated image. The levels of $f$ and $g$ form two chains. With the walls of $f$ and $g$ alone they satisfy \ref{G:bound} and \ref{G:resolve}, so the completion is a closed subset of the plane, a pair of crossing lines. Filling fails. Add the walls of $h$. The two points over the crossing have the same levels for $f$ and $g$, so now \ref{G:resolve} fails for these two chains. With $h$ as a third chain it holds again, and the completion is a closed subset of $\mathbb R^3$.
+Take two copies $A,B$ of $\mathbb Q$ and fix an irrational $\alpha$. Give $A(t)$ the readings $(f,g,h)=(t,t-\alpha,t)$ and $B(t)$ the readings $(t,\alpha-t,t+1)$. Cut each coordinate at rational levels. The calculation in the example “Two lines that may or may not cross” in \cite{taylor26lines} identifies each completion below with the closure of the indicated image. The levels of $f$ and $g$ form two chains. With the walls of $f$ and $g$ alone they satisfy \ref{G:bound} and \ref{G:resolve}, so the completion is a closed subset of the plane, a pair of crossing lines. Filling fails. Add the walls of $h$. The two points over the crossing have the same levels for $f$ and $g$, so now \ref{G:resolve} fails for these two chains. With $h$ as a third chain it holds again, and the completion is a closed subset of $\mathbb R^3$.
 \end{example}
 
 \begin{example}[What observers can locate]\label{ex:observers}
@@ -519,9 +540,9 @@ In particular the volumes of sufficiently small clock boxes suffice. Divide thei
 
 \section{A differentiable structure from curvature}\label{sec:curvature}
 
-A second route starts from a metric on the old points, such as those in Section~10 of \cite{taylor26lines}. Bounds on curvature in the sense of Alexandrov are conditions on the six distances between four points \cite{alexander17invitation}. We can test them on old points.
+A second route starts from a metric on the old points, such as those in the section on metrics compatible with walls in \cite{taylor26lines}. Bounds on curvature in the sense of Alexandrov are conditions on the six distances between four points \cite{alexander17invitation}. We can test them on old points.
 
-Let $d$ be a metric on $S$ that is compatible with the wall completion, and let closed bounded subsets of $X$ be compact for the extended metric. Theorem~10 of \cite{taylor26lines} supplies such a metric under its countability and compact-box hypotheses. Compatibility means that the identity on $S$ extends to a homeomorphism from the metric completion to $X$. Take $S$ nonempty. Consider two conditions.
+Let $d$ be a metric on $S$ that is compatible with the wall completion, and let closed bounded subsets of $X$ be compact for the extended metric. The proper metric theorem of \cite{taylor26lines} supplies such a metric under its countability and compact-box hypotheses. Compatibility means that the identity on $S$ extends to a homeomorphism from the metric completion to $X$. Take $S$ nonempty. Consider two conditions.
 \begin{enumerate}[label=(M\arabic*), ref=(M\arabic*)]
 \item\label{M:mid} For old $p,q$ and $\varepsilon>0$ there is an old $m$ with $d(p,m)$ and $d(m,q)$ at most $\frac12d(p,q)+\varepsilon$.
 \item\label{M:ext} There is $\rho>0$ such that for old $p\neq q$ and $\varepsilon>0$ there is an old $r$ with $\rho\leq d(q,r)\leq2\rho$ and $d(p,r)\geq d(p,q)+d(q,r)-\varepsilon$.

@@ -1,6 +1,7 @@
 \documentclass[12pt]{article}
 \usepackage{personal}
 \usepackage{realoracles}
+\usepackage{tikz}
 
 
 \newtheorem{lemma}{Lemma}[section]
@@ -34,9 +35,13 @@ Remove the origin from the rational plane. Keep the horizontal axis as one order
 
 Now remove a closed disc. A chord still has just one gap between its two pieces. This time the left and right approaches should take us to \emph{different} points. Both examples ask what information about the surrounding plane is available to a construction of the missing points.
 
+A choice of walls supplies extra information. Keeping the same old points and lines while changing which cuts we may ask about can change the completion. For the punctured plane, rational affine walls let us ask about a small square surrounding the origin even though the two surviving axes never meet.
+
 Maudlin \cite[Chapters~2, 4 and~6]{maudlin} takes lines as primitive and recovers neighborhoods and open sets from them. We work with undirected lines, using the betweenness induced by either orientation. The relations of \Dref{} complete an individual dense line using just that information. Our first construction glues these completions along the segments the old lines share. The common-segment lemma is the key. It ensures that even a subline with two new endpoints inherits the same betweenness from every line containing it.
 
 Sections~\ref{sec:systems}--\ref{sec:completion} show how to add points and close the system under Maudlin's axioms. Sections~\ref{sec:limits}--\ref{sec:between} ask how much further the lines and their finite convex hulls take us. A shared side can give two gaps a common hull relation, though three such pairwise agreements need not hold together. Section~\ref{sec:walls} introduces a choice of walls. With the rational affine walls we can recover points on no rational line, identify crossing approaches and distinguish the two ends of a deleted chord. Section~\ref{sec:affine-walls} compares the resulting points with the convex polytopes of \Cref{}. Section~\ref{sec:wall-metrics} connects the construction to completion by metric balls in \Mref{}. We give a Cauchy test using only boxes and guards, build distances from the walls, and ask when a change of measurements changes the missing points. Section~\ref{sec:locations} compares locating families with Maudlin's locations and follows the subdivision of a lattice. We apply these constructions to light cones, local patches, clocks and tangent directions in the companion paper \cite{taylor26physics}.
+
+\paragraph{Finite tests and existence.} A guard can certify an exclusion with finitely many cuts. The existence proofs sometimes use more. Closing a system under missing lines and splices uses a well-ordering, and the compactness argument in Section~\ref{sec:compact-walls} uses the ultrafilter lemma.
 
 \paragraph{Formalization.} The Lean library \texttt{LinearStructures} contains proofs for the main statements, including the counterexample following Corollary~\ref{cor:abstract-lines}. The accompanying notes match the statements to their formal versions. The comparisons with Maudlin and the open questions are separate from these proofs.
 
@@ -528,6 +533,25 @@ Boundedness is what distinguishes a hole from an end. In the line system of an o
 
 For a closed side $C=A\cup M$ write $C^\circ=A$ and $C^*=B\cup M$. The circle here means the specified side, with no topology assumed. Write $D\prec C$ when $D$ is a closed side of a different wall and $D\subseteq C^\circ$. Then $C^*\prec D^*$. We call $D\prec C$ a \textbf{guard}. It gives room between the part we keep and what we rule out.
 
+Consider the box $K=[0,4]\times[0,2]$ in the rational plane. Suppose we reject the piece $H$ with first coordinate $t\leq 1$. Keeping a smaller box does little good if we merely trim the top edge. Even keeping $t\geq 1$ leaves the disputed edge in both pieces. A guard lets us give a stronger answer.
+
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=1cm,font=\small]
+  \fill[black!12] (0,0) rectangle (1,2);
+  \fill[teal!20] (3,0) rectangle (4,2);
+  \draw[thick] (0,0) rectangle (4,2);
+  \draw (1,0)--(1,2);
+  \draw[dashed,thick] (2,0)--(2,2);
+  \draw[thick] (3,0)--(3,2);
+  \foreach \t in {0,1,2,3,4} \node[below] at (\t,0) {$\t$};
+  \node at (0.5,1) {$H$};
+  \node at (3.5,1) {$K\cap D$};
+  \draw[|-|] (2,2.22)--node[above] {$K\cap C$} (4,2.22);
+\end{tikzpicture}
+\end{center}
+
+Take $D=\{t\geq3\}$ and $C=\{t\geq2\}$. If $K\cap D$ is accepted, we can relax its new boundary from $3$ to $2$ and still miss $H$. Thus $D\prec C$ certifies rejection with room to spare. In a space with holes we may need several such pairs at once.
+
 A \textbf{locating family} $x$ is a set of boxes with four properties.
 \begin{enumerate}
 \item \textbf{Existence.} There is a member.
@@ -880,6 +904,10 @@ At a puncture both limits coincide in every direction. At a chord across a ball 
 
 \subsection{Why descent can fail}
 
+\begin{proposition}[Failure of descent]\label{prop:descent-fails}
+A locating family lying on a wall need not induce a locating family on its middle. Even allowing finitely many guards in the middle can fail.
+\end{proposition}
+\begin{proof}
 Delete the closed disc of squared radius $3$ from $\mathbb Q^2$. The family at $u=(\sqrt3,0)$ lies on the horizontal wall. Restrict the affine walls to its middle
 \[
  M=\{(t,0):t\in\mathbb Q,\ |t|>\sqrt3\},
@@ -887,6 +915,7 @@ Delete the closed disc of squared radius $3$ from $\mathbb Q^2$. The family at $
 discarding divisions with an empty side and identifying equal divisions. The thin members in $M$ fail even finite Refinement. Indeed $K=M\cap[-2,2]^2$ is a member. The left piece at zero is rejected. Every induced wall is a rational cut. All cuts through the hole give the very same division.
 
 Consider any guard whose inner side contains a member near the right rim, that is, a member accumulating at $u$. An outer left ray must contain the whole left component. An outer right ray cut in the left component contains a tail of that component near $-\sqrt3$. An outer right ray at the gap or farther right would need a distinct inner ray cut strictly in the right component, losing $u$. Thus finitely many outer sides always leave a common left tail inside $K$. This contradicts Refinement.
+\end{proof}
 
 The distinct ambient walls at $0$ and $1$ on the first coordinate have become the same wall. In particular the affine dimension argument cannot be repeated after arbitrary restriction. For a rational flat of dimension at least two under a bounded deletion, the affine theorem does apply intrinsically in that flat. A family at $u$ restricts to its intrinsic family whenever $u$ is in the closure of the surviving flat, since rational half-spaces extend and bounded traces in the flat can be cut out in the ambient space by adding its equations and a large rectangle.
 
@@ -1110,13 +1139,21 @@ For nested boxes the extensions agree on the smaller closure by density. Any two
 \end{proof}
 
 \paragraph{How much does a single accepted box tell us?}
-The interval notion of compatibility in \Dref{} allows a single accepted input interval to certify an arbitrarily narrow output. An important obstruction appears on passing to walls. For $f:S\to\mathbb R$, call $b$ a possible value at $x$ if for every $\varepsilon>0$ some $K\in x$ satisfies $|f(p)-b|<\varepsilon$ for all $p\in K$. The following three statements about a fixed $x$ are equivalent.
+The interval notion of compatibility in \Dref{} allows a single accepted input interval to certify an arbitrarily narrow output. An important obstruction appears on passing to walls. For $f:S\to\mathbb R$, call $b$ a possible value at $x$ if for every $\varepsilon>0$ some $K\in x$ satisfies $|f(p)-b|<\varepsilon$ for all $p\in K$.
+
+\begin{proposition}[Uniqueness from a single box]\label{prop:single-box}
+The following three statements about a fixed $x$ are equivalent.
 \begin{enumerate}
 \item Every two members of $x$ meet in an old point.
 \item Every real-valued $f$ has at most one possible value at $x$.
 \item Every $\{0,1\}$-valued $f$ has at most one possible value at $x$.
 \end{enumerate}
-Indeed, a common old point gives $|b-b'|<2\varepsilon$. Conversely, given disjoint members $K,L$, the indicator of $K$ has possible values $1$ and $0$, witnessed by $K$ and $L$. With the first condition, existence is equivalent to finding members of arbitrarily small image diameter. The closed intervals from the infimum to the supremum of the bounded images then meet pairwise and have a unique common point.
+\end{proposition}
+\begin{proof}
+A common old point gives $|b-b'|<2\varepsilon$. Conversely, given disjoint members $K,L$, the indicator of $K$ has possible values $1$ and $0$, witnessed by $K$ and $L$.
+\end{proof}
+
+With the first condition, existence is equivalent to finding members of arbitrarily small image diameter. The closed intervals from the infimum to the supremum of the bounded images then meet pairwise and have a unique common point.
 
 At the puncture in the rational plane this ambiguity persists even if one asks for a function on the \emph{whole} completion. Take the indicator of the horizontal axis on the old sample. Its two extensions, assigning either value at the origin, both pass the single-box test even if the whole completed box $[K]$ must map into the desired output interval. At the origin take a horizontal or a vertical segment according to the answer. Elsewhere take a segment of the axis missing the origin, or a small rectangle missing the axis. The completion has decided that the two approaches reach one point. It has not decided which of these two readings to keep.
 
@@ -1244,6 +1281,8 @@ The first statement is clear. The boxes are the nonempty bounded dyadic rectangl
 \end{proof}
 
 As on the line, there are two steps of different character. Subdivision by the walls is repeated without end, and completion is done once. The squares and cubes get their centers at the first step, without a choice of coordinates in them, because the walls are there at the start. We do not know what to expect from less regular discrete spaces.
+
+Return to the missing origin. Completing each line fills its own gap. The affine walls give one point because the same small boxes can locate it from several directions. A deleted disc shows why simply identifying gaps would be too much. Cuts across the disc still separate the two approaches along a chord. Which distinctions survive depends on the available walls, a choice that arises again at every scale of a lattice.
 
 \begin{question}
 For which discrete walled spaces can the families satisfying Intersection and Separation be given walls again, so that the union of the steps satisfies the hypotheses of Section~\ref{sec:compact-walls}? Which spaces occur as the completion?
