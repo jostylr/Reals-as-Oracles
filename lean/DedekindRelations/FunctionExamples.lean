@@ -1,3 +1,4 @@
+import DedekindRelations.DirectRoots
 import DedekindRelations.Isomorphism
 import DedekindRelations.BaseDependence
 import DedekindRelations.IntervalArithmetic
@@ -341,6 +342,17 @@ theorem nthRoot_rel {n : ℕ} (hn : n ≠ 0) {q : ℚ} (hq : 0 < q) {a b : ℚ} 
   rcases le_total a b with h | h
   · exact aux a b h
   · rw [Relation.rel_comm, aux b a h, bet_comm]
+
+/-- Agreement of the five-rule construction with the root transported from ℝ.
+The positive case compares the interval tests, without using either power identity. -/
+theorem directNthRoot_eq_nthRoot {n : ℕ} (hn : n ≠ 0) {q : ℚ} (hq : 0 ≤ q) :
+    directNthRoot hn hq = nthRoot n q := by
+  rcases hq.eq_or_lt with rfl | h
+  · rw [directNthRoot_zero]
+    exact (eq_zero_of_pow_eq_zero (nthRoot_pow hn (le_refl (0 : ℚ)))).symm
+  · apply Relation.ext
+    funext a b
+    exact propext ((directNthRoot_rel hn h).trans (nthRoot_rel hn h).symm)
 
 /-- No rational has square `2`. -/
 theorem rat_mul_self_ne_two (a : ℚ) : a * a ≠ 2 := by

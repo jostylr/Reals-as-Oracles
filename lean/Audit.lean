@@ -27,3 +27,23 @@ run_cmd do
         unless bad.isEmpty do throwError "{c} uses {bad}"
         if (env.find? c).any (· matches .thmInfo _) then n := n + 1
   logInfo m!"{n} theorems checked: only {ok} are used"
+
+/- A proof via Real would pass the axiom check too. Inspect the actual proof
+dependencies of the direct root construction, excluding the comparison theorem. -/
+open Lean Elab Command DedekindRelations in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let mut pending := [``DirectRoots.isBetRel, ``directNthRoot, ``directNthRoot_rel,
+    ``directNthRoot_pow, ``directNthRoot_unique, ``directNthRoot_of_pow]
+  let mut seen : NameSet := {}
+  repeat
+    let c :: rest := pending | break
+    pending := rest
+    if seen.contains c then continue
+    if c == ``Real || c == ``Relation.realIso || c == ``nthRoot then
+      throwError "Direct root proof depends on {c}"
+    seen := seen.insert c
+    let some info := env.find? c | throwError "Unknown dependency {c}"
+    pending := info.getUsedConstantsAsSet.toList ++ pending
+  logInfo "Direct root construction and power identity checked independently of ℝ"

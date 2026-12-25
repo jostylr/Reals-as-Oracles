@@ -3,8 +3,8 @@
 The first library, `DedekindRelations`, implements the foundations of [Real Numbers as Betweenness Relations](../papers/betweenness-relations.tex).
 The files below map statements to their Lean counterparts. An ordered encoding verifies
 the corresponding statements, leaving the order-free arguments in the paper to be read
-on their own. The characterization of roots via the real isomorphism also leaves the
-book's direct five-rule verification as a separate proof.
+on their own. [DirectRoots.lean](DedekindRelations/DirectRoots.lean) proves the book's
+five-rule construction of roots and the power identity independently of Mathlib's ℝ.
 
 The library `Oracles` treats [Real Numbers from Oracles](../papers/oracles.tex). See
 [`Oracles/README.md`](Oracles/README.md) for its findings and its map of statements.
@@ -26,7 +26,7 @@ with findings, the encoding, a map of statements, and a list of what is not form
     cd lean
     lake exe cache get   # downloads prebuilt Mathlib, about 5 minutes
     lake build
-    lake env lean Audit.lean   # checks that every theorem uses only the standard axioms
+    lake env lean Audit.lean   # checks the axioms and independence of the direct root proofs
 
 Lean `v4.37.1` and Mathlib `v4.37.1` are pinned in `lean-toolchain` and `lake-manifest.json`.
 Mathlib is fetched into `lean/.lake/`, which is ignored by git. Nothing external is committed.
@@ -41,7 +41,7 @@ separately on request or on a `papers-*` tag.
 
 For a manual check, open **Actions → Verify Lean proofs → Run workflow** and
 choose the branch to check. The workflow builds all six libraries, then runs
-`Audit.lean` to check which axioms the declarations use.
+`Audit.lean` to check the axioms and the independence of the direct root proofs.
 
 ## What was found
 
@@ -92,7 +92,8 @@ The original formalization led to four changes of wording. These notes record th
 | Lemma 2.3 | `interval_subset_interval` |
 | Hulls, extremes, tight blocks | `exists_hull_of_finite`, `IsTightBlock.unique` |
 | Section 3, IVT example | `ivtRel_isBetRel` |
-| Section 3, `n`-th root | `nthRoot_rel`, `nthRoot_pow` |
+| Section 3, `n`-th root by the five rules | `DirectRoots.isBetRel`, `directNthRoot_rel`, `directNthRoot_pow`, `directNthRoot_unique`, `directNthRoot_of_pow` |
+| Comparison over ℚ | `nthRoot_rel`, `nthRoot_pow`, `directNthRoot_eq_nthRoot` |
 | Section 3, independence | `existence_independent`, `separation_independent`, `consistency_independent`, `singular_independent`, `inward_independent` |
 | Lemma 4.1 | `Relation.exists_rel_from` |
 | Lemma 4.2 Touching | `Relation.touching` |
@@ -156,9 +157,18 @@ The original formalization led to four changes of wording. These notes record th
   dense subfield, and `Relation.realIso` gives the isomorphism with Mathlib's `ℝ`.
 - **Proposition 11.4 over a base.** `Relation.inv_rel_iff_base` needs only that `D` is a base.
   That `D` contains `1` and is closed under multiplication is not used.
-- **The `n`-th root and `√2`.** `nthRoot` is taken from Mathlib's `ℝ` through `realIso`, and
-  `nthRoot_rel` shows that its intervals are the ones the paper describes. So the paper's
-  description is checked to be a relation, but not by the five properties directly.
+- **The `n`-th root.** For a positive degree and positive radicand `q`, test whether
+  `q` lies between the powers of the endpoints clipped at zero. For Inward,
+  choose a positive base point whose power is strictly between the clipped endpoint's
+  power and `q` (`exists_pow_btwn`). The opposite endpoint may already be a root.
+  For zero use the point relation, since the clipped test accepts negative singletons.
+  In any Archimedean ordered base field, the resulting nonnegative relation `x`
+  has `x ^ n = Relation.ofPoint q`. Otherwise a positive rational power would fit
+  strictly in the gap (`exists_rat_pow_btwn`). Testing that rational as an endpoint
+  contradicts the assumed gap by monotonicity. Both power-density lemmas
+  use ordered-field estimates. `Audit.lean` checks the proof dependencies for use of ℝ.
+  Over ℚ, `directNthRoot_eq_nthRoot` then identifies this root with the one
+  transported through `realIso` in `FunctionExamples.lean`.
 - **The non-Archimedean example.** It is stated for a field with an element above every
   natural number (the paper's `ε` is `1`). The negative of the relation is built from the
   intervals `-I` (`negRelation`), since the operations of Section 11 are only defined for an
