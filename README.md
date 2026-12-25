@@ -21,7 +21,23 @@ Each title opens the LaTeX source. The PDF links download the papers from the [l
 
 ## Book
 
-[Taking the Measure of Real Numbers](measure/README.md) is a self-study course for high school through early college. The [book](measure/measure.tex) and [solutions manual](measure/solutions.tex) share 520 exercises. The [chapter review](measure/REVIEW.md) describes the revisions and numerical checks.
+[Taking the Measure of Real Numbers](measure/README.md) is a self-study course for high school through early college. The [book](measure/measure.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure.pdf)) and [solutions manual](measure/solutions.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure-solutions.pdf)) share 520 exercises. The [chapter review](measure/REVIEW.md) describes the revisions and numerical checks.
+
+## Where the terms are defined
+
+In [Chapter 7](measure/ch07-oracle.tex), an **oracle** gives exact Yes or No answers. A rule that passes all five tests describes a real number. The papers call that pattern of answers a **relation** and ask how much of it a procedure can supply.
+
+| Term | Meaning | First place to look |
+|---|---|---|
+| Relation | The pairs of endpoints between which a number lies, including equality at either end. | [Betweenness](papers/betweenness-relations.tex) §3 |
+| Bracketing family | A nonempty family of pairwise intersecting intervals in which no two distinct points belong to every interval. | [Betweenness](papers/betweenness-relations.tex) §5 |
+| Fine family | Pairwise intersecting intervals with arbitrarily short members. | [Betweenness](papers/betweenness-relations.tex) §5 |
+| Coarse family | A nonempty family of intervals with at least two points common to them all. | [Betweenness](papers/betweenness-relations.tex) §5 |
+| Halo | The points at distance less than a given tolerance from an interval. The inclusive halo also contains the boundary. | [Oracles](papers/oracles.tex) §2.2 |
+| Oracle | A procedure that takes an interval question and a tolerance. The kind of oracle determines what its answers guarantee. | [Oracles](papers/oracles.tex) §3.1 |
+| Prophecy | An interval the procedure returns as an enclosure of the number. Even a No can come with a prophecy disjoint from the queried interval. | [Oracles](papers/oracles.tex) §3.1 |
+| Wall | A division into two nonempty sides and a possibly empty middle. Each part is convex, as is either side joined to the middle. | [Linear structures](papers/linear-structures.tex) §8.1 |
+| Guard | A closed side of one wall lies entirely on one side of another wall, clear of its middle. | [Linear structures](papers/linear-structures.tex) §8.2 |
 
 ## Lean proofs
 

@@ -33,7 +33,11 @@ $q$ is in $L$ exactly when some \Yes\ interval lies entirely above $q$; $q$ is i
 \bottomrule
 \end{tabular}
 \end{center}
-Here we used both strict sides of the cut. A program that answers only whether $q$ is in $L$ gives less information at a boundary. If it says \No, the number could be below $q$ or equal to it.
+For a proof that these translations undo one another, see “Cuts and oracles match” in Chapter~14 of the solutions manual.
+
+The cut also explains the \emph{least upper bound} property. Take any nonempty collection of real numbers with an upper bound. Put a fraction in the lower group if it is below at least one number in the collection. This group is nonempty, is closed downward and has no greatest member. Every fraction above the given bound is outside it. Put a fraction in the upper group if some smaller fraction is already outside the lower group. This leaves out at most one fraction, the least one outside the lower group if there is one. The two groups therefore define a number. That number is at least as large as every member, since its lower group contains each member's lower group. It is at most every upper bound, since each upper bound's lower group contains the entire union.
+
+The table uses both strict sides of the cut. A program that answers only whether $q$ is in $L$ gives less information at a boundary. If it says \No, the number could be below $q$ or equal to it.
 
 \section{Cauchy sequences}
 
@@ -89,7 +93,7 @@ We can test a proposed limit $L$ against the definition or prove existence witho
 
 \subsection*{Infinite sums are limits}
 
-An infinite sum is the limit of its partial sums. A tail bound $T_n$ is exactly what the prover needs: given $\varepsilon$, choose $N$ with $T_N < \varepsilon$. Chapter~13's recipe is the limit definition with the prover's strategy written out.
+An infinite sum is the limit of its partial sums. A decreasing tail bound $T_n$ tending to zero gives the prover a strategy. Given $\varepsilon$, choose $N$ with $T_N < \varepsilon$. Chapter~13's recipe is the limit definition with the prover's strategy written out.
 
 \section{Continuity and limits of functions}
 
@@ -108,8 +112,20 @@ For $f(y) = y^2$ near $x = \sqrt2$: if $y$ is in $\ival{1.41421}{1.41422}$ then 
 \end{example}
 
 A continuous function can be constant at a noncomputable number. Continuity by itself gives neither an algorithm for the values nor an effective choice of $\delta$. Given a usable uniform modulus on an enclosing interval and a way to approximate values at fractions there, we can enclose $f(x)$ to any positive width. Use a nearby fraction, allowing for both its distance from $x$ through the modulus and the error in the computed value. Even then a test for membership in $\ival{2}{3}$ can stall for $f(t)=t^2$, $x=\sqrt2$.
-\subsection*{Which jumps can an interval detect?} Call a real function \emph{compatible} here if for every $x$ and every output interval containing $f(x)$ strictly inside, some closed input interval with fraction endpoints contains $x$ and maps into that output interval. Compare this with continuity above. At an irrational $x$ the input must contain $x$ strictly inside, so continuity is required. At a fraction $x$ one can always take $\ival{x}{x}$. Thus a jump at $0$ is allowed and a jump at $\sqrt2$ is forbidden. If we allow endpoints only from a different dense set, the same argument moves the possible exceptions to that set. This is a property of the intervals we accept. Finding a suitable interval by an algorithm is a further question.
-The derivative, the central limit of calculus, is the limit of difference quotients $\tfrac{f(x + h) - f(x)}{h}$ as $h$ shrinks. Appendix~A uses it to explain Newton's method.
+
+The derivative is another example of a limit. When the difference quotient
+\[
+   \frac{f(x+h)-f(x)}{h}
+\]
+approaches a single value as $h$ approaches zero through nonzero values, that value is the derivative at $x$. Appendix~A uses it to explain Newton's method.
+
+\subsection*{Which jumps can an interval detect?}
+
+In the interval test for continuity, change just one word. Instead of asking that $x$ be \emph{strictly} inside the input interval, ask only that it be inside, allowing endpoints. Keep the requirement that the input endpoints be fractions. Call a function \emph{compatible} if it passes this test for every $x$ and every output interval with $f(x)$ strictly inside.
+
+Try the step that gives $0$ below a threshold and $1$ from the threshold onward. Put the threshold at $0$. To trap the output at the jump in $\ival{0.9}{1.1}$, we can use the singleton $\ival00$. At every other point the function is locally constant.
+
+Now move the threshold to $\sqrt2$. Every interval with fraction endpoints that contains $\sqrt2$ reaches to both sides. Its outputs include $0$ as well as $1$, so the same request is impossible. More generally, at any irrational input, containment already implies strict containment. There compatibility requires continuity. Choosing a different dense set of endpoints moves the possible exceptions to that set. Finding a suitable interval by an algorithm is a further question.
 
 \section{How each description determines the number}
 
