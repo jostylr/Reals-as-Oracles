@@ -230,7 +230,14 @@ The second case is to assume there are no edge points.
     \item Inward. Since there are no edge points, $c \xrel d$ implies $f(c) \rint u \rint f(d)$ and the existence of $m$ such that $f(c) \betneq f(m) \rint u \rint f(d)$. As remarked before, strict monotonicity implies $c \betneq m \rint d$ and thus $m \xrel d$ as desired. 
 \end{enumerate}
 
-As further examples of relations, in the explicit case of rationals, one can define the positive $n$-th root of the positive rational $q$ as the relation  $a \xrel b$  exactly when $\max(0, a)^n \rint q \rint \max(0, b)^n$. For a Cauchy sequence whose limit is not a rational, the relation can be described prosaically as the intervals that contain some tail of the sequence. These and more are established in Section~\ref{sec:bracketing}, where the generation theorem removes the need to check the five properties by hand. 
+For a positive rational $q$ and an integer $n\geq 1$, consider the test
+\[
+    a \xrel b \quad\Longleftrightarrow\quad
+    \max(0,a)^n \rint q \rint \max(0,b)^n.
+\]
+The test involves only rational arithmetic. Proposition~\ref{prop:direct-root} verifies the five properties and proves that the product of $n$ copies of the resulting relation is $\qrel{q}$.
+
+For a rational Cauchy sequence with irrational limit, the intervals that contain some tail of the sequence form the relation of its limit. Section~\ref{sec:bracketing} treats arbitrary Cauchy sequences by generation.
 
 All of the properties are independent as established by these examples: 
 \begin{enumerate}
@@ -882,7 +889,37 @@ Reciprocals can also be obtained from multiplication alone, which matters when t
 
 Thus over the finite decimals, $\frac{1}{3}$ is the relation of decimal intervals $J$ such that $I \cdot J$ contains $1$ for every decimal interval $I$ containing $3$, and no division of decimals is needed. Other implicit equations need separate existence and uniqueness arguments and a proof that the interval test isolates the selected solution. The equation $y^2=1$, for instance, still requires a choice of sign.
 
-The Archimedean property cannot be dropped. If $Q$ is not Archimedean, let $x$ be the relation built in the proof of Proposition~\ref{prop:arch-equiv}. Its intervals $a \rint b$, with $a \leq b$, have $a < n\varepsilon$ for some $n$ and $b \geq m\varepsilon$ for all $m$. For two such intervals $a \rint b$ and $a' \rint b'$, the interval $(a \rint b) + (-(a' \rint b'))$ is $(a - b') \rint (b - a')$, and $a - b' < -\varepsilon$ while $b - a' > \varepsilon$. So every member of the family that should generate $x + (-x)$ contains $-\varepsilon \rint \varepsilon$: the family is coarse, and addition is not compatible at $(x, -x)$. The Archimedean property is exactly what keeps the interval arithmetic of relations from producing coarse families.
+The example of Section~\ref{sec:relations} raises a question that the Identities theorem alone cannot settle. If $q$ has no $n$-th root in $Q$, there is no such base point at which to check the equation. We can instead use base points to rule out any gap between the two sides.
+
+\begin{proposition}[The power of the root relation]\label{prop:direct-root}
+    Let $q>0$ in $Q$, let $n\geq 1$ be an integer and put $h(t)=\max(0,t)^n$. Then
+    \[
+        a \xrel b \quad\Longleftrightarrow\quad h(a)\rint q\rint h(b)
+    \]
+    defines a betweenness relation $x$. It is the unique nonnegative relation with $x^n=\qrel{q}$.
+\end{proposition}
+
+\begin{proof}
+    First, in any Archimedean ordered field, if $0\leq u<v$, there is a positive rational $r$ with $u<r^n<v$. Choose an integer $M>\max(1,v)$ and a positive integer $N$ with $nM^{n-1}/N<v-u$. For consecutive multiples $s,t$ of $1/N$ in $[0,M]$, factoring the difference gives
+    \[
+        t^n-s^n=(t-s)\sum_{j=0}^{n-1}t^{n-1-j}s^j
+        \leq nM^{n-1}/N < v-u .
+    \]
+    Take the first multiple whose power exceeds $u$. There is one since $M^n>v$, and the preceding power is at most $u$. Thus the chosen power is less than $v$.
+
+    The test is symmetric and accepts $0\rint B$ for $B=\max(1,q)$, giving Existence. Monotonicity of $h$ gives Consistency. For Separation, cut an accepted interval with ordered ends at $c$. If $h(c)<q$, only the right piece passes. If $h(c)>q$, only the left passes. At equality the singleton and both pieces pass. Singular follows because $h(t)=q$ requires $t>0$, where $h$ is strictly increasing. For Inward, suppose $a\xrel b$ and $h(a)\ne q$. Choose $c>0$ with $c^n$ strictly between $h(a)$ and $q$ by the preceding argument. Then $c$ lies strictly between $a$ and $b$ and $c\xrel b$, even if $h(b)=q$.
+
+    By Proposition~\ref{prop:ro-interval}, $\qrel{0}\leq x\leq\qrel{B}$. Now apply the same rational power argument in $\overline{Q}$, which is Archimedean by Proposition~\ref{prop:ordered-field}. We identify rational points with their images under the field embedding of Corollary~\ref{cor:field}.
+    \begin{itemize}
+        \item If $x^n<\qrel{q}$, choose $r>0$ rational with $x^n<\qrel{r}^{\,n}<\qrel{q}$. Since $r^n<q\leq B^n$, the test accepts $r\rint B$. Thus $\qrel{r}\leq x$, contradicting $x^n<\qrel{r}^{\,n}$.
+        \item If $\qrel{q}<x^n$, choose $r>0$ rational with $\qrel{q}<\qrel{r}^{\,n}<x^n$. The test accepts $0\rint r$, giving $x\leq\qrel{r}$, again a contradiction.
+    \end{itemize}
+    Hence $x^n=\qrel{q}$. Strict increase of the $n$-th power on nonnegative elements gives uniqueness.
+\end{proof}
+
+For $q=0$ take $\qrel{0}$ itself. The clipping in $h$ would otherwise admit every negative singleton. The proof uses the Archimedean property and the ordered field laws, with no appeal to the least upper bound property.
+
+For the arithmetic of relations in general, the Archimedean hypothesis is essential. If $Q$ is not Archimedean, let $x$ be the relation built in the proof of Proposition~\ref{prop:arch-equiv}. Its intervals $a \rint b$, with $a \leq b$, have $a < n\varepsilon$ for some $n$ and $b \geq m\varepsilon$ for all $m$. For two such intervals $a \rint b$ and $a' \rint b'$, the interval $(a \rint b) + (-(a' \rint b'))$ is $(a - b') \rint (b - a')$, and $a - b' < -\varepsilon$ while $b - a' > \varepsilon$. So every member of the family that should generate $x + (-x)$ contains $-\varepsilon \rint \varepsilon$: the family is coarse, and addition is not compatible at $(x, -x)$. The Archimedean property is exactly what keeps the interval arithmetic of relations from producing coarse families.
 
 
 \section{Ordered Dedekind Cuts}\label{sec:dedekind}

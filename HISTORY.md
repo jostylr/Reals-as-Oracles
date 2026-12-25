@@ -56,3 +56,14 @@ Construct the nonnegative nth root for every positive degree over any Archimedea
 ### ratmath/paper · codex/direct-nth-roots (bundle)
 
 - `0007d88ad4` Construct nonnegative nth roots by the five rules and prove the power identity
+
+## Explain the direct root proof and make the case for betweenness
+
+Requested 2026-12-25T17:11:01Z · Review Paper Materials
+
+Proposition 11.5 in the paper and Section 9.4 in the book derive the power identity using a rational power in any gap. The Lean README now starts with notable results, proof strategies and dependencies. A separate commit adds the short essay Let the ruler ask the first question and a README link. Built nine PDFs and checked the revised pages, local README links, 520 problem and solution pairs, 655 numerical statements and 48 RatCalc examples. Lean build and independent root audit passed for 5,802 theorems. No Lean source changes. The revised PDFs require a new release to appear on GitHub.
+
+### ratmath/paper · codex/explain-direct-roots (bundle)
+
+- `a90933c7a9` Prove the root equation in the paper and book and map the Lean results
+- `182a32e627` Make the case for teaching real numbers with a ruler

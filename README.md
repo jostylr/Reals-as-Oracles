@@ -2,6 +2,8 @@
 
 A real number can be described by which pairs of rational numbers it lies between. How much of that information can a calculation supply? What replaces an interval when we move from the number line to a plane, a metric space or spacetime?
 
+[Let the ruler ask the first question](why-betweenness.md) makes the case for teaching real numbers through measurement.
+
 ## Current papers
 
 Each title opens the LaTeX source. The PDF links download the papers from the [latest release](https://github.com/jostylr/Reals-as-Oracles/releases/latest). You can also [build the PDFs locally](#building-the-pdfs).
