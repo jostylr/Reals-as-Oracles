@@ -19,7 +19,7 @@
 \newcommand{\Dref}{\cite{taylor24dedekind}}        % the betweenness relations paper
 
 % A comment macro for points that need the author's decision. Set to \iffalse..\fi or empty to hide.
-\newcommand{\authornote}[1]{\par\noindent\fbox{\parbox{0.95\linewidth}{\small\textbf{Note for author.} #1}}\par}
+
 
 
 \title{Real Numbers from Oracles}
@@ -49,9 +49,13 @@ This paper is about decidability and about the procedures that actually produce 
 \end{itemize}
 With a starting prophecy, a proto-oracle suffices to implement a complete oracle (Theorem~\ref{thm:completion}). Each tolerance query takes finitely many calls. The certification search of Theorem~\ref{thm:certification} then settles exact membership away from endpoints. At an endpoint this search stalls, though a separate algebraic test may settle the question. Consistent refinement over grades is treated in Theorem~\ref{thm:graded}.
 
-Part~\ref{part:one} (Sections~\ref{sec:prelim} to~\ref{sec:proto}) carries out the descent from relations to proto-oracles briefly, relying on \Dref{} for the theory of relations, their order, and their arithmetic. Part~\ref{part:two} (Sections~\ref{sec:coarse} to~\ref{sec:decimal}) develops coarse oracles, which are the most novel and the most practical part of the framework, including functions with a modulus of continuity and computation over a dense base such as the finite decimals or binary fractions. Part~\ref{part:three} (Section~\ref{sec:guarded}) removes the distance: oracles whose tolerance is an enclosing interval rather than a number work over any unblocked linear dense betweenness space, including non-Archimedean fields. Section~\ref{sec:ladder} summarizes where each kind of undecidability lives, and Section~\ref{sec:directions} lists further directions.
+Part~\ref{part:one} (Sections~\ref{sec:prelim} to~\ref{sec:proto}) carries out the descent from relations to proto-oracles briefly, relying on \Dref{} for the theory of relations, their order, and their arithmetic. Part~\ref{part:two} (Sections~\ref{sec:coarse} to~\ref{sec:decimal}) develops coarse oracles, including functions with a modulus of continuity and computation over a dense base such as the finite decimals or binary fractions. Part~\ref{part:three} (Section~\ref{sec:guarded}) removes the distance: oracles whose tolerance is an enclosing interval rather than a number work over any unblocked linear dense betweenness space, including non-Archimedean fields. Section~\ref{sec:ladder} summarizes where each kind of undecidability lives, and Section~\ref{sec:directions} lists further directions.
 
 Intervals have been used to represent real numbers for a long time, from Bachmann's nested intervals \cite{ittay-2015} to the fine families of the constructivists \cite{bridger}, and interval arithmetic is a mature subject \cite{moore}. The contribution here is the oracle protocol, which mediates between interval families as completed objects and the procedures that produce them on demand, and the systematic treatment of coarse information.
+
+The distinction between approximation and exact equality is familiar in computable analysis \cite{weihrauch2000}. A name giving rational approximations with specified errors can answer a comparison with a margin. For example, if the answer at step $n$ is always $0$ to within $2^{-n}$, every finite list of answers is also compatible with sufficiently small positive values. In the language of constructive analysis \cite{bishopbridges1985}, to establish a strict separation one wants a positive gap one can exhibit. We use classical logic and state separately the data an algorithm needs. Our oracle receives an interval and a tolerance. It need not decide a set of exact membership questions as a Turing oracle would.
+
+At one fixed resolution the compatible values form an interval. Why keep the procedure? Suppose a stored enclosure straddles a threshold. Repeating arithmetic on those same bounds gives no further information about which side contains the value. A graded procedure may be queried at a finer resolution, and can settle the comparison whenever there is a positive gap. Section~\ref{sec:graded} specifies what must agree between runs.
 
 
 \part{From Relations to Proto-Oracles}\label{part:one}
@@ -141,11 +145,15 @@ The first three results need only a proto-oracle.
 \end{proof}
 
 \begin{proposition}[Bisection Algorithm]\label{prop:bisection}
-    Let $R$ be a proto-oracle and $P_0$ a prophecy of $R$. For every $\varepsilon > 0$ there is a prophecy shorter than $\varepsilon$, and it is found from $P_0$ by at most $2|P_0|/\varepsilon + 1$ steps, each consisting of two runs of $R$.
+    Let $R$ be a proto-oracle and $P_0$ a prophecy of $R$. Given $\varepsilon>0$, no step is needed if $|P_0|<\varepsilon$. Otherwise a prophecy shorter than $\varepsilon$ is found in at most
+    \[
+        1+\left\lfloor\log_{3/2}(|P_0|/\varepsilon)\right\rfloor
+    \]
+    steps of two runs each.
 \end{proposition}
 
 \begin{proof}
-    Let $P_i = a_i \rint b_i$ with length $\ell_i$. If $\ell_i < \varepsilon$, stop. Otherwise let $m_i$ be the midpoint and $\delta_i = \ell_i/12$, and run $R(a_i \rint m_i, \delta_i)$ and $R(m_i \rint b_i, \delta_i)$. By Separation, one of the runs returns some $(1, J)$, and by Range and \ref{H:length}, $|J| < \ell_i/2 + 2\delta_i = 2\ell_i/3$. Let $P_{i+1} = J$. Then $\ell_n < (2/3)^n \ell_0$. Since $(3/2)^n \geq 1 + n/2$, $\ell_n < \varepsilon$ once $n \geq 2\ell_0/\varepsilon$.
+    Let $P_i = a_i \rint b_i$ with length $\ell_i$. If $\ell_i < \varepsilon$, stop. Otherwise let $m_i$ be the midpoint and $\delta_i = \ell_i/12$, and run $R(a_i \rint m_i, \delta_i)$ and $R(m_i \rint b_i, \delta_i)$. By Separation, one of the runs returns some $(1, J)$, and by Range and \ref{H:length}, $|J| < \ell_i/2 + 2\delta_i = 2\ell_i/3$. Let $P_{i+1} = J$. After $n$ steps, $\ell_n\leq (2/3)^n\ell_0$. The displayed count is the first integer $n$ with $(3/2)^n\varepsilon>\ell_0$. This comparison uses rational arithmetic alone. The algorithm itself simply tests the current length.
 \end{proof}
 
 Existence guarantees that a prophecy exists; in practice an oracle comes with one, and it is assumed below that a starting prophecy $P_0$ is at hand when a construction is described. The count of steps says nothing about the cost of each run of $R$, which depends on the oracle.
@@ -170,7 +178,7 @@ For a proto-oracle the relation is defined through the prophecies, not through t
 
 \subsection{Complete oracles and their relations}
 
-For an oracle-type $R$, an interval $I$ is a \textbf{Yes interval} if $R(I) \equiv 1$, and a \textbf{No interval} if $R(I, \delta) = 0$ for some $\delta$. No interval is both. The next theorem replaces a long verification in earlier drafts: the Yes intervals of a complete oracle are a relation because they are the relation generated by the prophecies.
+For an oracle-type $R$, an interval $I$ is a \textbf{Yes interval} if $R(I) \equiv 1$, and a \textbf{No interval} if $R(I, \delta) = 0$ for some $\delta$. No interval is both. The next theorem identifies the Yes intervals of a complete oracle with the relation generated by its prophecies.
 
 \begin{theorem}\label{thm:complete-rbr}
     Let $R$ be a complete oracle. Every interval is a Yes interval or a No interval, and the Yes intervals are exactly the $x_R$-intervals. Thus the Yes intervals form a rational betweenness relation. A rational $q$ is a root of $R$ exactly when it is the root of $x_R$.
@@ -223,7 +231,7 @@ Each $J_N$ is computable, since membership of each $n$ in $G$ is a finite check,
 
 \subsection{Fine generators and completion}
 
-A proto-oracle drops Certainty, Consistency, and Closed. The first result shows that nothing essential is lost: these three properties can always be added back by a finite construction. The construction goes through the following notion, which replaces the refinement funnels of earlier drafts.
+A proto-oracle drops Certainty, Consistency, and Closed. The first result shows that nothing essential is lost: these three properties can always be added back by a finite construction. The intermediate step is to produce a short interval on demand.
 
 A \textbf{fine generator} is a procedure $G$ that, given $\varepsilon > 0$, returns an interval shorter than $\varepsilon$, such that any two outputs, for any inputs and runs, intersect. The set of all outputs is a fine family. A Cauchy sequence with a known modulus of convergence is a fine generator: on input $\varepsilon$ return an interval around a term of the sequence that contains the whole tail from that term, of length less than $\varepsilon$. So is Newton's method for $\sqrt[n]{q}$ as described in Section~\ref{subsec:proto-examples}.
 
@@ -552,7 +560,7 @@ the mass of the trajectories that do reach $1$. Run all trajectories by dovetail
 
 Actual computation uses finite decimals or binary fractions rather than arbitrary rationals. Let $D \subseteq \mathbb{Q}$ be dense in $\mathbb{Q}$, with every rational lying between two elements of $D$. Examples are the finite decimals $\mathbb{D}_{10}$, the dyadic rationals $\mathbb{D}_2 = \{k/2^n\}$ used by binary floating point, the fractions with denominator a power of any fixed base $b \geq 2$, and also sets that are not closed under arithmetic, such as $\mathbb{Q} \setminus \{0\}$. By the Change of Base Theorem of \Dref{}, the relations of $D$ correspond exactly to those of $\mathbb{Q}$: a relation $x$ of $\mathbb{Q}$ corresponds to the set of its intervals with ends in $D$, and an interval with ends in $D$ is an $x$-interval exactly when it is an interval of the corresponding relation of $D$. So nothing is lost by asking and answering every question with ends in $D$.
 
-A \textbf{$D$-oracle} is an oracle-type whose input intervals and prophecies have ends in $D$; the tolerance $\delta$ remains any positive rational, since it only describes a region and is never an end of an interval that is asked about or returned. All the definitions of Sections~\ref{sec:complete} to~\ref{sec:graded} make sense for $D$-oracles, and the existence arguments transfer, reading each interval as a rational interval, with an adjustment to the two bisection arguments. In the Bisection Algorithm the split point must lie in $D$, so the midpoint is replaced by any element of $D$ in the middle third of the prophecy, which exists by density. The new prophecy then has length less than $2\ell_i/3 + 2\delta_i = 5\ell_i/6$ with $\delta_i = \ell_i/12$, and $|P_n| < \varepsilon$ once $n \geq 5|P_0|/\varepsilon$, using $(6/5)^n \geq 1 + n/5$. Coarse Bisection needs more care, since the tolerance stays at $\eta$ and a split in the middle third only gives $|P_{n+1}| < 2|P_n|/3 + 2\eta$, with limit $6\eta$. Instead, split at an element of $D$ within $s$ of the midpoint, for a small $s > 0$. Then $|P_{n+1}| < |P_n|/2 + s + 2\eta$, so $|P_n| < |P_0|/2^n + 4\eta + 2s$, and $R$ still has prophecies shorter than $4\eta + \varepsilon$ for every $\varepsilon > 0$. The relation of a $D$-proto-oracle is the relation of $\mathbb{Q}$ generated by its prophecies, which by Change of Base is also a relation of $D$. For the algorithms we additionally require a way to find elements of $D$ in given nonempty open rational intervals, both for splitting and for rounding. Density alone asserts existence.
+A \textbf{$D$-oracle} is an oracle-type whose input intervals and prophecies have ends in $D$; the tolerance $\delta$ remains any positive rational, since it only describes a region and is never an end of an interval that is asked about or returned. All the definitions of Sections~\ref{sec:complete} to~\ref{sec:graded} make sense for $D$-oracles, and the existence arguments transfer, reading each interval as a rational interval, with an adjustment to the two bisection arguments. In the Bisection Algorithm the split point must lie in $D$, so the midpoint is replaced by any element of $D$ in the middle third of the prophecy, which exists by density. The new prophecy then has length less than $2\ell_i/3 + 2\delta_i = 5\ell_i/6$ with $\delta_i = \ell_i/12$, so it suffices to take the first nonnegative integer $n$ with $(6/5)^n\varepsilon>|P_0|$. Coarse Bisection needs more care, since the tolerance stays at $\eta$ and a split in the middle third only gives $|P_{n+1}| < 2|P_n|/3 + 2\eta$, with limit $6\eta$. Instead, split at an element of $D$ within $s$ of the midpoint, for a small $s > 0$. Then $|P_{n+1}| < |P_n|/2 + s + 2\eta$, so $|P_n| < |P_0|/2^n + 4\eta + 2s$, and $R$ still has prophecies shorter than $4\eta + \varepsilon$ for every $\varepsilon > 0$. The relation of a $D$-proto-oracle is the relation of $\mathbb{Q}$ generated by its prophecies, which by Change of Base is also a relation of $D$. For the algorithms we additionally require a way to find elements of $D$ in given nonempty open rational intervals, both for splitting and for rounding. Density alone asserts existence.
 
 The choice of base shows up in which questions are posed.
 
@@ -673,7 +681,7 @@ The first obstruction is practical and is handled by working at a fixed resoluti
 
 \section{Further Directions}\label{sec:directions}
 
-\textbf{Probabilistic oracles.} Many numerical methods give intervals that are correct only with high probability: randomized algorithms, Monte Carlo estimates, and statistical measurements. A version of coarse oracles whose properties hold with a stated probability would cover them. Combining such oracles raises questions, such as how confidence degrades under arithmetic and what a graded limit should mean, that differ in kind from the certain setting of this paper, and they are left for separate work.
+\textbf{Probabilistic oracles.} The companion paper \cite{taylor26prob} treats intervals with a stated probability of covering their target. It studies how errors accumulate under arithmetic and when fresh runs can raise confidence. A further question is how to allocate a fixed sampling budget among the inputs of a long computation.
 
 \textbf{Resolution without distance.} Section~\ref{sec:guarded} gives proto-oracles and complete oracles over a bare betweenness space, but coarse oracles there need a scale. Finding the right notion, for instance a grid or a family of admissible guards, would extend Part~\ref{part:two} to that setting.
 

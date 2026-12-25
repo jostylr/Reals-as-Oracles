@@ -1,18 +1,47 @@
 \chapter{The Oracle}
 
-Imagine that every interval you have seen contains $2$. Will the next one exclude it? A shrinking list can determine a unique number while leaving this question open at every finite stage.
+\section{Can you catch me cheating?}
 
-We will distinguish three gifts. An \emph{exact oracle} gives the truth value for each closed rational interval, even $\ival{2}{2}$. A \emph{refinement procedure} supplies a certified interval narrower than any positive width you request. A \emph{comparison with a margin} allows alternatives that overlap, so either answer in the overlap is correct. The companion paper \emph{Real Numbers from Oracles} studies questions with tolerances and witnesses. Here we start with the complete pattern of exact answers.
+I have picked one number. You may ask whether it lies in any interval with fraction endpoints. I have to answer \Yes\ or \No, and the endpoints count.
 
-\section{The idea}
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Your question & My answer\\
+\midrule
+Is it in $\ival{1}{2}$? & \Yes\\
+Is it in $\ival{1}{1.5}$? & \Yes\\
+Is it in $\ival{1.5}{2}$? & \Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-An \emph{oracle} is a rule that, given any interval $\ival{a}{b}$ with fraction endpoints, answers \Yes\ or \No. For the square root of $2$ the rule is the direct test of Chapter~4. For the fraction $\tfrac{3}{4}$ the rule is simply ``\Yes\ when $\tfrac34$ is between $a$ and $b$''. For the table this would mean knowing the truth even when an endpoint coincides exactly with the edge. That is an idealization.
+\begin{tryit}
+Have you caught me yet? Ask one more question for which you already know the answer I \emph{must} give.
+\end{tryit}
 
-The definition we are about to give says: \emph{a real number is an oracle that answers consistently}. It does not say a real number is a decimal, a point, or a limit. It says a real number is what answers questions, provided the answers fit together the way answers about a single quantity must.
+The two smaller intervals share just one point. I could still be playing fair if I picked $1.5$. So you ask, “Is it in $\ival{1.5}{1.5}$?” I say \No. Now you've got me.
 
-Which ``fitting together'' rules do we need? Let us collect them from what we already know about trapping a single number, then check that nothing is missing by looking at rules that break them.
+Here is my trick. I kept \emph{two} numbers, $\sqrt2$ and $\sqrt3$, and said \Yes\ whenever an interval caught either one. You can check my answers without knowing a decimal of either root. Since $2<1.5^2<3$, one root is on each side of your cut.
+
+\subsection*{Four more ways to cheat}
+
+Call any rule that answers every such question an \emph{oracle}. An oracle can follow its own instructions perfectly and still fail to describe one number. Try to catch each of these four. Sometimes you need to look at the rule itself.
+
+\begin{description}
+\item[The window.] I answer correctly for $\sqrt2$ as long as your interval lies inside $\ival12$. For every other interval I say \No. Try $\ival{1.4}{1.5}$, then $\ival03$. Can a wider net lose what the smaller one caught?
+\item[The whole segment.] I say \Yes\ whenever your interval overlaps $\ival01$. Ask about $\ival00$ and $\ival11$. How many different numbers have I admitted to being?
+\item[Just above zero.] Put $a\le b$. I say \Yes\ exactly when $a\le 0<b$. I accept $\ival01$ and reject $\ival00$. How far can you slide the left end to the right and still get a \Yes? Try a millionth. Now try half of that.
+\item[The holdout.] I always say \No. Why can't you catch me with a finite list of questions? What promise would you ask me to make before the game starts?
+\end{description}
+
+Now trade places. Play the holdout for ten questions. When your partner accuses you of cheating, name a fraction that fits all ten answers. Can you do the same for “just above zero”?
 
 \section{The five rules}
+
+The holdout can always point beyond all the intervals you tried. For “just above zero,” pick a positive fraction smaller than every positive endpoint you used. Either cheat can survive any finite game. Yet no single fraction can keep up forever, and neither can any length you could mark on a ruler.
+
+We will turn each trick into a rule of fair play. In this construction, the complete pattern of answers that obeys the rules \emph{is} the real number.
 
 Throughout, $\ival{a}{b}$ is an interval with fraction endpoints in either order, and $\ival{c}{c}$ is the singleton containing just $c$. We say ``$\ival{a}{b}$ is a \Yes\ interval'' when the oracle answers \Yes.
 
@@ -28,22 +57,34 @@ A \emph{real number} is an oracle $x$ that answers \Yes\ or \No\ for every inter
       \item $\ival{c}{b}$ is \Yes\ and $\ival{a}{c}$ is \No.
     \end{itemize}
   \item \textbf{Singular.} At most one singleton $\ival{c}{c}$ is \Yes.
-  \item \textbf{Inward.} If $\ival{a}{b}$ is \Yes\ but $\ival{a}{a}$ is \No, then there is a $c \ne a$ strictly between $a$ and $b$ with $\ival{c}{b}$ still \Yes.
+  \item \textbf{Inward.} If $\ival{a}{b}$ is \Yes\ but $\ival{a}{a}$ is \No, then there is a fraction $c$ strictly between $a$ and $b$ with $\ival{c}{b}$ still \Yes.
 \end{enumerate}
 If some singleton $\ival{q}{q}$ is \Yes, the real number is \emph{rational} and we identify it with the fraction $q$. Otherwise it is \emph{irrational}.
 \end{definition}
 
-Each rule says something we already believe about a single quantity.
-\begin{itemize}
-  \item \emph{Existence}: the number is somewhere. We can start the search.
-  \item \emph{Consistency}: a wider net still catches it. This is what lets us stop worrying about large intervals: once we know a small one, we know all its supersets among the intervals.
-  \item \emph{Separation}: cutting a \Yes\ interval at a point tells us which side the number is on, unless the number is the cut point itself. This is the step that every method in Part~II used.
-  \item \emph{Singular}: the number is not two fractions at once.
-  \item \emph{Inward}: if the number is not the endpoint $a$, then it is genuinely away from $a$; some fraction fits between them. This rules out ``a number infinitely close to $a$ but not equal to it''.
-\end{itemize}
+What happens at a cut? Each dot below shows one possible position of the hidden number. The two pieces both include $c$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.58cm]
+  \foreach \y/\pos/\leftans/\rightans/\cutans in {2/1/Yes/No/No,1/2/Yes/Yes/Yes,0/3/No/Yes/No}{
+    \draw[mteal,very thick] (0,\y)--(4,\y);
+    \foreach \x in {0,2,4} \draw[mtealdark] (\x,\y) ++(0,-.17)--++(0,.34);
+    \fill[mamber] (\pos,\y) circle (2.6pt);
+    \node at (5.3,\y) {\leftans};
+    \node at (7,\y) {\rightans};
+    \node at (8.7,\y) {\cutans};
+  }
+  \foreach \x/\lab in {0/a,2/c,4/b} \node at (\x,2.8) {$\lab$};
+  \node at (5.3,2.8) {$\ival ac$};
+  \node at (7,2.8) {$\ival cb$};
+  \node at (8.7,2.8) {$\ival cc$};
+\end{tikzpicture}
+\end{center}
+
+The middle row explains why we needed that fourth question. When the singleton is \Yes, Consistency makes both pieces \Yes. Conversely, if both pieces are \Yes, Separation forces the singleton to be \Yes. See the solutions manual, Chapter~7, “Reading ‘exactly one’ in Separation.”
 
 \begin{keyidea}
-The five rules describe the whole pattern of true answers. Giving a program to supply any of these answers on request is an additional achievement.
+An exact oracle specifies the truth of every interval answer. A program that can supply each answer on request is an additional achievement.
 \end{keyidea}
 
 \section{Checking the rules for the square root of 2}
@@ -63,19 +104,19 @@ For positive radicands the same idea works with higher powers. If a rational cut
 
 For a fraction $q$, the oracle ``\Yes\ exactly when $q$ is in $\ival{a}{b}$'' satisfies all five rules (Problem~\ref{p:rational-oracle}). Its \Yes\ singleton is $\ival{q}{q}$, so it is rational, and it is the only oracle with that \Yes\ singleton. So every fraction has its own real number, and the fractions sit inside the real numbers exactly as we would hope. We will write $q$ for both.
 
-\section{Fake oracles}
+\section{Which rule caught each fake oracle?}
 
-To see that every rule is needed, here are rules that break exactly one of them.
+Try matching the five tricks to the five rules before reading on. Each trick breaks just one rule, so dropping any one of them would change our definition.
 
 \begin{description}
-  \item[No Existence.] ``Always \No.'' Every other rule holds because there is nothing to check. It describes no number at all.
-  \item[No Consistency.] Take the $\sqrt2$ rule but answer \No\ for every interval that sticks out of $\ival{1}{2}$. It still trapped $\sqrt2$ correctly inside $\ival{1}{2}$, but now $\ival{1.4}{1.5}$ is \Yes\ and the larger $\ival{0}{3}$ is \No. Consistency is what makes the answers to big intervals automatic.
-  \item[No Separation.] ``\Yes\ when the interval contains $\sqrt2$ or $\sqrt3$.'' The interval $\ival{1}{2}$ is \Yes, and cutting at $\tfrac32$ makes \emph{both} halves \Yes. This rule describes two numbers at once.
-  \item[No Singular.] ``\Yes\ when the interval overlaps $\ival{0}{1}$.'' Every singleton $\ival{c}{c}$ with $0 \le c \le 1$ is \Yes. This rule describes a whole segment, not a number.
-  \item[No Inward.] ``\Yes\ when $a \le 0 < b$'' (with $a < b$). So $\ival{-1}{1}$ is \Yes, $\ival{0}{1}$ is \Yes, but $\ival{0}{0}$ is \No, and no $\ival{c}{1}$ with $c > 0$ is \Yes. This rule describes a number that is bigger than $0$ but smaller than every positive fraction, an ``infinitesimal''. Inward is the rule that keeps such things out.
+  \item[No Existence.] The holdout gives us nowhere to start. The other rules all hold because no interval ever passes.
+  \item[No Consistency.] The window rejects $\ival03$ despite accepting $\ival{1.4}{1.5}$. Cutting or shrinking an accepted interval keeps us inside the window, where the root test works as usual.
+  \item[No Separation.] My two roots pass both pieces but fail the cutting singleton. Neither root is a fraction, so no singleton passes. Singular alone cannot catch this trick.
+  \item[No Singular.] The whole segment accepts every singleton from $0$ to $1$. A cut through the segment passes the singleton test, and a cut outside it leaves the overlap on just one side.
+  \item[No Inward.] The player just above zero cannot let you move the endpoint $0$ inward at all. Yet a cut at any positive fraction inside $\ival01$ keeps exactly the left piece. Separation alone cannot catch this trick either.
 \end{description}
 
-The solutions manual checks the remaining rules. Remember that either endpoint can play the role of $a$ in Inward.
+Inward applies at \emph{either} end because we may write the endpoints in either order. The problems below check the other rules for these examples.
 
 \section{What the rules give us}
 
@@ -84,9 +125,13 @@ Several useful facts follow from the five rules. Each is a short argument, sketc
 \begin{fact}
 Any two \Yes\ intervals of a real number overlap. Their overlap is again a \Yes\ interval.
 \end{fact}
-\noindent\emph{Proof.} For disjoint \Yes\ intervals $\ival{a}{b},\ival{c}{d}$ with $b<c$, take \emph{two} distinct rational cuts in the gap. At each cut both halves of $\ival{a}{d}$ are \Yes\ by Consistency. Separation forces both cutting singletons to be \Yes, contradicting Singular.
+\noindent\emph{Proof.} Write the two intervals as $\ival ab$ and $\ival cd$, with $a\le b$ and $c\le d$.
 
-Containment settles nested intervals. Otherwise write $a<c\le b<d$. If $c=b$, cut $\ival{a}{d}$ there to get the singleton. For $c<b$, cut $\ival{a}{b}$ at $c$. If the overlap fails, $\ival{a}{c}$ passes. Together with $\ival{c}{d}$ this forces the singleton at $c$, so the overlap passes after all. \qed
+\emph{Why must they meet?} If they are disjoint, we may assume $b<c$. Choose a fraction $m$ in the gap. Both $\ival am$ and $\ival md$ are \Yes\ by Consistency, since each contains one of our intervals. Cut $\ival ad$ at $m$. The middle row of the diagram forces $\ival mm$ to be \Yes. One cut alone would allow the number to be $m$. But there is room in the gap for a second, different fraction. Repeating the argument gives two different \Yes\ singletons, contradicting Singular.
+
+\emph{Why does their overlap pass?} If one contains the other, the overlap is the smaller one. Otherwise, after exchanging the intervals if necessary, $a<c\le b<d$. If $c=b$, cut $\ival ad$ at their common endpoint. Both pieces pass, so the singleton passes.
+
+Now suppose $c<b$. We want $\ival cb$ to pass. If it failed, cutting $\ival ab$ at $c$ would force $\ival ac$ to pass. But $\ival cd$ already passes. Cutting $\ival ad$ at $c$ would then force $\ival cc$ to pass, and Consistency would give us $\ival cb$ after all. \qed
 
 \begin{fact}
 A real number has \Yes\ intervals as narrow as we like.
@@ -96,9 +141,13 @@ A real number has \Yes\ intervals as narrow as we like.
 \begin{fact}
 Two real numbers that agree on every interval are the same real number. Two real numbers that differ give disjoint \Yes\ intervals.
 \end{fact}
-For the second assertion see the proof in the solutions. Once a disjoint pair exists, any two \Yes\ intervals each narrower than half its gap are disjoint too, since each must meet its own member of the pair.
+For the second assertion see “Disagreeing oracles separate” in Chapter~7 of the solutions manual. Once a disjoint pair exists, any two \Yes\ intervals each narrower than half its gap are disjoint too, since each must meet its own member of the pair.
 
 \section{From methods to oracles}
+
+Think back to the table edge in Chapter~1. Our ruler put it between $74.3$ and $74.4$~cm. Does it fall \emph{exactly} on the $74.36$~cm mark? An exact oracle answers even that singleton question. Such an oracle for a physical table is an idealization.
+
+A \emph{refinement procedure} instead gives a certified interval narrower than any positive width you request. Even as the widths shrink, every interval it returns might straddle the mark. A \emph{comparison with a margin} might ask you to establish either “shorter than $74.37$” or “longer than $74.35$.” In the overlap either answer is correct. The companion paper \emph{Real Numbers from Oracles} studies such questions with tolerances.
 
 Part~II produced \emph{sequences} of shrinking intervals: bisection's halves, the mediant intervals, Newton's guess--partner pairs. Drop the initial infinity marker and repeat a singleton forever if a method stops at equality. Each sequence has every interval overlapping every other, with widths going to zero. Any such sequence defines an oracle:
 \begin{center}
@@ -110,13 +159,13 @@ One disjoint term certifies \No. One term inside the proposed interval certifies
 
 \teachingit
 
-Introduce the five rules by asking the class: ``if someone claimed to be an oracle for a number, how could you catch them lying?'' Students usually propose Consistency and something like Separation quickly, and the fake oracles then show why Singular and Inward are needed. The infinitesimal fake (No Inward) is especially good for discussion: students who have heard of infinitesimals can see exactly which rule excludes them.
+Give each group one of the five tricks. Keep the rule secret and have another group ask questions. Ask the questioners to write down the exact answers that exposed the trick. Then reveal the rules and ask which tricks could have survived \emph{any} finite round of questioning. For “just above zero,” try choosing a positive fraction smaller than every positive endpoint used in the round.
 
 Stress that the definition is not circular. To check the rules for the $\sqrt2$ oracle, we only ever square fractions.
 
 \inratmath
 
-Check the full test at the negative cut and at two positive fractions. The first input uses the clipped value zero.
+Would squaring $-2$ put $\sqrt2$ on the correct side of that cut? The first input uses the clipped value zero. Use the signs of the last two outputs to find a \Yes\ interval of width $0.001$.
 \begin{rix}
 R\textasciigrave{}0\textasciicircum{}2 - 2\textasciigrave{} & -2 \\
 R\textasciigrave{}1.414\textasciicircum{}2 - 2\textasciigrave{} & -0.000604 \\

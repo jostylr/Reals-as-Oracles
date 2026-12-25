@@ -43,7 +43,7 @@ Much of numerical practice makes a different kind of promise. A Monte Carlo esti
 
 This paper fits these methods into the oracle framework. The guiding choice is the frequentist one: the real number $x$ is fixed, and the randomness lives only in the runs of the procedure. A probability is then a statement about runs, exactly as a confidence level is a statement about how often a procedure for producing intervals covers the true value. Section~\ref{sec:bayes} takes up the Bayesian reading, in which the quantity is unknown, described by beliefs, and possibly changing.
 
-The basic object is a random version of the fine generators of \Oref{}.
+The basic object is a random version of the fine generators of \Oref{}. A request fixes a width and a failure probability. A guarantee for one request does not automatically cover a sequence of requests inspected until a favorable answer appears. Confidence sequences \cite{howard2021} give simultaneous coverage over time. Below we use a simpler device when the number of requests is unknown, assigning summable failure probabilities to successive calls.
 \begin{itemize}
     \item A \textbf{$p$-generator} for $x$ returns, given $\varepsilon > 0$, an interval shorter than $\varepsilon$ that is an $x$-interval with probability at least $1 - p$ (Section~\ref{sec:defs}). Oracles are built from generators exactly as in the certain case.
     \item \textbf{The one-half threshold.} If $p < 1/2$, a $p$-generator determines $x$ uniquely. For $p = 1/2$ this fails (Theorem~\ref{thm:threshold}).
@@ -272,7 +272,7 @@ To buy confidence one repeats runs and votes. For yes-or-no answers the vote is 
     (b) Let $S$ be the set of indices of the $x$-intervals. By \ref{F:intersect}, $K = \bigcap_{j \in S} J_j$ is an $x$-interval, and every point of $K$ lies in $|S| > k/2$ of the intervals, so $K \subseteq M \subseteq H$. By \ref{F:contain}, $H$ is an $x$-interval.
 \end{proof}
 
-The lemma is deterministic. It says that the majority hull is right whenever more than half of its inputs are right, however the wrong ones are placed, and it never makes the interval longer. It is a median for intervals.
+The lemma is deterministic. It says that the majority hull is right whenever more than half of its inputs are right, however the wrong ones are placed, and it never makes the interval longer. It is a median for intervals. Median-of-means estimators take the median of estimates computed on separate blocks of data \cite{lugosimendelson2019}. Here the inputs can come from any procedure that supplies intervals with the required width and coverage. The deterministic lemma uses only how many intervals cover the target.
 
 \begin{theorem}[Amplification]\label{thm:amplification}
     Let $G$ be a $p$-generator for $x$ with $p < 1/2$. For $k \geq 1$, let $G_k(\varepsilon)$ run $G(\varepsilon)$ $k$ times independently and return the majority hull. Then $G_k$ is a $p_k$-generator for $x$ with
@@ -328,14 +328,15 @@ The displayed allocation requires $\varepsilon>2Lh$ at fixed $N$. To approach th
 
 A device measures a fixed quantity $x$ and returns readings $r_j = x + e_j$ rounded to a grid of spacing $h$, with the errors $e_j$ independent and normally distributed with mean $0$ and known standard deviation $\sigma$. This is a model of the device, and the conclusions are as good as the model. The average $\bar r$ of $k$ readings differs from the average of the unrounded readings by at most $h/2$, and the latter differs from $x$ by more than $s$ with probability at most $2e^{-ks^2/(2\sigma^2)}$. So the interval $\clhalo[s + h/2]{\bar r}$ is an $x$-interval except with that probability. With $s = \sigma\sqrt{2\ln(2/p)/k}$, rounded up to a rational, this is an $(h, p)$-generator for $x$, with $k$ chosen so that $2s + h < \varepsilon$. This resolution belongs to the averaging bound.
 
-In fact known Gaussian noise can resolve sub-grid displacements. Assume $\sigma>0$, nearest-grid rounding and no saturation. For any fixed integer $j$, with $\Phi$ the standard normal distribution function,
+Known Gaussian noise can resolve sub-grid displacements. This is related to dithering in quantization \cite{lipshitz1992}. Here we exploit noise already present in the readings and estimate the probability of crossing one rounding threshold. Assume $\sigma>0$, nearest-grid rounding and no saturation. For any fixed integer $j$, with $\Phi$ the standard normal distribution function,
 \[
  q=\Prob(r\leq jh)=\Phi\left(\frac{(j+1/2)h-x}{\sigma}\right).
 \]
 This is strictly decreasing in $x$. The observed proportion $\hat q$ of $k$ independent readings below or at the level is within $\sqrt{\ln(2/p)/(2k)}$ of $q$ except with probability at most $p$, by Hoeffding. When both probability bounds are in $(0,1)$, apply $(j+1/2)h-\sigma\Phi^{-1}$ to the endpoints in reverse order and round outward. Otherwise report an unresolved bound. At each fixed $x$ the proportions converge almost surely to $q\in(0,1)$, so the resulting widths tend to zero with increasingly fine rounding. Tail probabilities can require very large samples. These are fixed-sample guarantees. For repeated inspection spend a summable failure budget, for example $p/2^m$ at sample sizes $2^m$, $m\geq1$.
 
-\paragraph{A uniform sampling budget for rounded readings.}
+\begin{proposition}[A uniform sampling budget for rounded readings]\label{prop:rounded-budget}
 For known positive rational $h,\sigma$ and unsaturated nearest-grid rounding, the independent Gaussian readings give a confident generator of resolution zero. The number of readings can be fixed before seeing any data, independently of $x$.
+\end{proposition}
 
 \begin{proof}
 Use the first reading $r_0=jh$ to choose the threshold for a fresh sample. Choose a rational $R>h/2$ with
@@ -392,7 +393,7 @@ The probability that a credible generator is right can be computed in two differ
 
 This is a statement about $x$ drawn from the prior, not about a fixed $x$. For a fixed $x$ it can fail badly. Take two cells, $w_1 = 0.99$, $w_2 = 0.01$, and data that are uninformative, $L(d \mid 1) = L(d \mid 2)$ for all $d$. Then with $p = 0.05$ the credible interval is always $C_1$, and if $x$ is in the interior of $C_2$, it is never right. The calibration statement is an average over the latent labels.
 
-The next result gives a fixed-label bound when the true label has positive prior mass and the sampling law distinguishes it from each competitor.
+The Bernstein--von Mises theorem concerns asymptotic normal approximation of a posterior in regular parametric models \cite[Chapter~10]{vandervaart1998}. On our finite grid we can instead bound the probability of missing the true cell at a specified sample size. The next result gives a fixed-label bound when the true label has positive prior mass and the sampling law distinguishes it from each competitor.
 
 \begin{theorem}[Data overwhelm the prior]\label{thm:bvm}
     In a grid model, suppose $x$ is fixed and $C_i$ is an $x$-interval for a cell $i$ with $w_i > 0$, and observations $d_1, \ldots, d_k$ are independent with distribution $L(\cdot \mid i)$. Suppose every $L(d \mid j)$ is positive, let $B$ bound $|\ln(L(d \mid i)/L(d \mid j))|$, and for $j \neq i$ let $\kappa_j = \sum_d L(d \mid i)\ln(L(d \mid i)/L(d \mid j))$, the Kullback--Leibler divergence $D(L(\cdot \mid i) \,\|\, L(\cdot \mid j))$, and assume $\kappa_j > 0$. If $k\kappa_j \geq 2\ln(m w_j/(p w_i))$ for each $j \neq i$ with $w_j > 0$, then the credible interval at level $p$ after $k$ observations is an $x$-interval except with probability at most

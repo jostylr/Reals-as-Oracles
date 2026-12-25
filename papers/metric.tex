@@ -38,6 +38,8 @@ Second, balls are closed, and radius $0$ is allowed. The ball $\ball{p}{0}$ play
 
 Third, pairwise meeting is not enough in a metric space, and this is the main difference from the linear case. Three intervals that pairwise intersect have a common point, but three balls in the plane can pairwise meet without having one. So the requirement that a ball of the family can always be traded for a smaller one, by a fixed factor, which is a theorem in \Dref{} for the rationals, is an axiom here. Together with the existence of a ball it gives arbitrarily small balls.
 
+The completion is the usual one. Our aim is to show how much can be proved directly from five rules for accepting balls. For instance, the contraction proof in Section~\ref{sec:contraction} locates the fixed point by putting one ball at each old point, without first choosing an orbit.
+
 The resulting objects are called \textbf{locating families}. Section~\ref{sec:balls} sets up balls. Section~\ref{sec:locating} defines locating families by five properties and shows that each is determined by one function on $E$, the smallest admissible radius at each center. Section~\ref{sec:fine} shows that every fine family of balls generates exactly one locating family; fine families are the working tool, and a Cauchy sequence is one way to produce one. Section~\ref{sec:completion} puts a distance on the set $\cE$ of locating families and shows that $E$ sits in it isometrically and densely, and that a ball is in a locating family exactly when it contains the corresponding point of $\cE$. Section~\ref{sec:complete} proves that $\cE$ is complete in the sense that its own locating families are all rooted, and compares this with Cauchy completeness; the comparison is the only place sequences and a choice principle appear. Section~\ref{sec:maps} extends Lipschitz maps and proves that the completion is unique. Section~\ref{sec:contraction} proves the contraction mapping theorem. Section~\ref{sec:covering} gives the analog of the Separation property of \Dref{}, which requires that balls can be covered by finitely many small balls, and describes the oracles that query a locating family with a tolerance. Section~\ref{sec:related} compares with other constructions.
 
 The real numbers are assumed, since distances and radii are real numbers. They may be taken from \Dref{} or from anywhere else. The paper is otherwise self-contained.
@@ -329,9 +331,9 @@ so the members of $f[x]$ pairwise meet, and their radii are arbitrarily small. S
     (b) and (d). Let $A$ be an $x$-ball and $B$ a $y$-ball, with images $A' = \ball{f(c_A)}{K r_A}$ and $B' = \ball{f(c_B)}{K r_B}$, which are balls of $\overline{f}(x)$ and $\overline{f}(y)$. Then $\spn{A'}{B'} \leq K \spn{A}{B}$, so $\cd(\overline{f}(x), \overline{f}(y)) \leq K \spn{A}{B}$, and taking the infimum gives the Lipschitz bound. If $f$ is an isometry, take $K=1$ in the construction. By uniqueness this gives the same extension, and $\gap{A'}{B'} = \gap{A}{B}$, so by Lemma~\ref{lem:distance}, $\cd(\overline{f}(x), \overline{f}(y)) \geq \gap{A}{B}$ for all such pairs and hence $\cd(\overline{f}(x), \overline{f}(y)) \geq \cd(x,y)$. Two continuous maps that agree on the dense set of rooted families agree everywhere.
 \end{proof}
 
-Only Lipschitz maps are treated, to keep the radii explicit. A uniformly continuous map is handled in the same way, using balls $\ball{f(c)}{\varepsilon}$ for those $x$-balls $\ball{c}{r}$ such that $d(p,q) \leq 2r$ implies $d_M(f(p), f(q)) \leq \varepsilon$.
+The preceding theorem uses a Lipschitz bound to keep the radii explicit. A uniformly continuous map is handled in the same way, using balls $\ball{f(c)}{\varepsilon}$ for those $x$-balls $\ball{c}{r}$ such that $d(p,q) \leq 2r$ implies $d_M(f(p), f(q)) \leq \varepsilon$.
 
-\paragraph{A local test, with or without exceptions at the old points.}
+\begin{proposition}[Local extension with exceptions at old points]\label{prop:local-extension}
 Let $f:E\to M$ be arbitrary and choose $A\subseteq E$. At each $x\in\cE$ other than roots of elements of $A$ require the following. Given $\varepsilon>0$ there is $\delta>0$ such that
 \[
  d_M(f(c_B),f(c_C))\le\varepsilon
@@ -339,7 +341,14 @@ Let $f:E\to M$ be arbitrary and choose $A\subseteq E$. At each $x\in\cE$ other t
 \]
 This is necessary and sufficient for an extension to $\overline M$ continuous at each tested point. The extension is unique, even with the exceptions.
 
-Indeed, by Theorem~\ref{thm:balls-are-balls} the centers in the test are precisely the old points at distance less than $\delta$ from $x$. This proves necessity. For sufficiency take, for every successful pair $\varepsilon,\delta$, the balls of radius $\varepsilon$ about the images of all such centers. These balls meet pairwise since a center from the smaller input neighborhood supplies an image in both. They form a fine family, determining a point by Theorem~\ref{thm:generation}. At an old point it is the prescribed value because the point itself is an available center. At excluded roots prescribe the old value directly. For continuity, take $y$ within $\delta/2$ of $x$. If $y$ is new, take an old center within $\delta/2$ of $y$ whose image is within $\varepsilon$ of the constructed value at $y$, by its defining family. If old, use $y$ itself. This image is also within $\varepsilon$ of the value at $x$. Uniqueness follows by density at the tested points and the prescription at the others.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:balls-are-balls} the centers in the test are precisely the old points at distance less than $\delta$ from $x$. Continuity at $x$ puts their images within $\varepsilon/2$ of the extended value for sufficiently small $\delta$. The triangle inequality gives necessity.
+
+For sufficiency, use every pair $\varepsilon,\delta$ satisfying the test. For each such pair take the balls of radius $\varepsilon$ about the images of all such centers. These balls meet pairwise since a center from the smaller input neighborhood supplies an image in both. They form a fine family, determining a point by Theorem~\ref{thm:generation}. At an old point it is the prescribed value because the point itself is an available center. At excluded roots prescribe the old value directly.
+
+For continuity at a tested point $x$, fix a successful pair $\varepsilon,\delta$ and take $y$ within $\delta/2$ of $x$. If $y$ is new, take an old center within $\delta/2$ of $y$ whose image is within $\varepsilon$ of the constructed value at $y$, by its defining family. If old, use $y$ itself. This image is also within $\varepsilon$ of the value at $x$. Thus the two extended values are at distance at most $2\varepsilon$, and $\varepsilon$ was arbitrary. Uniqueness follows by density at the tested points and the prescription at the others.
+\end{proof}
 
 For $A=\varnothing$ this gives continuous extension without a global modulus. Squaring on $\mathbb Q$ is an example. For $A=E=\mathbb Q$ it is the compatibility criterion of \Dref{} for rational-valued functions, with the step at zero allowed. What matters here is control of all nearby centers. Two accepted balls need not share an old point at which to compare two proposed outputs.
 

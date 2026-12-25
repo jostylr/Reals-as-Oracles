@@ -171,10 +171,10 @@ Compare with both endpoints by cross-multiplication. Alternatively, for terminat
 \end{solution}
 
 \begin{problem}
-Show that there are exactly $\varphi(q)$ fractions in lowest terms in $\ival{0}{1}$ with denominator $q$ (for $q > 1$), where $\varphi(q)$ counts the numbers from $1$ to $q$ sharing no factor with $q$. Count them for $q = 12$.
+Show that there are exactly $T(q)$ fractions in lowest terms in $\ival{0}{1}$ with denominator $q$ (for $q > 1$), where $T(q)$, Euler’s totient, counts the integers from $1$ to $q$ whose greatest common divisor with $q$ is $1$. Count them for $q = 12$.
 \end{problem}
 \begin{solution}
-$\tfrac{p}{q}$ with $1 \le p \le q$ is in lowest terms exactly when $p$ shares no factor with $q$; $p = q$ is excluded for $q > 1$. For $q = 12$: $p = 1, 5, 7, 11$, so four.
+$\tfrac{p}{q}$ with $1 \le p \le q$ is in lowest terms exactly when $\gcd(p,q)=1$. The case $p=q$ is excluded for $q > 1$. For $q = 12$: $p = 1, 5, 7, 11$, so four.
 \end{solution}
 
 \begin{problem}

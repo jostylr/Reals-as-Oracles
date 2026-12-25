@@ -78,8 +78,15 @@ At an interest rate $r$ (as a fraction per year), compounded $n$ times, \$$1$ gr
 \[
   e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots
 \]
-gives intervals in the same way. For $x>0$ take $k$ large enough that $k+2>x$. After $x^k/k!$ the tail lies between zero and $\frac{x^{k+1}}{(k+1)!}/(1-x/(k+2))$, by geometric comparison. For $x<0$ take the reciprocal of the bracket for $-x$. At zero the answer is $1$.
-\par Why does the series give the right power? For $x=p/q>0$ expand $(1+x/n)^n$. Each term is at most $x^j/j!$ and, for fixed $j$, approaches it as the factors $1-i/n$ approach $1$. First cut off the series where the tail bound is small, then take $n$ large for those finitely many terms. This proves convergence to the series. Along $n=pm$ the same amounts are $L_{qm}^{p/q}$, approaching $e^{p/q}$ by continuity of positive roots. For negative $x$, the absolute tail is bounded by the positive tail for $|x|$, so the expansion still converges to the series. For $x=-p/q$ and $n=pm$ with $qm>1$, the amounts are $(1/U_{qm-1})^{p/q}$ and hence approach $e^{-p/q}$.
+gives intervals in the same way. For $x>0$ take $k$ large enough that $k+2>x$. After $x^k/k!$ the tail lies between zero and $\frac{x^{k+1}}{(k+1)!}/(1-x/(k+2))$, by geometric comparison. To see where the denominator comes from, look at the first omitted term $x^{k+1}/(k+1)!$. The next term is $x/(k+2)$ times as large. Every later ratio is smaller still. Keeping that first ratio for the whole tail gives an upper bound by the geometric sum of Chapter~13.
+
+For $x<0$ take the reciprocal of the bracket for $-x$. At zero the answer is $1$.
+
+Why does the series give the right power? For $x=p/q>0$ expand $(1+x/n)^n$. The term with $j$ copies of $x/n$ is
+\[
+  \binom nj (x/n)^j=\frac{x^j}{j!}\prod_{i=0}^{j-1}(1-i/n).
+\]
+For example, the quadratic term is $(x^2/2)(1-1/n)$. Each term is at most $x^j/j!$ and, for fixed $j$, approaches it as the factors approach $1$. First cut off the series where the tail bound is small, then take $n$ large for those finitely many terms. This proves convergence to the series. Along $n=pm$ the same amounts are $L_{qm}^{p/q}$, approaching $e^{p/q}$ by continuity of positive roots. For negative $x$, the absolute tail is bounded by the positive tail for $|x|$, so the expansion still converges to the series. For $x=-p/q$ and $n=pm$ with $qm>1$, the amounts are $(1/U_{qm-1})^{p/q}$ and hence approach $e^{-p/q}$.
 \begin{example}
 For $5\%$ continuous growth, put $x=1/20$. The sum through $x^3/3!$ is $50461/48000$ and the remaining tail is below $(1/20)^4/(24(1-1/100))$. Thus $e^{0.05}$ lies in $\ival{1.0512708}{1.0512711}$, compared with $1.05$ for yearly compounding.
 \end{example}

@@ -35,3 +35,14 @@ Keep each paper title linked to its TeX file and add a parenthesized PDF downloa
 ### ratmath/paper · codex/current-paper-pdf-links (bundle)
 
 - `5a9b3ca479` Restore direct PDF links for all seven current papers
+
+## Open Chapter 7 with fake oracles and address the manuscript reviews
+
+Requested 2026-12-25T15:04:20Z · Review Paper Materials
+
+Adds verified latest-release links for both book volumes and a terminology guide. Chapter 7 starts with five impostors. Other edits clarify proofs and examples, tighten bisection counts, add references and diagrams and update the Lean correspondence tables. Preserves the seven papers and the book structure. All nine PDFs built without unresolved references or overfull boxes. Checked 520 exercise pairs, 654 numerical statements and 48 RatCalc examples. Lean built in 89.80s with a warm cache. Audit passed for 5,781 theorems in 3.07s. No Lean source changes. The independent rational root construction remains a proposed follow-up. The release links will serve the previous PDFs until a new release is built.
+
+### ratmath/paper · codex/paper-review-and-oracle-intro (bundle)
+
+- `fa2898f453` Introduce the five rules through fake oracles and link the book and solutions PDFs
+- `43ebb73436` Clarify the seven papers and align the Lean correspondence notes
