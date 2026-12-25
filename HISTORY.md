@@ -46,3 +46,13 @@ Adds verified latest-release links for both book volumes and a terminology guide
 
 - `fa2898f453` Introduce the five rules through fake oracles and link the book and solutions PDFs
 - `43ebb73436` Clarify the seven papers and align the Lean correspondence notes
+
+## Prove nth roots directly from the five rules in Lean
+
+Requested 2026-12-25T16:40:30Z · Review Paper Materials
+
+Construct the nonnegative nth root for every positive degree over any Archimedean ordered base field. Prove the power identity, uniqueness and recovery of perfect powers directly. Compare with the existing realIso construction over the rationals separately. The audit now rejects dependencies on ℝ, realIso or the old root in the direct proofs. Warm-cache lake build passed without warnings in 83.65s. Audit checked 5,802 theorems in 4.26s using only the three standard axioms. Checked five boundary cases and confirmed the audit rejects an intentional dependency on the old root. Degree zero and negative radicands are outside this construction.
+
+### ratmath/paper · codex/direct-nth-roots (bundle)
+
+- `0007d88ad4` Construct nonnegative nth roots by the five rules and prove the power identity
