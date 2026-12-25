@@ -42,6 +42,45 @@ Inequality can be confirmed in finitely many steps. Equality, in general, cannot
 
 Often we can settle equality another way, by algebra. We know $\sqrt2 \times \sqrt2 = 2$ by the argument of Chapter~8, not by narrowing. But algebra is not always available.
 
+\section{Does the root pass its own test?}\label{sec:power-test}
+
+In Chapter~4 we started with a root and asked which intervals contain it. Now run that reasoning backwards. Suppose all you have is a rule for answering interval questions. Why should the number it describes, multiplied by itself the right number of times, give back the number you started with?
+
+\begin{tryit}
+I used the cube-root test for $2$ and called the result $x$. I claim that $x^3=2.001$. Can you catch my mistake with one question about $x$? Try $1.26$ as an endpoint.
+\end{tryit}
+
+Since $1.26^3=2.000376$, the oracle says \Yes\ to $\ival{0}{1.26}$. Multiply three copies of that interval and you get $\ival{0}{2.000376}$. My answer is outside it.
+
+What if I change my claim to $2.000001$? Your old question no longer catches me. You need a fraction whose cube lands in a much smaller gap. Can you always find one?
+
+\subsection*{A power in any gap}
+
+Pick two fractions $0\le u<v$. For a positive whole number $n$, we want a fraction $r$ with $u<r^n<v$. It would be cheating to start by taking roots!
+
+Mark a ruler from $0$ to a whole number $M$ bigger than both $1$ and $v$. At each mark write its $n$-th power. For cubes, the labels at two neighboring marks $s<t$ differ by
+\[
+    t^3-s^3=(t-s)(t^2+ts+s^2)\le (t-s)\,3M^2.
+\]
+For the $n$-th power there are $n$ terms in the parentheses, each at most $M^{n-1}$. You can see this by changing the $n$ factors from $s$ to $t$ one at a time. Each change adds at most $(t-s)M^{n-1}$.
+
+Space the marks $1/N$ apart, with $N$ so large that $nM^{n-1}/N<v-u$. Now the labels start at zero, end above $v$ and cannot jump across the gap. The first label above $u$ is below $v$. The mark carrying it is our fraction $r$.
+
+\subsection*{Why the answer must be exact}
+
+Pick a positive fraction $q$. As in Chapter~7, set $h(t)=\max(0,t)^n$. Our oracle $x$ answers \Yes\ to $\ival ab$ exactly when $q$ lies between $h(a)$ and $h(b)$. The zero in the formula keeps negative marks from fooling us when $n$ is even.
+
+The ruler argument even explains Inward. If $\ival ab$ passes and $h(a)\ne q$, find a positive fraction $c$ with $c^n$ strictly between $h(a)$ and $q$. Then $c$ lies strictly between $a$ and $b$, and $\ival cb$ still passes.
+
+Put $B=\max(1,q)$. Since $B^n\ge q$, the oracle accepts $\ival{0}{B}$. Multiplying $n$ copies gives $\ival{0}{B^n}$ for $x^n$.
+
+If $x^n$ and $q$ were different, we could separate them by disjoint \Yes\ intervals. Pick two positive fractions in the gap. Our ruler argument puts a power $r^n$ between them, with $r$ a positive fraction.
+\begin{itemize}
+  \item Suppose $q<r^n<x^n$. The oracle accepts $\ival{0}{r}$. Multiplying $n$ copies gives $\ival{0}{r^n}$ for $x^n$. That puts $x^n$ at or below $r^n$.
+  \item Suppose $x^n<r^n<q$. Now the oracle accepts $\ival{r}{B}$, since $B^n\ge q$. The product $\ival{r^n}{B^n}$ puts $x^n$ at or above $r^n$.
+\end{itemize}
+In each case the oracle contradicts the proposed inequality. So $x^n=q$. One question can expose \emph{any} wrong answer, however close it is. That is how an argument about gaps proves an exact equality.
+
 \section{An exact question tied to a conjecture}
 
 Here is a perfectly good real number. Goldbach's conjecture says that every even number from $4$ on is a sum of two primes: $4 = 2 + 2$, $6 = 3 + 3$, $8 = 3 + 5$, $100 = 47 + 53$, and so on. Define

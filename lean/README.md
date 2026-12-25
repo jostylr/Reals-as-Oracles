@@ -1,25 +1,64 @@
 # Lean proofs for the seven papers
 
-The first library, `DedekindRelations`, implements the foundations of [Real Numbers as Betweenness Relations](../papers/betweenness-relations.tex).
-The files below map statements to their Lean counterparts. An ordered encoding verifies
-the corresponding statements, leaving the order-free arguments in the paper to be read
-on their own. [DirectRoots.lean](DedekindRelations/DirectRoots.lean) proves the book's
-five-rule construction of roots and the power identity independently of Mathlib's ℝ.
+## Notable results
 
-The library `Oracles` treats [Real Numbers from Oracles](../papers/oracles.tex). See
-[`Oracles/README.md`](Oracles/README.md) for its findings and its map of statements.
+- **A complete ordered field from intervals.** Start with any Archimedean ordered field
+  `F`, for example ℚ. The relations over `F` form a complete ordered field containing
+  a dense copy of `F`. The construction proves the field laws and least upper bounds
+  before identifying the result with Mathlib’s ℝ.
+- **One proof transfers arithmetic identities.** For two expressions in the field
+  operations, choose one common base point for every occurrence of each input on
+  both sides. Equality in `F` then forces the two answers to agree to arbitrary
+  precision. [Theorem 8](DedekindRelations/Arithmetic.lean) implements this as
+  `Expr.identity`, including the nonzero conditions for reciprocals.
+- **Roots directly from the five rules.** [Proposition 11.5](DedekindRelations/DirectRoots.lean)
+  constructs the nonnegative root for every positive integer degree and nonnegative
+  radicand in `F`. A rational power in any proposed gap proves the power identity.
+  The [comparison over ℚ](DedekindRelations/FunctionExamples.lean) comes afterward.
+  The [book’s argument](../measure/ch09-comparing.tex) begins with a false claim about a cube.
+- **Each rule matters.** [Five counterexamples](DedekindRelations/Examples.lean)
+  show that each rule can fail while the other four hold. In particular, Separation
+  does not imply Inward.
 
-Four further libraries check the later papers. Each uses only Mathlib and has its own README
-with findings, the encoding, a map of statements, and a list of what is not formalized:
+**Verification record for the direct roots revision** (Lean and Mathlib v4.37.1).
+All six libraries built. [Audit.lean](Audit.lean) checked 5,802 theorems and found
+only `propext`, `Classical.choice` and `Quot.sound`. A separate dependency check
+walks the direct root proofs and rejects any use of `Real`, `Relation.realIso` or
+the earlier `nthRoot`. The axiom list alone cannot establish that independence.
+The [build commands](#building) reproduce both checks and report the current count.
 
-- [`MetricBalls/README.md`](MetricBalls/README.md) for *metric.tex* (including Lipschitz extension).
-- [`MedianConvex/README.md`](MedianConvex/README.md) for *median-convex.tex* (both parts,
-  with the quoted facts about polytopes proved for `ℚⁿ`).
-- [`LinearStructures/README.md`](LinearStructures/README.md) for *linear-structures.tex*
-  and *spacetime.tex*, with a shared map of statements and scope.
-- [`ProbOracles/README.md`](ProbOracles/README.md) for *probabilistic-oracles.tex*.
+## How the construction works
 
-`lake build` builds all six libraries.
+The first library implements [Real Numbers as Betweenness Relations](../papers/betweenness-relations.tex).
+The [statement index](#where-each-result-is) gives the individual declarations.
+Here is a reading order for following the construction through the source.
+
+| Step | How Lean proves it |
+| --- | --- |
+| Specify a point | [Relations](DedekindRelations/Relations.lean) packages a symmetric predicate on endpoint pairs with the five rules. [Generation](DedekindRelations/Generation.lean) proves that a bracketing family determines exactly one relation. |
+| Obtain completeness | [TightBlock](DedekindRelations/TightBlock.lean) establishes the tight block property. [Order](DedekindRelations/Order.lean) uses it to obtain a least upper bound for every nonempty set bounded above. |
+| Define the operations | [Compatible](DedekindRelations/Compatible.lean) extends functions from base points. [Arithmetic](DedekindRelations/Arithmetic.lean) verifies the estimates for the field operations. [IntervalArithmetic](DedekindRelations/IntervalArithmetic.lean) shows that the paper’s interval formulas generate those same operations. |
+| Prove the field laws | [RelationField](DedekindRelations/RelationField.lean) applies the identities theorem, embeds the base field and proves compatibility with order using separated intervals and positive products. |
+| Compare constructions | [RudinCuts](DedekindRelations/RudinCuts.lean) checks the lower-cut formulas for sums, negatives and positive products. [Isomorphism](DedekindRelations/Isomorphism.lean) proves that the order identification fixing a common dense subfield preserves arithmetic. |
+
+**Scope.** Many betweenness proofs choose an orientation internally, even when
+the statement is order-free. The [encoding notes](#how-the-paper-is-encoded)
+explain that choice. Some later results use Mathlib’s ℝ explicitly, including the
+[limit characterization](DedekindRelations/Limits.lean). The book has no separate
+chapter-by-chapter formalization.
+
+## The other six papers
+
+Each linked guide lists the statements verified, their hypotheses and the parts
+left outside the formalization.
+
+| Library | What it checks and how |
+| --- | --- |
+| [Oracles](Oracles/README.md) | Models a procedure by its possible outputs on each input. Checks refinement, error bounds, arithmetic and integral enclosures. |
+| [ProbOracles](ProbOracles/README.md) | Models runs on a common probability space. Bounds the probability of a bad run and states independence where needed. The targets are Mathlib real numbers. |
+| [MetricBalls](MetricBalls/README.md) | Builds a metric on locating families of balls and verifies completion and extension criteria. |
+| [MedianConvex](MedianConvex/README.md) | Uses maximal bracketing families for median intervals and tests rational polytopes using linear forms. |
+| [LinearStructures](LinearStructures/README.md) | Covers both lines and walls and the [spacetime paper](LinearStructures/README.md#from-walls-to-manifolds-and-spacetime). Uses finite intersections of closed sides and guards for refinement. The guide identifies the external geometric recognition results. |
 
 ## Building
 
@@ -92,8 +131,7 @@ The original formalization led to four changes of wording. These notes record th
 | Lemma 2.3 | `interval_subset_interval` |
 | Hulls, extremes, tight blocks | `exists_hull_of_finite`, `IsTightBlock.unique` |
 | Section 3, IVT example | `ivtRel_isBetRel` |
-| Section 3, `n`-th root by the five rules | `DirectRoots.isBetRel`, `directNthRoot_rel`, `directNthRoot_pow`, `directNthRoot_unique`, `directNthRoot_of_pow` |
-| Comparison over ℚ | `nthRoot_rel`, `nthRoot_pow`, `directNthRoot_eq_nthRoot` |
+| Section 3, root interval test | `DirectRoots.isBetRel`, `directNthRoot_rel` (see Proposition 11.5) |
 | Section 3, independence | `existence_independent`, `separation_independent`, `consistency_independent`, `singular_independent`, `inward_independent` |
 | Lemma 4.1 | `Relation.exists_rel_from` |
 | Lemma 4.2 Touching | `Relation.touching` |
@@ -135,6 +173,8 @@ The original formalization led to four changes of wording. These notes record th
 | Cor 11.2 | `Relation.instField`, `Relation.ofPointHom` |
 | Prop 11.3 | `Relation.instIsStrictOrderedRing`, `Relation.instArchimedean`, `Relation.exists_isLUB_of_bddAbove` |
 | Prop 11.4 Reciprocals by multiplication | `Relation.inv_rel_iff`, and `Relation.inv_rel_iff_base` over a base `D` |
+| Prop 11.5 The power of the root relation | `directNthRoot_zero`, `directNthRoot_nonneg`, `directNthRoot_pow`, `directNthRoot_unique`, `directNthRoot_of_pow` |
+| Comparison over ℚ | `nthRoot_rel`, `nthRoot_pow`, `directNthRoot_eq_nthRoot` |
 | Section 3, other ways to divide the rules; the remark on mixed tuples after Theorem 6 | `Variants.lean` |
 | Section 11, decimal `1/3` | `third_rel_iff` |
 | Section 11, Archimedean needed | `isCoarse_add_gapRelation`, `not_compatible_add_gapRelation` |
