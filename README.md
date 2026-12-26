@@ -2,7 +2,10 @@
 
 A real number can be described by which pairs of rational numbers it lies between. How much of that information can a calculation supply? What replaces an interval when we move from the number line to a plane, a metric space or spacetime?
 
-[Let the ruler ask the first question](why-betweenness.md) makes the case for teaching real numbers through measurement.
+Two short essays introduce the construction.
+
+* [Let the ruler ask the first question](why-betweenness.md) starts with measurement and makes the case for teaching real numbers through intervals.
+* [A field from intervals that fail distributivity](why-betweenness-for-mathematicians.md) explains how the Identities Theorem transfers arithmetic identities from the rationals.
 
 ## Current papers
 

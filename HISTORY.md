@@ -67,3 +67,13 @@ Proposition 11.5 in the paper and Section 9.4 in the book derive the power ident
 
 - `a90933c7a9` Prove the root equation in the paper and book and map the Lean results
 - `182a32e627` Make the case for teaching real numbers with a ruler
+
+## A field from intervals that fail distributivity
+
+Requested 2026-12-25T18:12:17Z · Review Paper Materials
+
+Add a companion essay for mathematicians on rational witnesses, the Identities Theorem and the arithmetic of relations. Link it alongside the original teaching essay. Checked the example and links, compared the argument with Section 11 and the Lean proof, and ran git diff --check. Markdown only. The previous review was already merged.
+
+### ratmath/paper · codex/identities-essay (bundle)
+
+- `4a5d16e59d` Make the case for betweenness through the Identities Theorem
