@@ -1,4 +1,3 @@
-# Lean check of `metric.tex`
 # Lean guide to Completing Metric Spaces with Rulers and Compasses
 
 Run `lake build MetricBalls` from `lean/`. The top-level [MetricBalls.lean](../MetricBalls.lean) imports the modules below. The repository audit runs on that import.
@@ -19,38 +18,21 @@ The new proofs live in `MetricBalls.Rulers`. A sweep is a relation on a centre, 
 | Proposition 11.2 | [Branches](Branches.lean) axiomatizes prefix truncation and the radii of cylinders. `generated`, `new_point`, `decode` and `complete_iff_no_branch` prove the two uniqueness statements and the completeness criterion. |
 | §§11.3–11.4 | [Choices](Choices.lean) identifies coherent finite selections with dependent functions and proves the finite-intersection argument in a compact padded product. [ClosedCovers](ClosedCovers.lean) gives `compact_iff_metric`, `cover_dense`, `covers_closed`, `covers_nonempty` and `dense_from_covers`. The last theorem takes the simultaneous selection of ordered covers explicitly. |
 
+[Identification](Identification.lean) proves the converse calibration implication, identifies every marked extension with the roots and its mark by an injective sweep-preserving map, proves that the two continuous extensions are mutual inverses, and characterizes total boundedness of a tree by finiteness of its levels.
+
 ## Scope of the verification
 
 The proof assistant checks ordinary Lean and Mathlib mathematics. The checks on the abstract development include dependencies on `propext`, `Quot.sound` and `Classical.choice`. In particular, the distinction between ZF and weak forms of choice in the paper cannot be inferred from a successful build. To inspect a particular result, import `MetricBalls` and run, for example, `#print axioms MetricBalls.Rulers.generation`.
 
-The formal development leaves the ZF equivalences and model separations of Propositions 11.4–11.5 to the paper. It checks individual arguments there under explicit hypotheses. It does not construct the padded product metric or connect the concrete finite-product tree to the abstract tree structure. Other omissions include the uniqueness of a marked extension up to renaming, the converse hypotheses of calibration, the local compact-closure variant of overlap, several examples and the historical comparisons. 
+The formal development leaves the ZF equivalences and model separations of Propositions 11.4–11.5 to the paper. It checks individual arguments there under explicit hypotheses. It does not construct the padded product metric or connect the concrete finite-product tree to the abstract tree structure. Other omissions include the local compact-closure variant of overlap, several examples and the historical comparisons.
 
 ## Existing real-ball proofs
 
 The following guide retains the original numbering of the real-ball manuscript. In the revised paper the real metric formulas and sequences are in §8, extension and uniqueness in §9, contractions in §12, and covering and queries in §13. The independence examples below concern the earlier shrinking condition. The revised additive rule is handled by `tiny_iff`.
-The library `MetricBalls` states and proves the results of *metric.tex* (Completing Metric
-Spaces with Families of Balls). It uses only Mathlib. See the project README for build and verification instructions.
 
-Statement numbers are those of the built PDF: theorems are numbered 1 to 8 through the paper;
-propositions, lemmas and corollaries each have their own counter within a section.
+### Earlier independence results
 
-## What was found
-
-The mathematics holds up. One statement needed a change of wording, made in the `.tex` in this
-pull request.
-
-1. **Section 3.2, independence of the five properties.** In the first version of the paper the
-   fourth property was Fine (there is an `x`-ball of radius less than any `ε > 0`), and
-   Existence was not independent of it (`existence_of_fine`, `not_fine_empty`). The paper now
-   lists Shrinking in its place: there is a factor `0 < s < 1` such that every `x`-ball of
-   radius `r` has a companion `x`-ball of radius at most `s r`. Lemma 3.1 of the paper, that
-   Existence and Shrinking together are the same as Fine, is `fine_iff_existence_shrinking`,
-   so the structure `LocatingFamily`, whose field is `fine`, is the paper's locating family
-   and every result below applies unchanged. With Shrinking the five properties are
-   independent (`independence_existence`, `independence_consistency_shrinking`,
-   `independence_meeting_shrinking`, `independence_shrinking`,
-   `independence_closed_shrinking`), the midpoint example stands (`midpoint_example`), and
-   the example showing that the factor cannot be dropped is `strictly_smaller_example`.
+The original development proves independence for shrinking by a fixed factor, deals with the midpoint example and explains why replacing the factor by a strict decrease is insufficient. See `Shrinking.lean` and `Independence.lean`. The real-ball structure packages both existence and shrinking as fineness.
 
 Smaller remarks, none of which affects a result:
 
@@ -61,7 +43,7 @@ Smaller remarks, none of which affects a result:
 - Proposition 6.1 and Theorem 5 show that completeness in the sense of the paper is the same
   as Mathlib's `CompleteSpace` (`complete_iff_completeSpace`).
 
-## How the paper is encoded
+### Encoding of real balls
 
 - `E` is any Mathlib `MetricSpace`. A ball is a pair `(c, r)` of a point and a real number;
   each family of balls carries the requirement that its radii are nonnegative.
@@ -76,7 +58,7 @@ Smaller remarks, none of which affects a result:
 - Suprema and infima are stated with `IsLUB` and `IsGLB`.
 - A net is a `Finset`; an oracle is a function to `Bool`.
 
-## Where each result is
+### Original theorem numbers
 
 | Paper | Lean |
 | --- | --- |
@@ -108,7 +90,7 @@ Smaller remarks, none of which affects a result:
 | Section 10, Relations: `E = ℚ` | `exists_relation`, `exists_locatingFamily` |
 | Section 10, Cauchy sequences | `isometric_completion` |
 
-## Not formalized
+### Additional comparisons
 
 `Uniform.lean` has the remark on uniformly continuous maps after Theorem 6 (`extendU`,
 `uniformContinuous_extendU`, `extendU_unique`) and the comparisons with formal balls
