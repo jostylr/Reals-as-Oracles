@@ -731,28 +731,56 @@ For a concrete example, consider the dyadic points of $[0,1]$ with dyadic rulers
 
 There is a precise difference between having a list at each scale and having an unordered finite set at each scale. Write $\mathrm{AC}_{\omega}^{\mathrm{fin}}$ for the assertion that every sequence of nonempty finite sets has a choice function.
 
+To see what the order buys us, let $A_1,A_2,\ldots$ be nonempty finite sets. Take as old points of $E$ all finite strings
+\[
+              (a_1,\ldots,a_k),\qquad a_i\in A_i,
+\]
+including the empty string. Put $r_n=1/2^n$ for $n\ge0$. Give distinct strings distance $r_m$ if the length of their longest common initial segment is $m$. This is an ultrametric, since agreement through a given place passes through an intermediate string. Use dyadic rulers.
+
+For a string $p$ of length $n$, the sweep $S(p,r_n)$ consists of $p$ and all its extensions. Every shorter ruler reaches only $p$. At radius $r_n$ take as centers \emph{all} strings of length at most $n$. This is a specified finite set, and every longer string is reached from its initial segment of length $n$. Thus we have the entire sequence of finite covers without having chosen an element of each $A_i$.
+
+What points does completion add? One might hope that by including all the finite strings we have done enough to produce an infinite one.
+
+\begin{proposition}[Finite strings and choice functions]\label{prop:strings}
+In ZF there is a canonical bijection
+\[
+            \cE\setminus\{\completed p:p\in E\}
+            \quad\longleftrightarrow\quad
+            \prod_{n\ge1} A_n .
+\]
+The new points are exactly the choice functions for the given sequence.
+\end{proposition}
+\begin{proof}
+Given a choice function $a$, write $p_n=(a_1,\ldots,a_n)$. The balls $\ball{p_n}{r_n}$ have nested traces and arbitrarily small radii. They generate a unique locating family by Theorem~\ref{thm:generation}. No finite string extends all the $p_n$, so the family is unrooted by Corollary~\ref{cor:generation}(e).
+
+Conversely, let $x$ be unrooted. For each $n\ge1$ the layer $x_{r_{n+1}}$ is nonempty. By Meeting any two of its strings are at distance at most
+\[
+                         r_{n+1}+r_{n+1}=r_n.
+\]
+If one of them had length less than $n$, its $r_n$-sweep would consist of that string alone. The layer would then be a singleton. Every smaller positive layer would be the same singleton, so Closed at zero would give a root.
+
+Thus all strings in $x_{r_{n+1}}$ have length at least $n$ and agree through place $n$. Write $p_n$ for their unique common initial segment of length $n$. The layers are nested, so $p_{n+1}$ extends $p_n$. Their union is a choice function. We have read off the common segments without choosing a string from any layer.
+
+To check that the two constructions are inverse, start with $a$. Its string $p_{n+1}$ belongs to the generated layer $x_{r_{n+1}}$, so we recover $p_n$ at each step. Starting instead with $x$, we must show that $\ball{p_n}{r_n}\in x$. For any $u>r_n$ take $0<t\le r_{n+1}$ with $r_n+t<u$. Every $q\in x_t$ extends $p_n$, so $p_n\in S(q,r_n)$. Consistency gives $p_n\in x_u$ and Closed gives $p_n\in x_{r_n}$. By uniqueness in Generation these balls generate $x$ itself.
+\end{proof}
+
+\begin{corollary}\label{cor:strings-complete}
+If the sequence $(A_n)$ has no choice function, then the space of finite strings is \textbf{already complete}. It is discrete and totally bounded, yet it is not compact.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:strings} every locating family is rooted. The singleton sweeps give discreteness and the finite covers above give total boundedness. Let $D_n$ consist of all strings of length at least $n$. These sets are closed by discreteness, nested and nonempty by finite choice. Their intersection is empty, since every string has finite length.
+\end{proof}
+
+The requirements $D_n$ can be met to any finite depth. What would take a choice function is to refine them coherently to arbitrarily small sweeps. Completion supplies a point for every fine family. In this example, producing a fine family with no common old point would already produce a choice function.
+
 \begin{proposition}\label{prop:compact-choice}
 Over ZF, the assertion of Theorem~\ref{thm:compact-lists} with supplied finite sets of centers in place of lists, for all ruler-and-compass spaces, is equivalent to $\mathrm{AC}_{\omega}^{\mathrm{fin}}$.
 \end{proposition}
 \begin{proof}
-For each finite set its possible linear orders form a nonempty finite set. The indicated choice principle selects an order at each stage, giving the lists.
-
-Conversely let $A_1,A_2,\ldots$ be nonempty finite sets. Take as old points all finite strings
-\[
-              (a_1,\ldots,a_k),\qquad a_i\in A_i,
-\]
-including the empty string. Give distinct strings distance $1/2^m$ if the length of their longest common initial segment is $m$. This is an ultrametric, since agreement through a given place passes through an intermediate string. Use dyadic rulers.
-
-At radius $1/2^n$ take \emph{all} strings of length at most $n$. This is a specified finite set of centers. Each longer string is reached from its initial segment of length $n$. The covers are thus given without making any choices from the $A_i$.
-
-Let $D_n$ be all strings of length at least $n$. The $D_n$ are nested and nonempty by finite choice. If the completion is compact, condition (b) of Theorem~\ref{thm:compact-sweeps} supplies a locating family $x$ approaching all the $D_n$. Now
-\[
-                     D_n\cap x_{1/2^{n+1}}
-\]
-is nonempty, and any two of its strings agree through place $n$. Indeed, Meeting puts their distance at most $1/2^n$. Thus there is a \emph{unique} initial segment of length $n$ there. The displayed sets are nested, so these segments agree on their common places. Their union chooses an element of every $A_i$.
+For each finite set its possible linear orders form a nonempty finite set. The indicated choice principle selects an order at each stage, giving the lists. Conversely, if some sequence of nonempty finite sets lacks a choice function, its finite strings have the specified covers. By Corollary~\ref{cor:strings-complete} their completion is the original noncompact space up to the identification $p\mapsto\completed p$.
 \end{proof}
 
-Even a sequence of pairs can lack a choice function in a model of ZF \cite[Section~5.4]{jechchoice}. In such a model these strings give a totally bounded space whose completion is not compact. The obstruction remains after completion by locating families. For related results with sequential completeness and Cantor completeness see \cite[Theorem~14]{keremedis2016}. The equivalence just proved concerns the case of a \emph{supplied sequence} of finite covers. Bare total boundedness does not supply that sequence.
+Even a sequence of pairs can lack a choice function in a model of ZF \cite[Section~5.4]{jechchoice}. For related results with sequential completeness and Cantor completeness see \cite[Theorem~14]{keremedis2016}. The equivalence just proved concerns the case of a \emph{supplied sequence} of finite covers. Bare total boundedness does not supply that sequence.
 
 \section{The Contraction Mapping Theorem}\label{sec:contraction}
 
