@@ -580,6 +580,68 @@ All three give the usual topology on $E$. The first adds two endpoints. The seco
 \]
 Every old point is isolated in both spaces. Each adds only zero. The two zeros overlap at arbitrarily short rulers by way of the $a_n$, and no other matching is possible. But $b_n$ approaches zero only in the first space. Refinement fails there. Mere overlap can miss an entire way of approaching the proposed point.
 
+\subsection{When overlap suffices}\label{sec:overlap}
+
+Say that $x\in X$ and $y\in Y$ \textbf{overlap} if
+\[
+                x_r\cap y_s\ne\varnothing
+                \qquad\text{for every }r,s>0 .
+\]
+Thus however short the two rulers, some old center works for both. Refinement asks that \emph{every} center good enough for the first measurement work for the second. In the example above the $b_n$ escape every bounded sweep in the second space. Compactness forces a second match if some centers persistently escape a sweep about the first match.
+
+For a set $A$ of old centers put
+\[
+ C_Y(A)=\{z\in Y:z_t\cap A\ne\varnothing
+                       \text{ for every }t>0\}.
+\]
+This is the closure in $Y$ of the roots from $A$. Indeed, the positive sweeps form a neighborhood base, and $z_t$ is exactly the set of old centers reached by the $t$-sweep. In particular $C_Y(A)$ is closed, contains each root from $A$, and increases with $A$. We have
+\[
+       \{z\in Y:z\text{ overlaps }x\}=\bigcap_{r>0}C_Y(x_r).
+\]
+We use compactness in the sense that every family of closed subsets with the finite intersection property has a common point.
+
+\begin{theorem}[Compactness and overlap]\label{thm:overlap}
+Fix $x\in X$. Suppose $Y$ is compact, or more generally that $C_Y(x_a)$ is compact for some $a>0$. Then $x$ overlaps at least one point of $Y$. For $y\in Y$,
+\[
+ x\text{ refines }y
+ \quad\Longleftrightarrow\quad
+ y\text{ is the only point of }Y\text{ overlapping }x .
+\]
+\end{theorem}
+
+\begin{proof}
+Take any $a>0$ if $Y$ is compact. The closed sets $C_Y(x_r)$ for $0<r\le a$ are nested and nonempty. In any finite list the shortest ruler gives a set contained in all the others. Compactness of $C_Y(x_a)$ gives a common point. The larger rulers add no further restriction.
+
+If $x$ refines $y$, then $x$ overlaps $y$, since we can always shorten the source ruler until its nonempty set of centers lies inside the prescribed $y_s$. Suppose $z$ also overlaps $x$. For each $s>0$ take $x_r\subseteq y_s$. Then $x_r$ meets $z_s$, so some old center reaches both $y$ and $z$ with ruler $s$. The ruler $s+s$ suffices to go from $y$ to $z$. Closed at zero gives $y=z$. This direction used no compactness.
+
+Conversely, suppose $y$ is the only match but refinement fails. For some $s>0$ every $x_r$ contains a center outside $y_s$. Keep \emph{all} such centers and form
+\[
+                C_Y(x_r\setminus y_s),\qquad 0<r\le a .
+\]
+Again these are nested nonempty closed subsets of $C_Y(x_a)$. A common point $z$ overlaps $x$, since each of these sets lies in $C_Y(x_r)$. Yet $z\ne y$. The very sweep $y_s$ misses $x_r\setminus y_s$ for every $r$, excluding $y$ from every displayed set. This contradicts uniqueness.
+\end{proof}
+
+\begin{corollary}\label{cor:compact-overlap}
+If $Y$ is compact, the identity on $E$ extends continuously from $X$ to $Y$ exactly when no $x$ overlaps two different points of $Y$. If both completions are compact, the following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item Overlap is the graph of a bijection between $X$ and $Y$.
+\item There is a homeomorphism over $E$.
+\item There is a uniform homeomorphism over $E$.
+\end{enumerate}
+In this case the homeomorphism is the matching given by overlap.
+\end{corollary}
+\begin{proof}
+Apply Theorems~\ref{thm:overlap} and~\ref{thm:compare} first in one direction and then in both. This gives the first assertion and the equivalence of (a) and (b). In particular, the two roots of any old point match since that point works at all radii.
+
+To deduce (c) from (b), fix a target ruler $s>0$. Consider all pairs $x,u$ with $u>0$ such that any two centers in $x_{u+u}$ are within $s$ in the target. By Theorem~\ref{thm:compare}(c) and Room, the interiors of the $u$-sweeps about these $x$ cover $X$. Take a finite subcover and let $r$ be its shortest ruler. If $q\in S(p,r)$, use a selected sweep covering the root of $p$. Then $p,q\in x_{u+u}$ for that sweep, so $q\in T(p,s)$. This is the uniform test, and the reverse direction is the same. Clearly (c) gives (b).
+\end{proof}
+
+In the example with the $a_n$ and $b_n$, the first completion is compact. In the second, the sets $C_Y(x_r\setminus y_{1/2})$ are closed tails of the $b_n$ with empty intersection. This is precisely where the argument fails. No sequence or countable choice is needed in the theorem or corollary.
+
+The connection with the usual filter criterion is exact. The sets $\{\qrel p:p\in x_r\}$, for $r>0$, form a filter base in $Y$. Overlap says that $y$ is a cluster point of this filter, and refinement says that it converges to $y$. The unique cluster point criterion for compact spaces appears, for example, in \cite[Corollary~11.2]{messaoudi2021}. The local version with a compact member of the filter is also formalized in Mathlib \cite{mathlibcompact}.
+
+Equivalently, the overlap relation is the closure in $X\times Y$ of the pairs of roots of the same old point. The intersection above is its section at $x$. Compare the proof of Taimanov's extension theorem in \cite[Chapter~10, Theorem~5.4]{freiwald2010}, which uses the intersection of the closures of images of neighborhoods in the dense domain. When the two original topologies agree, Corollary~5.5 there compares compactifications by asking which pairs of closed sets have disjoint closures. Our criterion requires no prior agreement of the original topologies. Such agreement follows by restriction whenever the matching gives a homeomorphism.
+
 \section{The Contraction Mapping Theorem}\label{sec:contraction}
 
 A map $f \colon E \to E$ is a \textbf{contraction} if it is Lipschitz with a constant $k < 1$. The usual proof of the contraction mapping theorem picks a starting point, iterates, sums a geometric series to show the iterates are a Cauchy sequence, and takes the limit. With fine families the fixed point is written down directly, with no starting point singled out.
