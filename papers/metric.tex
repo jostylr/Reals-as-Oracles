@@ -775,6 +775,39 @@ For each finite set its possible linear orders form a nonempty finite set. The i
 
 Even a sequence of pairs can lack a choice function in a model of ZF \cite[Section~5.4]{jechchoice}. For related results with sequential completeness and Cantor completeness see \cite[Theorem~14]{keremedis2016}. The equivalence just proved concerns the case of a \emph{supplied sequence} of finite covers. Bare total boundedness does not supply that sequence.
 
+\subsection{What if no covers are supplied?}
+
+For metric spaces, completeness as used here is \emph{Cantor completeness} in ZF. Indeed, for nested nonempty closed sets $F_n$ of diameters tending to zero, take all balls centered in some $F_n$ with radius its diameter (discard any unbounded initial terms). They form a fine family. Its root belongs to every $F_n$ by closedness. Conversely, the layers $x_{2^{-n}}$ of a locating family are nonempty and closed by the radius formula, and their diameters tend to zero by Meeting. A common point is a root by Closed.
+
+\begin{proposition}[Without supplied covers]\label{prop:compact-unsupplied}
+Over ZF the following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item Every totally bounded metric space has compact completion.
+\item Every complete totally bounded metric space is compact.
+\item Every complete totally bounded metric space is separable.
+\item Given a sequence of nonempty complete totally bounded metric spaces $(X_n,d_n)$, there exists a choice function $x_n\in X_n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) and (b) are equivalent by completeness of the completion and Proposition~\ref{prop:finite-net}. For (b) to (d), truncate the metrics at one and adjoin an isolated point $\infty$ at distance one to each $X_n$. Form
+\[
+ Y=\prod_{n\ge1}(X_n\cup\{\infty\}),\qquad
+ d(y,z)=\sup_{n\ge1}2^{-n}d_n(y_n,z_n).
+\]
+The all-$\infty$ point is available. At any one scale, cover finitely many initial factors and pad with $\infty$. This gives total boundedness. For nested closed sets of vanishing diameter, the closures of their projections determine a unique point in each factor. The resulting tuple belongs to each closed set, since a sufficiently late set has small diameter in the product metric and each coordinate of the tuple is in the closure of its projection. Thus $Y$ is complete. By (b) the nested closed sets requiring the first $n$ entries to differ from $\infty$, nonempty by finite choice, have a common point.
+
+For (d) to (c), let $X$ be nonempty, complete and totally bounded. Let $k_n$ be the least number of closed balls of radius $2^{-n}$ covering $X$. Consider \emph{all} ordered covers of this size,
+\[
+ C_n=\bigcap_{q\in X}\left\{p\in X^{k_n}:
+                \min_{1\le i\le k_n}d(q,p_i)\le 2^{-n}\right\}.
+\]
+Here the closed boundary matters. Each $C_n$ is closed in a complete totally bounded finite power, so it is itself complete and totally bounded. Applying (d) gives a list at each scale. Concatenating the lists gives a countable dense set.
+
+Finally, given a dense sequence, the first initial segment covering at each radius $2^{-n}$ exists by total boundedness at half that radius. Theorem~\ref{thm:compact-lists} gives (b). The empty case is immediate.
+\end{proof}
+
+Keremedis proves (b) implies (c) and records the product facts used above \cite[Theorems~2 and~14]{keremedis2016}. Equivalently, (d) asks for a locating family in each of a sequence of nonempty totally bounded spaces, by passing to their completions. The principle is strictly stronger than $\mathrm{AC}_{\omega}^{\mathrm{fin}}$, which allows a nonseparable compact metric space \cite[p.~38]{keremediswajch2021}. It is strictly weaker than countable choice. The ultrafilter lemma suffices by the argument above and holds in the Halpern--L\'evy model with an infinite Dedekind-finite set \cite[Theorem~1 and its proof]{repickybpi}.
+
 \section{The Contraction Mapping Theorem}\label{sec:contraction}
 
 A map $f \colon E \to E$ is a \textbf{contraction} if it is Lipschitz with a constant $k < 1$. The usual proof of the contraction mapping theorem picks a starting point, iterates, sums a geometric series to show the iterates are a Cauchy sequence, and takes the limit. With fine families the fixed point is written down directly, with no starting point singled out.
