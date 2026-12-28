@@ -17,299 +17,447 @@
 \newcommand{\gap}[2]{s(#1, #2)}                    % gap of two balls
 \newcommand{\rad}[1][x]{\rho_{#1}}                 % the radius function of a locating family
 
-\title{Completing Metric Spaces with Families of Balls}
+\newcommand{\compS}{\overline S}
+\newcommand{\gen}[1]{x_{#1}}
+\title{Completing Metric Spaces\\with Rulers and Compasses}
 \jtauthor
 \date{\today}
 
-\begin{document}\maketitle
+\begin{document}
+\normalem
+\maketitle
 \begin{abstract}
-A point of the completion of a metric space is usually defined as an equivalence class of Cauchy sequences. This paper defines it instead as the set of balls that ought to contain the point. A ball is a center together with a radius, and two balls meet when the distance between their centers is at most the sum of their radii. A locating family is a set of balls that is closed under enlargement, pairwise meeting, contains balls of arbitrarily small radius, and contains the smallest ball at each center. There is exactly one locating family for each point of the completion, so no equivalence classes are needed, and no sequences appear in the construction or in the proof that it is complete. Completeness takes the form that completing a second time adds nothing, or equivalently that every pairwise meeting family of balls with arbitrarily small radii has a common point. Any such family generates exactly one locating family, which is how points are produced in practice. As an illustration, the contraction mapping theorem is proved by writing down one family of balls and checking a single inequality. The construction is the metric counterpart of the rational betweenness relations of \Dref{}, with balls in place of intervals, and it agrees with Richman's completion by locations.
+Suppose we can put rulers end to end and can tell which points are within a compass sweep. What answers could we give for one more point? Five rules characterize exactly the possible answers for a point approached arbitrarily closely by the given points. The zero ruler recognizes the old points. Any pairwise meeting family with arbitrarily small rulers determines all the answers uniquely. We use this to complete the space before assigning numbers to lengths. Choosing a unit gives a metric, and the two orders of completion and measurement agree by restriction of families. We characterize the effect of changing the centers, the rulers and the sweeps, compare the families with Richman's locations and Vickers' formal balls, and apply generation to extensions of functions and the contraction mapping theorem.
 \end{abstract}
 
 \section{Introduction}
 
-In \Dref{}, a real number $x$ is defined as a rational betweenness relation: the set of inclusive rational intervals that ought to contain $x$. The relation is a single object, with no equivalence classes, and a rational $q$ is represented exactly, by the presence of the singleton interval $q \rint q$. Any pairwise intersecting family of intervals that narrows to a point generates exactly one relation, and this is how real numbers are produced in practice.
+Plant one end of a ruler at $p$ and swing it around. Include everything swept out, right up to and including the far end. For each ruler $r$ we have a set $S(p,r)$ of points. If I can reach $q$ from $p$ and then $z$ from $q$, putting the two rulers end to end should give me enough reach to get from $p$ to $z$. I need never have a ruler exactly as long as the separation of $p$ and $z$.
 
-This paper does the same for a metric space $E$. Intervals are replaced by balls, and a point of the completion is the set of balls that ought to contain it. Three choices make this work cleanly.
+Now suppose that I would like to put in one more point $x$. I have to say, for every $p$ and $r$, whether the sweep from $p$ reaches $x$. By symmetry I have then said which old points the sweep from $x$ reaches. There is very little left to specify. There is, however, quite a bit to check.
 
-First, a ball is the pair of its center and its radius, not the set of points it contains. In an incomplete space, two balls can be disjoint as sets of points while they visibly share a missing point. In the rationals, the ball of radius $\sqrt{2}$ about $0$ and the ball of radius $3 - \sqrt{2}$ about $3$ have no rational in common, though both ought to contain $\sqrt{2}$. So the basic notion is that two balls \emph{meet} when the distance between their centers is at most the sum of their radii. This is decided from the data of the balls alone.
+Here is a small example. Two points a unit apart allow the answer that $x$ is within half a unit of each. We could put in a midpoint. We could also put in a point a unit away from each. Neither point belongs in the completion. The extra demand we make is that however short a positive ruler we pick, we can get to $x$ with it from \emph{some} old point. This changes the question from one of extending the space to one of completing it.
 
-Second, balls are closed, and radius $0$ is allowed. The ball $\ball{p}{0}$ plays the role of the singleton interval. A point $p$ of $E$ is represented by the family of all balls that contain it, and that family is recognized by containing $\ball{p}{0}$.
+In \Dref{} a real number is specified by all the inclusive rational intervals to which it belongs. The singleton interval $p\rint p$ identifies a rational. Here we use a center and a ruler in place of two endpoints, and the zero ruler does the work of the singleton. The whole family is specified by rules for its own members. That it is the unique largest family compatible with even a very small part of the data is a theorem.
 
-Third, pairwise meeting is not enough in a metric space, and this is the main difference from the linear case. Three intervals that pairwise intersect have a common point, but three balls in the plane can pairwise meet without having one. So the requirement that a ball of the family can always be traded for a smaller one, by a fixed factor, which is a theorem in \Dref{} for the rationals, is an axiom here. Together with the existence of a ball it gives arbitrarily small balls.
+The starting point for rational rulers is Richman's premetric \cite{richman2008}. Section~\ref{sec:related} compares the families with his regular families and with the open formal balls of Vickers \cite{vickers}.
 
-The completion is the usual one. Our aim is to show how much can be proved directly from five rules for accepting balls. For instance, the contraction proof in Section~\ref{sec:contraction} locates the fixed point by putting one ball at each old point, without first choosing an orbit.
+We first work with lengths and sweeps alone. We can recognize a point, produce one, sweep from one new point to another and prove completeness in this language. Only then do we choose a unit. All arguments here are classical. In particular, a description of a set of answers need not give an algorithm for deciding membership in it.
 
-The resulting objects are called \textbf{locating families}. Section~\ref{sec:balls} sets up balls. Section~\ref{sec:locating} defines locating families by five properties and shows that each is determined by one function on $E$, the smallest admissible radius at each center. Section~\ref{sec:fine} shows that every fine family of balls generates exactly one locating family; fine families are the working tool, and a Cauchy sequence is one way to produce one. Section~\ref{sec:completion} puts a distance on the set $\cE$ of locating families and shows that $E$ sits in it isometrically and densely, and that a ball is in a locating family exactly when it contains the corresponding point of $\cE$. Section~\ref{sec:complete} proves that $\cE$ is complete in the sense that its own locating families are all rooted, and compares this with Cauchy completeness; the comparison is the only place sequences and a choice principle appear. Section~\ref{sec:maps} extends Lipschitz maps and proves that the completion is unique. Section~\ref{sec:contraction} proves the contraction mapping theorem. Section~\ref{sec:covering} gives the analog of the Separation property of \Dref{}, which requires that balls can be covered by finitely many small balls, and describes the oracles that query a locating family with a tolerance. Section~\ref{sec:related} compares with other constructions.
+\section{Rulers and sweeps}\label{sec:balls}
 
-The real numbers are assumed, since distances and radii are real numbers. They may be taken from \Dref{} or from anywhere else. The paper is otherwise self-contained.
-
-Throughout, $(E, d)$ is a nonempty metric space: $d(p,q) \geq 0$ with equality exactly when $p = q$, $d(p,q) = d(q,p)$, and $d(p,q) \leq d(p,m) + d(m,q)$. The letters $a, b, c, p, q$ denote points of $E$, the letters $r, s, t$ denote radii, and $x, y, z$ denote locating families.
-
-\section{Balls}\label{sec:balls}
-
-A \textbf{ball} of $E$ is a pair consisting of a point $c \in E$, its \textbf{center}, and a real number $r \geq 0$, its \textbf{radius}. It is written $\ball{c}{r}$. For a ball named $A$, its center is $c_A$ and its radius is $r_A$. Two balls are equal only when they have the same center and the same radius. The point $q$ is \textbf{in} $\ball{c}{r}$, or $\ball{c}{r}$ \textbf{contains} $q$, when $d(c,q) \leq r$. The set of points in a ball does not determine the ball: in the space $\mathbb{Q} \cap [0,1]$, the balls $\ball{0}{2}$ and $\ball{0}{5}$ contain the same points.
-
-Three quantities compare two balls $A$ and $B$:
-\begin{align*}
-    \text{the \textbf{span}} \quad & \spn{A}{B} = r_A + d(c_A, c_B) + r_B, \\
-    \text{the \textbf{gap}} \quad & \gap{A}{B} = d(c_A, c_B) - r_A - r_B, \\
-    \text{the \textbf{moat} of $B$ in $A$} \quad & r_A - d(c_A, c_B) - r_B.
-\end{align*}
-If $p$ is in $A$ and $q$ is in $B$, the triangle inequality gives
-\[ \gap{A}{B} \leq d(p,q) \leq \spn{A}{B}. \]
-The span and the gap are symmetric in $A$ and $B$.
-
-The ball $A$ \textbf{encloses} $B$ if the moat of $B$ in $A$ is nonnegative, that is, if $d(c_A, c_B) + r_B \leq r_A$. If $A$ encloses $B$, then every point in $B$ is in $A$, since $d(c_A, q) \leq d(c_A, c_B) + d(c_B, q) \leq d(c_A, c_B) + r_B$. Enclosing is reflexive and transitive: if $A$ encloses $B$ and $B$ encloses $C$, then $d(c_A, c_C) + r_C \leq d(c_A, c_B) + d(c_B, c_C) + r_C \leq d(c_A, c_B) + r_B \leq r_A$. A ball $\ball{c}{r'}$ encloses $\ball{c}{r}$ exactly when $r' \geq r$, and $\ball{c}{r}$ encloses $\ball{p}{0}$ exactly when $p$ is in $\ball{c}{r}$.
-
-The balls $A$ and $B$ \textbf{meet} if their gap is not positive, that is, if $d(c_A, c_B) \leq r_A + r_B$. They are \textbf{separated} if their gap is positive. If some point is in both $A$ and $B$, then they meet. The converse fails in general, as the example in the Introduction shows, and it is meeting, not having a common point of $E$, that is used throughout. If $A$ encloses $B$, then $A$ meets every ball that $B$ meets: if $d(c_B, c_C) \leq r_B + r_C$, then $d(c_A, c_C) \leq d(c_A, c_B) + r_B + r_C \leq r_A + r_C$. The balls $\ball{p}{0}$ and $\ball{q}{0}$ meet only when $p = q$, and $\ball{c}{r}$ meets $\ball{p}{0}$ exactly when $p$ is in $\ball{c}{r}$.
-
-When $E = \mathbb{Q}$ with $d(p,q) = |p - q|$ and the radius is rational, the ball $\ball{c}{r}$ is the inclusive interval $(c - r) \rint (c + r)$ of \Dref{}, every interval is such a ball, enclosing is containment, and meeting is intersecting.
-
-\section{Locating Families}\label{sec:locating}
-
-A \textbf{locating family} of $E$ is a set $x$ of balls of $E$ with the following properties. The members of $x$ are called \textbf{$x$-balls}.
+A \textbf{system of rulers} is a nontrivial linearly ordered commutative monoid $L$ with least element $0$. Addition preserves strict order, so that
+\[
+ a<b\quad\Longleftrightarrow\quad a+c<b+c.
+\]
+We assume two further properties.
 \begin{enumerate}
-    \item Existence. There is an $x$-ball.
-    \item Consistency. If $B$ is an $x$-ball and $A$ encloses $B$, then $A$ is an $x$-ball.
-    \item Meeting. Any two $x$-balls meet.
-    \item Shrinking. There is a number $s$ with $0 < s < 1$ such that for every $x$-ball of radius $r$ there is an $x$-ball of radius at most $s r$.
-    \item Closed. If $\ball{c}{r'}$ is an $x$-ball for every $r' > r$, then $\ball{c}{r}$ is an $x$-ball.
+\item \textbf{Room.} If $a<b$, there is a ruler $t>0$ with $a+t<b$.
+\item \textbf{Archimedean property.} Given $a>0$ and any $b$, laying sufficiently many copies of $a$ end to end gives a ruler longer than $b$.
 \end{enumerate}
-The set of locating families of $E$ is denoted $\cE$. The intent is that $x$ is a possibly new point and that the $x$-balls are the balls that contain it. Theorem~\ref{thm:balls-are-balls} makes this literally true.
+The second property can equally be expressed by saying that the only initial segment containing a positive ruler and closed under addition is $L$. Indeed, the rulers bounded by finite sums of copies of a given positive ruler form just such a segment.
 
-Shrinking says that an $x$-ball can always be traded for a smaller one, by a definite factor. It does not say that any ball exists; that is the role of Existence. The factor $s$ is the same for all $x$-balls, and its value does not matter: applying the property $n$ times gives it with $s^n$ in place of $s$, so if it holds for one $s$ it holds for every $s$ in $(0,1)$, and one may take $s = \frac{1}{2}$. An $x$-ball of radius $0$ satisfies the requirement by itself. For an $x$-ball of radius $r > 0$ one may equally ask for an $x$-ball of radius less than $s r$, since a ball of radius at most $s^2 r$ is one.
+The first property lets us fit two copies of a positive ruler into any gap. Take $a+u<b$, then $a+u+v<b$, with $u,v>0$. The shorter $t$ of $u,v$ gives $a+t+t<b$. Repeating the argument fits any prescribed finite number of copies. In particular we can always go down to a ruler $s>0$ with $s+s<r$ when $r>0$. We have assumed neither subtraction nor a ruler half as long as a given ruler.
+
+The nonnegative rationals, the nonnegative finite decimals and the nonnegative dyadic fractions all work. So do sums of any supply of arbitrarily short positive real lengths, together with the empty sum. The point of stating the properties abstractly is to see where the real numbers enter.
+
+A \textbf{ruler-and-compass space} consists of a nonempty set $E$, a system of rulers $L$, and a \textbf{sweep} $S(p,r)\subseteq E$ for each $p\in E$ and $r\in L$, satisfying the following rules.
+\begin{enumerate}
+\item \textbf{Zero.} $S(p,0)=\{p\}$.
+\item \textbf{Enlargement.} $S(p,r)\subseteq S(p,s)$ if $r\le s$.
+\item \textbf{Symmetry.} $q\in S(p,r)$ if and only if $p\in S(q,r)$.
+\item \textbf{Reach.} For each $p,q$ some $S(p,r)$ contains $q$.
+\item \textbf{Concatenation.} If $q\in S(p,r)$ and $z\in S(q,s)$, then $z\in S(p,r+s)$.
+\item \textbf{Closed.} For each available $r$, including $0$,
+\[
+ S(p,r)=\bigcap_{s>r}S(p,s).
+\]
+\end{enumerate}
+Concatenation works in one direction. On a two-point space a long ruler may reach across even though there is nowhere to put the joint between two shorter ones. Closed concerns the order of the rulers. It asks for no sweep at a missing length. By Room we could equally intersect the $S(p,r+t)$ for $t>0$, or even the $S(p,r+t+t)$. We shall repeatedly remove a small excess in this way.
+
+If only positive rulers are given, put $S(p,0)=\bigcap_{r>0}S(p,r)$. The extra requirement is precisely that positive sweeps distinguish $p$ from each other point. Once it holds, all the rules involving zero follow. Thus zero can be added for free, and retains an exact record of coincidence.
+
+Write $\ball{p}{r}$ for the pair $(p,r)$ and call it a \textbf{ball}. Its trace on $E$ is $S(p,r)$. Retaining the pair matters. On
+\[
+ E=\{0\}\cup\{1+1/n:n=1,2,\ldots\}
+\]
+with ordinary rational sweeps, $\ball{0}{1/2}$ and $\ball{0}{1}$ both have trace $\{0\}$. When we put in $1$ only the second reaches it.
+
+Two balls $\ball{p}{r}$ and $\ball{q}{s}$ \textbf{meet} if $q\in S(p,r+s)$. A common point implies meeting by concatenation. The two half-unit balls of the two-point example meet even though they have no common point, and never will in its completion. We say $\ball{q}{u}$ \textbf{encloses} $\ball{p}{r}$ if some $t$ satisfies $q\in S(p,t)$ and $r+t\le u$. This implies inclusion of traces. For restricted rulers the difference of two radii may be unavailable.
+
+\section{One more point}\label{sec:locating}
+
+For a set $x$ of balls write
+\[
+ x_r=\{p:\ball{p}{r}\in x\}.
+\]
+We call the members of $x$ \textbf{$x$-balls}. Think of $x_r$ as the old points reached from the proposed point. A \textbf{locating family} is a set $x$ of balls satisfying five properties.
+\begin{enumerate}
+\item \textbf{Existence.} There is an $x$-ball.
+\item \textbf{Consistency.} If $p\in x_r$, $q\in S(p,t)$ and $r+t\le u$, then $q\in x_u$.
+\item \textbf{Meeting.} If $p\in x_r$ and $q\in x_s$, then $q\in S(p,r+s)$.
+\item \textbf{Shrinking.} If $\ball p r\in x$ and $s+s>r$, then some $x$-ball has radius strictly less than $s$.
+\item \textbf{Closed.} If $p\in x_s$ for every $s>r$, then $p\in x_r$.
+\end{enumerate}
+In Consistency take $t=0$ to see that the $x_r$ increase with $r$. Thus Closed says exactly $x_r=\bigcap_{s>r}x_s$. Write $\cE$ for the set of locating families, with the rulers and sweeps understood.
 
 \begin{lemma}[Fine]\label{lem:fine}
-    Let $x$ be a set of balls. Then $x$ satisfies Existence and Shrinking if and only if for every $\varepsilon > 0$ there is an $x$-ball of radius less than $\varepsilon$.
+Existence and Shrinking together are equivalent to having a member of radius less than $t$ for every $t>0$.
 \end{lemma}
-
 \begin{proof}
-    Let $x$ satisfy Existence and Shrinking with factor $s$, and let $\ball{c}{r}$ be an $x$-ball. Applying Shrinking $n$ times gives an $x$-ball of radius at most $s^n r$, and $s^n r < \varepsilon$ for large $n$. Conversely, suppose there are $x$-balls of radius less than any $\varepsilon > 0$. Then there is an $x$-ball. Given an $x$-ball of radius $r$, if $r = 0$ it is itself an $x$-ball of radius at most $\frac{1}{2} r$, and if $r > 0$ there is an $x$-ball of radius less than $\frac{1}{2} r$. So Shrinking holds with $s = \frac{1}{2}$.
+Suppose some $t>0$ is a lower bound for all accepted radii. Then $t+t$ is also a lower bound. Indeed, any accepted $r<t+t$ would give an accepted radius below $t$ by Shrinking. Keep doubling the lower bound. By the Archimedean property we eventually overtake the radius of a member supplied by Existence, a contradiction. Conversely, arbitrarily small members give Existence and, since $s+s>r$ implies $s>0$, they give Shrinking.
 \end{proof}
 
-The conclusion of the lemma is called the \textbf{Fine} property, and it is in this form that Existence and Shrinking are used below. A weaker form of Shrinking, asking only for an $x$-ball of radius less than $r$ when $r > 0$, would not do: the radii could decrease to a positive limit. An example is given in Section~\ref{sec:independence}.
+Equivalently, in the presence of Existence, we may require a replacement of radius $t$ with $t+t\le r$ for each accepted $r$. For positive $r$ this follows by Room and the lemma, and at zero we keep the ball itself. Conversely such a replacement works for every $s$ with $s+s>r$. The center may change each time.
 
-For $p \in E$, let $\qrel{p}$ be the set of all balls that contain $p$. It is a locating family. Existence and Shrinking hold because $\ball{p}{0}$ is a member, and it has radius $0$. Consistency holds because a ball enclosing a ball that contains $p$ also contains $p$. Meeting holds because two balls with the common point $p$ meet. Closed holds because $d(c,p) \leq r'$ for all $r' > r$ gives $d(c,p) \leq r$. A locating family $x$ is \textbf{rooted} at $p$ if $\ball{p}{0}$ is an $x$-ball, and $p$ is then the \textbf{root} of $x$.
+For $p\in E$ put $\qrel p=\{\ball q r:p\in S(q,r)\}$. This family satisfies the rules immediately, using $p$ itself with the zero ruler for Shrinking. We call it \textbf{rooted} at $p$.
 
-\begin{proposition}\label{prop:rooted}
-    A locating family $x$ is rooted at $p$ if and only if $x = \qrel{p}$, and this holds if and only if $p$ is in every $x$-ball. A locating family has at most one root.
+\begin{proposition}[The zero ruler]\label{prop:rooted}
+For a locating family $x$ the following are equivalent. The ball $\ball p0$ belongs to $x$, $x=\qrel p$, and $p$ belongs to the trace of every $x$-ball.
 \end{proposition}
-
 \begin{proof}
-    Let $\ball{p}{0}$ be an $x$-ball. Every $x$-ball meets it, by Meeting, and so contains $p$; thus $x \subseteq \qrel{p}$. Every ball that contains $p$ encloses $\ball{p}{0}$ and is an $x$-ball by Consistency; thus $\qrel{p} \subseteq x$. Conversely, $\ball{p}{0}$ is a member of $\qrel{p}$.
-
-    If $x = \qrel{p}$, then $p$ is in every $x$-ball. Suppose instead that $p$ is in every $x$-ball, and let $r' > 0$. By Fine there is an $x$-ball $\ball{c}{t}$ with $t \leq r'/2$. Since $p$ is in it, $d(p,c) + t \leq 2t \leq r'$, so $\ball{p}{r'}$ encloses it and is an $x$-ball. By Closed, $\ball{p}{0}$ is an $x$-ball.
-
-    If $p$ and $q$ are both roots, then $\ball{p}{0}$ and $\ball{q}{0}$ meet, so $d(p,q) \leq 0$ and $p = q$.
+Consistency from $\ball p0$ gives every ball containing $p$, and Meeting with it requires every member to contain $p$. Conversely, if every member contains $p$, take $\ball q s\in x$ with $s+s<t$ for any given $t>0$. Consistency gives $\ball p t\in x$. Closed gives $\ball p0\in x$.
 \end{proof}
 
-A locating family that is not rooted is a \textbf{completion point} of $E$. For a completion point and any $p \in E$, the proposition gives an $x$-ball that does not contain $p$.
+Call a subset \textbf{dense} if each sweep of positive radius reaches a point of the subset. By an extension we mean that all sweeps retain their traces on the old set.
 
-\subsection{The radius function}
-
-The next lemma shows that a locating family is known once the smallest radius at each center is known.
-
-\begin{lemma}\label{lem:radius}
-    Let $x$ be a locating family. For each $c \in E$ there is a real number $\rad(c) \geq 0$ such that $\ball{c}{r}$ is an $x$-ball exactly when $r \geq \rad(c)$. The function $\rad$ satisfies, for all $c, c' \in E$,
-    \begin{enumerate}[label=(\alph*)]
-        \item $\rad(c) \leq d(c,c') + \rad(c')$,
-        \item $d(c,c') \leq \rad(c) + \rad(c')$,
-        \item $\inf_{c \in E} \rad(c) = 0$.
-    \end{enumerate}
-    The family $x$ is rooted at $p$ exactly when $\rad(p) = 0$, and in that case $\rad(c) = d(c,p)$.
-\end{lemma}
-
+\begin{theorem}[One-point extension]\label{thm:onepoint}
+Locating families correspond exactly to extensions consisting of $E$ and one distinguished point $\xi$, possibly already in $E$, with $E$ dense. We identify extensions by renaming the distinguished point while fixing $E$. The correspondence is
+\[
+                 x_r=S'(\xi,r)\cap E.
+\]
+An unrooted family adds one point. A rooted family marks its root.
+\end{theorem}
 \begin{proof}
-    By Existence there is an $x$-ball $\ball{a}{t}$. For any $c$, the ball $\ball{c}{d(c,a) + t}$ encloses it, so it is an $x$-ball by Consistency. Thus the set of radii $r$ for which $\ball{c}{r}$ is an $x$-ball is nonempty. It is closed upward by Consistency, since $\ball{c}{r'}$ encloses $\ball{c}{r}$ when $r' \geq r$. Let $\rad(c)$ be its infimum. Then $\ball{c}{r'}$ is an $x$-ball for every $r' > \rad(c)$, and so $\ball{c}{\rad(c)}$ is an $x$-ball by Closed. This gives the first statement.
+Read the rules off an extension. A trip from $\xi$ through an old point gives Consistency. A trip between old points through $\xi$ gives Meeting. Closed passes to traces. Density and Lemma~\ref{lem:fine} give the other two rules.
 
-    For (a), $\ball{c}{d(c,c') + \rad(c')}$ encloses the $x$-ball $\ball{c'}{\rad(c')}$. For (b), the $x$-balls $\ball{c}{\rad(c)}$ and $\ball{c'}{\rad(c')}$ meet. For (c), an $x$-ball $\ball{c}{r}$ with $r < \varepsilon$ has $\rad(c) \leq r < \varepsilon$. Finally, $\ball{p}{0}$ is an $x$-ball exactly when $\rad(p) = 0$, and then (a) and (b) with $c' = p$ give $\rad(c) = d(c,p)$.
+Conversely, Proposition~\ref{prop:rooted} handles a zero ball. Otherwise adjoin $\xi$ and set
+\[
+ S'(\xi,r)=\{\xi\}\cup x_r,\qquad
+ S'(p,r)=S(p,r)\cup\{\xi:p\in x_r\}.
+\]
+Here the last set is empty if $p\notin x_r$. Zero holds since $x_0$ is empty. Enlargement, symmetry and Closed follow from the definitions. Any one member, followed by Reach in $E$ and Consistency, gives Reach to every old point. The two kinds of trips above verify concatenation with $\xi$ at an end or in the middle. Trips repeating a point follow from enlargement and zero. Lemma~\ref{lem:fine} gives density. Symmetry and the old traces force both displayed formulas.
 \end{proof}
 
-The number $\rad(c)$ ought to be the distance from $c$ to the point that $x$ represents, and Theorem~\ref{thm:balls-are-balls} confirms it. The three conditions are all that is needed.
+In fact, omit Shrinking and the same proof describes \emph{all} one-point extensions, with no density requirement. The zero-ball argument in this direction uses only Consistency and Meeting. For example, on two points a unit apart, take all balls of radius at least half a unit. The four remaining rules hold. This is exactly the missing midpoint of the proposed extension. Shrinking is what keeps it out of the completion.
 
-\begin{proposition}\label{prop:location}
-    Let $\rho \colon E \to [0, \infty)$ satisfy (a), (b), and (c) of Lemma~\ref{lem:radius}. Then the set of balls $\ball{c}{r}$ with $r \geq \rho(c)$ is a locating family whose radius function is $\rho$. Consequently $x \mapsto \rad$ is a bijection from $\cE$ to the set of such functions.
-\end{proposition}
 
-\begin{proof}
-    Existence and Closed are immediate. For Consistency, if $A$ encloses $B$ and $r_B \geq \rho(c_B)$, then by (a), $\rho(c_A) \leq d(c_A, c_B) + \rho(c_B) \leq d(c_A, c_B) + r_B \leq r_A$. For Meeting, (b) gives $d(c,c') \leq \rho(c) + \rho(c') \leq r + r'$. For Fine, which gives Shrinking by Lemma~\ref{lem:fine}, (c) gives $c$ with $\rho(c) < \varepsilon$, and $\ball{c}{\rho(c)}$ is a member. The radius function of this family is $\rho$ by construction, and Lemma~\ref{lem:radius} shows that a locating family is recovered from its radius function.
-\end{proof}
+\subsection{Independence}\label{sec:independence}
 
-Functions satisfying (a), (b), and (c) are the \emph{locations} of Richman \cite{richman2008}, who uses them to define the completion of a metric space in a constructive setting. Locating families are locations presented as sets of balls. The presentation by balls is what connects to the interval families of \Dref{}, and it is what makes fine families, the subject of the next section, the natural way to produce points.
+Use two points $p,q$ a unit apart and nonnegative rational rulers. The example just given drops Shrinking. For the other four failures take, respectively, the empty family (Existence), all balls centered at $p$ (Consistency), all balls (Meeting), and all balls reaching $p$ with room to spare (Closed). In the last case accept radius $r$ at $p$ for $r>0$ and at $q$ for $r>1$. Concatenation preserves the strict excess and every positive ruler works at $p$. Only the boundary answers are missing.
 
-\subsection{Independence of the properties}\label{sec:independence}
+Even requiring a strictly smaller member at each step would be too weak. On the rational line accept $\ball c r$ when $r\ge 1+|c-\sqrt2|$. The triangle inequality gives Consistency and Meeting, and Closed holds. Moving the center closer to $\sqrt2$ allows a smaller rational radius every time. No accepted radius is below $1$.
 
-The five properties are independent. Let $E$ have at least two points and fix $p \in E$. Each of the following sets of balls fails the property named and satisfies the other four.
-\begin{enumerate}
-    \item Existence. The empty set of balls satisfies the other four, each of which is a statement about its members.
-    \item Consistency. The set of balls $\ball{p}{r}$, $r \geq 0$, with center $p$ satisfies Existence, Meeting, Shrinking, and Closed. For $q \neq p$, the ball $\ball{q}{d(p,q)}$ encloses $\ball{p}{0}$ and is not a member.
-    \item Meeting. The set of all balls satisfies the other four, and for $q \neq p$ the balls $\ball{p}{0}$ and $\ball{q}{0}$ do not meet.
-    \item Shrinking. The set of balls $\ball{c}{r}$ with $r \geq d(c,p) + 1$ satisfies the other four; this follows as in the proof of Proposition~\ref{prop:location}, with $\rho(c) = d(c,p) + 1$, where only Fine used condition (c). The ball $\ball{p}{1}$ is a member and no member has radius less than $1$.
-    \item Closed. The set of balls $\ball{c}{r}$ with $r > d(c,p)$ satisfies Existence, Consistency, and Meeting, and it satisfies Shrinking because $\ball{p}{r/2}$ is a member when $r > 0$. The balls $\ball{p}{r'}$ with $r' > 0$ are members and $\ball{p}{0}$ is not.
-\end{enumerate}
+\section{Generating a point}\label{sec:fine}
 
-The example for Shrinking describes the ball of radius $1$ about $p$ rather than a point, in the way that a coarse family of intervals in \Dref{} describes an interval. A more interesting failure of Shrinking is the following. Let $E$ consist of two points $p$ and $q$ at distance $1$, and let $x$ be the set of balls of radius at least $\frac{1}{2}$. It satisfies every property but Shrinking, and for the two points of $E$ it contains a ball that does not contain both. It describes a midpoint of $p$ and $q$. Midpoints are not part of a completion, and $E$, being finite, is already complete. So the condition of \Dref{} that no two points survive in every member, which defines bracketing families there, cannot replace Shrinking in a metric space.\footnote{Functions satisfying (a) and (b) without (c) include the points of the injective envelope of Isbell \cite{isbell1964}, which adds midpoints and much else.}
-
-The factor in Shrinking cannot be dropped. Let $E = \mathbb{Q}$ and let $x$ be the set of balls $\ball{c}{r}$ with $r \geq |c - \sqrt{2}| + 1$. As in the example for Shrinking above, $x$ satisfies Existence, Consistency, Meeting, and Closed. For an $x$-ball $\ball{c}{r}$, choose a rational $c'$ with $|c' - \sqrt{2}| < |c - \sqrt{2}|$, which is possible because $c \neq \sqrt{2}$. Then $\ball{c'}{|c' - \sqrt{2}| + 1}$ is an $x$-ball of radius less than $r$. So every $x$-ball can be traded for a strictly smaller one, and yet every $x$-ball has radius greater than $1$. The radii decrease toward $1$ and the family describes the ball of radius $1$ about $\sqrt{2}$, not a point. A fixed factor $s < 1$ rules this out.
-
-\section{Fine Families and Generation}\label{sec:fine}
-
-A \textbf{fine family} of $E$ is a nonempty set $\mathcal{F}$ of balls of $E$ such that any two members meet and, for every $\varepsilon > 0$, some member has radius less than $\varepsilon$. A locating family is a fine family, by Lemma~\ref{lem:fine}. So is the single ball $\ball{p}{0}$, and so is any nonempty set of pairwise meeting balls that satisfies Shrinking.
+A \textbf{fine family} $\mathcal F$ consists of pairwise meeting balls with arbitrarily small radii. A locating family is fine. Most fine families one writes down are far from being locating families. For instance, in the positive rational line take just $\ball t t$ for positive rational $t$. These balls all reach down to the missing zero. Which other balls must we accept?
 
 \begin{theorem}[Generation]\label{thm:generation}
-    Let $\mathcal{F}$ be a fine family, and let $x_{\mathcal{F}}$ be the set of balls that meet every member of $\mathcal{F}$. Then $x_{\mathcal{F}}$ is a locating family, and it is the only locating family that contains $\mathcal{F}$. Its radius function is
-    \[ \rho(c) \;=\; \sup_{\ball{a}{t} \in \mathcal{F}} \bigl( d(c,a) - t \bigr) \;=\; \inf_{\ball{a}{t} \in \mathcal{F}} \bigl( d(c,a) + t \bigr). \]
+Every fine family $\mathcal F$ lies in exactly one locating family. It is
+\[
+ \gen{\mathcal F}=\{A:A\text{ meets every member of }\mathcal F\}.
+\]
 \end{theorem}
-
 \begin{proof}
-    Since the members of $\mathcal{F}$ meet one another, $\mathcal{F} \subseteq x_{\mathcal{F}}$. A ball $\ball{c}{r}$ meets $\ball{a}{t}$ exactly when $r \geq d(c,a) - t$. So $\ball{c}{r}$ is in $x_{\mathcal{F}}$ exactly when $r \geq \rho(c)$, where $\rho(c)$ is the supremum in the statement, provided that supremum is finite.
+First suppose $A=\ball p r$ meets every member of a locating family $x$. For any $u>r$ choose $\ball q t\in x$ so small that $r+t+t<u$. Meeting gives $p\in S(q,r+t)$. Consistency gives $\ball p u\in x$, and Closed gives $A\in x$.
 
-    Let $\ball{a}{t}$ and $\ball{a'}{t'}$ be members of $\mathcal{F}$. They meet, so
-    \[ d(c,a) - t \leq d(c,a') + d(a',a) - t \leq d(c,a') + t'. \]
-    Hence every term of the supremum is at most every term of the infimum; the supremum is finite and at most the infimum. For a single member $\ball{a}{t}$, the two terms $d(c,a) - t$ and $d(c,a) + t$ differ by $2t$, and $t$ can be taken as small as desired. So the supremum equals the infimum. Also $\rho(c) \geq d(c,a) - t \geq -t$ for members of arbitrarily small radius, so $\rho(c) \geq 0$.
+Now take all the balls meeting $\mathcal F$ as in the formula. They include $\mathcal F$, giving Existence and Shrinking by Lemma~\ref{lem:fine}. Concatenation preserves meeting under enclosure, giving Consistency. For Closed, if $\ball p u$ meets $\ball q s$ for every $u>r$, then $q\in S(p,r+s+t)$ for every $t>0$. Remove the excess $t$.
 
-    Now the conditions of Proposition~\ref{prop:location} are checked. For (a), each function $c \mapsto d(c,a) - t$ satisfies $d(c,a) - t \leq d(c,c') + d(c',a) - t$, and taking suprema gives $\rho(c) \leq d(c,c') + \rho(c')$. For (b), for any member $\ball{a}{t}$,
-    \[ d(c,c') \leq d(c,a) + d(a,c') \leq (\rho(c) + t) + (\rho(c') + t), \]
-    and $t$ can be taken arbitrarily small. For (c), a member $\ball{a}{t}$ has $\rho(a) \leq d(a,a) + t = t$ by the infimum formula. So $x_{\mathcal{F}}$ is a locating family with radius function $\rho$.
+The issue is whether two balls in the proposed family meet each other. Suppose $\ball p r$ and $\ball q s$ both meet every member of $\mathcal F$. Go from $p$ to the center of $\ball c t\in\mathcal F$ and on to $q$. Then
+\[
+              q\in S(p,r+t+t+s).
+\]
+We can make $t+t$ fit inside any prescribed gap. Closed for sweeps gives $q\in S(p,r+s)$.
 
-    For uniqueness, let $y$ be a locating family containing $\mathcal{F}$. By Meeting, every $y$-ball meets every member of $\mathcal{F}$, so $y \subseteq x_{\mathcal{F}}$. In the other direction, for each member $\ball{a}{t}$ of $\mathcal{F}$, the ball $\ball{c}{d(c,a) + t}$ encloses it and so is a $y$-ball. Hence $\rad[y](c) \leq d(c,a) + t$ for every member, which gives $\rad[y](c) \leq \rho(c)$ by the infimum formula. So every ball $\ball{c}{r}$ with $r \geq \rho(c)$ is a $y$-ball, that is, $x_{\mathcal{F}} \subseteq y$.
+Finally any locating family containing $\mathcal F$ is contained in the displayed family by Meeting. Each member of the latter therefore meets every ball of the former, so belongs to it by the first paragraph.
 \end{proof}
 
 \begin{corollary}\label{cor:generation}\leavevmode
-    \begin{enumerate}[label=(\alph*)]
-        \item A ball is an $x$-ball if and only if it meets every $x$-ball. If $A$ is not an $x$-ball, then some $x$-ball is separated from $A$.
-        \item The locating families are exactly the maximal fine families.
-        \item Fine families $\mathcal{F}$ and $\mathcal{G}$ generate the same locating family if and only if every member of $\mathcal{F}$ meets every member of $\mathcal{G}$.
-        \item Locating families $x$ and $y$ are equal if and only if every $x$-ball meets every $y$-ball. If $x \neq y$, then some $x$-ball is separated from some $y$-ball.
-        \item A fine family $\mathcal{F}$ generates $\qrel{p}$ if and only if $p$ is in every member of $\mathcal{F}$.
-    \end{enumerate}
+\begin{enumerate}[label=(\alph*)]
+\item A ball belongs to $x$ exactly when it meets every $x$-ball.
+\item The locating families are precisely the maximal fine families under inclusion.
+\item Two fine families generate the same point exactly when every member of either meets every member of the other.
+\item In particular, two locating families are equal exactly when they meet in this pairwise sense.
+\item A fine family generates $\qrel p$ exactly when every member reaches $p$.
+\end{enumerate}
 \end{corollary}
-
 \begin{proof}
-    (a) The locating family $x$ is a fine family contained in $x$, so $x = x_x$ by uniqueness, and $x_x$ is the set of balls that meet every $x$-ball. A ball that is not in $x_x$ fails to meet some $x$-ball.
-
-    (b) Let $x$ be a locating family contained in a fine family $\mathcal{G}$. Then $x_{\mathcal{G}}$ is a locating family that contains the fine family $x$, so $x_{\mathcal{G}} = x$ by uniqueness, and $x \subseteq \mathcal{G} \subseteq x_{\mathcal{G}} = x$. So $x$ is maximal. Conversely, a maximal fine family $\mathcal{M}$ is contained in the fine family $x_{\mathcal{M}}$ and so is equal to it.
-
-    (c) If $x_{\mathcal{F}} = x_{\mathcal{G}}$, then the members of $\mathcal{F}$ and of $\mathcal{G}$ all belong to one locating family and meet by Meeting. If every member of $\mathcal{F}$ meets every member of $\mathcal{G}$, then $\mathcal{F} \cup \mathcal{G}$ is a fine family, and the locating family it generates contains both $\mathcal{F}$ and $\mathcal{G}$; by uniqueness it is both $x_{\mathcal{F}}$ and $x_{\mathcal{G}}$.
-
-    (d) This is (c) applied to $x$ and $y$ as fine families.
-
-    (e) The family $\{\ball{p}{0}\}$ generates $\qrel{p}$, and $\ball{p}{0}$ meets a ball exactly when $p$ is in it. Apply (c).
+Apply Generation to $x$ itself, to a fine family and any fine enlargement, and to the union of two fine families. For (e) test the zero ball at $p$.
 \end{proof}
 
-Part (a) is the reason for calling the fifth property Closed: an $x$-ball is one that no $x$-ball can be separated from. Part (d) says that two points of the completion are told apart by a finite amount of information, a pair of separated balls, while establishing equality requires knowing that all the balls meet. This is the same asymmetry as for real numbers.
+In particular, to witness that two points are different it suffices to exhibit one ball from each such that the two balls fail to meet. No order of taking the measurements is needed. A nested sequence of enclosing balls with radii tending to zero is one source of a fine family. A collection of estimates with certified errors for the same point, from as many different calculations as one likes, works just as well if the errors become arbitrarily small.
 
-In practice a point is given by a fine family and not by its full locating family. Here are three standard sources.
+For the positive rational example, meeting all $\ball t t$ says $|p-t|\le r+t$ for every $t>0$. This gives precisely $p\le r$. The boundary ball $\ball p p$ is accepted even if we start with only the balls $\ball t{t+t}$, none of which it encloses for $t<p$.
 
-\emph{Cauchy sequences.} For a Cauchy sequence $(p_n)$ in $E$ put $t_n = \sup_{m \geq n} d(p_n, p_m)$, which is finite and tends to $0$. The balls $\ball{p_n}{t_n}$ form a fine family: for $n \leq m$, $d(p_n, p_m) \leq t_n \leq t_n + t_m$. The locating family it generates is the limit of the sequence, in a sense made precise in Section~\ref{sec:complete}. Any numbers $t_n' \geq t_n$ tending to $0$ serve equally well and generate the same locating family by Corollary~\ref{cor:generation}(c), so a modulus of convergence is enough.
+\subsection{Dividing a ruler into three}
 
-\emph{Nested balls.} If each of the balls $A_1, A_2, \ldots$ encloses the next and the radii tend to $0$, the balls form a fine family, since a ball meets any ball it encloses.
+Here is a point we can construct without having its length. Take the nonnegative dyadic fractions as both points and rulers, with $q\in S(p,r)$ when $p\le q+r$ and $q\le p+r$. Mark off a unit. Where should we put a mark so that three copies of the distance from zero to the mark make up the unit?
 
-\emph{Error bounds.} Whenever a computation produces approximations $c$ together with guaranteed error bounds $r$ for one and the same target, the balls $\ball{c}{r}$ pairwise meet, for the reason they are guaranteed. If the bounds can be made arbitrarily small, the family is fine. Section~\ref{sec:contraction} is an example.
+For each positive ruler $t$, lay down copies starting at zero. Stop at the last mark $p$ with
+\[
+                p+p+p\le 1 .
+\]
+There is a last such mark by the Archimedean property. The next mark overshoots, so
+\[
+          p+p+p\le 1 < (p+t)+(p+t)+(p+t).
+\]
+Record $\ball p t$. If another measurement gives $\ball q s$ with $p\le q$, then $q<p+t$ by comparing the triples. Thus the balls meet and they are fine. Call the generated point $x$.
 
-A fine family need not be countable, and no enumeration or ordering of its members is used. Two fine families are compared by Corollary~\ref{cor:generation}(c) directly, with no need to interleave or reindex anything.
+We can even say exactly which sweeps reach it. Write $T(a)=a+a+a$. Then
+\[
+       \ball c r\in x\quad\Longleftrightarrow\quad
+       T(c)\le 1+T(r)\quad\text{and}\quad 1\le T(c)+T(r).
+\]
+Indeed these bounds give $p\le c+r$ and $c\le p+t+r$ for every recorded ball, hence meeting. Conversely meeting gives $c\le p+r+t$ and $p\le c+r+t$. Tripling and using the two bounds on the stopping mark gives
+\[
+       T(c)\le 1+T(r)+T(t),\qquad
+       1<T(c)+T(r)+T(t)+T(t).
+\]
+Remove the arbitrarily small excesses by Room. A zero ball would require $T(c)=1$, impossible for a dyadic fraction. We have located the third of a unit entirely by comparing sums. If we now allow all nonnegative rational centers and rulers, Theorem~\ref{thm:base} below identifies the same point by the single ball $\ball{1/3}0$.
 
-\section{The Completion}\label{sec:completion}
+\section{Sweeping from the new points}\label{sec:completion}
 
-For locating families $x$ and $y$, define
-\[ \cd(x,y) = \inf \{ \spn{A}{B} : A \text{ an $x$-ball}, \; B \text{ a $y$-ball} \}. \]
+We know what to say about a trip between an old point and a new one. How much reach should we allow between two new points? If $x$ reaches $y$ with ruler $u$, then every trip from an old point through $x$ and $y$ to an old point gives a test. Use all these tests to define
+\begin{equation}\label{eq:trip}
+ y\in\compS(x,u)
+ \quad\Longleftrightarrow\quad
+ q\in S(p,r+u+s)
+ \quad\text{for all }\ball p r\in x,\ \ball q s\in y .
+\end{equation}
 
-\begin{lemma}\label{lem:distance}
-    Let $A, A'$ be $x$-balls and $B, B'$ be $y$-balls. Then $\gap{A}{B} \leq \spn{A'}{B'}$. Consequently
-    \[ \cd(x,y) = \sup \{ \gap{A}{B} : A \text{ an $x$-ball}, \; B \text{ a $y$-ball} \}, \]
-    and $\gap{A}{B} \leq \cd(x,y) \leq \spn{A}{B}$ for every $x$-ball $A$ and $y$-ball $B$.
-\end{lemma}
-
-\begin{proof}
-    Since $A$ meets $A'$ and $B$ meets $B'$,
-    \[ d(c_A, c_B) \leq d(c_A, c_{A'}) + d(c_{A'}, c_{B'}) + d(c_{B'}, c_B) \leq (r_A + r_{A'}) + d(c_{A'}, c_{B'}) + (r_{B'} + r_B), \]
-    which is the inequality. So the supremum of the gaps is at most the infimum of the spans. For a single pair, $\spn{A}{B} - \gap{A}{B} = 2(r_A + r_B)$, which can be made arbitrarily small by Fine. So they are equal.
-\end{proof}
-
-Thus each pair of an $x$-ball and a $y$-ball traps the distance in the real interval from $\gap{A}{B}$ to $\spn{A}{B}$. These intervals pairwise intersect and become arbitrarily short, so they form a fine family of intervals in the sense of \Dref{}, and $\cd(x,y)$ is the real number it generates. The distance in the completion is computed from the base space in the same way that points of the completion are.
-
-\begin{theorem}\label{thm:metric}
-    $(\cE, \cd)$ is a metric space. The map $p \mapsto \qrel{p}$ is an isometry of $E$ into $\cE$, that is, $\cd(\qrel{p}, \qrel{q}) = d(p,q)$, and its image is dense: for every $x \in \cE$ and $\varepsilon > 0$ there is $p \in E$ with $\cd(x, \qrel{p}) < \varepsilon$.
+\begin{theorem}[Completed sweeps]\label{thm:balls-are-balls}
+The sweeps \eqref{eq:trip} make $\cE$ a ruler-and-compass space, and
+\[
+             \qrel p\in\compS(x,r)\quad\Longleftrightarrow\quad
+             \ball p r\in x .
+\]
+The map $p\mapsto\qrel p$ preserves and reflects sweeps and has dense image. These are the only sweeps on $\cE$ with the displayed property.
 \end{theorem}
-
 \begin{proof}
-    The distance $\cd(x,y)$ is an infimum of nonnegative numbers, so it is nonnegative, and it is symmetric because the span is.
+Zero is Corollary~\ref{cor:generation}(d). Symmetry and enlargement follow directly. Closed follows by removing an arbitrary excess from each test. For Reach fix $\ball a t\in x$ and $\ball b v\in y$ and choose $w$ with $b\in S(a,w)$. Going from $p$ through $a,b$ to $q$ using Meeting at both ends shows that $t+w+v$ works for $u$.
 
-    Taking $A = B$ of small radius gives $\cd(x,x) \leq 2 r_A$, so $\cd(x,x) = 0$. If $\cd(x,y) = 0$, then by Lemma~\ref{lem:distance} every gap $\gap{A}{B}$ is at most $0$, so every $x$-ball meets every $y$-ball, and $x = y$ by Corollary~\ref{cor:generation}(d).
+If $y\in\compS(x,u)$ and $z\in\compS(y,v)$, test $\ball p r\in x$ and $\ball q s\in z$ through $\ball c t\in y$. This gives
+\[
+ q\in S(p,r+u+t+t+v+s).
+\]
+Remove the two copies of $t$. This proves concatenation.
 
-    For the triangle inequality, let $A$ be an $x$-ball, $B$ and $B'$ be $y$-balls, and $C$ a $z$-ball. Since $B$ and $B'$ meet,
-    \[ \spn{A}{C} \leq r_A + d(c_A, c_B) + d(c_B, c_{B'}) + d(c_{B'}, c_C) + r_C \leq \spn{A}{B} + \spn{B'}{C}. \]
-    So $\cd(x,z) \leq \spn{A}{B} + \spn{B'}{C}$. Taking the infimum over $A$ and $B$, and then over $B'$ and $C$, gives $\cd(x,z) \leq \cd(x,y) + \cd(y,z)$.
+Testing against the zero ball of $\qrel p$ says that $\ball p r$ meets every $x$-ball. Conversely, if it does, concatenate through $p$ to get every test against $\qrel p$. This proves the displayed equivalence by Generation. Apply it to $x=\qrel q$ for the assertion about old sweeps, and use Lemma~\ref{lem:fine} for density.
 
-    For the isometry, $\ball{p}{0}$ and $\ball{q}{0}$ have span and gap both equal to $d(p,q)$, so $\cd(\qrel{p}, \qrel{q}) = d(p,q)$ by Lemma~\ref{lem:distance}. For density, let $\ball{p}{r}$ be an $x$-ball with $r < \varepsilon$. Its span with the $\qrel{p}$-ball $\ball{p}{0}$ is $r$. So $\cd(x, \qrel{p}) \leq r < \varepsilon$.
+In any other such structure the tests are necessary by concatenation. If they hold, take arbitrarily short members at both ends. Go from $x$ to the first center, across by the test, and from the second center to $y$. The total ruler is $u$ with two copies of each short ruler added. Closed gives the required sweep.
 \end{proof}
 
-The next theorem is the analog of the result in \Dref{} that $a \xrel b$ says exactly that $x$ is between $a$ and $b$ in the completion.
+\subsection{Completeness}\label{sec:complete}
 
-\begin{theorem}\label{thm:balls-are-balls}
-    For a locating family $x$ and $c \in E$, $\cd(x, \qrel{c}) = \rad(c)$. Consequently $\ball{c}{r}$ is an $x$-ball if and only if $\cd(\qrel{c}, x) \leq r$.
-\end{theorem}
-
-\begin{proof}
-    The span of the $x$-ball $\ball{c}{\rad(c)}$ and the $\qrel{c}$-ball $\ball{c}{0}$ is $\rad(c)$, so $\cd(x, \qrel{c}) \leq \rad(c)$. For the other inequality, let $r < \rad(c)$. Then $\ball{c}{r}$ is not an $x$-ball, so by Corollary~\ref{cor:generation}(a) some $x$-ball $A$ is separated from it: $d(c, c_A) - r - r_A > 0$. The gap of $A$ and the $\qrel{c}$-ball $\ball{c}{0}$ is $d(c, c_A) - r_A > r$, so $\cd(x, \qrel{c}) > r$ by Lemma~\ref{lem:distance}. Hence $\cd(x, \qrel{c}) \geq \rad(c)$. The last statement is Lemma~\ref{lem:radius}.
-\end{proof}
-
-So after identifying $p$ with $\qrel{p}$, the $x$-balls are exactly the balls with centers in $E$ that contain the point $x$ of $\cE$, and the three conditions on $\rad$ in Lemma~\ref{lem:radius} are two forms of the triangle inequality and the density of $E$. Two formulas follow that involve only radius functions:
-\[ \cd(x,y) = \inf_{c \in E} \bigl( \rad(c) + \rad[y](c) \bigr) = \sup_{c \in E} \bigl| \rad(c) - \rad[y](c) \bigr|. \]
-For the first, $\cd(x,y) \leq \cd(x, \qrel{c}) + \cd(\qrel{c}, y)$ for every $c$, and a $c$ with $\rad(c) < \varepsilon$ has $\rad[y](c) \leq \cd(y,x) + \rad(c)$, so the sum is less than $\cd(x,y) + 2\varepsilon$. For the second, $|\rad(c) - \rad[y](c)| \leq \cd(x,y)$ by the triangle inequality, and the same $c$ has $\rad[y](c) - \rad(c) \geq \cd(x,y) - 2\varepsilon$. The second formula says that $x \mapsto \rad$ is an isometry into functions on $E$ with the supremum distance, which is a form of the embedding of Kuratowski \cite{kuratowski1935}.
-
-\section{Completeness}\label{sec:complete}
-
-A metric space $M$ is \textbf{complete} if every locating family of $M$ is rooted. In other words, $M$ is complete if the map $p \mapsto \qrel{p}$ from $M$ to $\overline{M}$ is onto, so that constructing $\overline{M}$ adds nothing.
+Call $E$ \textbf{complete} if every locating family is rooted. Equivalently, no proper dense one-point extension is possible.
 
 \begin{proposition}\label{prop:complete-fine}
-    A metric space $M$ is complete if and only if for every fine family of $M$ there is a point of $M$ that is in every member. That point is unique.
+A space is complete exactly when every fine family has a common point. Such a point is unique.
 \end{proposition}
-
 \begin{proof}
-    If $M$ is complete and $\mathcal{F}$ is a fine family, then $x_{\mathcal{F}}$ is rooted at some $p$, and $p$ is in every member of $\mathcal{F}$ since $\mathcal{F} \subseteq x_{\mathcal{F}} = \qrel{p}$. Conversely, a locating family $x$ is a fine family; if $p$ is in every $x$-ball, then $x$ is rooted at $p$ by Proposition~\ref{prop:rooted}. If $p$ and $q$ are in every member of a fine family, then $d(p,q) \leq 2t$ for members of arbitrarily small radius $t$, so $p = q$.
+Apply Corollary~\ref{cor:generation}(e) and the injectivity of $p\mapsto\qrel p$.
 \end{proof}
 
 \begin{theorem}[Completeness]\label{thm:complete}
-    For every metric space $E$, the space $\cE$ is complete.
+The space $\cE$ is complete.
 \end{theorem}
-
 \begin{proof}
-    Let $X$ be a locating family of $\cE$. Its members are balls $\ball{x}{r}$ with $x \in \cE$. Let $\mathcal{F}$ be the set of balls $\ball{c}{r}$ of $E$ such that $\ball{\qrel{c}}{r}$ is an $X$-ball.
+Let $\mathcal H$ be a fine family on $\cE$. Replace each ball about a family by all the balls about old points obtained by adding the two rulers. This gives
+\[
+ \mathcal A=\{\ball p{r+s}:\ball x r\in\mathcal H,\ \ball p s\in x\}.
+\]
+Meeting in $\mathcal H$ gives exactly the tests \eqref{eq:trip} needed for Meeting in $\mathcal A$. To get a radius below $u>0$, take $t+t<u$ with $t>0$ and use $r<t$ followed by $s<t$. Thus $\mathcal A$ generates a point $y$.
 
-    \emph{$\mathcal{F}$ is a fine family of $E$.} Its members pairwise meet, because the corresponding $X$-balls meet and $\cd(\qrel{c}, \qrel{c'}) = d(c,c')$. Let $\varepsilon > 0$, and let $\ball{x}{t}$ be an $X$-ball with $t < \varepsilon/2$. If $t = 0$, then $X$ is rooted at $x$ and there is nothing to prove, so let $t > 0$. By density there is $c \in E$ with $\cd(x, \qrel{c}) \leq t$. Then $\ball{\qrel{c}}{2t}$ encloses $\ball{x}{t}$, so it is an $X$-ball, and $\ball{c}{2t}$ is a member of $\mathcal{F}$ of radius less than $\varepsilon$.
-
-    Let $z = x_{\mathcal{F}}$, a point of $\cE$. \emph{$X$ is rooted at $z$.} The balls $\ball{\qrel{c}}{r}$ with $\ball{c}{r} \in \mathcal{F}$ form a fine family $\widehat{\mathcal{F}}$ of $\cE$ contained in $X$, so $X$ is the locating family generated by $\widehat{\mathcal{F}}$, and by Theorem~\ref{thm:generation} its radius function at $z$ is
-    \[ \sup_{\ball{c}{r} \in \mathcal{F}} \bigl( \cd(z, \qrel{c}) - r \bigr). \]
-    Each $\ball{c}{r} \in \mathcal{F}$ is a $z$-ball, so $\cd(z, \qrel{c}) \leq r$ by Theorem~\ref{thm:balls-are-balls}. The supremum is therefore at most $0$, and $\ball{z}{0}$ is an $X$-ball.
+For $\ball x r\in\mathcal H$ and $\ball p s\in x$, the ball $\ball p{r+s}$ belongs to $y$. It meets every $y$-ball. This is just \eqref{eq:trip} for $y\in\compS(x,r)$. Hence $y$ is common to the whole family.
 \end{proof}
 
-By Proposition~\ref{prop:complete-fine}, every fine family of $\cE$ has exactly one common point. In particular, for a fine family $\mathcal{F}$ of $E$, the point $x_{\mathcal{F}}$ is the one point of $\cE$ that is in every member of $\mathcal{F}$, where the members are read as balls of $\cE$ with centers in $E$.
+\section{Change of base}\label{sec:base}
 
-No sequence was used. The definition of completeness, the construction of $\cE$, and the proof of Theorem~\ref{thm:complete} involve only sets of balls. The usual definition is recovered as follows.
+We can now discard centers and rulers without yet assigning numbers to the ones we keep. Let $D$ be a nonempty subset of $E$ and let $K\subseteq L$ contain $0$ and be closed under addition. Suppose that below every positive ruler of $L$ there is a positive ruler of $K$. Then between any $a<b$ of $L$ lies a ruler of $K$. Indeed, take $t\in K$ with $0<t$ and $a+t<b$. Lay down copies of $t$ until the first time we pass $a$. We have gone at most as far as $a+t$.
+
+Thus $K$ satisfies the ruler axioms, and $S_D(p,r)=S(p,r)\cap D$ for $p\in D$, $r\in K$ gives a ruler-and-compass space. In particular Reach follows by overtaking, and Closed follows by inserting a retained ruler in each gap.
+
+\begin{theorem}[Change of base]\label{thm:base}
+Generation in $E$ embeds the completion of $(D,K)$ into the completion of $(E,L)$, preserving and reflecting every $K$-sweep. Its image consists exactly of those $x$ for which every positive sweep from $x$ reaches a root from $D$. In particular it is onto if and only if $D$ is dense in $E$. On this image its inverse is
+\[
+                 x\longmapsto x\cap(D\times K).
+\]
+\end{theorem}
+\begin{proof}
+A locating family $v$ over $(D,K)$ is fine over $(E,L)$. Write $j(v)$ for the point it generates there. Meeting between retained balls has the same meaning on either base, so Generation gives $j(v)\cap(D\times K)=v$.
+
+If $w$ is another such family, \eqref{eq:trip} for $j(v),j(w)$ implies the corresponding tests on $v,w$. Conversely, take $\ball p r\in j(v)$ and $\ball q s\in j(w)$. Go through the centers of $\ball a t\in v$ and $\ball b h\in w$ using Meeting, the retained test at $u$, and Meeting again. This gives $q\in S(p,r+t+t+u+h+h+s)$. Remove the excess to obtain the full test.
+
+The members of $v$ give arbitrarily close roots from $D$ for $j(v)$. Conversely, if $x$ has this property, for every $k>0$ in $K$ it accepts some $\ball p k$ with $p\in D$. Its restriction inherits Consistency, Meeting and Closed (insert retained rulers), and has arbitrarily small members. It therefore generates $x$.
+
+If $D$ is dense, reach an old point from $x$ and then a point of $D$, using a ruler short enough to use twice. Conversely apply the image criterion to each root of $E$.
+\end{proof}
+
+An old point omitted from $D$ becomes unrooted on restriction, and regains its zero ball on generation. For example, take $E=\mathbb Q$, omit $0$ and keep just dyadic rulers. All the tests $\ball p r$ with $|p|\le r$ remain available for nonzero rational $p$ and dyadic $r$. They force $\ball00$ on returning to the original base. The property of being old is relative to the choice of centers.
+
+
+\section{Putting numbers on the rulers}\label{sec:calibration}
+
+So far there has been no need to say how many units long a ruler is. We now ask what is involved in doing so. For this section $na$ abbreviates the sum of $n$ copies of $a$, with $0a=0$.
+
+\begin{theorem}[Calibration]\label{thm:calibrate}
+For a nontrivial linearly ordered commutative monoid with least element $0$ and strictly order preserving translations, Room and the Archimedean property are necessary and sufficient for an additive order embedding into $[0,\infty)$ with dense image. For each choice of unit $e>0$ there is exactly one such embedding $\lambda$ with $\lambda(e)=1$.
+\end{theorem}
+\begin{proof}
+Necessity follows by fitting an image length into the numerical gap and by the Archimedean property of the reals.
+
+For $a\in L$ and a positive integer $n$, put copies of $e$ alongside $n$ copies of $a$. There is a unique integer $m_n(a)\ge0$ with
+\[
+       m_n(a)e\le na < (m_n(a)+1)e .
+\]
+The rational intervals
+\[
+ I_n(a)=\left[\frac{m_n(a)}n,\frac{m_n(a)+1}n\right]
+\]
+pairwise intersect. Indeed, comparing the two measurements of $kna$ gives $k m_n(a)< n(m_k(a)+1)$ and the reversed comparison. Their lengths are arbitrarily small. They therefore determine one real number $\lambda(a)$, equivalently by generation of the rational betweenness relation in \Dref{}. Every normalized additive order embedding must give this answer.
+
+We have $\lambda(0)=0$ and $\lambda(e)=1$. Adding the measurements of $a,b$ gives
+\[
+ m_n(a)+m_n(b)\le m_n(a+b)\le m_n(a)+m_n(b)+1 .
+\]
+Thus $\lambda(a+b)$ and $\lambda(a)+\lambda(b)$ lie in the same interval of length $2/n$ for every $n$. They agree. Order is preserved weakly by the measurements. If $t>0$, some $nt>e$, hence $\lambda(t)>0$. Now $a<b$ gives $a+t<b$ for some such $t$, so $\lambda(a)<\lambda(b)$.
+
+Finally the image contains arbitrarily short positive lengths, by taking a ruler of which any prescribed number of copies fit below $e$. The first sum of copies of a short enough length past the lower end of a real interval lies inside it.
+\end{proof}
+
+In particular two calibrations differ only by a change of unit. The distinction between tiny rulers and room in \emph{each gap} matters. With lexicographic order consider
+\[
+             L=\{(0,0)\}\cup(\mathbb Q_{>0}\times\mathbb Z).
+\]
+Every positive ruler eventually overtakes every other and every positive ruler admits two shorter copies below it. Yet no positive ruler fits between $(1,0)$ and $(1,1)$ when added to the former. In fact $(1,n+1)+(1,0)=(1,n)+(1,1)$. An additive order embedding would have to assign equal positive increments to the steps from $(1,n)$ to $(1,n+1)$, all below $(2,0)$ for $n\ge0$. Conversely, in the full nonnegative cone of the lexicographically ordered group $\mathbb Q\times\mathbb Q$, halving a difference gives Room but copies of $(0,1)$ never pass $(1,0)$.
+
+\subsection{The distance}
+
+Fix a calibration. For $p,q\in E$ set
+\[
+             d(p,q)=\inf\{\lambda(r):q\in S(p,r)\}.
+\]
+Reach guarantees that there is something to take the infimum of.
+
+\begin{theorem}[Recovery]\label{thm:metric}
+There is exactly one metric inducing the given sweeps at the calibrated lengths. It is $d$, and
+\[
+             q\in S(p,r)\quad\Longleftrightarrow\quad d(p,q)\le\lambda(r).
+\]
+\end{theorem}
+\begin{proof}
+Membership gives the bound. If the bound holds, every $s>r$ has $\lambda(s)>d(p,q)$, so some successful ruler is shorter than $s$. Enlarge to $s$ and apply Closed at $r$. At zero this gives separation. Symmetry is inherited, and concatenating two successful rulers and taking infima gives the triangle inequality. Density of the calibrated lengths forces the infimum for any inducing metric.
+\end{proof}
+
+This answers the boundary question even when most lengths are unavailable. If the separation has no ruler, the successful lengths have no least member. If it has one, Closed makes it successful. At no point was Closed needed at an unavailable length.
+
+\subsection{All real radii and the commuting square}
+
+Given a metric space $(E,d)$ take all nonnegative real lengths and set $S(p,r)=\{q:d(p,q)\le r\}$. The rules follow from the metric axioms and the order of the reals. We have exactly the ordinary closed-ball version of the construction. Here meeting means $d(p,q)\le r+s$, and enclosure means $d(p,q)+r\le u$ for $\ball q u$ enclosing $\ball p r$. Every locating family now has a least radius at each center, by Reach, Consistency and Closed.
+
+For restricted rulers even a numerical enclosure may lack a witnessing ruler. For example, take the additive system generated by the nonnegative rationals and $\sqrt2$. At centers $p,q$ a distance $\sqrt2-1$ apart, $\ball q{\sqrt2}$ numerically encloses $\ball p1$, but the required ruler $\sqrt2-1$ is unavailable. Every available enlargement of the outer radius admits a witness by density. Consequently Consistency followed by Closed gives exactly the same acceptance in this case too.
+
+Write $C_L$ for completion by the given rulers, $C_{\mathbb R}$ for completion by all real balls, and $M_\lambda$ for assigning the metric. Identify $L$ with its calibrated image in the next display.
+\[
+\begin{array}{ccc}
+ (E,L,S)&\xrightarrow{\quad C_L\quad}&(\cE,L,\compS)\\
+ \big\downarrow\vcenter{\rlap{$\scriptstyle M_\lambda$}}&&
+ \big\downarrow\vcenter{\rlap{$\scriptstyle M_\lambda$}}\\
+ (E,d)&\xrightarrow{\quad C_{\mathbb R}\quad}&
+ (C_{\mathbb R}E,\cd)
+\end{array}
+\]
+The downward arrow on the right includes the identification in the following theorem.
+
+\begin{theorem}[Completion and measurement]\label{thm:square}
+The square commutes by a unique isometry fixing $E$. From real balls to rulers it is restriction. In the other direction it is Generation, explicitly
+\[
+ \ball p a\in x^{\mathbb R}
+ \quad\Longleftrightarrow\quad
+ p\in x_s\text{ for every }s\in L\text{ with }\lambda(s)>a.
+\]
+\end{theorem}
+\begin{proof}
+Apply Change of base with all centers retained inside the real-ball space. The resulting bijection preserves all the retained sweeps, so Recovery gives equality of the two metrics. The formula follows by Closed and density of the lengths. Roots correspond and are dense, proving uniqueness.
+\end{proof}
+
+Thus any dense set of centers in a metric space and any additive supply of arbitrarily short positive lengths suffice. Even a supply not closed under addition can be used as a list of observations if it is dense in the lengths. The displayed formula recovers all the balls from that list. To use concatenation directly we include the finite sums. For example, the isolated markings $1,1/2,1/4,\ldots$ alone do not distinguish distances $3/5$ and $4/5$. Their finite sums do.
+
+\section{Computing distances from families}\label{sec:distance}
+
+Use real balls from now on, writing $c_A,r_A$ for the center and radius of $A$. By the square we may calculate from a generating family using just the available rulers, with their calibrated lengths. In particular Theorem~\ref{thm:balls-are-balls} now reads
+\[
+       \ball p r\in x\quad\Longleftrightarrow\quad \cd(\qrel p,x)\le r .
+\]
+For balls $A,B$ put
+\[
+ \gap A B=\max\{0,d(c_A,c_B)-r_A-r_B\},\qquad
+ \spn A B=d(c_A,c_B)+r_A+r_B .
+\]
+Call these the \textbf{gap} and \textbf{span}. Both refer to the data of the balls, even when the traces happen to coincide.
+
+\begin{lemma}\label{lem:distance}
+If $\mathcal F,\mathcal G$ generate $x,y$, respectively, then
+\[
+ \cd(x,y)=\sup_{A\in\mathcal F,B\in\mathcal G}\gap A B
+         =\inf_{A\in\mathcal F,B\in\mathcal G}\spn A B .
+\]
+\end{lemma}
+\begin{proof}
+The trip test gives the lower bound. Going by the two roots gives the upper bound. Their difference is at most $2(r_A+r_B)$, arbitrarily small.
+\end{proof}
+
+\subsection{The radius function and one-point extensions}
+
+Put $\rad(p)=\cd(\qrel p,x)$. This is the least accepted real radius at $p$. Taking the zero ball at $p$ in the lemma gives, from any fine family generating $x$,
+\[
+ \rad(p)=\inf_{\ball q s\in\mathcal F}(d(p,q)+s)
+        =\sup_{\ball q s\in\mathcal F}\max\{0,d(p,q)-s\}.
+\]
+In particular one need never first list all the accepted balls.
+
+\begin{proposition}[Locations]\label{prop:location}
+Locating families correspond bijectively to functions $\rho:E\to[0,\infty)$ satisfying
+\[
+ |\rho(p)-\rho(q)|\le d(p,q)\le\rho(p)+\rho(q),
+ \qquad \inf_{p\in E}\rho(p)=0.
+\]
+The inverse accepts $\ball p r$ exactly when $\rho(p)\le r$. Furthermore
+\[
+               \cd(x,y)=\sup_{p\in E}|\rad(p)-\rad[y](p)|.
+\]
+\end{proposition}
+\begin{proof}
+The inequalities are the two triangle inequalities involving the distinguished point, and the infimum expresses density. Conversely the first inequality gives Consistency, the second gives Meeting and the infimum gives arbitrarily small members. Closed is immediate. The supremum is bounded above by $\cd(x,y)$, and is at least $\cd(x,y)-2\rad(p)$ for each $p$, by going through $\qrel p$.
+\end{proof}
+
+Without the infimum condition these are the usual Kat\v etov functions for one-point extensions \cite{melleray}. With it they are Richman's locations \cite[Section~5]{richman2000}. For example the function on a two-point space with both values $1/2$ describes the midpoint considered earlier. A different extension, assigning both values $1$, satisfies the very same triangle tests. Neither function has infimum zero.
+
+\subsection{Sequences and choice}
+
+A Cauchy sequence $(p_n)$ determines a fine family without selecting a subsequence. Put $t_n=\sup_{m\ge n} d(p_n,p_m)$. These numbers are finite and tend to zero. Any two balls $\ball{p_n}{t_n}$ meet at the later center. Their generated point is the limit in the completion. Conversely if a sequence tends to $x$, this same family generates $x$, since $\cd(\qrel{p_n},x)\le t_n$ by passing to the limit in the tail.
 
 \begin{theorem}\label{thm:cauchy}
     Let $M$ be a metric space.
     \begin{enumerate}[label=(\alph*)]
         \item If $M$ is complete, then every Cauchy sequence in $M$ converges.
-        \item If every Cauchy sequence in $M$ converges, then $M$ is complete.
+        \item Assuming countable choice, if every Cauchy sequence in $M$ converges, then $M$ is complete.
     \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-    (a) Let $(p_n)$ be a Cauchy sequence and form the fine family of balls $\ball{p_n}{t_n}$ of Section~\ref{sec:fine}. By Proposition~\ref{prop:complete-fine} there is a point $z$ in all of them, so $d(p_n, z) \leq t_n$, and $t_n$ tends to $0$.
+    (a) Let $(p_n)$ be a Cauchy sequence and form the fine family of balls $\ball{p_n}{t_n}$. By Proposition~\ref{prop:complete-fine} there is a point $z$ in all of them, so $d(p_n, z) \leq t_n$, and $t_n$ tends to $0$.
 
     (b) Let $x$ be a locating family of $M$. For each $n \geq 1$, choose an $x$-ball $\ball{c_n}{r_n}$ with $r_n < 1/n$. By Meeting, $d(c_n, c_m) \leq r_n + r_m$, so $(c_n)$ is a Cauchy sequence. Let $z$ be its limit. Letting $m$ tend to infinity gives $d(c_n, z) \leq r_n$. For any $x$-ball $\ball{c}{r}$,
     \[ d(c, z) \leq d(c, c_n) + d(c_n, z) \leq (r + r_n) + r_n, \]
     and so $d(c,z) \leq r$. Thus $z$ is in every $x$-ball, and $x$ is rooted at $z$ by Proposition~\ref{prop:rooted}.
 \end{proof}
 
-Part (a) involves no choices: a Cauchy sequence determines its fine family. Part (b) chooses one ball for each $n$ from among many, which is an instance of countable choice. This is the price of describing a point by a sequence when it is given by a family. The same contrast holds for the constructions themselves. A point of $\cE$ is one locating family, and equality of points is equality of sets. In the completion by Cauchy sequences, a point is an equivalence class, and working with it means choosing representatives.
+The first direction uses all the tail bounds and involves no choices. The reverse argument selects a ball for each positive integer. The construction and completeness proof of Section~\ref{sec:completion} avoid this selection.
 
 \section{Extending Maps and Uniqueness}\label{sec:maps}
 
-Let $(E, d)$ and $(M, d_M)$ be metric spaces, and let $f \colon E \to M$ be Lipschitz with constant $K \geq 0$: $d_M(f(p), f(q)) \leq K\, d(p,q)$. For $x \in \cE$, let $f[x]$ be the set of balls $\ball{f(c)}{Kr}$ of $M$ with $\ball{c}{r}$ an $x$-ball. If $\ball{c}{r}$ and $\ball{c'}{r'}$ are $x$-balls, then
+Let $(E, d)$ and $(M, d_M)$ be metric spaces, and let $f \colon E \to M$ be Lipschitz with constant $K \geq 0$, so $d_M(f(p), f(q)) \leq K\, d(p,q)$. For $x \in \cE$, let $f[x]$ be the set of balls $\ball{f(c)}{Kr}$ of $M$ with $\ball{c}{r}$ an $x$-ball. If $\ball{c}{r}$ and $\ball{c'}{r'}$ are $x$-balls, then
 \[ d_M(f(c), f(c')) \leq K\, d(c,c') \leq Kr + Kr', \]
 so the members of $f[x]$ pairwise meet, and their radii are arbitrarily small. So $f[x]$ is a fine family of $M$. The \textbf{extension} of $f$ is the map $\overline{f} \colon \cE \to \overline{M}$ that sends $x$ to the locating family generated by $f[x]$.
 
@@ -331,7 +479,7 @@ so the members of $f[x]$ pairwise meet, and their radii are arbitrarily small. S
     (b) and (d). Let $A$ be an $x$-ball and $B$ a $y$-ball, with images $A' = \ball{f(c_A)}{K r_A}$ and $B' = \ball{f(c_B)}{K r_B}$, which are balls of $\overline{f}(x)$ and $\overline{f}(y)$. Then $\spn{A'}{B'} \leq K \spn{A}{B}$, so $\cd(\overline{f}(x), \overline{f}(y)) \leq K \spn{A}{B}$, and taking the infimum gives the Lipschitz bound. If $f$ is an isometry, take $K=1$ in the construction. By uniqueness this gives the same extension, and $\gap{A'}{B'} = \gap{A}{B}$, so by Lemma~\ref{lem:distance}, $\cd(\overline{f}(x), \overline{f}(y)) \geq \gap{A}{B}$ for all such pairs and hence $\cd(\overline{f}(x), \overline{f}(y)) \geq \cd(x,y)$. Two continuous maps that agree on the dense set of rooted families agree everywhere.
 \end{proof}
 
-The preceding theorem uses a Lipschitz bound to keep the radii explicit. A uniformly continuous map is handled in the same way, using balls $\ball{f(c)}{\varepsilon}$ for those $x$-balls $\ball{c}{r}$ such that $d(p,q) \leq 2r$ implies $d_M(f(p), f(q)) \leq \varepsilon$.
+The preceding theorem uses a Lipschitz bound to keep the radii explicit. For a uniformly continuous map use all balls $\ball{f(c)}{\varepsilon}$ for those $x$-balls $\ball{c}{r}$ such that $d(p,q) \leq 2r$ implies $d_M(f(p), f(q)) \leq \varepsilon$ for all $p,q$. Of two input balls the larger radius supplies this bound for the two centers, so the output balls meet. Uniform continuity supplies arbitrarily small output radii. This extension is itself uniformly continuous. Given $\varepsilon>0$, take $\delta>0$ controlling the old images to within $\varepsilon/3$. For two new points at distance less than $\delta/3$, take input balls of radii less than $\delta/3$ about old centers. These centers are within $\delta$ of each other, and their images approximate the extended values within $\varepsilon/3$ by the construction.
 
 \begin{proposition}[Local extension with exceptions at old points]\label{prop:local-extension}
 Let $f:E\to M$ be arbitrary and choose $A\subseteq E$. At each $x\in\cE$ other than roots of elements of $A$ require the following. Given $\varepsilon>0$ there is $\delta>0$ such that
@@ -345,9 +493,9 @@ This is necessary and sufficient for an extension to $\overline M$ continuous at
 \begin{proof}
 By Theorem~\ref{thm:balls-are-balls} the centers in the test are precisely the old points at distance less than $\delta$ from $x$. Continuity at $x$ puts their images within $\varepsilon/2$ of the extended value for sufficiently small $\delta$. The triangle inequality gives necessity.
 
-For sufficiency, use every pair $\varepsilon,\delta$ satisfying the test. For each such pair take the balls of radius $\varepsilon$ about the images of all such centers. These balls meet pairwise since a center from the smaller input neighborhood supplies an image in both. They form a fine family, determining a point by Theorem~\ref{thm:generation}. At an old point it is the prescribed value because the point itself is an available center. At excluded roots prescribe the old value directly.
+For sufficiency, use every pair $\varepsilon,\delta$ satisfying the test. For each such pair take the balls of radius $\varepsilon$ about the images of all such centers. These balls meet pairwise since a center from the smaller input neighborhood supplies an image in both. They form a fine family, determining a point by Theorem~\ref{thm:generation}. At a tested old point it is the prescribed value because the point itself is an available center. At excluded roots prescribe the old value directly.
 
-For continuity at a tested point $x$, fix a successful pair $\varepsilon,\delta$ and take $y$ within $\delta/2$ of $x$. If $y$ is new, take an old center within $\delta/2$ of $y$ whose image is within $\varepsilon$ of the constructed value at $y$, by its defining family. If old, use $y$ itself. This image is also within $\varepsilon$ of the value at $x$. Thus the two extended values are at distance at most $2\varepsilon$, and $\varepsilon$ was arbitrary. Uniqueness follows by density at the tested points and the prescription at the others.
+For continuity at a tested point $x$, fix a successful pair $\varepsilon,\delta$ and take $y$ at distance less than $\delta/2$ from $x$. If $y$ is new, take an old center at distance less than $\delta/2$ from $y$ whose image is within $\varepsilon$ of the constructed value at $y$. Indeed, intersect the $\delta/2$ neighborhood with the input neighborhood of a successful test at $y$ of output radius $\varepsilon$ and use density. If old, use $y$ itself. This image is also within $\varepsilon$ of the value at $x$. Thus the two extended values are at distance at most $2\varepsilon$, and $\varepsilon$ was arbitrary. Uniqueness follows by density at the tested points and the prescription at the others.
 \end{proof}
 
 For $A=\varnothing$ this gives continuous extension without a global modulus. Squaring on $\mathbb Q$ is an example. For $A=E=\mathbb Q$ it is the compatibility criterion of \Dref{} for rational-valued functions, with the step at zero allowed. What matters here is control of all nearby centers. Two accepted balls need not share an old point at which to compare two proposed outputs.
@@ -357,10 +505,80 @@ For $A=\varnothing$ this gives continuous extension without a global modulus. Sq
 \end{theorem}
 
 \begin{proof}
-    Since $M$ is complete, $u \mapsto \qrel{u}$ is an isometry of $M$ onto $\overline{M}$; let $j(x)$ be the root of $\overline{i}(x)$. By Theorem~\ref{thm:extension}, $j$ is an isometry with $j(\qrel{p}) = i(p)$, and it is unique because it is continuous and determined on a dense set. To see that it is onto, let $u \in M$, and let $\mathcal{F}$ be the set of balls $\ball{c}{r}$ of $E$ with $d_M(i(c), u) \leq r$. Its members pairwise meet since $d(c,c') = d_M(i(c), i(c')) \leq r + r'$, and it has members of arbitrarily small radius because the image of $i$ is dense. So $\mathcal{F}$ is a fine family; let $x = x_{\mathcal{F}}$. By Theorem~\ref{thm:extension}(c), $\overline{i}(x)$ is generated by the balls $\ball{i(c)}{r}$ with $\ball{c}{r} \in \mathcal{F}$, and $u$ is in all of them. So $\overline{i}(x) = \qrel{u}$ by Corollary~\ref{cor:generation}(e), and $j(x) = u$.
+    Since $M$ is complete, $u \mapsto \qrel{u}$ is an isometry of $M$ onto $\overline{M}$. Let $j(x)$ be the root of $\overline{i}(x)$. By Theorem~\ref{thm:extension}, $j$ is an isometry with $j(\qrel{p}) = i(p)$, and it is unique because it is continuous and determined on a dense set. To see that it is onto, let $u \in M$, and let $\mathcal{F}$ be the set of balls $\ball{c}{r}$ of $E$ with $d_M(i(c), u) \leq r$. Its members pairwise meet since $d(c,c') = d_M(i(c), i(c')) \leq r + r'$, and it has members of arbitrarily small radius because the image of $i$ is dense. So $\mathcal{F}$ is a fine family. Let $x = x_{\mathcal{F}}$. By Theorem~\ref{thm:extension}(c), $\overline{i}(x)$ is generated by the balls $\ball{i(c)}{r}$ with $\ball{c}{r} \in \mathcal{F}$, and $u$ is in all of them. So $\overline{i}(x) = \qrel{u}$ by Corollary~\ref{cor:generation}(e), and $j(x) = u$.
 \end{proof}
 
-By Theorem~\ref{thm:cauchy}, the completion by equivalence classes of Cauchy sequences is complete in the present sense, so it is isometric to $\cE$ by this theorem. The isometry sends the class of $(p_n)$ to the locating family generated by the balls $\ball{p_n}{t_n}$.
+With countable choice the usual completion by equivalence classes of Cauchy sequences is sequentially complete, hence complete by Theorem~\ref{thm:cauchy}. It follows that it is isometric to $\cE$. The isometry sends the class of $(p_n)$ to the locating family generated by the balls $\ball{p_n}{t_n}$.
+
+
+\section{When do two measurements give the same completion?}\label{sec:compare}
+
+Change of base allows us to vary which measurements we record. What if the measurements themselves change? Put two systems $(L,S)$ and $(K,T)$ on the same set $E$, with completions $X,Y$. We always ask for a comparison carrying each old point to itself. Without this stipulation even a permutation of the old points can obscure what has happened to a particular missing point.
+
+For $x\in X$ use $x_r\subseteq E$ as before, and for $y\in Y$ write $y_s$ for its corresponding sets. These are the possible old centers at the indicated accuracies. They are nonempty at every positive radius. Say that $x$ \textbf{refines} $y$ if
+\begin{equation}\label{eq:refine}
+       \text{for every }s>0\text{ in }K
+       \text{ there is }r>0\text{ in }L\text{ with }x_r\subseteq y_s .
+\end{equation}
+We can test for the existence of $y$ using just the old $T$-sweeps.
+
+\begin{theorem}[Comparison]\label{thm:compare}
+The following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item The identity on $E$ extends continuously from $X$ to $Y$.
+\item Every $x\in X$ refines some $y\in Y$.
+\item For every $x\in X$ and $s>0$ in $K$ there is $r>0$ in $L$ such that
+\[
+                p,q\in x_r\quad\Longrightarrow\quad q\in T(p,s).
+\]
+\end{enumerate}
+The $y$ in (b) is unique and is the value of the extension. Thus the completions are homeomorphic over $E$ exactly when (c) holds in both directions, equivalently when their families match by mutual refinement.
+\end{theorem}
+\begin{proof}
+By the completed sweep theorem $x_r$ is precisely the trace on $E$ of the closed sweep about $x$. Positive sweeps are a neighborhood base by calibration. Thus (a) gives (b). Given (b), use a positive ruler $t$ with $t+t<s$ and take $x_r\subseteq y_t$. Meeting gives (c).
+
+For (c) take every successful pair $r,s$ and form all the target balls $\ball p s$ with $p\in x_r$. Any two have a common old point, since the smaller of the two source sweeps supplies a center lying in both target balls. The radii are arbitrarily small. Generate $y$ from these balls. We get $x_r\subseteq y_s$ for each successful pair. If $x$ refines both $y$ and $z$, then for every $t>0$ some nonempty $x_r$ lies in $y_t\cap z_t$. Hence $y,z$ are within $t+t$ for all $t>0$ and coincide.
+
+This construction is Proposition~\ref{prop:local-extension} for the identity with no exceptions, using available closed radii. To see continuity directly, fix $s>0$ and take $t+t<s$. Find $r>0$ with $x_r\subseteq y_t$. For $u+u<r$, $u>0$, let $x'$ lie within $u$ of $x$ and have value $y'$. There is an old $p$ in $x'_u\cap y'_t$ by refinement at $x'$. Then $p\in x_r\subseteq y_t$, so $y'$ lies within $s$ of $y$. At a root the old center itself belongs to every source sweep, forcing the old value.
+
+The two continuous extensions when both exist are inverse by density.
+\end{proof}
+
+There are two stronger tests.
+\begin{enumerate}
+\item A \textbf{uniform homeomorphism} over $E$ exists exactly when in both directions
+\[
+ \forall s>0\ \exists r>0\ \forall p\in E,\qquad S(p,r)\subseteq T(p,s).
+\]
+Necessity follows by restriction. For sufficiency this uniform bound gives (c) by fitting two copies into $r$. For the extended map, choose a target ruler $t$ with $t+t+t<s$, find its uniform source bound $r$, and take $u+u+u<r$, $u>0$. For two source points within $u$, use refinement to approximate each by an old point within $u$ in the source and $t$ in the target. The old points are within $r$, so the target points are within $t+t+t$.
+\item After fixing units, an \textbf{isometry} over $E$ exists exactly when the two infima of successful lengths agree for each pair in $E$. This follows by restriction and Theorem~\ref{thm:extension}. With the same calibrated rulers this just says that the sweeps agree, by Recovery.
+\end{enumerate}
+
+With countable choice the homeomorphism test also says that the same sequences are Cauchy. Indeed a continuous extension takes each converging sequence in the first completion to a converging one in the second. If (c) fails at $x,s$, choose pairs in $x_{r_n}$ violating the test with calibrated $r_n$ tending to zero. Interleave the pairs. The sequence converges to $x$ in the first completion and fails to be Cauchy in the second.
+
+\subsection{Examples}
+
+\emph{Joining the ends or losing them.} Take $E=(0,1)$ with the three distances
+\[
+ \begin{aligned}
+ d(p,q)&=|p-q|,\\
+ d_c(p,q)&=\min\{|p-q|,1-|p-q|\},\\
+ d_\ell(p,q)&=|\ell(p)-\ell(q)|,\qquad \ell(p)=\log(p/(1-p)).
+ \end{aligned}
+\]
+All three give the usual topology on $E$. The first adds two endpoints. The second is arc distance on a circle of circumference one with a point removed, so adds just one. The third makes $E$ isometric to the complete real line and adds none. For the circle's missing point every small sweep contains points close to both ends. Their $d$-distances approach one. This is exactly the failure of (c) in the direction from the circle to the interval. In the other direction $d_c\le d$, and the extension identifies the endpoints. For $d_\ell$ even one end of the interval has unbounded image in every neighborhood.
+
+\emph{The same points with different uniform behavior.} On $\mathbb Q$ compare $|p-q|$ and $|p^3-q^3|$. The cube and its inverse extend continuously on the real line, so after identifying the old points both completions are homeomorphic. Yet $n$ and $n+1/n$ approach each other in the first distance and move apart in the second. There is no uniform homeomorphism fixing the rationals. For a uniform homeomorphism which is no isometry take $d$ and $\min\{1,d\}$ on the same line.
+
+\emph{Even unique overlap can fail.} One might try matching $x$ and $y$ by asking only that $x_r\cap y_s$ be nonempty for every $r,s>0$. Here is a case where this gives a bijection and still fails. Let $E$ consist of distinct $a_n,b_n$ for $n\ge1$. Give it two metrics pulled back from the real line by the placements
+\[
+ \begin{array}{c|cc}
+        & a_n & b_n\\ \hline
+ \text{first}&1/(2n)&1/(2n+1)\\
+ \text{second}&1/(2n)&n+1
+ \end{array}
+\]
+Every old point is isolated in both spaces. Each adds only zero. The two zeros overlap at arbitrarily short rulers by way of the $a_n$, and no other matching is possible. But $b_n$ approaches zero only in the first space. Refinement fails there. Mere overlap can miss an entire way of approaching the proposed point.
 
 \section{The Contraction Mapping Theorem}\label{sec:contraction}
 
@@ -384,7 +602,7 @@ For $p \in E$, let $m_p = d(p, f(p))$, and let $\mathcal{F}_f$ be the set of bal
 
     So $\mathcal{F}_f$ is a fine family. Let $z$ be the locating family it generates.
 
-    \emph{$\overline{f}(z) = z$.} By Theorem~\ref{thm:extension}, $\overline{f}(z)$ is generated by the balls $\ball{f(c)}{kr}$ with $\ball{c}{r}$ a $z$-ball. By Corollary~\ref{cor:generation}(c), it suffices to show that each of these meets each member $\ball{p}{\frac{m_p}{1-k}}$ of $\mathcal{F}_f$. Both $\ball{c}{r}$ and $\ball{p}{\frac{m_p}{1-k}}$ are $z$-balls, so they meet: $d(c,p) \leq r + \frac{m_p}{1-k}$. Then
+    \emph{$\overline{f}(z) = z$.} By Theorem~\ref{thm:extension}, $\overline{f}(z)$ is generated by the balls $\ball{f(c)}{kr}$ with $\ball{c}{r}$ a $z$-ball. By Corollary~\ref{cor:generation}(c), it suffices to show that each of these meets each member $\ball{p}{\frac{m_p}{1-k}}$ of $\mathcal{F}_f$. Both $\ball{c}{r}$ and $\ball{p}{\frac{m_p}{1-k}}$ are $z$-balls, so Meeting gives $d(c,p) \leq r + \frac{m_p}{1-k}$. Then
     \[ d(f(c), p) \leq d(f(c), f(p)) + d(f(p), p) \leq k\, d(c,p) + m_p \leq kr + \frac{k\, m_p}{1-k} + m_p = kr + \frac{m_p}{1-k}. \]
 
     \emph{Uniqueness.} If $\overline{f}(y) = y$, then $\cd(z,y) = \cd(\overline{f}(z), \overline{f}(y)) \leq k\, \cd(z,y)$ by Theorem~\ref{thm:extension}(b), so $\cd(z,y) = 0$.
@@ -394,11 +612,11 @@ For $p \in E$, let $m_p = d(p, f(p))$, and let $\mathcal{F}_f$ be the set of bal
     If $E$ is complete, $z = \qrel{u}$ for some $u \in E$, and $\qrel{u} = \overline{f}(\qrel{u}) = \qrel{f(u)}$ gives $f(u) = u$. A fixed point $v$ of $f$ gives the fixed point $\qrel{v}$ of $\overline{f}$, so $v = u$.
 \end{proof}
 
-The radius $\frac{m_p}{1-k}$ is the familiar a posteriori error bound: a point that $f$ moves by $m_p$ is within $\frac{m_p}{1-k}$ of the fixed point. The proof shows that this bound is the whole content of the theorem. The bounds for different points are consistent with each other, which is the first inequality, and they can be made small, which is the second. Iteration appears only as the means to find small members of the family. If $k = 0$, the map is constant and the family contains the ball of radius $0$ about its value.
+The radius $\frac{m_p}{1-k}$ is the familiar a posteriori error bound. A point that $f$ moves by $m_p$ is within $\frac{m_p}{1-k}$ of the fixed point. The proof shows that this bound is the whole content of the theorem. The bounds for different points are consistent with each other, which is the first inequality, and they can be made small, which is the second. Iteration appears only as the means to find small members of the family. If $k = 0$, the map is constant and the family contains the ball of radius $0$ about its value.
 
 \section{Covering and Queries}\label{sec:covering}
 
-In \Dref{}, the Separation property says that a point strictly inside an $x$-interval splits it into two intervals, of which exactly one is an $x$-interval unless the point is the root. Applied to the midpoint, it trades an $x$-interval for one of half the length, so Shrinking with $s = \frac{1}{2}$ is a consequence there and not an axiom. A point does not split a ball, and Shrinking keeps only the conclusion: there is a smaller $x$-ball, with no indication of where to look for it. What restores the search is covering a ball by finitely many smaller ones.
+In \Dref{}, the Separation property says that a point strictly inside an $x$-interval splits it into two intervals, of which exactly one is an $x$-interval unless the point is the root. Applied to the midpoint, it trades an $x$-interval for one of half the length, so Shrinking follows from Separation there. In a general space Shrinking provides a shorter estimate for a positive radius but gives no indication of where to look for it. What restores the search is covering a ball by finitely many smaller ones.
 
 A finite set $a_1, \ldots, a_n$ of points of $E$ is an \textbf{$\varepsilon$-net} for a ball $A$ if every point in $A$ is within distance $\varepsilon$ of some $a_i$.
 
@@ -426,11 +644,11 @@ Thus Separation here requires a cover of a slightly larger ball. For example let
 
 \subsection{Oracles}
 
-A locating family classifies every ball. As with real numbers, this can ask for too much: deciding whether $\ball{c}{r}$ is an $x$-ball when the distance from $c$ to the point is exactly $r$ is the same kind of question as deciding whether a real number equals a given rational. The paper \Oref{} treats this for real numbers by attaching a tolerance to each question. The same device works here, and a short account is given to show how the pieces fit.
+A locating family classifies every ball. As with real numbers, this can ask for too much. Deciding whether $\ball{c}{r}$ is an $x$-ball when the distance from $c$ to the point is exactly $r$ is the same kind of question as deciding whether a real number equals a given rational. The paper \Oref{} treats this for real numbers by attaching a tolerance to each question. The same device works here, and a short account is given to show how the pieces fit.
 
 An \textbf{oracle} for a locating family $x$ is a procedure $R$ that takes a ball $\ball{c}{r}$ and a tolerance $\delta > 0$ and returns $1$ or $0$ such that
 \begin{itemize}
-    \item if $R(\ball{c}{r}, \delta)$ returns $1$, then $\ball{c}{r + \delta}$ is an $x$-ball;
+    \item if $R(\ball{c}{r}, \delta)$ returns $1$, then $\ball{c}{r + \delta}$ is an $x$-ball.
     \item if $R(\ball{c}{r}, \delta)$ returns $0$, then $\ball{c}{r}$ is not an $x$-ball.
 \end{itemize}
 For every input at least one of the two answers is allowed, since if $\ball{c}{r}$ is an $x$-ball then so is $\ball{c}{r + \delta}$. When $r < \rad(c) \leq r + \delta$ both answers are allowed, and this is where the oracle is spared an undecidable question. An oracle amounts to the ability to compute each distance $\rad(c)$ to within any tolerance.
@@ -445,23 +663,71 @@ For every input at least one of the two answers is allowed, since if $\ball{c}{r
 
 So in a space with finitely covered balls and computable nets, an oracle and one $x$-ball are enough to produce $x$-balls of any desired radius with finitely many queries. This is the counterpart of bisection.
 
-\section{Related Constructions}\label{sec:related}
 
-\emph{Cauchy sequences.} The standard completion takes equivalence classes of Cauchy sequences. Theorem~\ref{thm:unique} shows the result is the same space. The differences are those discussed after Theorem~\ref{thm:cauchy}: one object per point in place of a class, no indexing, and no choice of representatives. The balls $\ball{p_n}{t_n}$ attached to a Cauchy sequence carry what the sequence leaves implicit, namely how close each term is known to be to the limit.
+\subsection{If there is a shortest positive ruler}
 
-\emph{Locations.} Richman \cite{richman2008} defines the completion as the set of functions satisfying the conditions of Lemma~\ref{lem:radius}, with the supremum distance, and develops it constructively. Proposition~\ref{prop:location} shows that locating families are the same objects. What the present account adds is the description by balls, the generation of a point by any fine family, with the two formulas for the radius function in Theorem~\ref{thm:generation}, and the use of fine families to compare and to compute.
+There are two distinct experiments here. Suppose first that the least positive ruler is $h$ and we retain Closed at zero and Zero. Then
+\[
+                  \{p\}=S(p,0)=S(p,h).
+\]
+An extension in which every positive sweep reaches an old point cannot add a point, since its $h$-sweep would contain only itself. Likewise, on an additive real scale with shortest positive ruler $h$, Existence and Shrinking force a zero ball by the lower-bound argument of Lemma~\ref{lem:fine}. On a scale with successive markings Closed at \emph{every} marking would even identify successive sweeps. This is a reason to distinguish ideal rulers from limitations of an instrument.
 
-\emph{Formal balls.} Pairs of a center and a radius, ordered by the relation called enclosing here, were introduced by Weihrauch and Schreier \cite{weihrauchschreier1981} and studied by Edalat and Heckmann \cite{edalatheckmann1998} as a computational model for metric spaces. There a point of the completion appears as the limit of a chain of balls, each enclosing the next, with radii tending to $0$. Such a chain is a fine family, and the locating family it generates is the set of all balls that enclose members of the chain up to arbitrarily small enlargement.
+Suppose instead that we record coincidence separately and can observe only real sweeps of radii at least $h$. For distinct $p,q$ the measurements give exactly $\max\{h,d(p,q)\}$ by taking the infimum of the successful lengths on that list. All separations at most $h$ have the same record. If one uses this truncated value off the diagonal and zero on the diagonal one gets a complete, uniformly discrete metric. The triangle inequality follows from that for $d$ and the lower bound $h$ on nonzero distances.
 
-\emph{Filters.} Bourbaki \cite{bourbaki} completes a uniform space with minimal Cauchy filters. A locating family is not a filter of subsets of $E$, since its members are balls as data, but it plays the same role: a canonical, maximal object in place of an equivalence class. Maximality here is Corollary~\ref{cor:generation}(b).
+The original completion cannot in general be recovered. On $(0,1)$ compare $|p-q|$ with $\min\{1,d_\ell(p,q)\}$ from Section~\ref{sec:compare}. At resolution $h=1$ all the recorded positive sweeps are the whole set and the zero answers agree. One metric adds two points. The other is complete, since truncating at $1$ leaves the small sweeps unchanged. A coarse oracle as in \Oref{} likewise leaves information unresolved, though a tolerance on an answer and a lower bound on the radii we can ask about are different restrictions.
 
-\emph{Relations.} For $E = \mathbb{Q}$, a locating family restricted to balls of rational radius is a rational betweenness relation of \Dref{}, and every relation arises this way. The two theories differ in what is assumed. In the linear case, Separation is an axiom and fineness is the theorem that bisection works in an Archimedean field. In the metric case, Shrinking is an axiom and the Covering property is the theorem. The linear theory also allows bracketing families that are not fine, because pairwise intersecting intervals behave better than pairwise meeting balls.
+\section{Related constructions}\label{sec:related}
 
-Several directions are left open. Locating families without Shrinking describe objects larger than points; with a bound on the radii they are the natural form of information at a fixed resolution, which is the subject of the coarse oracles of \Oref{}. Replacing the distance by a uniform structure requires replacing radii by entourages, and it is not clear what replaces the Closed property. Compactifications add points that no small ball contains, and need a different notion of small.
+\subsection{Richman, regular families and locations}
+
+There are two especially close comparisons with Richman. In \cite[Section~2]{richman2008} the notation $d(p,q)\le r$ denotes a relation indexed by a nonnegative rational $r$. Reading this as $q\in S(p,r)$ gives the rational-ruler case of our axioms. His upper continuity gives Closed and enlargement, and conversely. His distinction between a premetric and a metric with located distances is important constructively. Our infimum argument is classical.
+
+A regular family in that paper has a nonempty set $A_r$ at each \emph{positive} rational radius and satisfies Meeting. Two families are equivalent by the cross-meeting test of Corollary~\ref{cor:generation}(c). Richman takes equivalence classes and then explicitly gives each class a largest representative. Its $r$-th set is the set of old points within $r$ of the class. By Theorem~\ref{thm:balls-are-balls} this is exactly $x_r$.
+
+There is no difficulty passing from sparse data to the regular-family formulation. Given a fine family of rational balls put
+\[
+ A_r=\{p:\ball p t\in\mathcal F\text{ for some }t\le r\},
+ \qquad r\in\mathbb Q_{>0}.
+\]
+These sets are nonempty and satisfy Meeting. A ball meeting the original family meets all the enlarged balls, and the converse follows by Closed, including for original zero balls. Thus Richman's largest representative already gives the substance of Generation here. Quintero and Uzc\'ategui \cite[Theorem~3.5]{quintero} compare completion by regular families with completion by Cauchy families of subsets.
+
+For a metric already given, Richman \cite[Section~5]{richman2000} uses the functions of Proposition~\ref{prop:location} with the supremum distance. On p.~224 he attributes to Gabriel Stolzenberg's 1988 preprint \emph{Sets as limits} just the approximation data we call a fine family, including the sum-of-errors inequality. This attribution concerns the input to Generation. Our source for the preprint is Richman's account.
+
+There is also a direct axiomatization very close to ours in the Agda Unimath library \cite{unimathfilters}. For positive rational radii its properness gives a center at each radius, its saturation gives Closed, and its two locality rules give Meeting and transport of centers. Enlargement follows by transport at the same center. Conversely our five rules imply those conditions. In the separated case the zero layer is recovered by intersection. Thus neither canonical representatives nor direct conditions on positive rational layers are peculiar to this presentation. Our order of development comes from asking which answers extend the original sweeps by one point.
+
+\subsection{Vickers and the boundary of a ball}
+
+For the order on formal balls see Weihrauch and Schreier \cite{weihrauchschreier1981} and Edalat and Heckmann \cite{edalatheckmann1998}. Vickers \cite[Sections~4 and~6]{vickers} studies localic completion for generalized metric spaces. We compare only the ordinary symmetric case at the level of points. Write $B^\circ(p,r)$ for his formal open ball with positive rational radius. Strict refinement of $B^\circ(p,r)$ by $B^\circ(q,s)$ means
+\[
+                           d(p,q)+s<r .
+\]
+In his Lemma~6.1 a Cauchy rounded upper set is a filter exactly when pairs satisfy $d(p,q)<r+s$. Here the set has arbitrarily small members, passes to strictly enclosing balls and supplies a strict refinement of each member. His Theorem~6.3 identifies these filters classically with points of the usual completion.
+
+Here is a direct translation. From a locating family $x$ form
+\[
+ U_x=\{B^\circ(p,r):\ball p t\in x\text{ for some rational }0\le t<r\}.
+\]
+From a Cauchy filter $U$ accept $\ball p t$ precisely when $B^\circ(p,r)\in U$ for every rational $r>t$. These operations are inverse.
+
+\begin{proof}
+The first set consists exactly of the strict bounds $\rad(p)<r$. These give arbitrarily small members, upward closure, strict refinement by decreasing the radius, and strict pairwise meeting. Conversely use the data of all members of $U$ as closed balls. They form a fine family and generate $x$. Each member of $U$ has a strict refinement in $U$, so its bound on $\rad$ is strict. If $\rad(p)<r$, choose $B^\circ(q,s)\in U$ so small that $\rad(p)+2s<r$. Then $d(p,q)+s\le\rad(p)+2s<r$, giving $B^\circ(p,r)\in U$. This proves $U=U_x$. The intersection of all larger strict tests recovers each closed test.
+\end{proof}
+
+This also gives the open counterpart of Generation. For any fine family $\mathcal F$ generating $x$,
+\[
+ B^\circ(p,r)\in U_x
+ \quad\Longleftrightarrow\quad
+ d(p,q)+s<r\ \text{for some }\ball q s\in\mathcal F,
+\]
+by the infimum formula for $\rad$. It is useful to distinguish this consequence from the statement of Vickers' Theorem~6.3. In particular a fine list of strict tests generates a filter containing that list exactly when each listed test strictly encloses some test on the list. The open formula needs one witness with room to spare. The inclusive formula asks for meeting with every member.
+
+Why does this matter? On the real line the open intervals $(0,1/n)$ pairwise intersect and shrink arbitrarily, yet no point belongs to them all. Used as closed data their centers and radii generate zero. No filter of the indicated open balls can contain the original list, since every interval misses zero. Similarly, for $f(p)=kp$ on the line with $0<k<1$ the bound in Theorem~\ref{thm:contraction} is exactly $|p|$. Every one of those balls has the fixed point on its boundary. The inclusive test accepts every estimate as written, including the zero ball. The open description recovers the same point by allowing a positive excess.
+
+\subsection{Returning to intervals}
+
+On the rational line with rational rulers, $\ball p r$ amounts to the interval $[p-r,p+r]$, and every rational interval arises this way. Meeting is ordinary intersection. The zero ruler gives the singleton interval. Thus the accepted balls give exactly the rational betweenness relations of \Dref{}, by the real-number correspondence there and Theorem~\ref{thm:square}. On the line one can split an interval at a rational point and use the order to find a smaller interval. In a general space even the two-point example prevents such a split. The part of that operation needed for completion is precisely the ability to get an arbitrarily short estimate.
 
 \medskip
-
-\normalem %restoring normal emphasis in bibliography
+\normalem
 \printbibliography
-
 \end{document}
