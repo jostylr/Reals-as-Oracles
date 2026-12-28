@@ -9,6 +9,8 @@ The new proofs live in `MetricBalls.Rulers`. A sweep is a relation on a centre, 
 | Manuscript | Formal results |
 | --- | --- |
 | §§2–3, Theorem 1 | [Rulers](Rulers.lean) proves `room₂`, `tiny_iff` and `zero_iff`. [ChangeBase](ChangeBase.lean) reads an extension as a point and realizes every point by restricting the completion to the roots and the mark. See `Extra.read`, `extension` and `read_extension`. |
+| §4.1, Proposition 4.1 | [Coarse](Coarse.lean) proves `coarse_generation`, `unique_iff` and `sharp` using sweep laws that allow a shortest ruler. The data supply a ball at the given radius, so every fitting family automatically satisfies Localization. |
+| §4.2, Theorem 2 | [Coarse](Coarse.lean) proves `closed_forced_iff` and constructs the locating family in `fromPossible`. The resulting proof `generation_from_coarse` is independent of the earlier proof of Generation. |
 | Theorems 2–4 | [Rulers](Rulers.lean) proves `Point.test`, `generation`, the sweep axioms for `completion`, `sweep_root`, `dense`, `rooted_iff` and `complete` by flattening all pairs of balls. |
 | Theorem 5 | [ChangeBase](ChangeBase.lean) proves `Base.restrict`, `injective`, `preserves`, `image` and `onto`. A base map supplies the map of centres and a strictly increasing additive map of rulers with arbitrarily short positive values. |
 | Theorem 6 | [Calibration](Calibration.lean) takes the supremum of lower readings. `bracket` and `bounds` trap it to within one graduation. `unitMap`, `unit_one`, `unit_strict`, `unit_dense` and `unique` give the normalized calibration and its uniqueness. |
@@ -19,6 +21,20 @@ The new proofs live in `MetricBalls.Rulers`. A sweep is a relation on a centre, 
 | §§11.3–11.4 | [Choices](Choices.lean) identifies coherent finite selections with dependent functions and proves the finite-intersection argument in a compact padded product. [ClosedCovers](ClosedCovers.lean) gives `compact_iff_metric`, `cover_dense`, `covers_closed`, `covers_nonempty` and `dense_from_covers`. The last theorem takes the simultaneous selection of ordered covers explicitly. |
 
 [Identification](Identification.lean) proves the converse calibration implication, identifies every marked extension with the roots and its mark by an injective sweep-preserving map, proves that the two continuous extensions are mutual inverses, and characterizes total boundedness of a tree by finiteness of its levels.
+
+## Coarse measurements and queries
+
+In `MetricBalls.Rulers.Coarse`, `Sweeps` requires reflexivity at every radius, enlargement, symmetry and concatenation. The finite measurement proofs use neither Room nor Closed. The larger of the two families collects balls that can be accepted individually. Its members need not all meet. On an ideal scale, closing the smaller family in the radius gives exactly the larger one.
+
+For §13.3, `record_iff` tests a collection of enlarged Yes balls and excluded No balls, and `common_answers` proves the one-tolerance bound. The theorem `graded` applies Generation to certified balls from all grades under cross-grade meeting and arbitrarily small radii.
+
+After importing `MetricBalls.Coarse` and opening `MetricBalls.Rulers.Coarse`, the following audit distinguishes the new proof from the original one.
+
+```lean
+#print axioms coarse_generation        -- propext
+#print axioms closed_forced_iff       -- propext
+#print axioms generation_from_coarse  -- propext, Quot.sound
+```
 
 ## Scope of the verification
 

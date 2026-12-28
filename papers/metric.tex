@@ -20,6 +20,8 @@
 \newcommand{\gap}[2]{s(#1, #2)}                    % gap of two balls
 \newcommand{\rad}[1][x]{\rho_{#1}}                 % the radius function of a locating family
 
+\newcommand{\Must}{\mathcal F_{\mathrm{must}}}
+\newcommand{\May}{\mathcal F_{\mathrm{may}}}
 \newcommand{\compS}{\completed S}
 \newcommand{\gen}[1]{x_{#1}}
 \title{Completing Metric Spaces\\with Rulers and Compasses}
@@ -30,7 +32,7 @@
 \normalem
 \maketitle
 \begin{abstract}
-Suppose we can put rulers end to end and can tell which points are within a compass sweep. What answers could we give for one more point? Five rules characterize exactly the possible answers for a point approached arbitrarily closely by the given points. The zero ruler recognizes the old points. Any pairwise meeting family with arbitrarily small rulers determines all the answers uniquely. We use this to complete the space before assigning numbers to lengths. Choosing a unit gives a metric, and the two orders of completion and measurement agree by restriction of families. We give a compactness test in terms of sweeps and identify where choice enters the usual finite cover argument. We characterize the effect of changing the centers, the rulers and the sweeps, compare the families with Richman's locations and Vickers' formal balls, and apply generation to extensions of functions and the contraction mapping theorem.
+Put rulers end to end and record which points a compass sweep reaches. What answers could we give for one more point? At a fixed resolution we distinguish the sweeps that must reach the point from those that might. With arbitrarily small, pairwise meeting measurements the two families coincide after closure. Five rules characterize the resulting points, and the zero ruler recognizes the old ones. We complete the space before assigning numbers to lengths and show that choosing a unit before or after completion gives the same metric space. We study changes of centers and rulers, compactness and the role of choice, compare the construction with Richman's locations and Vickers' formal balls, and apply it to extensions of functions and the contraction mapping theorem.
 \end{abstract}
 
 \section{Introduction}
@@ -159,28 +161,66 @@ Use two points $p,q$ a unit apart and nonnegative rational rulers. The example j
 
 Even requiring a strictly smaller member at each step would be too weak. On the rational line accept $\ball c r$ when $r\ge 1+|c-\sqrt2|$. The triangle inequality gives Consistency and Meeting, and Closed holds. Moving the center closer to $\sqrt2$ allows a smaller rational radius every time. No accepted radius is below $1$.
 
+\newpage
 \section{Generating a point}\label{sec:fine}
 
-A \textbf{fine family} $\mathcal F$ consists of pairwise meeting balls with arbitrarily small radii. A locating family is fine. Most fine families one writes down are far from being locating families. For instance, in the positive rational line take just $\ball t t$ for positive rational $t$. These balls all reach down to the missing zero. Which other balls must we accept?
+\subsection{What do the measurements force?}
+
+Suppose the only rulers in the drawer are $0,h,h+h,\ldots$. I have located a mark to within $h$ of $a$. From $b$ I make a sweep. Must it reach the mark? Could it reach the mark? These are different questions, and we can answer both without getting a shorter ruler.
+
+For the moment set aside Room and both Closed rules. Keep Zero, Enlargement, Symmetry, Reach and Concatenation. A \textbf{coarse locating family at $h$} satisfies Consistency and Meeting and contains a ball of radius $h$. This last requirement, \textbf{Localization}, supplies Existence and takes the place of Shrinking. As in Theorem~\ref{thm:onepoint}, these families describe one-point extensions, now with an old point within $h$ of the mark. Omit the two Closed checks and use Localization in place of density. The mark may itself be old.
+
+Let $\mathcal F$ be a pairwise meeting family of measurements, including some $\ball c h$. A family \emph{fits} the measurements if it contains $\mathcal F$ and satisfies Consistency and Meeting. Localization at $h$ is then automatic. Put
+\[
+\begin{aligned}
+ \Must &= \{A:A\text{ encloses some member of }\mathcal F\},\\
+ \May  &= \{A:A\text{ meets every member of }\mathcal F\}.
+\end{aligned}
+\]
+
+\begin{proposition}[Coarse Generation]\label{prop:coarse-generation}
+The families fitting $\mathcal F$ have intersection $\Must$ and union $\May$. Thus the forced balls are exactly those in $\Must$ and the possible balls exactly those in $\May$. Moreover,
+\[
+ \ball p r\in\May\quad\Longrightarrow\quad
+ \ball p{r+h+h}\in\Must .
+\]
+\end{proposition}
+\begin{proof}
+Consistency forces every ball in $\Must$. This family itself fits. Every ball encloses itself, enclosure is transitive, and enlarging either of two meeting balls by enclosure preserves meeting. For the last assertion, if $\ball a v$ meets $\ball b w$ and $\ball p r$ encloses $\ball a v$ by way of $t$, go from $p$ through $a$ to $b$ using $t+v+w\le r+w$.
+
+Meeting requires that every accepted ball belong to $\May$. Conversely, if $A\in\May$, adjoin $A$ to $\mathcal F$ and take all enclosing balls as above. This gives a family fitting $\mathcal F$ and accepting $A$.
+
+Finally, if $\ball p r$ meets $\ball c h$, we can get from $p$ to $c$ with $r+h$. One more $h$ encloses the whole measurement $\ball c h$.
+\end{proof}
+
+Thus the measurements determine a unique family exactly when $\Must=\May$. The possible balls need not all be possible \emph{together}. Take just two old marks $a,b$ one graduation apart and the single measurement $\ball a h$. Both $\ball a0$ and $\ball b0$ are possible, but they do not meet. From $b$ the first forced radius is $h+h$. Indeed the mark could be $b$ or it could be a graduation beyond $a$ on the other side. This also shows that the bound is sharp.
+
+Now place the two old marks two graduations apart and accept both $\ball a h$ and $\ball b h$. Neither zero ball is possible, and every positive ball at either center is forced. We have determined the midpoint uniquely in this two-point example, even with a shortest ruler.
+
+\subsection{When the two answers coincide}
+
+Return to the ruler system of Section~\ref{sec:balls}. A \textbf{fine family} $\mathcal F$ consists of pairwise meeting balls with arbitrarily small radii. A locating family is fine. Most fine families one writes down are far from being locating families. For instance, in the positive rational line take just $\ball t t$ for positive rational $t$. These balls all reach down to the missing zero. Which other balls must we accept?
+
+Form $\Must$ and $\May$ as before. To include the boundary answers required by Closed, put
+\[
+ \Must^{\mathrm{cl}}=
+ \{\ball p r:\ball p u\in\Must\text{ for every }u>r\}.
+\]
+With this one addition the forced and possible families coincide.
 
 \begin{theorem}[Generation]\label{thm:generation}
 Every fine family $\mathcal F$ lies in exactly one locating family. It is
 \[
- \gen{\mathcal F}=\{A:A\text{ meets every member of }\mathcal F\}.
+ \gen{\mathcal F}=\Must^{\mathrm{cl}}=\May
+ =\{A:A\text{ meets every member of }\mathcal F\}.
 \]
 \end{theorem}
 \begin{proof}
-First suppose $A=\ball p r$ meets every member of a locating family $x$. For any $u>r$ choose $\ball q t\in x$ so small that $r+t+t<u$. Meeting gives $p\in S(q,r+t)$. Consistency gives $\ball p u\in x$, and Closed gives $A\in x$.
+Suppose $\ball p r$ is possible. Given $u>r$, use Room and fineness to find $\ball c h\in\mathcal F$ with $r+h+h<u$. Coarse Generation used only the availability of this measurement, with no requirement that $h$ be the shortest ruler. Hence $\ball p u$ is forced. Conversely, if every $\ball p u$ with $u>r$ is forced, each meets every $\ball q s\in\mathcal F$. Thus $q\in S(p,r+s+t)$ for every $t>0$. Closed for sweeps gives $q\in S(p,r+s)$. This proves $\Must^{\mathrm{cl}}=\May$.
 
-Now take all the balls meeting $\mathcal F$ as in the formula. They include $\mathcal F$, giving Existence and Shrinking by Lemma~\ref{lem:fine}. Concatenation preserves meeting under enclosure, giving Consistency. For Closed, if $\ball p u$ meets $\ball q s$ for every $u>r$, then $q\in S(p,r+s+t)$ for every $t>0$. Remove the excess $t$.
+We must check that all the possibilities now hold together. If $\ball p r$ and $\ball q s$ are possible, $\ball q{s+t}$ is forced for every $t>0$. A possible ball meets every forced ball since they occur together in some fitting family. Thus $q\in S(p,r+s+t)$ for every $t>0$, and Closed gives Meeting.
 
-The issue is whether two balls in the proposed family meet each other. Suppose $\ball p r$ and $\ball q s$ both meet every member of $\mathcal F$. Go from $p$ to the center of $\ball c t\in\mathcal F$ and on to $q$. Then
-\[
-              q\in S(p,r+t+t+s).
-\]
-We can make $t+t$ fit inside any prescribed gap. Closed for sweeps gives $q\in S(p,r+s)$.
-
-Finally any locating family containing $\mathcal F$ is contained in the displayed family by Meeting. Each member of the latter therefore meets every ball of the former, so belongs to it by the first paragraph.
+The possible balls contain $\mathcal F$, giving Existence and Shrinking. Enclosure preserves meeting, giving Consistency. For Closed, suppose every $\ball p v$ with $v>r$ is possible. Given $u>r$, take $r<v<u$. Then $\ball p u$ is forced, so $\ball p r$ is possible. Thus $\May$ is a locating family. Every locating family containing $\mathcal F$ must contain $\Must^{\mathrm{cl}}$ by Consistency and Closed and must be contained in $\May$ by Meeting. This proves uniqueness.
 \end{proof}
 
 \begin{corollary}\label{cor:generation}\leavevmode
@@ -905,6 +945,30 @@ An extension in which every positive sweep reaches an old point cannot add a poi
 Suppose instead that we record coincidence separately and can observe only real sweeps of radii at least $h$. For distinct $p,q$ the measurements give exactly $\max\{h,d(p,q)\}$ by taking the infimum of the successful lengths on that list. All separations at most $h$ have the same record. If one uses this truncated value off the diagonal and zero on the diagonal one gets a complete, uniformly discrete metric. The triangle inequality follows from that for $d$ and the lower bound $h$ on nonzero distances.
 
 The original completion cannot in general be recovered. On $(0,1)$ compare $|p-q|$ with $\min\{1,d_\ell(p,q)\}$ from Section~\ref{sec:compare}. At resolution $h=1$ all the recorded positive sweeps are the whole set and the zero answers agree. One metric adds two points. The other is complete, since truncating at $1$ leaves the small sweeps unchanged. A coarse oracle as in \Oref{} likewise leaves information unresolved, though a tolerance on an answer and a lower bound on the radii we can ask about are different restrictions.
+
+\subsection{What a coarse oracle can tell us}\label{sec:coarse-queries}
+
+The coarse oracles of \Oref{} distinguish the tolerance at which an answer is guaranteed from the precision of a particular measurement. The same distinction applies to sweeps. A carpenter with a ruler marked in centimeters might know that two marks coincide.
+
+Use the graduated rulers of Proposition~\ref{prop:coarse-generation}. Ask about $\ball p r$ with tolerance $t\ge h$. A Yes commits us to $\ball p{r+t}$, a No rules out $\ball p r$, and an unanswered question makes no commitment. Even the question about $\ball p0$ is useful. At tolerance $h$ a Yes places the mark within one graduation of $p$. A No tells us that the mark is distinct from $p$.
+
+A family is compatible with a record of answers if it honors all these commitments. One can test the record directly. Add the enlarged Yes balls to the measurements $\mathcal F$ of Proposition~\ref{prop:coarse-generation}. The record is compatible with some coarse locating family exactly when the resulting measurements meet pairwise and none of the balls they force has been ruled out. Indeed, in that case the forced family itself works.
+
+\begin{proposition}[Common answers]\label{prop:common-answers}
+Suppose two coarse locating families $x,y$ are compatible with the same Yes or No answer to every question at tolerance $h$. Then
+\[
+ \ball p r\in x\ \Longrightarrow\ \ball p{r+h}\in y,
+ \qquad
+ \ball p r\in y\ \Longrightarrow\ \ball p{r+h}\in x .
+\]
+\end{proposition}
+\begin{proof}
+If either family accepts $\ball p r$, a common No is impossible. The common Yes commits both families to $\ball p{r+h}$.
+\end{proof}
+
+Thus the first accepted radii at any center differ by at most one graduation. One measurement left us a gap of two graduations in the example of Section~\ref{sec:fine}. Here we have answers to a whole collection of questions.
+
+Finally suppose we can improve our instruments. As with the graded oracles of \Oref{}, the issue is agreement between grades. Suppose all the certified balls are expressed in one ruler-and-compass space, every pair meets even across grades, and among all the grades there are balls of arbitrarily small radius. Their union is a fine family, so Generation gives exactly one point accepting every certified ball. The measurements need not be nested or taken in any particular order. A No needs separate attention. On $\mathbb Q$ take $\ball t t$ for every positive rational $t$. Every finite batch allows a positive mark and hence a No at $\ball00$. Together the balls force zero.
 
 \section{Related constructions}\label{sec:related}
 
