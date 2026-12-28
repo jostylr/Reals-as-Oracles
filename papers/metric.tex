@@ -3,6 +3,7 @@
 \usepackage{realoracles}
 
 
+\AtBeginBibliography{\small\linespread{0.92}\selectfont\raggedright\setlength{\bibitemsep}{0pt}}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{corollary}{Corollary}[section]
 \newtheorem{proposition}{Proposition}[section]
@@ -11,13 +12,15 @@
 \newcommand{\Dref}{\cite{taylor24dedekind}}        % the betweenness relations paper
 \newcommand{\Oref}{\cite{taylor24oraclerbr}}       % the oracles paper
 \newcommand{\ball}[2]{B[#1, #2]}                   % the ball with center #1 and radius #2
-\newcommand{\cE}{\overline{E}}                     % the set of locating families of E
-\newcommand{\cd}{\overline{d}}                     % the distance on locating families
+\newcommand{\completed}[1]{\boldsymbol{#1}}          % completed object or root named by one letter
+\newcommand{\rootexpr}[1]{\overline{#1}}            % root named by a compound expression
+\newcommand{\cE}{\completed E}                     % the set of locating families of E
+\newcommand{\cd}{\completed d}                     % the distance on locating families
 \newcommand{\spn}[2]{D(#1, #2)}                    % span of two balls
 \newcommand{\gap}[2]{s(#1, #2)}                    % gap of two balls
 \newcommand{\rad}[1][x]{\rho_{#1}}                 % the radius function of a locating family
 
-\newcommand{\compS}{\overline S}
+\newcommand{\compS}{\completed S}
 \newcommand{\gen}[1]{x_{#1}}
 \title{Completing Metric Spaces\\with Rulers and Compasses}
 \jtauthor
@@ -27,7 +30,7 @@
 \normalem
 \maketitle
 \begin{abstract}
-Suppose we can put rulers end to end and can tell which points are within a compass sweep. What answers could we give for one more point? Five rules characterize exactly the possible answers for a point approached arbitrarily closely by the given points. The zero ruler recognizes the old points. Any pairwise meeting family with arbitrarily small rulers determines all the answers uniquely. We use this to complete the space before assigning numbers to lengths. Choosing a unit gives a metric, and the two orders of completion and measurement agree by restriction of families. We characterize the effect of changing the centers, the rulers and the sweeps, compare the families with Richman's locations and Vickers' formal balls, and apply generation to extensions of functions and the contraction mapping theorem.
+Suppose we can put rulers end to end and can tell which points are within a compass sweep. What answers could we give for one more point? Five rules characterize exactly the possible answers for a point approached arbitrarily closely by the given points. The zero ruler recognizes the old points. Any pairwise meeting family with arbitrarily small rulers determines all the answers uniquely. We use this to complete the space before assigning numbers to lengths. Choosing a unit gives a metric, and the two orders of completion and measurement agree by restriction of families. We give a compactness test in terms of sweeps and identify where choice enters the usual finite cover argument. We characterize the effect of changing the centers, the rulers and the sweeps, compare the families with Richman's locations and Vickers' formal balls, and apply generation to extensions of functions and the contraction mapping theorem.
 \end{abstract}
 
 \section{Introduction}
@@ -110,10 +113,16 @@ Suppose some $t>0$ is a lower bound for all accepted radii. Then $t+t$ is also a
 
 Equivalently, in the presence of Existence, we may require a replacement of radius $t$ with $t+t\le r$ for each accepted $r$. For positive $r$ this follows by Room and the lemma, and at zero we keep the ball itself. Conversely such a replacement works for every $s$ with $s+s>r$. The center may change each time.
 
-For $p\in E$ put $\qrel p=\{\ball q r:p\in S(q,r)\}$. This family satisfies the rules immediately, using $p$ itself with the zero ruler for Shrinking. We call it \textbf{rooted} at $p$.
+For $p\in E$ put
+\[
+              \completed p=\{\ball q r:p\in S(q,r)\}.
+\]
+Throughout, boldface marks the passage to the completion. Thus $p$ is an old point and $\completed p$ is its family in $\cE$. For a compound expression we use a bar over the whole expression, so that $\rootexpr{f(p)}$ denotes the family rooted at $f(p)$.
+
+The family $\completed p$ satisfies the rules immediately, using $p$ itself with the zero ruler for Shrinking. We call it \textbf{rooted} at $p$.
 
 \begin{proposition}[The zero ruler]\label{prop:rooted}
-For a locating family $x$ the following are equivalent. The ball $\ball p0$ belongs to $x$, $x=\qrel p$, and $p$ belongs to the trace of every $x$-ball.
+For a locating family $x$ the following are equivalent. The ball $\ball p0$ belongs to $x$, $x=\completed p$, and $p$ belongs to the trace of every $x$-ball.
 \end{proposition}
 \begin{proof}
 Consistency from $\ball p0$ gives every ball containing $p$, and Meeting with it requires every member to contain $p$. Conversely, if every member contains $p$, take $\ball q s\in x$ with $s+s<t$ for any given $t>0$. Consistency gives $\ball p t\in x$. Closed gives $\ball p0\in x$.
@@ -178,7 +187,7 @@ Finally any locating family containing $\mathcal F$ is contained in the displaye
 \item The locating families are precisely the maximal fine families under inclusion.
 \item Two fine families generate the same point exactly when every member of either meets every member of the other.
 \item In particular, two locating families are equal exactly when they meet in this pairwise sense.
-\item A fine family generates $\qrel p$ exactly when every member reaches $p$.
+\item A fine family generates $\completed p$ exactly when every member reaches $p$.
 \end{enumerate}
 \end{corollary}
 \begin{proof}
@@ -228,10 +237,10 @@ We know what to say about a trip between an old point and a new one. How much re
 \begin{theorem}[Completed sweeps]\label{thm:balls-are-balls}
 The sweeps \eqref{eq:trip} make $\cE$ a ruler-and-compass space, and
 \[
-             \qrel p\in\compS(x,r)\quad\Longleftrightarrow\quad
+             \completed p\in\compS(x,r)\quad\Longleftrightarrow\quad
              \ball p r\in x .
 \]
-The map $p\mapsto\qrel p$ preserves and reflects sweeps and has dense image. These are the only sweeps on $\cE$ with the displayed property.
+The map $p\mapsto\completed p$ preserves and reflects sweeps and has dense image. These are the only sweeps on $\cE$ with the displayed property.
 \end{theorem}
 \begin{proof}
 Zero is Corollary~\ref{cor:generation}(d). Symmetry and enlargement follow directly. Closed follows by removing an arbitrary excess from each test. For Reach fix $\ball a t\in x$ and $\ball b v\in y$ and choose $w$ with $b\in S(a,w)$. Going from $p$ through $a,b$ to $q$ using Meeting at both ends shows that $t+w+v$ works for $u$.
@@ -242,7 +251,7 @@ If $y\in\compS(x,u)$ and $z\in\compS(y,v)$, test $\ball p r\in x$ and $\ball q s
 \]
 Remove the two copies of $t$. This proves concatenation.
 
-Testing against the zero ball of $\qrel p$ says that $\ball p r$ meets every $x$-ball. Conversely, if it does, concatenate through $p$ to get every test against $\qrel p$. This proves the displayed equivalence by Generation. Apply it to $x=\qrel q$ for the assertion about old sweeps, and use Lemma~\ref{lem:fine} for density.
+Testing against the zero ball of $\completed p$ says that $\ball p r$ meets every $x$-ball. Conversely, if it does, concatenate through $p$ to get every test against $\completed p$. This proves the displayed equivalence by Generation. Apply it to $x=\completed q$ for the assertion about old sweeps, and use Lemma~\ref{lem:fine} for density.
 
 In any other such structure the tests are necessary by concatenation. If they hold, take arbitrarily short members at both ends. Go from $x$ to the first center, across by the test, and from the second center to $y$. The total ruler is $u$ with two copies of each short ruler added. Closed gives the required sweep.
 \end{proof}
@@ -255,7 +264,7 @@ Call $E$ \textbf{complete} if every locating family is rooted. Equivalently, no 
 A space is complete exactly when every fine family has a common point. Such a point is unique.
 \end{proposition}
 \begin{proof}
-Apply Corollary~\ref{cor:generation}(e) and the injectivity of $p\mapsto\qrel p$.
+Apply Corollary~\ref{cor:generation}(e) and the injectivity of $p\mapsto\completed p$.
 \end{proof}
 
 \begin{theorem}[Completeness]\label{thm:complete}
@@ -387,7 +396,7 @@ Thus any dense set of centers in a metric space and any additive supply of arbit
 
 Use real balls from now on, writing $c_A,r_A$ for the center and radius of $A$. By the square we may calculate from a generating family using just the available rulers, with their calibrated lengths. In particular Theorem~\ref{thm:balls-are-balls} now reads
 \[
-       \ball p r\in x\quad\Longleftrightarrow\quad \cd(\qrel p,x)\le r .
+       \ball p r\in x\quad\Longleftrightarrow\quad \cd(\completed p,x)\le r .
 \]
 For balls $A,B$ put
 \[
@@ -409,7 +418,7 @@ The trip test gives the lower bound. Going by the two roots gives the upper boun
 
 \subsection{The radius function and one-point extensions}
 
-Put $\rad(p)=\cd(\qrel p,x)$. This is the least accepted real radius at $p$. Taking the zero ball at $p$ in the lemma gives, from any fine family generating $x$,
+Put $\rad(p)=\cd(\completed p,x)$. This is the least accepted real radius at $p$. Taking the zero ball at $p$ in the lemma gives, from any fine family generating $x$,
 \[
  \rad(p)=\inf_{\ball q s\in\mathcal F}(d(p,q)+s)
         =\sup_{\ball q s\in\mathcal F}\max\{0,d(p,q)-s\}.
@@ -428,14 +437,14 @@ The inverse accepts $\ball p r$ exactly when $\rho(p)\le r$. Furthermore
 \]
 \end{proposition}
 \begin{proof}
-The inequalities are the two triangle inequalities involving the distinguished point, and the infimum expresses density. Conversely the first inequality gives Consistency, the second gives Meeting and the infimum gives arbitrarily small members. Closed is immediate. The supremum is bounded above by $\cd(x,y)$, and is at least $\cd(x,y)-2\rad(p)$ for each $p$, by going through $\qrel p$.
+The inequalities are the two triangle inequalities involving the distinguished point, and the infimum expresses density. Conversely the first inequality gives Consistency, the second gives Meeting and the infimum gives arbitrarily small members. Closed is immediate. The supremum is bounded above by $\cd(x,y)$, and is at least $\cd(x,y)-2\rad(p)$ for each $p$, by going through $\completed p$.
 \end{proof}
 
 Without the infimum condition these are the usual Kat\v etov functions for one-point extensions \cite{melleray}. With it they are Richman's locations \cite[Section~5]{richman2000}. For example the function on a two-point space with both values $1/2$ describes the midpoint considered earlier. A different extension, assigning both values $1$, satisfies the very same triangle tests. Neither function has infimum zero.
 
 \subsection{Sequences and choice}
 
-A Cauchy sequence $(p_n)$ determines a fine family without selecting a subsequence. Put $t_n=\sup_{m\ge n} d(p_n,p_m)$. These numbers are finite and tend to zero. Any two balls $\ball{p_n}{t_n}$ meet at the later center. Their generated point is the limit in the completion. Conversely if a sequence tends to $x$, this same family generates $x$, since $\cd(\qrel{p_n},x)\le t_n$ by passing to the limit in the tail.
+A Cauchy sequence $(p_n)$ determines a fine family without selecting a subsequence. Put $t_n=\sup_{m\ge n} d(p_n,p_m)$. These numbers are finite and tend to zero. Any two balls $\ball{p_n}{t_n}$ meet at the later center. Their generated point is the limit in the completion. Conversely if a sequence tends to $x$, this same family generates $x$, since $\cd(\completed p_n,x)\le t_n$ by passing to the limit in the tail.
 
 \begin{theorem}\label{thm:cauchy}
     Let $M$ be a metric space.
@@ -459,24 +468,24 @@ The first direction uses all the tail bounds and involves no choices. The revers
 
 Let $(E, d)$ and $(M, d_M)$ be metric spaces, and let $f \colon E \to M$ be Lipschitz with constant $K \geq 0$, so $d_M(f(p), f(q)) \leq K\, d(p,q)$. For $x \in \cE$, let $f[x]$ be the set of balls $\ball{f(c)}{Kr}$ of $M$ with $\ball{c}{r}$ an $x$-ball. If $\ball{c}{r}$ and $\ball{c'}{r'}$ are $x$-balls, then
 \[ d_M(f(c), f(c')) \leq K\, d(c,c') \leq Kr + Kr', \]
-so the members of $f[x]$ pairwise meet, and their radii are arbitrarily small. So $f[x]$ is a fine family of $M$. The \textbf{extension} of $f$ is the map $\overline{f} \colon \cE \to \overline{M}$ that sends $x$ to the locating family generated by $f[x]$.
+so the members of $f[x]$ pairwise meet, and their radii are arbitrarily small. So $f[x]$ is a fine family of $M$. The \textbf{extension} of $f$ is the map $\completed f \colon \cE \to \completed M$ that sends $x$ to the locating family generated by $f[x]$.
 
 \begin{theorem}[Extension]\label{thm:extension}
     Let $f \colon E \to M$ be Lipschitz with constant $K$.
     \begin{enumerate}[label=(\alph*)]
-        \item $\overline{f}(\qrel{p}) = \qrel{f(p)}$ for $p \in E$.
-        \item $\overline{f}$ is Lipschitz with constant $K$, and it is the only continuous map from $\cE$ to $\overline{M}$ satisfying (a).
-        \item If $\mathcal{F}$ is a fine family generating $x$, then the balls $\ball{f(a)}{Kt}$ with $\ball{a}{t} \in \mathcal{F}$ form a fine family generating $\overline{f}(x)$.
-        \item If $f$ is an isometry, that is, $d_M(f(p), f(q)) = d(p,q)$, then so is $\overline{f}$.
+        \item $\completed f(\completed{p}) = \rootexpr{f(p)}$ for $p \in E$.
+        \item $\completed f$ is Lipschitz with constant $K$, and it is the only continuous map from $\cE$ to $\completed M$ satisfying (a).
+        \item If $\mathcal{F}$ is a fine family generating $x$, then the balls $\ball{f(a)}{Kt}$ with $\ball{a}{t} \in \mathcal{F}$ form a fine family generating $\completed f(x)$.
+        \item If $f$ is an isometry, that is, $d_M(f(p), f(q)) = d(p,q)$, then so is $\completed f$.
     \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-    (a) $\ball{p}{0}$ is a $\qrel{p}$-ball, so $\ball{f(p)}{0}$ is in $f[\qrel{p}]$, and the locating family generated is rooted at $f(p)$.
+    (a) $\ball{p}{0}$ is a $\completed{p}$-ball, so $\ball{f(p)}{0}$ is in $f[\completed{p}]$, and the locating family generated is rooted at $f(p)$.
 
-    (c) The balls in question form a fine family by the computation above, and it is contained in $f[x]$ because $\mathcal{F} \subseteq x$. So $\overline{f}(x)$ contains it, and it generates $\overline{f}(x)$ by the uniqueness in Theorem~\ref{thm:generation}.
+    (c) The balls in question form a fine family by the computation above, and it is contained in $f[x]$ because $\mathcal{F} \subseteq x$. So $\completed f(x)$ contains it, and it generates $\completed f(x)$ by the uniqueness in Theorem~\ref{thm:generation}.
 
-    (b) and (d). Let $A$ be an $x$-ball and $B$ a $y$-ball, with images $A' = \ball{f(c_A)}{K r_A}$ and $B' = \ball{f(c_B)}{K r_B}$, which are balls of $\overline{f}(x)$ and $\overline{f}(y)$. Then $\spn{A'}{B'} \leq K \spn{A}{B}$, so $\cd(\overline{f}(x), \overline{f}(y)) \leq K \spn{A}{B}$, and taking the infimum gives the Lipschitz bound. If $f$ is an isometry, take $K=1$ in the construction. By uniqueness this gives the same extension, and $\gap{A'}{B'} = \gap{A}{B}$, so by Lemma~\ref{lem:distance}, $\cd(\overline{f}(x), \overline{f}(y)) \geq \gap{A}{B}$ for all such pairs and hence $\cd(\overline{f}(x), \overline{f}(y)) \geq \cd(x,y)$. Two continuous maps that agree on the dense set of rooted families agree everywhere.
+    (b) and (d). Let $A$ be an $x$-ball and $B$ a $y$-ball, with images $A' = \ball{f(c_A)}{K r_A}$ and $B' = \ball{f(c_B)}{K r_B}$, which are balls of $\completed f(x)$ and $\completed f(y)$. Then $\spn{A'}{B'} \leq K \spn{A}{B}$, so $\cd(\completed f(x), \completed f(y)) \leq K \spn{A}{B}$, and taking the infimum gives the Lipschitz bound. If $f$ is an isometry, take $K=1$ in the construction. By uniqueness this gives the same extension, and $\gap{A'}{B'} = \gap{A}{B}$, so by Lemma~\ref{lem:distance}, $\cd(\completed f(x), \completed f(y)) \geq \gap{A}{B}$ for all such pairs and hence $\cd(\completed f(x), \completed f(y)) \geq \cd(x,y)$. Two continuous maps that agree on the dense set of rooted families agree everywhere.
 \end{proof}
 
 The preceding theorem uses a Lipschitz bound to keep the radii explicit. For a uniformly continuous map use all balls $\ball{f(c)}{\varepsilon}$ for those $x$-balls $\ball{c}{r}$ such that $d(p,q) \leq 2r$ implies $d_M(f(p), f(q)) \leq \varepsilon$ for all $p,q$. Of two input balls the larger radius supplies this bound for the two centers, so the output balls meet. Uniform continuity supplies arbitrarily small output radii. This extension is itself uniformly continuous. Given $\varepsilon>0$, take $\delta>0$ controlling the old images to within $\varepsilon/3$. For two new points at distance less than $\delta/3$, take input balls of radii less than $\delta/3$ about old centers. These centers are within $\delta$ of each other, and their images approximate the extended values within $\varepsilon/3$ by the construction.
@@ -487,7 +496,7 @@ Let $f:E\to M$ be arbitrary and choose $A\subseteq E$. At each $x\in\cE$ other t
  d_M(f(c_B),f(c_C))\le\varepsilon
  \quad\text{whenever } B,C\in x,\quad r_B,r_C<\delta .
 \]
-This is necessary and sufficient for an extension to $\overline M$ continuous at each tested point. The extension is unique, even with the exceptions.
+This is necessary and sufficient for an extension to $\completed M$ continuous at each tested point. The extension is unique, even with the exceptions.
 
 \end{proposition}
 \begin{proof}
@@ -501,11 +510,11 @@ For continuity at a tested point $x$, fix a successful pair $\varepsilon,\delta$
 For $A=\varnothing$ this gives continuous extension without a global modulus. Squaring on $\mathbb Q$ is an example. For $A=E=\mathbb Q$ it is the compatibility criterion of \Dref{} for rational-valued functions, with the step at zero allowed. What matters here is control of all nearby centers. Two accepted balls need not share an old point at which to compare two proposed outputs.
 
 \begin{theorem}[Uniqueness of the completion]\label{thm:unique}
-    Let $M$ be a complete metric space and $i \colon E \to M$ an isometry whose image is dense in $M$. Then there is a unique isometry $j$ from $\cE$ onto $M$ with $j(\qrel{p}) = i(p)$ for all $p \in E$.
+    Let $M$ be a complete metric space and $i \colon E \to M$ an isometry whose image is dense in $M$. Then there is a unique isometry $j$ from $\cE$ onto $M$ with $j(\completed{p}) = i(p)$ for all $p \in E$.
 \end{theorem}
 
 \begin{proof}
-    Since $M$ is complete, $u \mapsto \qrel{u}$ is an isometry of $M$ onto $\overline{M}$. Let $j(x)$ be the root of $\overline{i}(x)$. By Theorem~\ref{thm:extension}, $j$ is an isometry with $j(\qrel{p}) = i(p)$, and it is unique because it is continuous and determined on a dense set. To see that it is onto, let $u \in M$, and let $\mathcal{F}$ be the set of balls $\ball{c}{r}$ of $E$ with $d_M(i(c), u) \leq r$. Its members pairwise meet since $d(c,c') = d_M(i(c), i(c')) \leq r + r'$, and it has members of arbitrarily small radius because the image of $i$ is dense. So $\mathcal{F}$ is a fine family. Let $x = x_{\mathcal{F}}$. By Theorem~\ref{thm:extension}(c), $\overline{i}(x)$ is generated by the balls $\ball{i(c)}{r}$ with $\ball{c}{r} \in \mathcal{F}$, and $u$ is in all of them. So $\overline{i}(x) = \qrel{u}$ by Corollary~\ref{cor:generation}(e), and $j(x) = u$.
+    Since $M$ is complete, $u \mapsto \completed{u}$ is an isometry of $M$ onto $\completed M$. Let $j(x)$ be the root of $\completed i(x)$. By Theorem~\ref{thm:extension}, $j$ is an isometry with $j(\completed{p}) = i(p)$, and it is unique because it is continuous and determined on a dense set. To see that it is onto, let $u \in M$, and let $\mathcal{F}$ be the set of balls $\ball{c}{r}$ of $E$ with $d_M(i(c), u) \leq r$. Its members pairwise meet since $d(c,c') = d_M(i(c), i(c')) \leq r + r'$, and it has members of arbitrarily small radius because the image of $i$ is dense. So $\mathcal{F}$ is a fine family. Let $x = x_{\mathcal{F}}$. By Theorem~\ref{thm:extension}(c), $\completed i(x)$ is generated by the balls $\ball{i(c)}{r}$ with $\ball{c}{r} \in \mathcal{F}$, and $u$ is in all of them. So $\completed i(x) = \completed{u}$ by Corollary~\ref{cor:generation}(e), and $j(x) = u$.
 \end{proof}
 
 With countable choice the usual completion by equivalence classes of Cauchy sequences is sequentially complete, hence complete by Theorem~\ref{thm:cauchy}. It follows that it is isometric to $\cE$. The isometry sends the class of $(p_n)$ to the locating family generated by the balls $\ball{p_n}{t_n}$.
@@ -570,7 +579,7 @@ All three give the usual topology on $E$. The first adds two endpoints. The seco
 
 \emph{The same points with different uniform behavior.} On $\mathbb Q$ compare $|p-q|$ and $|p^3-q^3|$. The cube and its inverse extend continuously on the real line, so after identifying the old points both completions are homeomorphic. Yet $n$ and $n+1/n$ approach each other in the first distance and move apart in the second. There is no uniform homeomorphism fixing the rationals. For a uniform homeomorphism which is no isometry take $d$ and $\min\{1,d\}$ on the same line.
 
-\emph{Even unique overlap can fail.} One might try matching $x$ and $y$ by asking only that $x_r\cap y_s$ be nonempty for every $r,s>0$. Here is a case where this gives a bijection and still fails. Let $E$ consist of distinct $a_n,b_n$ for $n\ge1$. Give it two metrics pulled back from the real line by the placements
+\emph{Even unique overlap can fail.} One might try matching $x$ and $y$ by asking only that $x_r\cap y_s$ be nonempty for every $r,s>0$. Here this gives a bijection that fails to be a homeomorphism. Let $E$ consist of distinct $a_n,b_n$ for $n\ge1$. Give it two metrics pulled back from the real line by the placements
 \[
  \begin{array}{c|cc}
         & a_n & b_n\\ \hline
@@ -598,7 +607,7 @@ This is the closure in $Y$ of the roots from $A$. Indeed, the positive sweeps fo
 \[
        \{z\in Y:z\text{ overlaps }x\}=\bigcap_{r>0}C_Y(x_r).
 \]
-We use compactness in the sense that every family of closed subsets with the finite intersection property has a common point.
+We use compactness in the sense that every family of closed subsets with the finite intersection property has a common point. Section~\ref{sec:compactness} gives a test using just the original sweeps.
 
 \begin{theorem}[Compactness and overlap]\label{thm:overlap}
 Fix $x\in X$. Suppose $Y$ is compact, or more generally that $C_Y(x_a)$ is compact for some $a>0$. Then $x$ overlaps at least one point of $Y$. For $y\in Y$,
@@ -638,9 +647,112 @@ To deduce (c) from (b), fix a target ruler $s>0$. Consider all pairs $x,u$ with 
 
 In the example with the $a_n$ and $b_n$, the first completion is compact. In the second, the sets $C_Y(x_r\setminus y_{1/2})$ are closed tails of the $b_n$ with empty intersection. This is precisely where the argument fails. No sequence or countable choice is needed in the theorem or corollary.
 
-The connection with the usual filter criterion is exact. The sets $\{\qrel p:p\in x_r\}$, for $r>0$, form a filter base in $Y$. Overlap says that $y$ is a cluster point of this filter, and refinement says that it converges to $y$. The unique cluster point criterion for compact spaces appears, for example, in \cite[Corollary~11.2]{messaoudi2021}. The local version with a compact member of the filter is also formalized in Mathlib \cite{mathlibcompact}.
+The connection with the usual filter criterion is exact. The sets $\{\completed p:p\in x_r\}$, for $r>0$, form a filter base in $Y$. Overlap says that $y$ is a cluster point of this filter, and refinement says that it converges to $y$. The unique cluster point criterion for compact spaces appears, for example, in \cite[Corollary~11.2]{messaoudi2021}. The local version with a compact member of the filter is also formalized in Mathlib \cite{mathlibcompact}.
 
 Equivalently, the overlap relation is the closure in $X\times Y$ of the pairs of roots of the same old point. The intersection above is its section at $x$. Compare the proof of Taimanov's extension theorem in \cite[Chapter~10, Theorem~5.4]{freiwald2010}, which uses the intersection of the closures of images of neighborhoods in the dense domain. When the two original topologies agree, Corollary~5.5 there compares compactifications by asking which pairs of closed sets have disjoint closures. Our criterion requires no prior agreement of the original topologies. Such agreement follows by restriction whenever the matching gives a homeomorphism.
+
+\section{Compactness from sweeps}\label{sec:compactness}
+
+Can we tell, before adding a single point, whether the completion will be compact? The natural experiment is to pick a ruler, however short, and see if finitely many sweeps cover the space. Call $E$ \textbf{totally bounded} if
+\[
+ \text{for every }r>0\text{ there is a finite }D\subseteq E
+ \text{ with }\quad E=\bigcup_{p\in D} S(p,r).
+\]
+This is a condition on the whole space. The real line has finitely covered bounded intervals but fails this test for every ruler.
+
+\begin{proposition}\label{prop:finite-net}
+A finite set of centers covers $E$ at radius $r$ if and only if the same centers cover $\cE$ at the very same radius. If $\cE$ is compact, then $E$ is totally bounded. Neither assertion uses choice.
+\end{proposition}
+\begin{proof}
+Suppose $D$ covers $E$ and misses $x\in\cE$, so $D\cap x_r=\varnothing$. For each $p\in D$, Closed gives $u_p>r$ with $p\notin x_{u_p}$. There are only finitely many witnesses to take. Fit $t>0$ into the gap between $r$ and the least $u_p$. Take $q\in x_t$. Some $p\in D$ reaches $q$ with $r$. Consistency gives $p\in x_{r+t}\subseteq x_{u_p}$, a contradiction. The converse follows by restriction to roots.
+
+Fix $r>0$. The interiors of the $r$-sweeps about all roots cover $\cE$. Indeed, take $t>0$ with $t+t<r$. For any $x$ a center in $x_t$ reaches the whole $t$-sweep about $x$ with $r$. Compactness gives a finite subcover.
+\end{proof}
+
+\subsection{An exact test without choice}
+
+A family of subsets of $E$ has the \textbf{finite intersection property} if every finite selection of its members has a common old point. Think of its members as requirements, any finite number of which can be met simultaneously. Can we add arbitrarily precise measurements while keeping that property?
+
+\begin{theorem}[Compactness by sweeps]\label{thm:compact-sweeps}
+The following are equivalent in ZF.
+\begin{enumerate}[label=(\alph*)]
+\item $\cE$ is compact.
+\item For every family $\mathcal A$ of subsets of $E$ with the finite intersection property there is a locating family $x$ such that
+\[
+              x_t\cap A\ne\varnothing
+              \qquad(A\in\mathcal A,\ t>0).
+\]
+\item Every such $\mathcal A$ can be enlarged to a family of subsets of $E$ still having the finite intersection property and containing sweeps of arbitrarily small positive radius.
+\end{enumerate}
+\end{theorem}
+
+Condition (c) speaks entirely about the original sets and rulers. In it a single enlarged family has to work at every accuracy.
+
+\begin{proof}
+(a) gives (b). The closed sets $C_{\cE}(A)$ of Section~\ref{sec:overlap} have the finite intersection property, witnessed by roots. Take a point common to all of them.
+
+(b) gives (c). Include all finite intersections in $\mathcal A$ before applying (b), including $E$ for the empty intersection. Adjoin all sweeps
+\[
+                S(p,t+t)\qquad(t>0,\ p\in x_t).
+\]
+For a finite selection of these sweeps take the shortest of the corresponding $t$'s, say $u$. Meeting puts the whole of $x_u$ inside each selected sweep. By (b), $x_u$ meets the intersection of any finite selection of the old requirements. Room gives arbitrarily small positive radii.
+
+(c) gives (a). Let $\mathcal H$ be a family of closed subsets of $\cE$ with the finite intersection property. For each $H\in\mathcal H$ and $t>0$ form the set of old centers
+\[
+                  A(H,t)=\bigcup_{y\in H}y_t .
+\]
+These sets have the finite intersection property. For finitely many of them take a common $y$ of the corresponding $H$'s and a center at the shortest indicated ruler. Apply (c) to obtain an enlargement $\mathcal B$.
+
+Take \emph{all} pairs $\ball p r$ with $r>0$ and $S(p,r)\in\mathcal B$. Their sweeps intersect pairwise, so the balls meet. They form a fine family and generate a point $x$. Fix $H$ and a positive ruler $v$. Take $t>0$ with $t+t+t<v$ and one of the generating balls $\ball p r$ with $r<t$. Some $q$ lies in $S(p,r)\cap A(H,t)$, so $q\in y_t$ for some $y\in H$. Going from $x$ through $\completed p$ and $\completed q$ to $y$ costs at most $r+r+t<v$. Thus every positive sweep about $x$ meets $H$. Since $H$ is closed, $x\in H$.
+\end{proof}
+
+For compactness of $E$ itself, add the requirement that every locating family be rooted. Indeed, a compact $E$ has closed dense image in $\cE$, and if every family is rooted the two spaces coincide.
+
+\subsection{Where choice enters}
+
+At any \emph{one} scale, total boundedness does exactly what is needed. Given a family $\mathcal A$ with the finite intersection property and a finite cover by sweeps, at least one sweep can be adjoined while preserving the property. Otherwise for each sweep some finite selection from $\mathcal A$ misses it upon intersection. Putting these finitely many selections together contradicts the cover.
+
+Conversely, if no finite cover exists at $r$, the complements $E\setminus S(p,r)$ for all $p\in E$ have the finite intersection property. No $r$-sweep can be adjoined to them. Thus total boundedness says exactly that we can always add a sweep at \emph{one prescribed scale}. Compactness of the completion asks for a single enlargement working at \emph{arbitrarily small scales}.
+
+\begin{theorem}[Finite covers]\label{thm:compact-lists}
+Suppose we are given a sequence of positive rulers $r_n$ with arbitrarily small terms and, for each $n$, a finite \emph{list} of centers whose $r_n$-sweeps cover $E$. Then $\cE$ is compact in ZF. With countable choice, total boundedness alone suffices.
+\end{theorem}
+\begin{proof}
+Starting with $\mathcal A$, adjoin the first permissible sweep on the first list, then the first permissible sweep on the second list for the enlarged family, and so on. This is ordinary recursion. Every finite selection from the union occurs by some finite stage. Thus the union satisfies (c) of Theorem~\ref{thm:compact-sweeps}. The first permissible entry is uniquely specified, even though finding it need not be computable.
+
+If only total boundedness is given, fix a positive ruler $e$. For each $n\ge1$ there exists a pair consisting of a positive ruler of which $n$ copies fit below $e$ and a finite covering list at that radius. Countable choice supplies a sequence of these pairs. The Archimedean property ensures that the chosen rulers become arbitrarily small.
+\end{proof}
+
+There is also a proof using the ultrafilter lemma. Extend $\mathcal A$ to an ultrafilter on $E$. For each positive ruler some sweep in a finite cover belongs to the ultrafilter, which therefore already satisfies (c). This locates the use of choice in extending the family. No selection of one sweep at each radius is then required.
+
+For a concrete example, consider the dyadic points of $[0,1]$ with dyadic rulers. At radius $1/2^n$ list the multiples of this ruler from $0$ to $1$ in order. The proof gives compactness of the completion directly from the lists.
+
+\subsection{What if the covers are supplied as finite sets?}
+
+There is a precise difference between having a list at each scale and having an unordered finite set at each scale. Write $\mathrm{AC}_{\omega}^{\mathrm{fin}}$ for the assertion that every sequence of nonempty finite sets has a choice function.
+
+\begin{proposition}\label{prop:compact-choice}
+Over ZF, the assertion of Theorem~\ref{thm:compact-lists} with supplied finite sets of centers in place of lists, for all ruler-and-compass spaces, is equivalent to $\mathrm{AC}_{\omega}^{\mathrm{fin}}$.
+\end{proposition}
+\begin{proof}
+For each finite set its possible linear orders form a nonempty finite set. The indicated choice principle selects an order at each stage, giving the lists.
+
+Conversely let $A_1,A_2,\ldots$ be nonempty finite sets. Take as old points all finite strings
+\[
+              (a_1,\ldots,a_k),\qquad a_i\in A_i,
+\]
+including the empty string. Give distinct strings distance $1/2^m$ if the length of their longest common initial segment is $m$. This is an ultrametric, since agreement through a given place passes through an intermediate string. Use dyadic rulers.
+
+At radius $1/2^n$ take \emph{all} strings of length at most $n$. This is a specified finite set of centers. Each longer string is reached from its initial segment of length $n$. The covers are thus given without making any choices from the $A_i$.
+
+Let $D_n$ be all strings of length at least $n$. The $D_n$ are nested and nonempty by finite choice. If the completion is compact, condition (b) of Theorem~\ref{thm:compact-sweeps} supplies a locating family $x$ approaching all the $D_n$. Now
+\[
+                     D_n\cap x_{1/2^{n+1}}
+\]
+is nonempty, and any two of its strings agree through place $n$. Indeed, Meeting puts their distance at most $1/2^n$. Thus there is a \emph{unique} initial segment of length $n$ there. The displayed sets are nested, so these segments agree on their common places. Their union chooses an element of every $A_i$.
+\end{proof}
+
+Even a sequence of pairs can lack a choice function in a model of ZF \cite[Section~5.4]{jechchoice}. In such a model these strings give a totally bounded space whose completion is not compact. The obstruction remains after completion by locating families. For related results with sequential completeness and Cantor completeness see \cite[Theorem~14]{keremedis2016}. The equivalence just proved concerns the case of a \emph{supplied sequence} of finite covers. Bare total boundedness does not supply that sequence.
 
 \section{The Contraction Mapping Theorem}\label{sec:contraction}
 
@@ -650,8 +762,8 @@ For $p \in E$, let $m_p = d(p, f(p))$, and let $\mathcal{F}_f$ be the set of bal
 \[ \ball{p}{\tfrac{m_p}{1 - k}}, \qquad p \in E. \]
 
 \begin{theorem}[Contraction mapping]\label{thm:contraction}
-    Let $f \colon E \to E$ be a contraction with constant $k < 1$. Then $\mathcal{F}_f$ is a fine family, and the locating family $z$ that it generates is the unique fixed point of $\overline{f}$ in $\cE$. For every $p \in E$ and $n \geq 0$,
-    \[ \cd(\qrel{f^n(p)}, z) \leq \frac{k^n}{1-k}\, d(p, f(p)). \]
+    Let $f \colon E \to E$ be a contraction with constant $k < 1$. Then $\mathcal{F}_f$ is a fine family, and the locating family $z$ that it generates is the unique fixed point of $\completed f$ in $\cE$. For every $p \in E$ and $n \geq 0$,
+    \[ \cd(\rootexpr{f^n(p)}, z) \leq \frac{k^n}{1-k}\, d(p, f(p)). \]
     If $E$ is complete, then $z$ is rooted and its root is the unique fixed point of $f$.
 \end{theorem}
 
@@ -664,14 +776,14 @@ For $p \in E$, let $m_p = d(p, f(p))$, and let $\mathcal{F}_f$ be the set of bal
 
     So $\mathcal{F}_f$ is a fine family. Let $z$ be the locating family it generates.
 
-    \emph{$\overline{f}(z) = z$.} By Theorem~\ref{thm:extension}, $\overline{f}(z)$ is generated by the balls $\ball{f(c)}{kr}$ with $\ball{c}{r}$ a $z$-ball. By Corollary~\ref{cor:generation}(c), it suffices to show that each of these meets each member $\ball{p}{\frac{m_p}{1-k}}$ of $\mathcal{F}_f$. Both $\ball{c}{r}$ and $\ball{p}{\frac{m_p}{1-k}}$ are $z$-balls, so Meeting gives $d(c,p) \leq r + \frac{m_p}{1-k}$. Then
+    \emph{$\completed f(z) = z$.} By Theorem~\ref{thm:extension}, $\completed f(z)$ is generated by the balls $\ball{f(c)}{kr}$ with $\ball{c}{r}$ a $z$-ball. By Corollary~\ref{cor:generation}(c), it suffices to show that each of these meets each member $\ball{p}{\frac{m_p}{1-k}}$ of $\mathcal{F}_f$. Both $\ball{c}{r}$ and $\ball{p}{\frac{m_p}{1-k}}$ are $z$-balls, so Meeting gives $d(c,p) \leq r + \frac{m_p}{1-k}$. Then
     \[ d(f(c), p) \leq d(f(c), f(p)) + d(f(p), p) \leq k\, d(c,p) + m_p \leq kr + \frac{k\, m_p}{1-k} + m_p = kr + \frac{m_p}{1-k}. \]
 
-    \emph{Uniqueness.} If $\overline{f}(y) = y$, then $\cd(z,y) = \cd(\overline{f}(z), \overline{f}(y)) \leq k\, \cd(z,y)$ by Theorem~\ref{thm:extension}(b), so $\cd(z,y) = 0$.
+    \emph{Uniqueness.} If $\completed f(y) = y$, then $\cd(z,y) = \cd(\completed f(z), \completed f(y)) \leq k\, \cd(z,y)$ by Theorem~\ref{thm:extension}(b), so $\cd(z,y) = 0$.
 
     \emph{The estimate.} The ball about $f^n(p)$ of radius $\frac{m_{f^n(p)}}{1-k} \leq \frac{k^n m_p}{1-k}$ is a $z$-ball, so the estimate is Theorem~\ref{thm:balls-are-balls}.
 
-    If $E$ is complete, $z = \qrel{u}$ for some $u \in E$, and $\qrel{u} = \overline{f}(\qrel{u}) = \qrel{f(u)}$ gives $f(u) = u$. A fixed point $v$ of $f$ gives the fixed point $\qrel{v}$ of $\overline{f}$, so $v = u$.
+    If $E$ is complete, $z = \completed{u}$ for some $u \in E$, and $\completed{u} = \completed f(\completed{u}) = \rootexpr{f(u)}$ gives $f(u) = u$. A fixed point $v$ of $f$ gives the fixed point $\completed{v}$ of $\completed f$, so $v = u$.
 \end{proof}
 
 The radius $\frac{m_p}{1-k}$ is the familiar a posteriori error bound. A point that $f$ moves by $m_p$ is within $\frac{m_p}{1-k}$ of the fixed point. The proof shows that this bound is the whole content of the theorem. The bounds for different points are consistent with each other, which is the first inequality, and they can be made small, which is the second. Iteration appears only as the means to find small members of the family. If $k = 0$, the map is constant and the family contains the ball of radius $0$ about its value.
