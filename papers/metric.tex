@@ -731,47 +731,40 @@ For a concrete example, consider the dyadic points of $[0,1]$ with dyadic rulers
 
 There is a precise difference between having a list at each scale and having an unordered finite set at each scale. Write $\mathrm{AC}_{\omega}^{\mathrm{fin}}$ for the assertion that every sequence of nonempty finite sets has a choice function.
 
-To see what the order buys us, let $A_1,A_2,\ldots$ be nonempty finite sets. Take as old points of $E$ all finite strings
-\[
-              (a_1,\ldots,a_k),\qquad a_i\in A_i,
-\]
-including the empty string. Put $r_n=1/2^n$ for $n\ge0$. Give distinct strings distance $r_m$ if the length of their longest common initial segment is $m$. This is an ultrametric, since agreement through a given place passes through an intermediate string. Use dyadic rulers.
+Let $T$ be any nonempty tree of finite strings over a set, closed under initial segments. Write $[T]$ for the infinite strings all of whose finite initial segments belong to $T$. Use dyadic rulers and put $r_n=2^{-n}$ for $n\ge0$. Distinct strings have distance $r_n$ if their longest common initial segment has length $n$. Agreement through a given place is transitive, so this is an ultrametric. For $p$ of length $n$, $S(p,r_n)$ consists of $p$ and its extensions. Every shorter ruler isolates $p$.
 
-For a string $p$ of length $n$, the sweep $S(p,r_n)$ consists of $p$ and all its extensions. Every shorter ruler reaches only $p$. At radius $r_n$ take as centers \emph{all} strings of length at most $n$. This is a specified finite set, and every longer string is reached from its initial segment of length $n$. Thus we have the entire sequence of finite covers without having chosen an element of each $A_i$.
-
-What points does completion add? One might hope that by including all the finite strings we have done enough to produce an infinite one.
-
-\begin{proposition}[Finite strings and choice functions]\label{prop:strings}
+\begin{proposition}[Completion of a tree]\label{prop:strings}
 In ZF there is a canonical bijection
 \[
-            \cE\setminus\{\completed p:p\in E\}
-            \quad\longleftrightarrow\quad
-            \prod_{n\ge1} A_n .
+            \completed T\setminus\{\completed p:p\in T\}
+            \quad\longleftrightarrow\quad [T].
 \]
-The new points are exactly the choice functions for the given sequence.
+Thus $T$ is complete exactly when it has no infinite branch. It is totally bounded exactly when every level is finite.
 \end{proposition}
 \begin{proof}
-Given a choice function $a$, write $p_n=(a_1,\ldots,a_n)$. The balls $\ball{p_n}{r_n}$ have nested traces and arbitrarily small radii. They generate a unique locating family by Theorem~\ref{thm:generation}. No finite string extends all the $p_n$, so the family is unrooted by Corollary~\ref{cor:generation}(e).
+Clemens gives this description for trees on the natural numbers \cite[proof of Proposition~14]{clemens2007}. We recover the branch directly from a locating family.
 
-Conversely, let $x$ be unrooted. For each $n\ge1$ the layer $x_{r_{n+1}}$ is nonempty. By Meeting any two of its strings are at distance at most
-\[
-                         r_{n+1}+r_{n+1}=r_n.
-\]
-If one of them had length less than $n$, its $r_n$-sweep would consist of that string alone. The layer would then be a singleton. Every smaller positive layer would be the same singleton, so Closed at zero would give a root.
+Given a branch with initial segments $p_n$ of length $n$, the balls $\ball{p_n}{r_n}$ have nested traces and arbitrarily small radii. By Theorem~\ref{thm:generation} they generate a unique locating family. It is unrooted since no finite string extends every $p_n$ (Corollary~\ref{cor:generation}(e)).
 
-Thus all strings in $x_{r_{n+1}}$ have length at least $n$ and agree through place $n$. Write $p_n$ for their unique common initial segment of length $n$. The layers are nested, so $p_{n+1}$ extends $p_n$. Their union is a choice function. We have read off the common segments without choosing a string from any layer.
+Conversely, let $x$ be unrooted. By Meeting any two strings in the nonempty layer $x_{r_{n+1}}$ are at distance at most $r_{n+1}+r_{n+1}=r_n$. A string of length less than $n$ would be isolated at this radius, forcing this layer and every smaller positive layer to be the same singleton. Closed at zero would give a root. Thus the layer has a unique common initial segment $p_n$ of length $n$. The layers are nested, so the $p_n$ unite to give a branch without choosing a string from any layer.
 
-To check that the two constructions are inverse, start with $a$. Its string $p_{n+1}$ belongs to the generated layer $x_{r_{n+1}}$, so we recover $p_n$ at each step. Starting instead with $x$, we must show that $\ball{p_n}{r_n}\in x$. For any $u>r_n$ take $0<t\le r_{n+1}$ with $r_n+t<u$. Every $q\in x_t$ extends $p_n$, so $p_n\in S(q,r_n)$. Consistency gives $p_n\in x_u$ and Closed gives $p_n\in x_{r_n}$. By uniqueness in Generation these balls generate $x$ itself.
+Starting with a branch we recover $p_n$ since $p_{n+1}\in x_{r_{n+1}}$. Starting with $x$, for any $u>r_n$ take $0<t\le r_{n+1}$ with $r_n+t<u$. Every $q\in x_t$ extends $p_n$, so Consistency gives $p_n\in x_u$. Closed gives $p_n\in x_{r_n}$, and uniqueness in Generation recovers $x$.
+
+Finally, the nodes through level $n$ cover $T$ at radius $r_n$. Conversely, by the ultrametric inequality each such sweep meets level $n$ in at most one node.
 \end{proof}
 
-\begin{corollary}\label{cor:strings-complete}
-If the sequence $(A_n)$ has no choice function, then the space of finite strings is \textbf{already complete}. It is discrete and totally bounded, yet it is not compact.
+\begin{corollary}[Choice functions]\label{cor:strings-complete}
+For nonempty finite sets $A_1,A_2,\ldots$, let $T$ consist of all finite strings $(a_1,\ldots,a_k)$ with $a_i\in A_i$, including the empty string. The new points are exactly the choice functions for $(A_i)$. If there is no choice function, $T$ is \textbf{already complete}. It is discrete and totally bounded, yet noncompact.
 \end{corollary}
 \begin{proof}
-By Proposition~\ref{prop:strings} every locating family is rooted. The singleton sweeps give discreteness and the finite covers above give total boundedness. Let $D_n$ consist of all strings of length at least $n$. These sets are closed by discreteness, nested and nonempty by finite choice. Their intersection is empty, since every string has finite length.
+Here $[T]=\prod_{i\ge1}A_i$, as in the tree argument of \cite[proof of Proposition~5.16]{halbeisen2011}. Each level is finite and nonempty by finite choice, so Proposition~\ref{prop:strings} gives specified finite covers at every $r_n$. The strings of length at least $n$ form nested nonempty closed sets by discreteness, with empty intersection.
 \end{proof}
 
-The requirements $D_n$ can be met to any finite depth. What would take a choice function is to refine them coherently to arbitrarily small sweeps. Completion supplies a point for every fine family. In this example, producing a fine family with no common old point would already produce a choice function.
+Keremedis \cite[Example~13]{keremedis2012} pads the strings with a fresh symbol $\infty$ to form a subset $G$ of $Y=\prod_{i\ge1}(A_i\cup\{\infty\})$. Assuming no infinite subfamily admits a choice function, he shows that $Y$ is totally bounded and Cantor complete, yet $G$ has no limit point in $Y$. His distance $1/m$ at first disagreement $m$ gives the same prefix neighborhoods. Including the padded empty string in $G$, we have for any $(A_i)$
+\[
+                      \operatorname{cl}_Y G=G\cup\prod_{i\ge1}A_i .
+\]
+Prefixes approximate every choice function, while a gap followed by a genuine entry excludes a whole neighborhood from $G$. For $G$ itself, absence of a full choice function suffices for completeness.
 
 \begin{proposition}\label{prop:compact-choice}
 Over ZF, the assertion of Theorem~\ref{thm:compact-lists} with supplied finite sets of centers in place of lists, for all ruler-and-compass spaces, is equivalent to $\mathrm{AC}_{\omega}^{\mathrm{fin}}$.
