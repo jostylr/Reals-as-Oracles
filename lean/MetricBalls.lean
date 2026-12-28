@@ -9,3 +9,10 @@ import MetricBalls.LocalTest
 import MetricBalls.Rulers
 import MetricBalls.ChangeBase
 import MetricBalls.Comparison
+import MetricBalls.Calibration
+import MetricBalls.Measurement
+import MetricBalls.SweepCompactness
+import MetricBalls.ListedCovers
+import MetricBalls.Branches
+import MetricBalls.Choices
+import MetricBalls.ClosedCovers
