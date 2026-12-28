@@ -6,3 +6,6 @@ import MetricBalls.Shrinking
 import MetricBalls.Rational
 import MetricBalls.Uniform
 import MetricBalls.LocalTest
+import MetricBalls.Rulers
+import MetricBalls.ChangeBase
+import MetricBalls.Comparison
