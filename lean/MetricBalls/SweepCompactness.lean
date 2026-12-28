@@ -127,9 +127,10 @@ theorem compact_iff_enlarge : CompactSweeps S ↔ ∀ F : Filter E, F.NeBot →
     exact ⟨q,hq.1,ha.generate.move (ha.contains ⟨hr,hp⟩) hq.2
       ((add_le_add hru.le hru.le).trans hut.le)⟩
 
+omit [IsOrderedCancelAddMonoid L] [Scale L] in
 /-- Compactness implies the nested case used by the overlap argument. -/
-theorem clusterProperty {K : Type*} [AddCommMonoid K] [LinearOrder K] [Scale K]
-    (hc : CompactSweeps S) : ClusterProperty S K := by
+theorem cluster_of_witnesses {K : Type*} [AddCommMonoid K] [LinearOrder K] [Scale K]
+    (hc : ∀ F : Filter E, (∀ B ∈ F, B.Nonempty) → ∃ x : Point S, Clusters x F) : ClusterProperty S K := by
   intro A nonempty mono
   let F : Filter E := {
     sets := {B | ∃ r, 0 < r ∧ ∀ p, A r p → p ∈ B}
@@ -144,13 +145,20 @@ theorem clusterProperty {K : Type*} [AddCommMonoid K] [LinearOrder K] [Scale K]
       exact ⟨min r s,lt_min hr hs,fun p hp =>
         ⟨h p (mono _ _ (lt_min hr hs) (min_le_left _ _) p hp),
           k p (mono _ _ (lt_min hr hs) (min_le_right _ _) p hp)⟩⟩ }
-  have hn : F.NeBot := by
-    apply neBot_iff.mpr
-    intro he
-    obtain ⟨r,hr,h⟩ := (show ∅ ∈ F from empty_mem_iff_bot.mpr he)
+  obtain ⟨x,hx⟩ := hc F (by
+    rintro B ⟨r,hr,h⟩
     obtain ⟨p,hp⟩ := nonempty r hr
-    exact h p hp
-  obtain ⟨x,hx⟩ := compact_iff_clusters.mp hc F hn
+    exact ⟨p,h p hp⟩)
   exact ⟨x,fun r hr => hx {p | A r p} ⟨r,hr,fun _ h => h⟩⟩
+
+theorem clusterProperty {K : Type*} [AddCommMonoid K] [LinearOrder K] [Scale K]
+    (hc : CompactSweeps S) : ClusterProperty S K := by
+  apply cluster_of_witnesses
+  intro F hn
+  apply compact_iff_clusters.mp hc F
+  apply neBot_iff.mpr
+  intro he
+  obtain ⟨p,hp⟩ := hn ∅ (empty_mem_iff_bot.mpr he)
+  exact hp
 
 end MetricBalls.Rulers

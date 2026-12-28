@@ -125,7 +125,7 @@ theorem preserves (x y : Point T) (u : K) :
     apply S.mono (S.join (S.join hp' hcd) hq')
     have le : b.f k + b.f k ≤ a := (add_le_add hk'.le hk'.le).trans ht'.le
     calc
-      _ = r+b.f u+s+(b.f k+b.f k)+(b.f k+b.f k) := by ac_rfl
+      _ = r+b.f u+s+(b.f k+b.f k)+(b.f k+b.f k) := by simp only [add_left_comm, add_comm]
       _ ≤ r+b.f u+s+a+a := add_le_add (add_le_add le_rfl le) le
       _ ≤ w := ha'.le
 

@@ -37,27 +37,35 @@ theorem Refines.unique {x : Point S} {y z : Point T} (h : Refines x y) (k : Over
   exact (completion T).mono ((completion T).join ((sweep_root y _ _).mpr (H p hp))
     ((completion T).symm ((sweep_root z _ _).mpr hz))) ha'.le
 
+/-- Produce the target family directly from its source layers. -/
+def candidates (x : Point S) (T : Space E K) (p : E) (s : K) :=
+  ∃ r, 0 < r ∧ x.atBall p r ∧ ∀ q, x.atBall q r → T.sweep p s q
+
+omit [IsOrderedCancelAddMonoid L] [Scale L] [IsOrderedCancelAddMonoid K] in
+theorem candidate_fine {x : Point S} (h : Test x T) : Fine T (candidates x T) := by
+  constructor
+  · intro t ht
+    obtain ⟨s,hs,hst⟩ := room ht
+    obtain ⟨r,hr,H⟩ := h s hs
+    obtain ⟨p,hp⟩ := x.layer hr
+    exact ⟨p,s,⟨r,hr,hp,fun q => H p q hp⟩,by simpa using hst⟩
+  · rintro p s q t ⟨a,ha,_,H⟩ ⟨b,hb,_,J⟩
+    obtain ⟨c,hc⟩ := x.layer (lt_min ha hb)
+    exact T.join (H c (x.mono hc (min_le_left _ _)))
+      (T.symm (J c (x.mono hc (min_le_right _ _))))
+
+omit [IsOrderedCancelAddMonoid L] [Scale L] in
+theorem refines_generated {x : Point S} (h : Test x T) :
+    Refines x (candidate_fine h).generate := by
+  intro s hs
+  obtain ⟨r,hr,H⟩ := h s hs
+  exact ⟨r,hr,fun p hp => (candidate_fine h).contains ⟨r,hr,hp,fun q => H p q hp⟩⟩
+
 omit [IsOrderedCancelAddMonoid L] [Scale L] in
 theorem comparison (x : Point S) : Test x T ↔ ∃! y : Point T, Refines x y := by
   constructor
   · intro h
-    let A := fun p s => ∃ r, 0 < r ∧ x.atBall p r ∧
-      ∀ q, x.atBall q r → T.sweep p s q
-    have ha : Fine T A := by
-      constructor
-      · intro t ht
-        obtain ⟨s,hs,hst⟩ := room ht
-        obtain ⟨r,hr,H⟩ := h s hs
-        obtain ⟨p,hp⟩ := x.layer hr
-        exact ⟨p,s,⟨r,hr,hp,fun q => H p q hp⟩,by simpa using hst⟩
-      · rintro p s q t ⟨a,ha,_,H⟩ ⟨b,hb,_,J⟩
-        obtain ⟨c,hc⟩ := x.layer (lt_min ha hb)
-        exact T.join (H c (x.mono hc (min_le_left _ _)))
-          (T.symm (J c (x.mono hc (min_le_right _ _))))
-    have ref : Refines x ha.generate := by
-      intro s hs
-      obtain ⟨r,hr,H⟩ := h s hs
-      exact ⟨r,hr,fun p hp => ha.contains ⟨r,hr,hp,fun q => H p q hp⟩⟩
+    have ref := refines_generated h
     exact ⟨_,ref,fun _ hy => hy.unique ref.overlap⟩
   · rintro ⟨y,H,_⟩ s hs
     obtain ⟨t,ht,ht'⟩ := small hs
@@ -103,8 +111,8 @@ theorem extension_criterion : (∃ f : Point S → Point T, Extends f) ↔
     have r := (extends_iff f).mp h x
     exact (comparison x).mpr ⟨_,r,fun _ hz => hz.unique r.overlap⟩
   · intro h
-    have H := fun x => ((comparison x).mp (h x)).exists
-    exact ⟨fun x => (H x).choose, (extends_iff _).mpr fun x => (H x).choose_spec⟩
+    exact ⟨fun x => (candidate_fine (h x)).generate,
+      (extends_iff _).mpr fun x => refines_generated (h x)⟩
 
 /-- Nested nonempty sets of old centres have a common adherent point.
 This is the nested case of the compactness test in section 11. -/
@@ -114,11 +122,22 @@ def ClusterProperty (T : Space E K) (L : Type*) [AddCommMonoid L] [LinearOrder L
     ∃ y : Point T, ∀ r, 0 < r → ∀ t, 0 < t → ∃ p, A r p ∧ y.atBall p t
 
 omit [IsOrderedCancelAddMonoid L] in
-theorem unique_overlap (x : Point S) (y : Point T) (hc : ClusterProperty T L) :
+theorem unique_overlap_em (em : ∀ P : Prop, P ∨ ¬ P)
+    (x : Point S) (y : Point T) (hc : ClusterProperty T L) :
     Refines x y ↔ ∀ z, Overlap x z → y = z := by
   refine ⟨fun h _ hz => h.unique hz, ?_⟩
   intro H s hs
-  by_contra! bad
+  rcases em (∃ r, 0 < r ∧ ∀ p, x.atBall p r → y.atBall p s) with yes | no
+  · exact yes
+  have bad (r) (hr : 0 < r) : ∃ p, x.atBall p r ∧ ¬ y.atBall p s := by
+    rcases em (∃ p, x.atBall p r ∧ ¬ y.atBall p s) with yes | missing
+    · exact yes
+    apply False.elim
+    apply no
+    refine ⟨r,hr,fun p hp => ?_⟩
+    rcases em (y.atBall p s) with hy | hy
+    · exact hy
+    exact (missing ⟨p,hp,hy⟩).elim
   obtain ⟨z,hz⟩ := hc (fun r p => x.atBall p r ∧ ¬ y.atBall p s) bad
     (fun _ _ _ le _ hp => ⟨x.mono hp.1 le,hp.2⟩)
   have ov : Overlap x z := by
@@ -128,6 +147,11 @@ theorem unique_overlap (x : Point S) (y : Point T) (hc : ClusterProperty T L) :
   obtain ⟨a,ha⟩ := positive (L := L)
   obtain ⟨p,hp,hq⟩ := hz a ha s hs
   rw [← H z ov] at hq
-  exact hp.2 hq
+  exact (hp.2 hq).elim
+
+omit [IsOrderedCancelAddMonoid L] in
+theorem unique_overlap (x : Point S) (y : Point T) (hc : ClusterProperty T L) :
+    Refines x y ↔ ∀ z, Overlap x z → y = z := by
+  exact unique_overlap_em Classical.em x y hc
 
 end MetricBalls.Rulers

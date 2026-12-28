@@ -52,27 +52,24 @@ theorem tiny_iff (F : E → L → Prop) :
     obtain ⟨u, hu⟩ := positive (L := L)
     obtain ⟨p,r,hp,_⟩ := h u hu
     refine ⟨⟨p,r,hp⟩, fun q t _ s hs => h s ?_⟩
-    by_contra! he
-    exact hs.not_ge (le_trans (add_le_add he he) (by simpa using least t))
+    apply lt_of_not_ge
+    intro he
+    exact hs.not_ge (le_trans (add_le_add he he) (by simpa only [add_zero] using least t))
   · rintro ⟨⟨p,r,hp⟩,sh⟩ t ht
-    by_contra! bad
-    have lower : ∀ n : ℕ, ∀ q s, F q s → n • t ≤ s := by
-      intro n
-      induction n with
-      | zero => intro q s _; simpa using least s
-      | succ n ih =>
-        intro q s hq
-        rcases n with _ | m
-        · rw [succ_nsmul]; simpa using bad q s hq
-        have le : t ≤ (m+1) • t := by
-          rw [succ_nsmul]
-          simpa using add_le_add (least (m • t)) (le_refl t)
-        rw [succ_nsmul]
-        by_contra! hlt
-        obtain ⟨z,v,hz,hv⟩ := sh q s hq _ (hlt.trans_le (add_le_add le_rfl le))
-        exact hv.not_ge (ih z v hz)
     obtain ⟨n,hn⟩ := overtake ht r
-    exact hn.not_ge (lower n p r hp)
+    induction n generalizing p r with
+    | zero =>
+      rw [zero_nsmul] at hn
+      exact (hn.not_ge (least r)).elim
+    | succ n ih =>
+      rcases n with _ | m
+      · exact ⟨p,r,hp,by simpa only [Nat.zero_add,one_nsmul] using hn⟩
+      have le : t ≤ (m+1) • t := by
+        rw [succ_nsmul]
+        simpa only [zero_add] using add_le_add (least (m • t)) (le_refl t)
+      rw [succ_nsmul] at hn
+      obtain ⟨q,s,hq,hs⟩ := sh p r hp _ (hn.trans_le (add_le_add le_rfl le))
+      exact ih q s hq hs
 
 structure Fine (F : E → L → Prop) : Prop where
   tiny : Tiny F
@@ -126,7 +123,7 @@ def Fine.generate (h : Fine S F) : Point S where
       obtain ⟨c,v,hc,hv⟩ := h.tiny t ht
       apply S.mono (S.join (hp c v hc) (S.symm (hq c v hc)))
       calc
-        _ = r+s+v+v := by ac_rfl
+        _ = r+s+v+v := by rw [← add_assoc, add_right_comm r v s]
         _ ≤ r+s+t+t := add_le_add (add_le_add le_rfl hv.le) hv.le
         _ ≤ u := hgap.le
   move := by
@@ -200,16 +197,17 @@ def completion (S : Space E L) : Space (Point S) L where
     exact S.mono (h p a hp q b hq) (add_le_add (add_le_add le_rfl le) le_rfl)
   symm := by
     intro x y u h p r hp q s hq
-    rw [show r+u+s = s+u+r by ac_rfl]
+    rw [show r+u+s = s+u+r by simp only [add_left_comm, add_comm]]
     exact S.symm (h q s hq p r hp)
   reach := by
     intro x y
-    obtain ⟨a,t,ha⟩ := ((tiny_iff _).mp x.fine.tiny).1
-    obtain ⟨b,v,hb⟩ := ((tiny_iff _).mp y.fine.tiny).1
+    obtain ⟨t,ht⟩ := positive (L := L)
+    obtain ⟨a,ha⟩ := x.layer ht
+    obtain ⟨b,hb⟩ := y.layer ht
     obtain ⟨w,hw⟩ := S.reach a b
-    refine ⟨t+w+v, ?_⟩
+    refine ⟨t+w+t, ?_⟩
     intro p r hp q s hq
-    rw [show r+(t+w+v)+s = (r+t+w)+(v+s) by ac_rfl]
+    rw [show r+(t+w+t)+s = (r+t+w)+(t+s) by simp only [add_left_comm, add_comm]]
     exact S.join (S.join (x.fine.meet hp ha) hw) (y.fine.meet hb hq)
   join := by
     intro x y z u v h k p r hp q s hq
@@ -218,7 +216,7 @@ def completion (S : Space E L) : Space (Point S) L where
     obtain ⟨t,ht,ht'⟩ := room₂ ha
     obtain ⟨c,hc⟩ := y.layer ht
     apply S.mono (S.join (h p r hp c t hc) (k c t hc q s hq))
-    rw [show r+u+t+(t+v+s) = r+(u+v)+s+t+t by ac_rfl]
+    rw [show r+u+t+(t+v+s) = r+(u+v)+s+t+t by simp only [add_left_comm, add_comm]]
     exact ht'.le
   closed := by
     intro x y u H p r hp q s hq
@@ -227,7 +225,7 @@ def completion (S : Space E L) : Space (Point S) L where
     obtain ⟨t,ht,ht'⟩ := room ha
     have h : u < u+t := by simpa using add_lt_add_of_le_of_lt (le_refl u) ht
     apply S.mono (H _ h p r hp q s hq)
-    rw [show r+(u+t)+s = r+u+s+t by ac_rfl]
+    rw [show r+(u+t)+s = r+u+s+t by simp only [add_left_comm, add_comm]]
     exact ht'.le
 
 theorem sweep_root (x : Point S) (u : L) (p : E) :
@@ -264,7 +262,7 @@ theorem complete (H : Point (completion S)) : ∃ y, H = root (completion S) y :
       obtain ⟨p,hp⟩ := x.layer ht
       exact ⟨p,t+t,⟨x,t,t,hx,hp,rfl⟩,htu⟩
     · rintro p _ q _ ⟨x,r,s,hx,hp,rfl⟩ ⟨y,u,v,hy,hq,rfl⟩
-      rw [show r+s+(u+v) = s+(r+u)+v by ac_rfl]
+      rw [show r+s+(u+v) = s+(r+u)+v by simp only [add_left_comm, add_comm]]
       exact H.fine.meet hx hy p s hp q v hq
   refine ⟨ha.generate, (rooted_iff H _).mpr ?_⟩
   intro x r hx p s hp q t hq

@@ -29,15 +29,15 @@ include he
 
 omit [IsOrderedCancelAddMonoid L] in
 theorem bracket (a : L) : ∃ m : ℕ, m • e ≤ a ∧ a < (m+1) • e := by
-  have h := overtake he a
-  have lt := Nat.find_spec h
-  cases eq : Nat.find h with
+  obtain ⟨n,hn⟩ := overtake he a
+  induction n with
   | zero =>
-    rw [eq, zero_smul ℕ] at lt
-    exact (lt.not_ge (least a)).elim
-  | succ m =>
-    rw [eq] at lt
-    exact ⟨m, le_of_not_gt (Nat.find_min h (m := m) (by rw [eq]; exact Nat.lt_succ_self m)), lt⟩
+    rw [zero_smul] at hn
+    exact (hn.not_ge (least a)).elim
+  | succ n ih =>
+    rcases lt_or_ge a (n • e) with h | h
+    · exact ih h
+    · exact ⟨n,h,hn⟩
 
 omit [Scale L] in
 theorem upper {a : L} {k l : ℕ} (hl : 0 < l) (h : l • a ≤ k • e) :

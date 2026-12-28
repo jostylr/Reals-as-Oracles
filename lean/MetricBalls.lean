@@ -18,3 +18,9 @@ import MetricBalls.Choices
 import MetricBalls.ClosedCovers
 import MetricBalls.Identification
 import MetricBalls.Coarse
+import MetricBalls.RulerMaps
+import MetricBalls.PositiveFilters
+import MetricBalls.TreeGraphs
+import MetricBalls.RulerContractions
+import MetricBalls.PositiveLists
+import MetricBalls.ChoiceAudit

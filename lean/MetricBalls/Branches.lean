@@ -54,8 +54,8 @@ theorem generated (b : T.Branch) : ∃! x, T.follows b x := by
       exact ⟨_,_,⟨n,rfl,rfl⟩,hn⟩
     · rintro _ _ _ _ ⟨m,rfl,rfl⟩ ⟨n,rfl,rfl⟩
       rcases le_total m n with le|le
-      · exact S.mono (step m n le) (by simpa using add_le_add (le_refl (T.r m)) (least (T.r n)))
-      · exact S.mono (S.symm (step n m le)) (by simpa using add_le_add (least (T.r m)) (le_refl (T.r n)))
+      · exact S.mono (step m n le) (by simpa only [add_zero] using add_le_add (le_refl (T.r m)) (least (T.r n)))
+      · exact S.mono (S.symm (step n m le)) (by simpa only [zero_add] using add_le_add (least (T.r m)) (le_refl (T.r n)))
   refine ⟨ha.generate,fun n => ha.contains ⟨n,rfl,rfl⟩,?_⟩
   intro y hy
   apply ha.unique
