@@ -45,11 +45,17 @@ Now suppose that I would like to put in one more point $x$. I have to say, for e
 
 Here is a small example. Two points a unit apart allow the answer that $x$ is within half a unit of each. We could put in a midpoint. We could also put in a point a unit away from each. Neither point belongs in the completion. The extra demand we make is that however short a positive ruler we pick, we can get to $x$ with it from \emph{some} old point. This changes the question from one of extending the space to one of completing it.
 
-In \Dref{} a real number is specified by all the inclusive rational intervals to which it belongs. The singleton interval $p\rint p$ identifies a rational. Here we use a center and a ruler in place of two endpoints, and the zero ruler does the work of the singleton. The whole family is specified by rules for its own members. That it is the unique largest family compatible with even a very small part of the data is a theorem.
+In \Dref{} a real number is specified by all the inclusive rational intervals to which it belongs. The singleton interval $p\rint p$ identifies a rational. Here we use a center and a ruler in place of two endpoints, and the zero ruler does the work of the singleton.
 
-The starting point for rational rulers is Richman's premetric \cite{richman2008}. Section~\ref{sec:related} compares the families with his regular families and with the open formal balls of Vickers \cite{vickers}.
+Suppose I tell you that a few particular sweeps reach the mark. Which other sweeps must reach it? Which could still reach it? With a shortest positive ruler these two questions can have different answers. The Generation Theorem explains how the difference disappears. Given pairwise meeting measurements of arbitrarily small radius, include among the forced sweeps any sweep for which every longer ruler at the same center is forced. The forced sweeps now coincide with the possible ones. Together they give all the answers for exactly one point. The measurements need not be nested or arranged in a sequence.
 
-We first work with lengths and sweeps alone. We can recognize a point, produce one, sweep from one new point to another and prove completeness in this language. Only then do we choose a unit. All arguments here are classical. In particular, a description of a set of answers need not give an algorithm for deciding membership in it.
+For rational rulers the sweep axioms are Richman's premetric axioms \cite{richman2008}. His description of the largest representative in each class of regular families already gives the substance of Generation in that case. Direct conditions on the positive layers also occur in \cite{unimathfilters}. Section~\ref{sec:related} gives the comparisons, including the translation to Vickers' open formal balls \cite{vickers}.
+
+We begin by asking exactly which answers permit us to add one point while keeping the old points dense. This gives five rules for a family of answers, including the answers at radius zero. We can recognize a point by these rules alone. Maximality of the family is then a theorem. The argument works with the rulers we have, even when many lengths are missing.
+
+We first complete the space with the rulers at hand. We then put numbers on the rulers and show that the order of these two operations makes no difference. Two questions help test the construction. If we change how we measure, when do we get the same completion over the old points? And how much can we prove with the rulers alone? The contraction mapping theorem, for instance, will locate a fixed point even when we lack the ruler giving the usual error bound.
+
+Our arguments are classical. A description of a set of answers need not give an algorithm for deciding membership in it. Where choice matters we indicate what is being selected.
 
 \section{Rulers and sweeps}\label{sec:balls}
 
@@ -82,7 +88,11 @@ A \textbf{ruler-and-compass space} consists of a nonempty set $E$, a system of r
 \end{enumerate}
 Concatenation works in one direction. On a two-point space a long ruler may reach across even though there is nowhere to put the joint between two shorter ones. Closed concerns the order of the rulers. It asks for no sweep at a missing length. By Room we could equally intersect the $S(p,r+t)$ for $t>0$, or even the $S(p,r+t+t)$. We shall repeatedly remove a small excess in this way.
 
-If only positive rulers are given, put $S(p,0)=\bigcap_{r>0}S(p,r)$. The extra requirement is precisely that positive sweeps distinguish $p$ from each other point. Once it holds, all the rules involving zero follow. Thus zero can be added for free, and retains an exact record of coincidence.
+If we start with positive rulers alone, require that each sweep reach its own center and that for each $p\ne q$ some positive sweep from $p$ miss $q$. Then
+\[
+                 S(p,0)=\bigcap_{r>0}S(p,r)=\{p\}.
+\]
+Adjoining $0$ as the additive identity now gives all the rules involving zero. We have an exact record of coincidence.
 
 Write $\ball{p}{r}$ for the pair $(p,r)$ and call it a \textbf{ball}. Its trace on $E$ is $S(p,r)$. Retaining the pair matters. On
 \[
@@ -132,7 +142,7 @@ For a locating family $x$ the following are equivalent. The ball $\ball p0$ belo
 Consistency from $\ball p0$ gives every ball containing $p$, and Meeting with it requires every member to contain $p$. Conversely, if every member contains $p$, take $\ball q s\in x$ with $s+s<t$ for any given $t>0$. Consistency gives $\ball p t\in x$. Closed gives $\ball p0\in x$.
 \end{proof}
 
-Call a subset \textbf{dense} if each sweep of positive radius reaches a point of the subset. By an extension we mean that all sweeps retain their traces on the old set.
+Call a subset \textbf{dense} if each sweep of positive radius reaches a point of the subset. An extension uses the same rulers and preserves the traces of all sweeps centered at old points on the old set.
 
 \begin{theorem}[One-point extension]\label{thm:onepoint}
 Locating families correspond exactly to extensions consisting of $E$ and one distinguished point $\xi$, possibly already in $E$, with $E$ dense. We identify extensions by renaming the distinguished point while fixing $E$. The correspondence is
@@ -159,9 +169,8 @@ In fact, omit Shrinking and the same proof describes \emph{all} one-point extens
 
 Use two points $p,q$ a unit apart and nonnegative rational rulers. The example just given drops Shrinking. For the other four failures take, respectively, the empty family (Existence), all balls centered at $p$ (Consistency), all balls (Meeting), and all balls reaching $p$ with room to spare (Closed). In the last case accept radius $r$ at $p$ for $r>0$ and at $q$ for $r>1$. Concatenation preserves the strict excess and every positive ruler works at $p$. Only the boundary answers are missing.
 
-Even requiring a strictly smaller member at each step would be too weak. On the rational line accept $\ball c r$ when $r\ge 1+|c-\sqrt2|$. The triangle inequality gives Consistency and Meeting, and Closed holds. Moving the center closer to $\sqrt2$ allows a smaller rational radius every time. No accepted radius is below $1$.
+Even requiring a strictly smaller member at each step would be too weak. On the positive rational line with rational rulers accept $\ball c r$ when $r\ge 1+c$. The triangle inequality gives Consistency and Meeting, and Closed holds. We can always replace $\ball c r$ by $\ball{c/2}{1+c/2}$, yet no accepted radius is below $1$.
 
-\newpage
 \section{Generating a point}\label{sec:fine}
 
 \subsection{What do the measurements force?}
@@ -170,7 +179,7 @@ Suppose the only rulers in the drawer are $0,h,h+h,\ldots$. I have located a mar
 
 For the moment set aside Room and both Closed rules. Keep Zero, Enlargement, Symmetry, Reach and Concatenation. A \textbf{coarse locating family at $h$} satisfies Consistency and Meeting and contains a ball of radius $h$. This last requirement, \textbf{Localization}, supplies Existence and takes the place of Shrinking. As in Theorem~\ref{thm:onepoint}, these families describe one-point extensions, now with an old point within $h$ of the mark. Omit the two Closed checks and use Localization in place of density. The mark may itself be old.
 
-Let $\mathcal F$ be a pairwise meeting family of measurements, including some $\ball c h$. A family \emph{fits} the measurements if it contains $\mathcal F$ and satisfies Consistency and Meeting. Localization at $h$ is then automatic. Put
+For the next proposition $h$ can be any available radius. We use only the sweep rules just retained, so the argument also works when there is no shortest positive ruler. Let $\mathcal F$ be a pairwise meeting family of measurements, including some $\ball c h$. A family \emph{fits} the measurements if it contains $\mathcal F$ and satisfies Consistency and Meeting. Localization at $h$ is then automatic. Put
 \[
 \begin{aligned}
  \Must &= \{A:A\text{ encloses some member of }\mathcal F\},\\
@@ -216,7 +225,7 @@ Every fine family $\mathcal F$ lies in exactly one locating family. It is
 \]
 \end{theorem}
 \begin{proof}
-Suppose $\ball p r$ is possible. Given $u>r$, use Room and fineness to find $\ball c h\in\mathcal F$ with $r+h+h<u$. Coarse Generation used only the availability of this measurement, with no requirement that $h$ be the shortest ruler. Hence $\ball p u$ is forced. Conversely, if every $\ball p u$ with $u>r$ is forced, each meets every $\ball q s\in\mathcal F$. Thus $q\in S(p,r+s+t)$ for every $t>0$. Closed for sweeps gives $q\in S(p,r+s)$. This proves $\Must^{\mathrm{cl}}=\May$.
+Suppose $\ball p r$ is possible. Given $u>r$, use Room and fineness to find $\ball c h\in\mathcal F$ with $r+h+h<u$. Coarse Generation used only the availability of this measurement, with no requirement that $h$ be the shortest ruler. Hence $\ball p u$ is forced. Conversely, if every $\ball p u$ with $u>r$ is forced, each meets every $\ball q s\in\mathcal F$. Taking $u=r+t$ gives $q\in S(p,r+s+t)$ for every $t>0$. Closed for sweeps gives $q\in S(p,r+s)$. This proves $\Must^{\mathrm{cl}}=\May$.
 
 We must check that all the possibilities now hold together. If $\ball p r$ and $\ball q s$ are possible, $\ball q{s+t}$ is forced for every $t>0$. A possible ball meets every forced ball since they occur together in some fitting family. Thus $q\in S(p,r+s+t)$ for every $t>0$, and Closed gives Meeting.
 
@@ -324,7 +333,7 @@ For $\ball x r\in\mathcal H$ and $\ball p s\in x$, the ball $\ball p{r+s}$ belon
 
 \section{Change of base}\label{sec:base}
 
-We can now discard centers and rulers without yet assigning numbers to the ones we keep. Let $D$ be a nonempty subset of $E$ and let $K\subseteq L$ contain $0$ and be closed under addition. Suppose that below every positive ruler of $L$ there is a positive ruler of $K$. Then between any $a<b$ of $L$ lies a ruler of $K$. Indeed, take $t\in K$ with $0<t$ and $a+t<b$. Lay down copies of $t$ until the first time we pass $a$. We have gone at most as far as $a+t$.
+We can now discard centers and rulers without yet assigning numbers to the ones we keep. Let $D$ be a nonempty subset of $E$ and let $K\subseteq L$ contain $0$ and be closed under addition. Suppose that below every positive ruler of $L$ there is a positive ruler of $K$. Then between any $a<b$ of $L$ lies a ruler of $K$. Indeed, by Room and the hypothesis on $K$, take $t\in K$ with $0<t$ and $a+t<b$. Lay down copies of $t$ until the first time we pass $a$. We have gone at most as far as $a+t$.
 
 Thus $K$ satisfies the ruler axioms, and $S_D(p,r)=S(p,r)\cap D$ for $p\in D$, $r\in K$ gives a ruler-and-compass space. In particular Reach follows by overtaking, and Closed follows by inserting a retained ruler in each gap.
 
@@ -344,7 +353,7 @@ The members of $v$ give arbitrarily close roots from $D$ for $j(v)$. Conversely,
 If $D$ is dense, reach an old point from $x$ and then a point of $D$, using a ruler short enough to use twice. Conversely apply the image criterion to each root of $E$.
 \end{proof}
 
-An old point omitted from $D$ becomes unrooted on restriction, and regains its zero ball on generation. For example, take $E=\mathbb Q$, omit $0$ and keep just dyadic rulers. All the tests $\ball p r$ with $|p|\le r$ remain available for nonzero rational $p$ and dyadic $r$. They force $\ball00$ on returning to the original base. The property of being old is relative to the choice of centers.
+What happens to an old point $p$ omitted from $D$? If every positive sweep about $p$ meets $D$, its restriction is an unrooted locating family on $D$. Generation back in $E$ restores its zero ball. If some positive sweep misses $D$, the restriction has no arbitrarily small members and gives no point of the smaller completion. For example, take $E=\mathbb Q$, omit $0$ and keep just dyadic rulers. All the tests $\ball p r$ with $|p|\le r$ remain available for nonzero rational $p$ and dyadic $r$. They force $\ball00$ on returning to the original base. The property of being old is relative to the choice of centers.
 
 
 \section{Putting numbers on the rulers}\label{sec:calibration}
@@ -365,7 +374,7 @@ The rational intervals
 \[
  I_n(a)=\left[\frac{m_n(a)}n,\frac{m_n(a)+1}n\right]
 \]
-pairwise intersect. Indeed, comparing the two measurements of $kna$ gives $k m_n(a)< n(m_k(a)+1)$ and the reversed comparison. Their lengths are arbitrarily small. They therefore determine one real number $\lambda(a)$, equivalently by generation of the rational betweenness relation in \Dref{}. Every normalized additive order embedding must give this answer.
+pairwise intersect. Indeed, comparing the two measurements of $kna$ gives $k m_n(a)< n(m_k(a)+1)$ and the reversed comparison. Their lengths are arbitrarily small. They therefore determine one real number $\lambda(a)$, equivalently by generation of the rational betweenness relation in \Dref{}. Every normalized additive order embedding must give this answer, since it preserves the two inequalities defining each measurement.
 
 We have $\lambda(0)=0$ and $\lambda(e)=1$. Adding the measurements of $a,b$ gives
 \[
@@ -436,7 +445,7 @@ Thus any dense set of centers in a metric space and any additive supply of arbit
 
 \section{Computing distances from families}\label{sec:distance}
 
-Use real balls from now on, writing $c_A,r_A$ for the center and radius of $A$. By the square we may calculate from a generating family using just the available rulers, with their calibrated lengths. In particular Theorem~\ref{thm:balls-are-balls} now reads
+For the distance formulas we use real balls, writing $c_A,r_A$ for the center and radius of $A$. By the square we may calculate from a generating family using just the available rulers, with their calibrated lengths. In particular Theorem~\ref{thm:balls-are-balls} now reads
 \[
        \ball p r\in x\quad\Longleftrightarrow\quad \cd(\completed p,x)\le r .
 \]
@@ -491,7 +500,7 @@ Given a sequence $(p_n)$, keep every ball about a term that reaches the whole re
    \ball{p_n}r\quad\text{whenever}\quad
    p_m\in S(p_n,r)\text{ for all }m\ge n .
 \]
-Any two of these balls meet at the later center. If the sequence is Cauchy, then for each $t>0$ we keep $\ball{p_n}t$ for \emph{every} sufficiently large $n$. Thus the family is fine and the point it generates is the limit. This works with the available rulers alone. There is no need for a least radius covering a tail.
+Any two of these balls meet at the later center. If the sequence is Cauchy, then for each $t>0$ we keep $\ball{p_n}t$ for \emph{every} sufficiently large $n$. Thus the family is fine. Its generated point is within $t$ of all these late roots by Theorem~\ref{thm:balls-are-balls}, so it is the limit. This works with the available rulers alone. There is no need for a least radius covering a tail.
 
 \begin{theorem}\label{thm:cauchy}
     Let $M$ be a metric space.
@@ -536,7 +545,7 @@ so the members of $f[x]$ pairwise meet, and their radii are arbitrarily small. S
 \end{proof}
 
 \paragraph{Uniform continuity with rulers.}
-The two spaces may even have different systems of rulers. Write $S,T$ for their sweeps. Uniform continuity means that for each $v>0$ in the target some $r>0$ in the source works for all old centers,
+We can also start with a uniformly continuous map $f:E\to M$. The two spaces may even have different systems of rulers. Write $S,T$ for their sweeps. Uniform continuity means that for each $v>0$ in the target some $r>0$ in the source works for all old centers,
 \[
        q\in S(p,r)\quad\Longrightarrow\quad f(q)\in T(f(p),v).
 \]
@@ -607,7 +616,7 @@ By the completed sweep theorem $x_r$ is precisely the trace on $E$ of the closed
 
 For (c) take every successful pair $r,s$ and form all the target balls $\ball p s$ with $p\in x_r$. Any two have a common old point, since the smaller of the two source sweeps supplies a center lying in both target balls. The radii are arbitrarily small. Generate $y$ from these balls. We get $x_r\subseteq y_s$ for each successful pair. If $x$ refines both $y$ and $z$, then for every $t>0$ some nonempty $x_r$ lies in $y_t\cap z_t$. Hence $y,z$ are within $t+t$ for all $t>0$ and coincide.
 
-This construction is Proposition~\ref{prop:local-extension} for the identity with no exceptions, using available closed radii. To see continuity directly, fix $s>0$ and take $t+t<s$. Find $r>0$ with $x_r\subseteq y_t$. For $u+u<r$, $u>0$, let $x'$ lie within $u$ of $x$ and have value $y'$. There is an old $p$ in $x'_u\cap y'_t$ by refinement at $x'$. Then $p\in x_r\subseteq y_t$, so $y'$ lies within $s$ of $y$. At a root the old center itself belongs to every source sweep, forcing the old value.
+This is the construction of Proposition~\ref{prop:local-extension} for the identity with no exceptions, using available closed radii. To see continuity directly, fix $s>0$ and take $t+t<s$. Find $r>0$ with $x_r\subseteq y_t$. For $u+u<r$, $u>0$, let $x'$ lie within $u$ of $x$ and have value $y'$. There is an old $p$ in $x'_u\cap y'_t$ by refinement at $x'$. Then $p\in x_r\subseteq y_t$, so $y'$ lies within $s$ of $y$. At a root the old center itself belongs to every source sweep, forcing the old value.
 
 The two continuous extensions when both exist are inverse by density.
 \end{proof}
@@ -638,7 +647,7 @@ All three give the usual topology on $E$. The first adds two endpoints. The seco
 
 \emph{The same points with different uniform behavior.} On $\mathbb Q$ compare $|p-q|$ and $|p^3-q^3|$. The cube and its inverse extend continuously on the real line, so after identifying the old points both completions are homeomorphic. Yet $n$ and $n+1/n$ approach each other in the first distance and move apart in the second. There is no uniform homeomorphism fixing the rationals. For a uniform homeomorphism which is no isometry take $d$ and $\min\{1,d\}$ on the same line.
 
-\emph{Even unique overlap can fail.} One might try matching $x$ and $y$ by asking only that $x_r\cap y_s$ be nonempty for every $r,s>0$. Here this gives a bijection that fails to be a homeomorphism. Let $E$ consist of distinct $a_n,b_n$ for $n\ge1$. Give it two metrics pulled back from the real line by the placements
+\emph{Unique overlap without continuity.} One might try matching $x$ and $y$ by asking only that $x_r\cap y_s$ be nonempty for every $r,s>0$. Here this gives a bijection that fails to be a homeomorphism. Let $E$ consist of distinct $a_n,b_n$ for $n\ge1$. Give it two metrics pulled back from the real line by the placements
 \[
  \begin{array}{c|cc}
         & a_n & b_n\\ \hline
@@ -706,7 +715,7 @@ To deduce (c) from (b), fix a target ruler $s>0$. Consider all pairs $x,u$ with 
 
 In the example with the $a_n$ and $b_n$, the first completion is compact. In the second, the sets $C_Y(x_r\setminus y_{1/2})$ are closed tails of the $b_n$ with empty intersection. This is precisely where the argument fails. No sequence or countable choice is needed in the theorem or corollary.
 
-The connection with the usual filter criterion is exact. The sets $\{\completed p:p\in x_r\}$, for $r>0$, form a filter base in $Y$. Overlap says that $y$ is a cluster point of this filter, and refinement says that it converges to $y$. The unique cluster point criterion for compact spaces appears, for example, in \cite[Corollary~11.2]{messaoudi2021}. The local version with a compact member of the filter is also formalized in Mathlib \cite{mathlibcompact}.
+The connection with the usual filter criterion is exact. The sets $\{\completed p:p\in x_r\}$, where $\completed p$ here denotes the root in $Y$, form a filter base as $r$ ranges over the positive source rulers. Overlap says that $y$ is a cluster point of this filter, and refinement says that it converges to $y$. The unique cluster point criterion for compact spaces appears, for example, in \cite[Corollary~11.2]{messaoudi2021}. The local version with a compact member of the filter is also formalized in Mathlib \cite{mathlibcompact}.
 
 Equivalently, the overlap relation is the closure in $X\times Y$ of the pairs of roots of the same old point. The intersection above is its section at $x$. Compare the proof of Taimanov's extension theorem in \cite[Chapter~10, Theorem~5.4]{freiwald2010}, which uses the intersection of the closures of images of neighborhoods in the dense domain. When the two original topologies agree, Corollary~5.5 there compares compactifications by asking which pairs of closed sets have disjoint closures. Our criterion requires no prior agreement of the original topologies. Such agreement follows by restriction whenever the matching gives a homeomorphism.
 
@@ -818,10 +827,10 @@ Finally, the nodes through level $n$ cover $T$ at radius $r_n$. Conversely, by t
 \end{proof}
 
 \begin{corollary}[Choice functions]\label{cor:strings-complete}
-For nonempty finite sets $A_1,A_2,\ldots$, let $T$ consist of all finite strings $(a_1,\ldots,a_k)$ with $a_i\in A_i$, including the empty string. The new points are exactly the choice functions for $(A_i)$. If there is no choice function, $T$ is \textbf{already complete}. It is discrete and totally bounded, yet noncompact.
+For nonempty finite sets $A_1,A_2,\ldots$, let $T$ consist of all finite strings $(a_1,\ldots,a_k)$ with $a_i\in A_i$, including the empty string. The new points are exactly the choice functions for $(A_i)$. The space $T$ is discrete and totally bounded, yet noncompact. If there is no choice function, $T$ is \textbf{already complete}.
 \end{corollary}
 \begin{proof}
-Here $[T]=\prod_{i\ge1}A_i$, as in the tree argument of \cite[proof of Proposition~5.16]{halbeisen2011}. Each level is finite and nonempty by finite choice, so Proposition~\ref{prop:strings} gives specified finite covers at every $r_n$. The strings of length at least $n$ form nested nonempty closed sets by discreteness, with empty intersection.
+Here $[T]=\prod_{i\ge1}A_i$, as in the tree argument of \cite[proof of Proposition~5.16]{halbeisen2011}. Each level is finite and nonempty by finite choice, so Proposition~\ref{prop:strings} gives specified finite covers at every $r_n$. The strings of length at least $n$ form nested nonempty closed sets by discreteness, with empty intersection. Thus $T$ is never compact. When there is no choice function it is also complete, since there is then no branch to add.
 \end{proof}
 
 Keremedis \cite[Example~13]{keremedis2012} pads the strings with a fresh symbol $\infty$ to form a subset $G$ of $Y=\prod_{i\ge1}(A_i\cup\{\infty\})$. Assuming no infinite subfamily admits a choice function, he shows that $Y$ is totally bounded and Cantor complete, yet $G$ has no limit point in $Y$. His distance $1/m$ at first disagreement $m$ gives the same prefix neighborhoods. Including the padded empty string in $G$, we have for any $(A_i)$
@@ -841,7 +850,7 @@ Even a sequence of pairs can lack a choice function in a model of ZF \cite[Secti
 
 \subsection{What if no covers are supplied?}
 
-For metric spaces, completeness as used here is \emph{Cantor completeness} in ZF. Indeed, for nested nonempty closed sets $F_n$ of diameters tending to zero, take all balls centered in some $F_n$ with radius its diameter (discard any unbounded initial terms). They form a fine family. Its root belongs to every $F_n$ by closedness. Conversely, the layers $x_{2^{-n}}$ of a locating family are nonempty and closed by the radius formula, and their diameters tend to zero by Meeting. A common point is a root by Closed.
+For metric spaces, completeness as used here is \emph{Cantor completeness} in ZF. Indeed, for nested nonempty closed sets $F_n$ of diameters tending to zero, take all balls centered in some $F_n$ with radius its diameter (discard any unbounded initial terms). They form a fine family. For any fixed $n$, balls from later sets put the root arbitrarily close to $F_n$, hence in $F_n$ by closedness. Conversely, the layers $x_{2^{-n}}$ of a locating family are nonempty and closed by the radius formula, and their diameters tend to zero by Meeting. A common point is a root by Closed.
 
 \begin{proposition}[Without supplied covers]\label{prop:compact-unsupplied}
 Over ZF the following are equivalent.
@@ -858,19 +867,24 @@ Over ZF the following are equivalent.
  Y=\prod_{n\ge1}(X_n\cup\{\infty\}),\qquad
  d(y,z)=\sup_{n\ge1}2^{-n}d_n(y_n,z_n).
 \]
-The all-$\infty$ point is available. At any one scale, cover finitely many initial factors and pad with $\infty$. This gives total boundedness. For nested closed sets of vanishing diameter, the closures of their projections determine a unique point in each factor. The resulting tuple belongs to each closed set, since a sufficiently late set has small diameter in the product metric and each coordinate of the tuple is in the closure of its projection. Thus $Y$ is complete. By (b) the nested closed sets requiring the first $n$ entries to differ from $\infty$, nonempty by finite choice, have a common point.
+The all-$\infty$ point is available. At any one scale, cover finitely many initial factors and pad with $\infty$. This gives total boundedness. To check completeness, let $F_j$ be nested nonempty closed subsets of $Y$ of diameters tending to zero. For each $n$ the sets $\overline{\pi_n[F_j]}$ are nested, and their diameters are bounded by $2^n\operatorname{diam}F_j$. Each enlarged factor is complete, so these sets determine a unique $y_n$. Uniqueness gives the tuple $y$ without choice. If $z\in F_j$, then
+\[
+    2^{-n}d_n(z_n,y_n)\le\operatorname{diam}F_j
+    \qquad\text{for every }n .
+\]
+Taking the supremum gives the same bound for $d(z,y)$. Thus $y$ is arbitrarily close to every $F_j$ by nesting and belongs to each by closedness. By (b) the nested closed sets requiring the first $n$ entries to differ from $\infty$, nonempty by finite choice, have a common point.
 
 For (d) to (c), let $X$ be nonempty, complete and totally bounded. Let $k_n$ be the least number of closed balls of radius $2^{-n}$ covering $X$. Consider \emph{all} ordered covers of this size,
 \[
  C_n=\bigcap_{q\in X}\left\{p\in X^{k_n}:
                 \min_{1\le i\le k_n}d(q,p_i)\le 2^{-n}\right\}.
 \]
-Here the closed boundary matters. Each $C_n$ is closed in a complete totally bounded finite power, so it is itself complete and totally bounded. Applying (d) gives a list at each scale. Concatenating the lists gives a countable dense set.
+Here the closed boundary matters. Each $C_n$ is nonempty and closed in a complete totally bounded finite power with the maximum metric. Hence it is complete. To see total boundedness, cover the power at half the desired radius. For each of the finitely many balls meeting $C_n$ take a center in that intersection and double the radius. Applying (d) gives a list at each scale. Concatenating the lists gives a countable dense set.
 
 Finally, given a dense sequence, the first initial segment covering at each radius $2^{-n}$ exists by total boundedness at half that radius. Theorem~\ref{thm:compact-lists} gives (b). The empty case is immediate.
 \end{proof}
 
-Keremedis proves (b) implies (c) and records the product facts used above \cite[Theorems~2 and~14]{keremedis2016}. Equivalently, (d) asks for a locating family in each of a sequence of nonempty totally bounded spaces, by passing to their completions. The principle is strictly stronger than $\mathrm{AC}_{\omega}^{\mathrm{fin}}$, which allows a nonseparable compact metric space \cite[p.~38]{keremediswajch2021}. It is strictly weaker than countable choice. The ultrafilter lemma suffices by the argument above and holds in the Halpern--L\'evy model with an infinite Dedekind-finite set \cite[Theorem~1 and its proof]{repickybpi}.
+Keremedis proves (b) implies (c) and records the product facts used above \cite[Theorems~2 and~14]{keremedis2016}. Equivalently, (d) asks for a locating family in each of a sequence of nonempty totally bounded spaces, by passing to their completions. Taking finite discrete spaces in (d) gives $\mathrm{AC}_{\omega}^{\mathrm{fin}}$. The converse fails, since $\mathrm{AC}_{\omega}^{\mathrm{fin}}$ alone allows a nonseparable compact metric space \cite[p.~38]{keremediswajch2021}. On the other hand, (a)--(d) are strictly weaker than countable choice. The ultrafilter lemma suffices by the argument above and holds in the Halpern--L\'evy model with an infinite Dedekind-finite set \cite[Theorem~1 and its proof]{repickybpi}.
 
 \section{The Contraction Mapping Theorem}\label{sec:contraction}
 
@@ -981,14 +995,14 @@ For $k=0$ the map is constant and the family contains the zero ball about its va
 
 In \Dref{}, the Separation property says that a point strictly inside an $x$-interval splits it into two intervals, of which exactly one is an $x$-interval unless the point is the root. Applied to the midpoint, it trades an $x$-interval for one of half the length, so Shrinking follows from Separation there. In a general space Shrinking provides a shorter estimate for a positive radius but gives no indication of where to look for it. What restores the search is covering a ball by finitely many smaller ones.
 
-A finite set $a_1, \ldots, a_n$ of points of $E$ is an \textbf{$\varepsilon$-net} for a ball $A$ if every point in $A$ is within distance $\varepsilon$ of some $a_i$.
+For $\varepsilon>0$, a finite set $a_1, \ldots, a_n$ of points of $E$ is an \textbf{$\varepsilon$-net} for a ball $A$ if every point in $A$ is within distance $\varepsilon$ of some $a_i$.
 
 \begin{proposition}[Covering]\label{prop:covering}
     Let $x$ be a locating family, $\ball{c}{r}$ an $x$-ball, and $s > r$. If $a_1, \ldots, a_n$ is an $\varepsilon$-net for $\ball{c}{s}$, then at least one of the balls $\ball{a_i}{\varepsilon}$ is an $x$-ball.
 \end{proposition}
 
 \begin{proof}
-    Let $0 < \eta < s - r$. By Fine there is an $x$-ball $\ball{e}{t}$ with $t \leq \eta$. It meets $\ball{c}{r}$, so $d(c,e) \leq r + \eta < s$ and $e$ is in $\ball{c}{s}$. Hence $d(a_i, e) \leq \varepsilon$ for some $i$, and $\ball{a_i}{\varepsilon + \eta}$ encloses $\ball{e}{t}$ and is an $x$-ball. There are finitely many indices, so some $i$ arises for arbitrarily small $\eta$. For that $i$, $\ball{a_i}{\varepsilon + \eta}$ is an $x$-ball for arbitrarily small $\eta > 0$, hence for all $\eta > 0$ by Consistency, and $\ball{a_i}{\varepsilon}$ is an $x$-ball by Closed.
+    Let $0 < \eta < s - r$. By Lemma~\ref{lem:fine} there is an $x$-ball $\ball{e}{t}$ with $t \leq \eta$. It meets $\ball{c}{r}$, so $d(c,e) \leq r + \eta < s$ and $e$ is in $\ball{c}{s}$. Hence $d(a_i, e) \leq \varepsilon$ for some $i$, and $\ball{a_i}{\varepsilon + \eta}$ encloses $\ball{e}{t}$ and is an $x$-ball. There are finitely many indices, so some $i$ arises for arbitrarily small $\eta$. For that $i$, $\ball{a_i}{\varepsilon + \eta}$ is an $x$-ball for arbitrarily small $\eta > 0$, hence for all $\eta > 0$ by Consistency, and $\ball{a_i}{\varepsilon}$ is an $x$-ball by Closed.
 \end{proof}
 
 The slightly larger radius $s$ is needed because the point being located may be at distance exactly $r$ from $c$ and not in $E$. Several of the balls $\ball{a_i}{\varepsilon}$ may be $x$-balls. For the two halves of a single interval split in \Dref{} this happens only at a root. Arbitrary overlapping intervals, like overlapping balls, may share an unrooted point.
@@ -1000,7 +1014,7 @@ A metric space has \textbf{finitely covered balls} if every ball has an $\vareps
 \end{corollary}
 
 \begin{proof}
-    A locating family has the property. Conversely, an $x$-ball $\ball{c}{r}$ exists, $\ball{c}{r+1}$ has an $\varepsilon$-net, and the property gives an $x$-ball of radius $\varepsilon$. So $x$ has the Fine property, and Shrinking follows by Lemma~\ref{lem:fine}.
+    A locating family has the property. Conversely, an $x$-ball $\ball{c}{r}$ exists, $\ball{c}{r+1}$ has an $\varepsilon$-net, and the property gives an $x$-ball of radius $\varepsilon$. So $x$ has arbitrarily small members, and Shrinking follows by Lemma~\ref{lem:fine}.
 \end{proof}
 
 Thus Separation here requires a cover of a slightly larger ball. For example let $E=\{0\}\cup\{1+1/n:n\geq1\}$ with its usual distance. The point $1$ in the completion has the closed ball of center $0$ and radius $1$ as a member. Its trace on $E$ consists of $0$ alone. For $0<\varepsilon<1$ the single center $0$ gives an $\varepsilon$-net of this trace, yet its $\varepsilon$-ball misses $1$. This is why the enlargement $s>r$ appears in the proposition.
@@ -1014,7 +1028,7 @@ An \textbf{oracle} for a locating family $x$ is a procedure $R$ that takes a bal
     \item if $R(\ball{c}{r}, \delta)$ returns $1$, then $\ball{c}{r + \delta}$ is an $x$-ball.
     \item if $R(\ball{c}{r}, \delta)$ returns $0$, then $\ball{c}{r}$ is not an $x$-ball.
 \end{itemize}
-For every input at least one of the two answers is allowed, since if $\ball{c}{r}$ is an $x$-ball then so is $\ball{c}{r + \delta}$. When $r < \rad(c) \leq r + \delta$ both answers are allowed, and this is where the oracle is spared an undecidable question. An oracle amounts to the ability to compute each distance $\rad(c)$ to within any tolerance.
+At least one answer is always allowed by Consistency. When $r < \rad(c) \leq r + \delta$ both answers are allowed, and this is where the oracle is spared an undecidable question. For example, to bound $\rad(c)$ to within $2\delta$, ask successively about radii $0,\delta,\delta+\delta,\ldots$ at tolerance $\delta$. A Yes must eventually occur, by Reach and Consistency. At the first Yes, say at $r$, the upper bound is $r+\delta$ and the preceding No gives the lower bound $r-\delta$ (use zero if the first question succeeds). Conversely, given bounds on $\rad(c)$ of width less than $\delta$, answer Yes if the upper bound is at most $r+\delta$. Otherwise the lower bound exceeds $r$ and No is safe. For an effective test we can use rational radii, tolerances and bounds.
 
 \begin{proposition}\label{prop:search}
     Let $R$ be an oracle for $x$, let $\ball{c}{r}$ be an $x$-ball, and let $a_1, \ldots, a_n$ be an $\varepsilon$-net for $\ball{c}{s}$ with $s > r$. Then $R(\ball{a_i}{\varepsilon}, \varepsilon)$ returns $1$ for at least one $i$, and each $i$ for which it returns $1$ gives an $x$-ball $\ball{a_i}{2\varepsilon}$.
@@ -1024,7 +1038,7 @@ For every input at least one of the two answers is allowed, since if $\ball{c}{r
     By Proposition~\ref{prop:covering}, some $\ball{a_i}{\varepsilon}$ is an $x$-ball, and for that $i$ the answer $0$ is not allowed. An answer of $1$ means $\ball{a_i}{2\varepsilon}$ is an $x$-ball.
 \end{proof}
 
-So in a space with finitely covered balls and computable nets, an oracle and one $x$-ball are enough to produce $x$-balls of any desired radius with finitely many queries. This is the counterpart of bisection.
+Given a target radius $u>0$, use $\varepsilon$ with $2\varepsilon\le u$. Once a covering list for the enlarged ball is supplied, the search takes at most one query per entry. An algorithm for producing those lists makes this a procedure for obtaining arbitrarily short estimates from one initial $x$-ball and the oracle. The existence of finite nets alone gives no such algorithm. This is the counterpart of bisection.
 
 
 \subsection{If there is a shortest positive ruler}
@@ -1033,7 +1047,7 @@ There are two distinct experiments here. Suppose first that the least positive r
 \[
                   \{p\}=S(p,0)=S(p,h).
 \]
-An extension in which every positive sweep reaches an old point cannot add a point, since its $h$-sweep would contain only itself. Likewise, on an additive real scale with shortest positive ruler $h$, Existence and Shrinking force a zero ball by the lower-bound argument of Lemma~\ref{lem:fine}. On a scale with successive markings Closed at \emph{every} marking would even identify successive sweeps. This is a reason to distinguish ideal rulers from limitations of an instrument.
+An extension in which every positive sweep reaches an old point cannot add a point, since its $h$-sweep would contain only itself. Likewise, on an additive real scale with shortest positive ruler $h$, Existence and Shrinking force a zero ball by the finite descent in Lemma~\ref{lem:fine}, which does not require Room. On a scale with successive markings Closed at \emph{every} marking would even identify successive sweeps. This is a reason to distinguish ideal rulers from limitations of an instrument.
 
 Suppose instead that we record coincidence separately and can observe only real sweeps of radii at least $h$. For distinct $p,q$ the measurements give exactly $\max\{h,d(p,q)\}$ by taking the infimum of the successful lengths on that list. All separations at most $h$ have the same record. If one uses this truncated value off the diagonal and zero on the diagonal one gets a complete, uniformly discrete metric. The triangle inequality follows from that for $d$ and the lower bound $h$ on nonzero distances.
 
@@ -1090,7 +1104,7 @@ For the order on formal balls see Weihrauch and Schreier \cite{weihrauchschreier
 \]
 In his Lemma~6.1 a Cauchy rounded upper set is a filter exactly when pairs satisfy $d(p,q)<r+s$. Here the set has arbitrarily small members, passes to strictly enclosing balls and supplies a strict refinement of each member. His Theorem~6.3 identifies these filters classically with points of the usual completion.
 
-Here is a direct translation. From a locating family $x$ form
+Here is a direct translation. Work with the real-ball family given by Theorem~\ref{thm:square}. From such a locating family $x$ form
 \[
  U_x=\{B^\circ(p,r):\ball p t\in x\text{ for some rational }0\le t<r\}.
 \]
@@ -1121,6 +1135,19 @@ The \href{https://github.com/jostylr/Reals-as-Oracles}{accompanying Lean develop
 A separate check in \textnormal{MetricBalls.ChoiceAudit} examines the dependencies of selected results, including both proofs of Generation, Lemma~\ref{lem:excess} and the ruler proof of Theorem~\ref{thm:contraction}. It permits propositional extensionality and quotient soundness and excludes \textnormal{Classical.choice}. The hypotheses matter. For example, the proof with listed covers takes excluded middle explicitly and uses the formulation of compactness by cluster points of filters. In the tree argument the branch is given by its graph, so the proof never has to extract a succession of representatives.
 
 This check concerns particular proofs in Lean. It does not establish the independence results about choice in Section~\ref{sec:compactness}. Conversely a dependency on choice may come from a library implementation. In an earlier proof of Generation it came from rearranging four summands. Two ordinary addition laws sufficed to remove it.
+
+\newpage
+\section{Conclusion}
+
+Return to the problem of marking off a third of a unit with dyadic rulers. In Section~\ref{sec:fine} we laid down copies of each ruler and stopped just before three copies of the resulting length would overshoot the unit. In Section~\ref{sec:contraction} we moved a mark $p$ to $(p+1)/4$ and recorded how far it moved. Why should these quite different measurements give the very same point?
+
+We can check this with the rulers themselves. Work on the nonnegative dyadic line and let $x$ be the family obtained by the first experiment. Its test for $\ball p r$ was
+\[
+                3p\le 1+3r,\qquad 1\le 3p+3r .
+\]
+Add three units to each side of both inequalities and take a quarter. We obtain exactly the test for $\ball{(p+1)/4}{r/4}$. Thus $x$ accepts the contracted image of every one of its balls. Those images form a fine family, so Generation makes $x$ a fixed point. Uniqueness identifies it with the point of the second experiment.
+
+Neither experiment required a ruler a third of a unit long. Arbitrarily short rulers let us narrow the estimates. Closed settled the answers at the boundaries we could ask about. Once we admit the mark as a center, the zero ruler identifies it. Calibration tells us that its distance from zero is $1/3$. We knew the two marks coincided before we gave that distance a number.
 
 \medskip
 \normalem
