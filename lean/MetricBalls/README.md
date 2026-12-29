@@ -1,28 +1,77 @@
-# Lean check of `metric.tex`
+# Lean guide to Completing Metric Spaces with Rulers and Compasses
 
-The library `MetricBalls` states and proves the results of *metric.tex* (Completing Metric
-Spaces with Families of Balls). It uses only Mathlib. See the project README for build and verification instructions.
+Run `lake build MetricBalls` from `lean/`. The top-level [MetricBalls.lean](../MetricBalls.lean) imports the modules below. The repository audit runs on that import.
 
-Statement numbers are those of the built PDF: theorems are numbered 1 to 8 through the paper;
-propositions, lemmas and corollaries each have their own counter within a section.
+## Axiom check for the ruler arguments
 
-## What was found
+[ChoiceAudit.lean](ChoiceAudit.lean) runs during the build. To run this part separately, use `lake build MetricBalls.ChoiceAudit`. It checks the transitive dependencies of the declarations listed there, allowing only `propext` and `Quot.sound`. For example, the original proof of Generation acquired a dependency on `Classical.choice` through `ac_rfl` in Lean 4.37.1. Regrouping four summands with `add_assoc` and `add_right_comm` removes that dependency. Both proofs of Generation are now checked.
 
-The mathematics holds up. One statement needed a change of wording, made in the `.tex` in this
-pull request.
+For an individual report, try the following in a Lean file.
 
-1. **Section 3.2, independence of the five properties.** In the first version of the paper the
-   fourth property was Fine (there is an `x`-ball of radius less than any `ε > 0`), and
-   Existence was not independent of it (`existence_of_fine`, `not_fine_empty`). The paper now
-   lists Shrinking in its place: there is a factor `0 < s < 1` such that every `x`-ball of
-   radius `r` has a companion `x`-ball of radius at most `s r`. Lemma 3.1 of the paper, that
-   Existence and Shrinking together are the same as Fine, is `fine_iff_existence_shrinking`,
-   so the structure `LocatingFamily`, whose field is `fine`, is the paper's locating family
-   and every result below applies unchanged. With Shrinking the five properties are
-   independent (`independence_existence`, `independence_consistency_shrinking`,
-   `independence_meeting_shrinking`, `independence_shrinking`,
-   `independence_closed_shrinking`), the midpoint example stands (`midpoint_example`), and
-   the example showing that the factor cannot be dropped is `strictly_smaller_example`.
+```lean
+import MetricBalls.ChoiceAudit
+open MetricBalls.Rulers
+
+#print axioms generation
+#print axioms complete
+#print axioms Fixed.fixed
+#print axioms Positive.compact_of_lists
+#check Positive.compact_of_lists
+```
+
+Read the last two lines together. The theorem takes ordered covering lists and propositional excluded middle as inputs. Applying it to Lean's `Classical.em` introduces a dependency on choice. The argument constructs a filter by recursion on predicates and uses excluded middle to prove that a permissible entry is reached. It never extracts a sequence of representatives.
+
+## Rulers and the metric
+
+The new proofs live in `MetricBalls.Rulers`. A sweep is a relation on a centre, a ruler and an endpoint. A locating family is a predicate on centre–ruler pairs. The abstract development does not require a distance function. `Scale` adds a least zero, a positive element, room and overtaking to a linearly ordered cancellative additive monoid.
+
+| Manuscript | Formal results |
+| --- | --- |
+| §§2–3, Theorem 1 | [Rulers](Rulers.lean) proves `room₂`, `tiny_iff` and `zero_iff`. [ChangeBase](ChangeBase.lean) reads an extension as a point and realizes every point by restricting the completion to the roots and the mark. See `Extra.read`, `extension` and `read_extension`. |
+| §4.1, Proposition 4.1 | [Coarse](Coarse.lean) proves `coarse_generation`, `unique_iff` and `sharp` using sweep laws that allow a shortest ruler. The data supply a ball at the given radius, so every fitting family automatically satisfies Localization. |
+| §4.2, Theorem 2 | [Coarse](Coarse.lean) proves `closed_forced_iff` and constructs the locating family in `fromPossible`. The resulting proof `generation_from_coarse` is independent of the earlier proof of Generation. |
+| Theorems 2–4 | [Rulers](Rulers.lean) proves `Point.test`, `generation`, the sweep axioms for `completion`, `sweep_root`, `dense`, `rooted_iff` and `complete` by flattening all pairs of balls. |
+| Theorem 5 | [ChangeBase](ChangeBase.lean) proves `Base.restrict`, `injective`, `preserves`, `image` and `onto`. A base map supplies the map of centres and a strictly increasing additive map of rulers with arbitrarily short positive values. |
+| Theorem 6 | [Calibration](Calibration.lean) takes the supremum of lower readings. `bracket` and `bounds` trap it to within one graduation. `unitMap`, `unit_one`, `unit_strict`, `unit_dense` and `unique` give the normalized calibration and its uniqueness. |
+| Theorems 7–8 | [Measurement](Measurement.lean) constructs `Calibration.metric`, proves `recover` and `determined`, and gives the explicit equivalence `square`. Its inverse restricts the real balls. `square_root` and `square_sweep` identify old points and all available distances. |
+| §§8–9 | [RulerMaps](RulerMaps.lean) proves convergence from all tail bounds. The reverse result `rooted_of_approximation` takes a sequence approximating the given family. The same module proves `extend_root`, `extend_uniform` and `unique_continuous` for two possibly different ruler systems. |
+| Theorems 12–13 | [Comparison](Comparison.lean) proves `comparison`, `extends_iff`, `extension_criterion` and `unique_overlap`. Continuity uses positive sweeps. The overlap proof takes the nested cluster property supplied by `clusterProperty` for compact targets. |
+| Theorems 14–15 | [SweepCompactness](SweepCompactness.lean) uses the proper filter generated by finite intersections to express the requirements. See `compact_iff_clusters` and `compact_iff_enlarge`. [ListedCovers](ListedCovers.lean) proves `compact_of_lists` by recursion with `firstSweep`. |
+| Theorems 13–15 | [PositiveFilters](PositiveFilters.lean) uses a witness in each filter member. It proves `via_centers` and `via_enlargement` for the cluster point formulation of compactness. Its `unique_overlap` and [PositiveLists](PositiveLists.lean)'s `compact_of_lists` make excluded middle explicit. |
+| Proposition 11.2 | [Branches](Branches.lean) axiomatizes prefix truncation and the radii of cylinders. `generated`, `new_point`, `decode` and `complete_iff_no_branch` prove the two uniqueness statements and the completeness criterion. [TreeGraphs](TreeGraphs.lean) proves the correspondence directly for a branch given by its graph with `readGraph`, `graphGenerates` and `graphNew`. |
+| §§11.3–11.4 | [Choices](Choices.lean) identifies coherent finite selections with dependent functions and proves the finite-intersection argument in a compact padded product. [ClosedCovers](ClosedCovers.lean) gives `compact_iff_metric`, `cover_dense`, `covers_closed`, `covers_nonempty` and `dense_from_covers`. The last theorem takes the simultaneous selection of ordered covers explicitly. |
+| Lemma 12.1 and Theorem 16 | [RulerContractions](RulerContractions.lean) proves `Fixed.decay_of_rule` and `Fixed.eliminate_excess`. Meeting uses the lemma at the sum of the radii and `Fixed.fixed_unique` uses it at zero. In `Fixed.generated_fixed` the contracted successful estimates form a fine family common to both points. See also `Fixed.lift_maps`, `Fixed.lift_eq_extend`, `Fixed.estimate` and `Fixed.fixed_old`. |
+| §12 after Theorem 16 | [ContractionCalibration](ContractionCalibration.lean) proves `Calibration.scalar` by normalizing the sum of two readings. The proof covers the zero rule. `Calibration.factor` bounds the multiplier and checks that it preserves available lengths. `Calibration.contraction_iff` uses the recovery formula of Theorem 7 to identify the sweep and metric conditions. These results use the real-valued calibration and lie outside the smaller axiom check. |
+
+[Identification](Identification.lean) proves the converse calibration implication, identifies every marked extension with the roots and its mark by an injective sweep-preserving map, proves that the two continuous extensions are mutual inverses, and characterizes total boundedness of a tree by finiteness of its levels.
+
+## Coarse measurements and queries
+
+In `MetricBalls.Rulers.Coarse`, `Sweeps` requires reflexivity at every radius, enlargement, symmetry and concatenation. The finite measurement proofs use neither Room nor Closed. The larger of the two families collects balls that can be accepted individually. Its members need not all meet. On an ideal scale, closing the smaller family in the radius gives exactly the larger one.
+
+For §13.3, `record_iff` tests a collection of enlarged Yes balls and excluded No balls, and `common_answers` proves the one-tolerance bound. The theorem `graded` applies Generation to certified balls from all grades under cross-grade meeting and arbitrarily small radii.
+
+After importing `MetricBalls.Coarse` and opening `MetricBalls.Rulers.Coarse`, the following audit distinguishes the new proof from the original one.
+
+```lean
+#print axioms coarse_generation        -- propext
+#print axioms closed_forced_iff       -- propext
+#print axioms generation_from_coarse  -- propext, Quot.sound
+```
+
+## Scope of the verification
+
+The smaller axiom check applies to the declarations listed in `ChoiceAudit`. The real-valued development, including the calibration into Mathlib's real numbers, and the extraction of a branch as a function in `Tree.decode` use classical dependencies. A Lean dependency alone does not decide whether the mathematical argument requires a choice axiom over ZF.
+
+The formal development leaves the ZF equivalences and model separations of Propositions 11.4–11.5 to the paper. It checks individual arguments there under explicit hypotheses. It does not construct the padded product metric or connect the concrete finite-product tree to the abstract tree structure. Other omissions include the local compact-closure variant of overlap, several examples and the historical comparisons.
+
+## Existing real-ball proofs
+
+The following guide retains the original numbering of the real-ball manuscript. In the revised paper the real metric formulas and sequences are in §8, extension and uniqueness in §9, contractions in §12, and covering and queries in §13. The independence examples below concern the earlier shrinking condition. The revised additive rule is handled by `tiny_iff`.
+
+### Earlier independence results
+
+The original development proves independence for shrinking by a fixed factor, deals with the midpoint example and explains why replacing the factor by a strict decrease is insufficient. See `Shrinking.lean` and `Independence.lean`. The real-ball structure packages both existence and shrinking as fineness.
 
 Smaller remarks, none of which affects a result:
 
@@ -33,7 +82,7 @@ Smaller remarks, none of which affects a result:
 - Proposition 6.1 and Theorem 5 show that completeness in the sense of the paper is the same
   as Mathlib's `CompleteSpace` (`complete_iff_completeSpace`).
 
-## How the paper is encoded
+### Encoding of real balls
 
 - `E` is any Mathlib `MetricSpace`. A ball is a pair `(c, r)` of a point and a real number;
   each family of balls carries the requirement that its radii are nonnegative.
@@ -48,7 +97,7 @@ Smaller remarks, none of which affects a result:
 - Suprema and infima are stated with `IsLUB` and `IsGLB`.
 - A net is a `Finset`; an oracle is a function to `Bool`.
 
-## Where each result is
+### Original theorem numbers
 
 | Paper | Lean |
 | --- | --- |
@@ -80,7 +129,7 @@ Smaller remarks, none of which affects a result:
 | Section 10, Relations: `E = ℚ` | `exists_relation`, `exists_locatingFamily` |
 | Section 10, Cauchy sequences | `isometric_completion` |
 
-## Not formalized
+### Additional comparisons
 
 `Uniform.lean` has the remark on uniformly continuous maps after Theorem 6 (`extendU`,
 `uniformContinuous_extendU`, `extendU_unique`) and the comparisons with formal balls
