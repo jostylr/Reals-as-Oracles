@@ -22,5 +22,6 @@ import MetricBalls.RulerMaps
 import MetricBalls.PositiveFilters
 import MetricBalls.TreeGraphs
 import MetricBalls.RulerContractions
+import MetricBalls.ContractionCalibration
 import MetricBalls.PositiveLists
 import MetricBalls.ChoiceAudit

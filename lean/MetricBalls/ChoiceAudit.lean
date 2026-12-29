@@ -25,8 +25,10 @@ run_cmd Lean.Elab.Command.liftCoreM do
     ``RulerMaps.extend_root, ``RulerMaps.extend_uniform, ``RulerMaps.unique_continuous,
     ``Tree.generated, ``Tree.readGraph, ``Tree.graphGenerates, ``Tree.graphNew,
     ``Positive.via_centers, ``Positive.via_enlargement, ``Positive.compact_of_lists, ``Positive.unique_overlap,
-    ``Fixed.decay, ``Fixed.bound, ``Fixed.fine, ``Fixed.lift_root, ``Fixed.lift_maps,
-    ``Fixed.lift_eq_extend, ``Fixed.invariant_unique, ``Fixed.fixed, ``Fixed.estimate, ``Fixed.fixed_old]
+    ``Fixed.decay_of_rule, ``Fixed.eliminate_excess, ``Fixed.decay, ``Fixed.bound, ``Fixed.fine,
+    ``Fixed.lift_root, ``Fixed.lift_maps, ``Fixed.lift_eq_extend,
+    ``Fixed.generated_fixed, ``Fixed.fixed_unique,
+    ``Fixed.invariant_unique, ``Fixed.fixed, ``Fixed.estimate, ``Fixed.fixed_old]
   for name in checked do
     for ax in ← Lean.collectAxioms name do
       unless ax == ``propext || ax == ``Quot.sound do

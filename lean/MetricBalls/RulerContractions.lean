@@ -18,13 +18,11 @@ structure Contracts (S : Space E L) (f : E → E) (k : L → L) : Prop where
 def Bound (S : Space E L) (f : E → E) (k : L → L) (p : E) (r : L) :=
   ∃ a, S.sweep p a (f p) ∧ a + k r ≤ r
 
-variable (c : Contracts S f k)
-include c
-
 /-- If an iterate is still at least t, each preceding ruler has room
 for an additional copy of a ruler fitting between k t and t. -/
-theorem decay (u t : L) (ht : 0 < t) : ∃ n, iter k n u < t := by
-  obtain ⟨d,hd,gap⟩ := room (c.shrink t ht)
+theorem decay_of_rule (add : ∀ r t, k (r+t) = k r + k t) (mono : Monotone k)
+    (shrink : ∀ r, 0 < r → k r < r) (u t : L) (ht : 0 < t) : ∃ n, iter k n u < t := by
+  obtain ⟨d,hd,gap⟩ := room (shrink t ht)
   have back (v : L) (m : ℕ) (h : t + m • d ≤ k v) : t + (m+1) • d ≤ v := by
     apply le_of_not_gt
     intro bad
@@ -33,17 +31,17 @@ theorem decay (u t : L) (ht : 0 < t) : ∃ n, iter k n u < t := by
       induction m with
       | zero => simpa only [zero_nsmul,add_zero,Nat.zero_add,one_nsmul] using le_refl (k d)
       | succ m ih =>
-        rw [succ_nsmul d (m+1),c.add,show k d + (m+1) • d = k d + m • d + d by rw [succ_nsmul,add_assoc]]
-        exact add_le_add ih (c.shrink d hd).le
+        rw [succ_nsmul d (m+1),add,show k d + (m+1) • d = k d + m • d + d by rw [succ_nsmul,add_assoc]]
+        exact add_le_add ih (shrink d hd).le
     have lt : t + m • d < t + m • d := by
-      refine lt_of_le_of_lt (h.trans (c.mono bad.le)) ?_
-      rw [c.add]
+      refine lt_of_le_of_lt (h.trans (mono bad.le)) ?_
+      rw [add]
       have le := (add_le_add (le_refl (k t)) hm)
       rw [← add_assoc] at le
       apply lt_of_le_of_lt le
       rw [add_comm _ (m • d), add_comm t]
       exact add_lt_add_of_le_of_lt le_rfl
-        (lt_of_le_of_lt (add_le_add (le_refl (k t)) (c.shrink d hd).le) gap)
+        (lt_of_le_of_lt (add_le_add (le_refl (k t)) (shrink d hd).le) gap)
     exact lt_irrefl _ lt
   obtain ⟨n,hn⟩ := overtake hd u
   refine ⟨n,lt_of_not_ge ?_⟩
@@ -57,6 +55,30 @@ theorem decay (u t : L) (ht : 0 < t) : ∃ n, iter k n u < t := by
   have le := unwind n 0 (by simpa only [zero_nsmul,add_zero] using bad)
   rw [Nat.zero_add] at le
   exact hn.not_ge (le_trans (by simpa only [zero_add] using add_le_add (least t) (le_refl (n • d))) le)
+
+/-- An arbitrarily reducible excess can be removed from a closed, upward
+closed test. The test can concern any ruler, including zero. -/
+theorem eliminate_excess (decays : ∀ u t, 0 < t → ∃ n, iter k n u < t)
+    (P : L → Prop) (up : ∀ {a b}, P a → a ≤ b → P b)
+    (closed : ∀ {a}, (∀ b, a < b → P b) → P a)
+    (r : L) (start : ∃ u, P (r+u))
+    (improve : ∀ u, P (r+u) → P (r+k u)) : P r := by
+  obtain ⟨u,hu⟩ := start
+  have est (n : ℕ) : P (r + iter k n u) := by
+    induction n with
+    | zero => exact hu
+    | succ n ih => exact improve _ ih
+  apply closed
+  intro s hs
+  obtain ⟨t,ht,gap⟩ := room hs
+  obtain ⟨n,hn⟩ := decays u t ht
+  exact up (est n) ((add_le_add le_rfl hn.le).trans gap.le)
+
+variable (c : Contracts S f k)
+include c
+
+theorem decay (u t : L) (ht : 0 < t) : ∃ n, iter k n u < t :=
+  decay_of_rule c.add c.mono c.shrink u t ht
 
 theorem bound (p : E) : ∃ r, Bound S f k p r := by
   obtain ⟨t,ht⟩ := positive (L := L)
@@ -95,57 +117,19 @@ theorem fine (ne : Nonempty E) : Fine S (Bound S f k) := by
     exact ⟨_,_,steps c hp n,hn⟩
   · rintro p r q s ⟨a,ha,la⟩ ⟨b,hb,lb⟩
     obtain ⟨u,hu⟩ := S.reach p q
-    have est (n : ℕ) : S.sweep p (r+s+iter k n u) q := by
-      induction n with
-      | zero =>
-        change S.sweep p (r+s+u) q
-        exact S.mono hu (by simpa only [zero_add] using add_le_add (least (r+s)) (le_refl u))
-      | succ n ih =>
-        apply S.mono (S.join (S.join ha (c.maps ih)) (S.symm hb))
-        rw [c.add,c.add]
-        calc
-          _ = a + k r + (b + k s) + k (iter k n u) := by simp only [add_assoc,add_comm,add_left_comm]
-          _ ≤ _ := add_le_add (add_le_add la lb) le_rfl
-    apply S.closed
+    apply eliminate_excess (decay c) (fun v => S.sweep p v q)
+      (fun h le => S.mono h le) (fun h => S.closed h) (r+s)
+    · exact ⟨u,S.mono hu (by simpa only [zero_add] using add_le_add (least (r+s)) (le_refl u))⟩
     intro v hv
-    obtain ⟨t,ht,gap⟩ := room hv
-    obtain ⟨n,hn⟩ := decay c u t ht
-    exact S.mono (est n) ((add_le_add le_rfl hn.le).trans gap.le)
+    apply S.mono (S.join (S.join ha (c.maps hv)) (S.symm hb))
+    rw [c.add,c.add]
+    calc
+      _ = a + k r + (b + k s) + k v := by simp only [add_comm,add_left_comm]
+      _ ≤ _ := add_le_add (add_le_add la lb) le_rfl
 
 /-- A fixed family carries all of its balls to their contracted images. -/
 def Invariant (f : E → E) (k : L → L) (x : Point S) :=
   ∀ p r, x.atBall p r → x.atBall (f p) (k r)
-
-theorem generated_invariant (ne : Nonempty E) : Invariant f k (fine c ne).generate := by
-  rintro p r hp q s ⟨a,ha,la⟩
-  apply S.mono (S.join (c.maps (hp q s ⟨a,ha,la⟩)) (S.symm ha))
-  rw [c.add,add_assoc,add_comm (k s)]
-  exact add_le_add le_rfl la
-
-theorem invariant_unique (ne : Nonempty E) : ∃! x : Point S, Invariant f k x := by
-  have h := fine c ne
-  refine ⟨h.generate,generated_invariant c ne,?_⟩
-  · intro y hy
-    apply h.unique
-    rintro p r ⟨a,ha,la⟩
-    obtain ⟨u,hu⟩ := positive (L := L)
-    obtain ⟨b,hb⟩ := y.layer hu
-    obtain ⟨t,ht⟩ := S.reach b p
-    have init := y.move hb ht (le_refl _)
-    have est (n : ℕ) : y.atBall p (r+iter k n (u+t)) := by
-      induction n with
-      | zero =>
-        change y.atBall p (r+(u+t))
-        exact y.mono init (by simpa only [zero_add] using add_le_add (least r) (le_refl (u+t)))
-      | succ n ih =>
-        apply y.move (hy _ _ ih) (S.symm ha)
-        rw [c.add,add_comm _ a,← add_assoc]
-        exact add_le_add la le_rfl
-    apply y.closed
-    intro v hv
-    obtain ⟨s,hs,gap⟩ := room hv
-    obtain ⟨n,hn⟩ := decay c (u+t) s hs
-    exact y.mono (est n) ((add_le_add le_rfl hn.le).trans gap.le)
 
 def Images (f : E → E) (k : L → L) (x : Point S) (q : E) (s : L) :=
   ∃ p r, x.atBall p r ∧ f p = q ∧ k r = s
@@ -212,18 +196,52 @@ theorem fixed_iff (x : Point S) : lift c x = x ↔ Invariant f k x := by
     rintro _ _ ⟨p,r,hp,rfl,rfl⟩
     exact h p r hp
 
-theorem fixed (ne : Nonempty E) : ∃! x : Point S, lift c x = x := by
-  obtain ⟨x,hx,uniq⟩ := invariant_unique c ne
-  exact ⟨x,(fixed_iff c _).mpr hx,fun y hy => uniq y ((fixed_iff c y).mp hy)⟩
+/-- Contract just the successful estimates. Their images are again
+successful and form a fine family contained in both proposed points. -/
+theorem generated_fixed (ne : Nonempty E) :
+    lift c (fine c ne).generate = (fine c ne).generate := by
+  let h := fine c ne
+  let G := fun q s => ∃ p r, Bound S f k p r ∧ f p = q ∧ k r = s
+  have sub : ∀ q s, G q s → Bound S f k q s := by
+    rintro _ _ ⟨p,r,b,rfl,rfl⟩
+    exact step c b
+  have g : Fine S G := by
+    constructor
+    · intro t ht
+      obtain ⟨p,r,b,lt⟩ := h.tiny t ht
+      exact ⟨_,_,⟨p,r,b,rfl,rfl⟩,lt_of_le_of_lt (c.mono lt.le) (c.shrink t ht)⟩
+    · exact fun hp hq => h.meet (sub _ _ hp) (sub _ _ hq)
+  refine (g.unique _ ?_).trans (g.unique _ (fun _ _ b => h.contains (sub _ _ b))).symm
+  rintro _ _ ⟨p,r,b,rfl,rfl⟩
+  exact (imageFine c h.generate).contains ⟨p,r,h.contains b,rfl,rfl⟩
+
+/-- The excess between fixed points can be removed all the way to zero. -/
+theorem fixed_unique {x y : Point S} (hx : lift c x = x) (hy : lift c y = y) : x = y := by
+  let T := completion S
+  apply T.zero.mp
+  apply eliminate_excess (decay c) (fun u => T.sweep x u y)
+    (fun h le => T.mono h le) (fun h => T.closed h) 0
+  · simpa only [zero_add] using T.reach x y
+  intro u hu
+  rw [zero_add] at hu ⊢
+  have h := lift_maps c (x := x) (y := y) (r := u) hu
+  rw [hx,hy] at h
+  exact h
+
+theorem fixed (ne : Nonempty E) : ∃! x : Point S, lift c x = x :=
+  ⟨_,generated_fixed c ne,fun _ hx => fixed_unique c hx (generated_fixed c ne)⟩
+
+theorem generated_invariant (ne : Nonempty E) : Invariant f k (fine c ne).generate :=
+  (fixed_iff c _).mp (generated_fixed c ne)
+
+theorem invariant_unique (ne : Nonempty E) : ∃! x : Point S, Invariant f k x :=
+  ⟨_,generated_invariant c ne,fun _ hx =>
+    fixed_unique c ((fixed_iff c _).mpr hx) (generated_fixed c ne)⟩
 
 theorem estimate {x : Point S} (hx : lift c x = x) {p r} (b : Bound S f k p r) (n : ℕ) :
     x.atBall (iter f n p) (iter k n r) := by
-  have h := fine c ⟨p⟩
-  have eq : x = h.generate := by
-    obtain ⟨y,hy,un⟩ := invariant_unique c ⟨p⟩
-    exact (un x ((fixed_iff c x).mp hx)).trans (un _ (generated_invariant c ⟨p⟩)).symm
-  rw [eq]
-  exact h.contains (steps c b n)
+  rw [fixed_unique c hx (generated_fixed c ⟨p⟩)]
+  exact (fine c ⟨p⟩).contains (steps c b n)
 
 theorem fixed_old (ne : Nonempty E) (all : ∀ x : Point S, ∃ p, x = root S p) :
     ∃! p, f p = p := by
