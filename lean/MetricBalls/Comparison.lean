@@ -121,9 +121,27 @@ def ClusterProperty (T : Space E K) (L : Type*) [AddCommMonoid L] [LinearOrder L
     (∀ r s, 0 < r → r ≤ s → ∀ p, A r p → A s p) →
     ∃ y : Point T, ∀ r, 0 < r → ∀ t, 0 < t → ∃ p, A r p ∧ y.atBall p t
 
+/-- The part of the cluster property used at one source point. Only families of
+centres lying in the layers of x are asked for a common adherent point. -/
+def ClusterAt (x : Point S) (T : Space E K) :=
+  ∀ A : L → E → Prop, (∀ r, 0 < r → ∃ p, A r p) →
+    (∀ r s, 0 < r → r ≤ s → ∀ p, A r p → A s p) →
+    (∀ r, 0 < r → ∀ p, A r p → x.atBall p r) →
+    ∃ y : Point T, ∀ r, 0 < r → ∀ t, 0 < t → ∃ p, A r p ∧ y.atBall p t
+
+omit [IsOrderedCancelAddMonoid L] [Scale L] [IsOrderedCancelAddMonoid K] [Scale K] in
+theorem ClusterProperty.clusterAt (hc : ClusterProperty T L) (x : Point S) : ClusterAt x T :=
+  fun A ne mono _ => hc A ne mono
+
+omit [IsOrderedCancelAddMonoid L] [Scale L] [IsOrderedCancelAddMonoid K] [Scale K] in
+/-- The first assertion of Theorem 13. Some target point overlaps x. -/
+theorem ClusterAt.overlap {x : Point S} (hc : ClusterAt x T) : ∃ y : Point T, Overlap x y :=
+  hc (fun r p => x.atBall p r) (fun _ hr => x.layer hr) (fun _ _ _ le _ hp => x.mono hp le)
+    (fun _ _ _ hp => hp)
+
 omit [IsOrderedCancelAddMonoid L] in
 theorem unique_overlap_em (em : ∀ P : Prop, P ∨ ¬ P)
-    (x : Point S) (y : Point T) (hc : ClusterProperty T L) :
+    (x : Point S) (y : Point T) (hc : ClusterAt x T) :
     Refines x y ↔ ∀ z, Overlap x z → y = z := by
   refine ⟨fun h _ hz => h.unique hz, ?_⟩
   intro H s hs
@@ -139,7 +157,7 @@ theorem unique_overlap_em (em : ∀ P : Prop, P ∨ ¬ P)
     · exact hy
     exact (missing ⟨p,hp,hy⟩).elim
   obtain ⟨z,hz⟩ := hc (fun r p => x.atBall p r ∧ ¬ y.atBall p s) bad
-    (fun _ _ _ le _ hp => ⟨x.mono hp.1 le,hp.2⟩)
+    (fun _ _ _ le _ hp => ⟨x.mono hp.1 le,hp.2⟩) (fun _ _ _ hp => hp.1)
   have ov : Overlap x z := by
     intro r hr t ht
     obtain ⟨p,hp,hq⟩ := hz r hr t ht
@@ -152,6 +170,6 @@ theorem unique_overlap_em (em : ∀ P : Prop, P ∨ ¬ P)
 omit [IsOrderedCancelAddMonoid L] in
 theorem unique_overlap (x : Point S) (y : Point T) (hc : ClusterProperty T L) :
     Refines x y ↔ ∀ z, Overlap x z → y = z := by
-  exact unique_overlap_em Classical.em x y hc
+  exact unique_overlap_em Classical.em x y (hc.clusterAt x)
 
 end MetricBalls.Rulers

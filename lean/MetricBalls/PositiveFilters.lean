@@ -101,6 +101,6 @@ theorem via_enlargement : Compact S ↔ ∀ F : Filter E, Proper F →
 theorem unique_overlap {K : Type*} [AddCommMonoid K] [LinearOrder K] [Scale K]
     (em : ∀ P : Prop, P ∨ ¬ P) {T : Space E K} (x : Point T) (y : Point S)
     (hc : Compact S) : Refines x y ↔ ∀ z, Overlap x z → y = z :=
-  unique_overlap_em em x y (cluster_of_witnesses (via_centers.mp hc))
+  unique_overlap_em em x y ((cluster_of_witnesses (via_centers.mp hc)).clusterAt x)
 
 end MetricBalls.Rulers.Positive

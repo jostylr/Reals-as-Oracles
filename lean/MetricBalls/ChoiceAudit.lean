@@ -3,6 +3,8 @@ import MetricBalls.Identification
 import MetricBalls.PositiveLists
 import MetricBalls.TreeGraphs
 import MetricBalls.RulerContractions
+import MetricBalls.SweepUniqueness
+import MetricBalls.CompactComparison
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -18,6 +20,8 @@ run_cmd Lean.Elab.Command.liftCoreM do
     ``tiny_iff, ``Point.test, ``zero_iff, ``Fine.generate, ``generation,
     ``Coarse.coarse_generation, ``Coarse.unique_iff, ``Coarse.sharp, ``Coarse.closed_forced_iff,
     ``Coarse.generation_from_coarse, ``Coarse.graded, ``Coarse.record_iff, ``Coarse.common_answers,
+    ``completion_unique_sweeps, ``generate_eq_iff, ``maximal_point_iff, ``ClusterAt.overlap,
+    ``clusterAt_of_compactOn, ``uniformHomeo_iff,
     ``completion, ``sweep_root, ``dense, ``rooted_iff, ``complete, ``read_extension,
     ``Base.restrict, ``Base.injective, ``Base.preserves, ``Base.image, ``Base.onto,
     ``Scale.bracket, ``comparison, ``extends_iff, ``extension_criterion, ``mutual_inverse,

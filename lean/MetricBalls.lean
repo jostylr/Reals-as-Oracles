@@ -24,4 +24,8 @@ import MetricBalls.TreeGraphs
 import MetricBalls.RulerContractions
 import MetricBalls.ContractionCalibration
 import MetricBalls.PositiveLists
+import MetricBalls.SweepUniqueness
+import MetricBalls.CompactComparison
+import MetricBalls.TotalBoundedness
+import MetricBalls.RulerExamples
 import MetricBalls.ChoiceAudit
