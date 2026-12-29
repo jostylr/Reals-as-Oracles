@@ -49,7 +49,7 @@ In \Dref{} a real number is specified by all the inclusive rational intervals to
 
 Suppose I tell you that a few particular sweeps reach the mark. Which other sweeps must reach it? Which could still reach it? With a shortest positive ruler these two questions can have different answers. The Generation Theorem explains how the difference disappears. Given pairwise meeting measurements of arbitrarily small radius, include among the forced sweeps any sweep for which every longer ruler at the same center is forced. The forced sweeps now coincide with the possible ones. Together they give all the answers for exactly one point. The measurements need not be nested or arranged in a sequence.
 
-For rational rulers the sweep axioms are Richman's premetric axioms \cite{richman2008}. His description of the largest representative in each class of regular families already gives the substance of Generation in that case. Direct conditions on the positive layers also occur in \cite{unimathfilters}. Section~\ref{sec:related} gives the comparisons, including the translation to Vickers' open formal balls \cite{vickers}.
+For rational rulers the sweep axioms are Richman's premetric axioms \cite{richman2008}. His description of the largest representative in each class of regular families already gives the substance of Generation in that case. O'Connor \cite{oconnor2007} starts from nearly the same axioms at positive rational radii and measures distances in the completion by the same three-leg test we use in Section~\ref{sec:completion}. Direct conditions on the positive layers also occur in \cite{unimathfilters}. Section~\ref{sec:related} gives the comparisons, including the translation to Vickers' open formal balls \cite{vickers}.
 
 We begin by asking exactly which answers permit us to add one point while keeping the old points dense. This gives five rules for a family of answers, including the answers at radius zero. We can recognize a point by these rules alone. Maximality of the family is then a theorem. The argument works with the rulers we have, even when many lengths are missing.
 
@@ -247,7 +247,7 @@ Apply Generation to $x$ itself, to a fine family and any fine enlargement, and t
 
 In particular, to witness that two points are different it suffices to exhibit one ball from each such that the two balls fail to meet. No order of taking the measurements is needed. A nested sequence of enclosing balls with radii tending to zero is one source of a fine family. A collection of estimates with certified errors for the same point, from as many different calculations as one likes, works just as well if the errors become arbitrarily small.
 
-For the positive rational example, meeting all $\ball t t$ says $|p-t|\le r+t$ for every $t>0$. This gives precisely $p\le r$. The boundary ball $\ball p p$ is accepted even if we start with only the balls $\ball t{t+t}$, none of which it encloses for $t<p$.
+For the positive rational example, meeting all $\ball t t$ says $|p-t|\le r+t$ for every $t>0$. This gives precisely $p\le r$. The boundary ball $\ball p p$ is accepted even if we start with only the balls $\ball t{t+t}$, none of which it encloses.
 
 \subsection{Dividing a ruler into three}
 
@@ -277,7 +277,7 @@ Remove the arbitrarily small excesses by Room. A zero ball would require $T(c)=1
 
 \section{Sweeping from the new points}\label{sec:completion}
 
-We know what to say about a trip between an old point and a new one. How much reach should we allow between two new points? If $x$ reaches $y$ with ruler $u$, then every trip from an old point through $x$ and $y$ to an old point gives a test. Use all these tests to define
+We know what to say about a trip between an old point and a new one. How much reach should we allow between two new points? If $x$ reaches $y$ with ruler $u$, then every trip from an old point through $x$ and $y$ to an old point gives a test. Use all these tests, as O'Connor does for regular functions \cite{oconnor2007}, to define
 \begin{equation}\label{eq:trip}
  y\in\compS(x,u)
  \quad\Longleftrightarrow\quad
@@ -384,6 +384,8 @@ Thus $\lambda(a+b)$ and $\lambda(a)+\lambda(b)$ lie in the same interval of leng
 
 Finally the image contains arbitrarily short positive lengths, by taking a ruler of which any prescribed number of copies fit below $e$. The first sum of copies of a short enough length past the lower end of a real interval lies inside it.
 \end{proof}
+
+This is a form of H\"older's theorem \cite{holder1901}, which embeds an Archimedean ordered group in the additive group of real numbers. Here there is no subtraction, and Room makes the image dense. The approximation by whole numbers of copies is the classical one.
 
 In particular two calibrations differ only by a change of unit. The distinction between tiny rulers and room in \emph{each gap} matters. With lexicographic order consider
 \[
@@ -612,7 +614,7 @@ The following are equivalent.
 The $y$ in (b) is unique and is the value of the extension. Thus the completions are homeomorphic over $E$ exactly when (c) holds in both directions, equivalently when their families match by mutual refinement.
 \end{theorem}
 \begin{proof}
-By the completed sweep theorem $x_r$ is precisely the trace on $E$ of the closed sweep about $x$. Positive sweeps are a neighborhood base by calibration. Thus (a) gives (b). Given (b), use a positive ruler $t$ with $t+t<s$ and take $x_r\subseteq y_t$. Meeting gives (c).
+By the completed sweep theorem $x_r$ is precisely the trace on $E$ of the closed sweep about $x$. Give each completion the topology of its calibrated metric. Positive sweeps then form a neighborhood base since the calibrated lengths are dense. Thus (a) gives (b). Given (b), use a positive ruler $t$ with $t+t<s$ and take $x_r\subseteq y_t$. Meeting gives (c).
 
 For (c) take every successful pair $r,s$ and form all the target balls $\ball p s$ with $p\in x_r$. Any two have a common old point, since the smaller of the two source sweeps supplies a center lying in both target balls. The radii are arbitrarily small. Generate $y$ from these balls. We get $x_r\subseteq y_s$ for each successful pair. If $x$ refines both $y$ and $z$, then for every $t>0$ some nonempty $x_r$ lies in $y_t\cap z_t$. Hence $y,z$ are within $t+t$ for all $t>0$ and coincide.
 
@@ -715,9 +717,9 @@ To deduce (c) from (b), fix a target ruler $s>0$. Consider all pairs $x,u$ with 
 
 In the example with the $a_n$ and $b_n$, the first completion is compact. In the second, the sets $C_Y(x_r\setminus y_{1/2})$ are closed tails of the $b_n$ with empty intersection. This is precisely where the argument fails. No sequence or countable choice is needed in the theorem or corollary.
 
-The connection with the usual filter criterion is exact. The sets $\{\completed p:p\in x_r\}$, where $\completed p$ here denotes the root in $Y$, form a filter base as $r$ ranges over the positive source rulers. Overlap says that $y$ is a cluster point of this filter, and refinement says that it converges to $y$. The unique cluster point criterion for compact spaces appears, for example, in \cite[Corollary~11.2]{messaoudi2021}. The local version with a compact member of the filter is also formalized in Mathlib \cite{mathlibcompact}.
+The connection with the usual filter criterion is exact. The sets $\{\completed p:p\in x_r\}$, where $\completed p$ here denotes the root in $Y$, form a filter base as $r$ ranges over the positive source rulers. Overlap says that $y$ is a cluster point of this filter, and refinement says that it converges to $y$. The unique cluster point criterion for compact spaces is standard. See \cite[Chapter~I, \S9.1]{bourbaki} or \cite[Corollary~11.2]{messaoudi2021}. The local version with a compact member of the filter is also formalized in Mathlib \cite{mathlibcompact}.
 
-Equivalently, the overlap relation is the closure in $X\times Y$ of the pairs of roots of the same old point. The intersection above is its section at $x$. Compare the proof of Taimanov's extension theorem in \cite[Chapter~10, Theorem~5.4]{freiwald2010}, which uses the intersection of the closures of images of neighborhoods in the dense domain. When the two original topologies agree, Corollary~5.5 there compares compactifications by asking which pairs of closed sets have disjoint closures. Our criterion requires no prior agreement of the original topologies. Such agreement follows by restriction whenever the matching gives a homeomorphism.
+Equivalently, the overlap relation is the closure in $X\times Y$ of the pairs of roots of the same old point. The intersection above is its section at $x$. Compare the proof of Taimanov's extension theorem \cite{taimanov1952} in \cite[Chapter~10, Theorem~5.4]{freiwald2010}, which uses the intersection of the closures of images of neighborhoods in the dense domain. When the two original topologies agree, Corollary~5.5 there compares compactifications by asking which pairs of closed sets have disjoint closures. Our criterion requires no prior agreement of the original topologies. Such agreement follows by restriction whenever the matching gives a homeomorphism.
 
 \section{Compactness from sweeps}\label{sec:compactness}
 
@@ -884,11 +886,11 @@ Here the closed boundary matters. Each $C_n$ is nonempty and closed in a complet
 Finally, given a dense sequence, the first initial segment covering at each radius $2^{-n}$ exists by total boundedness at half that radius. Theorem~\ref{thm:compact-lists} gives (b). The empty case is immediate.
 \end{proof}
 
-Keremedis proves (b) implies (c) and records the product facts used above \cite[Theorems~2 and~14]{keremedis2016}. Equivalently, (d) asks for a locating family in each of a sequence of nonempty totally bounded spaces, by passing to their completions. Taking finite discrete spaces in (d) gives $\mathrm{AC}_{\omega}^{\mathrm{fin}}$. The converse fails, since $\mathrm{AC}_{\omega}^{\mathrm{fin}}$ alone allows a nonseparable compact metric space \cite[p.~38]{keremediswajch2021}. On the other hand, (a)--(d) are strictly weaker than countable choice. The ultrafilter lemma suffices by the argument above and holds in the Halpern--L\'evy model with an infinite Dedekind-finite set \cite[Theorem~1 and its proof]{repickybpi}.
+Keremedis proves (b) implies (c) and records the product facts used above \cite[Theorems~2 and~14]{keremedis2016}. Equivalently, (d) asks for a locating family in each of a sequence of nonempty totally bounded spaces, by passing to their completions. Taking finite discrete spaces in (d) gives $\mathrm{AC}_{\omega}^{\mathrm{fin}}$. The converse fails, since $\mathrm{AC}_{\omega}^{\mathrm{fin}}$ alone allows a nonseparable compact metric space \cite[Proposition~5.1]{ktw2021} (see also \cite[p.~38]{keremediswajch2021}). On the other hand, (a)--(d) are strictly weaker than countable choice. The ultrafilter lemma suffices by the argument above and holds in the Halpern--L\'evy model with an infinite Dedekind-finite set \cite[Theorem~1 and its proof]{repickybpi}.
 
 \section{The Contraction Mapping Theorem}\label{sec:contraction}
 
-Suppose a sweep of radius $a$ about $p$ reaches $f(p)$. How large a ball about $p$ should we allow for the fixed point? We need enough ruler to get to $f(p)$ and still have the contracted ruler left over. We can test this even when the exact error bound is missing from our supply of rulers.
+Suppose a sweep of radius $a$ about $p$ reaches $f(p)$. How large a ball about $p$ should we allow for the fixed point? Edalat and Heckmann \cite{edalatheckmann1998} already prove Banach's theorem by means of formal balls, using domain theory. Our question is what can be done with the rulers at hand. We need enough ruler to get to $f(p)$ and still have the contracted ruler left over. We can test this even when the exact error bound is missing from our supply of rulers.
 
 Let $\kappa:L\to L$ preserve addition and order (in the weak sense), with $\kappa(r)<r$ for $r>0$. In particular $\kappa(0)=0$ by cancellation. A \textbf{contraction} with this rule is a map $f:E\to E$ satisfying
 \[
@@ -969,7 +971,7 @@ Every additive, nondecreasing $\kappa:L\to L$ acts by a single multiplier. Indee
 \[
              \mu(r)=\frac{\lambda(r)+\lambda(\kappa(r))}{1+k}
 \]
-is additive, strictly increasing and takes $e$ to $1$. Adding $\lambda(r)$ ensures strict increase even when $\kappa$ collapses all rulers to zero. By uniqueness in Theorem~\ref{thm:calibrate}, $\mu=\lambda$. Rearranging gives
+is additive, strictly increasing and takes $e$ to $1$. Adding $\lambda(r)$ ensures strict increase even when $\kappa$ collapses all rulers to zero. The uniqueness argument in Theorem~\ref{thm:calibrate} uses only addition, order and the value at $e$, so $\mu=\lambda$. Rearranging gives
 \[
                     \lambda(\kappa(r))=k\lambda(r).
 \]
@@ -1094,11 +1096,18 @@ These sets are nonempty and satisfy Meeting. A ball meeting the original family 
 
 For a metric already given, Richman \cite[Section~5]{richman2000} uses the functions of Proposition~\ref{prop:location} with the supremum distance. On p.~224 he attributes to Gabriel Stolzenberg's 1988 preprint \emph{Sets as limits} just the approximation data we call a fine family, including the sum-of-errors inequality. This attribution concerns the input to Generation. Our source for the preprint is Richman's account.
 
+O'Connor \cite{oconnor2007} works with a ball relation $B_\varepsilon(a,b)$ for positive rational $\varepsilon$. His axioms are reflexivity, symmetry, the triangle rule, closedness in the radius and separation, which are our sweep rules at the positive rulers. He asks for no analogue of Reach. A point of his completion is a \emph{regular function}, giving one center $x(\varepsilon)$ at each radius with $x(\varepsilon)$ and $x(\delta)$ within $\varepsilon+\delta$. Two such points $x,y$ are within $\varepsilon$ when
+\[
+      B_{\varepsilon+\alpha+\beta}(x(\alpha),y(\beta))
+      \qquad\text{for all }\alpha,\beta>0 .
+\]
+This is the test \eqref{eq:trip} on the chosen centers. We keep all the accepted balls in place of a function, so a point is a single family and no center has to be selected. His formulation is designed for computing. Ours allows rulers that are not yet numbers.
+
 There is also a direct axiomatization very close to ours in the Agda Unimath library \cite{unimathfilters}. For positive rational radii its properness gives a center at each radius, its saturation gives Closed, and its two locality rules give Meeting and transport of centers. Enlargement follows by transport at the same center. Conversely our five rules imply those conditions. In the separated case the zero layer is recovered by intersection. Thus neither canonical representatives nor direct conditions on positive rational layers are peculiar to this presentation. Our order of development comes from asking which answers extend the original sweeps by one point.
 
 \subsection{Vickers and the boundary of a ball}
 
-For the order on formal balls see Weihrauch and Schreier \cite{weihrauchschreier1981} and Edalat and Heckmann \cite{edalatheckmann1998}. Vickers \cite[Sections~4 and~6]{vickers} studies localic completion for generalized metric spaces. We compare only the ordinary symmetric case at the level of points. Write $B^\circ(p,r)$ for his formal open ball with positive rational radius. Strict refinement of $B^\circ(p,r)$ by $B^\circ(q,s)$ means
+For the order on formal balls see Weihrauch and Schreier \cite{weihrauchschreier1981} and Edalat and Heckmann \cite{edalatheckmann1998}. The latter also derive Banach's fixed point theorem from it. Vickers \cite[Sections~4 and~6]{vickers} studies localic completion for generalized metric spaces. We compare only the ordinary symmetric case at the level of points. Write $B^\circ(p,r)$ for his formal open ball with positive rational radius. Strict refinement of $B^\circ(p,r)$ by $B^\circ(q,s)$ means
 \[
                            d(p,q)+s<r .
 \]
@@ -1130,13 +1139,12 @@ On the rational line with rational rulers, $\ball p r$ amounts to the interval $
 
 \section{What Lean checks}\label{sec:lean}
 
-The \href{https://github.com/jostylr/Reals-as-Oracles}{accompanying Lean development} has two routes through the construction. One starts with a metric. The other takes rulers and sweeps as given. It checks both proofs of Generation, the completed sweeps, completeness and change of base. It also checks calibration and the agreement of the two routes. The arguments with tail balls, uniformly continuous maps and contractions can all be carried out before calibration. The formalization separately checks that calibration turns the ruler contraction rule into the usual metric inequality.
+The \href{https://github.com/jostylr/Reals-as-Oracles}{accompanying Lean development} has two routes through the construction. One starts with a metric. The other takes rulers and sweeps as given. It checks the proof of Generation given here and a second one that works with all the balls at once, without the forced family. It also checks the completed sweeps and their uniqueness, completeness and change of base. Calibration and the agreement of the two routes are checked as well. The arguments with tail balls, uniformly continuous maps and contractions can all be carried out before calibration. The formalization separately checks that calibration turns the ruler contraction rule into the usual metric inequality.
 
-A separate check in \textnormal{MetricBalls.ChoiceAudit} examines the dependencies of selected results, including both proofs of Generation, Lemma~\ref{lem:excess} and the ruler proof of Theorem~\ref{thm:contraction}. It permits propositional extensionality and quotient soundness and excludes \textnormal{Classical.choice}. The hypotheses matter. For example, the proof with listed covers takes excluded middle explicitly and uses the formulation of compactness by cluster points of filters. In the tree argument the branch is given by its graph, so the proof never has to extract a succession of representatives.
+A separate check in \textnormal{MetricBalls.ChoiceAudit} examines the dependencies of selected results, including the two proofs of Generation, Lemma~\ref{lem:excess} and the ruler proof of Theorem~\ref{thm:contraction}. It permits propositional extensionality and quotient soundness and excludes \textnormal{Classical.choice}. The hypotheses matter. For example, the proof with listed covers takes excluded middle explicitly and uses the formulation of compactness by cluster points of filters. In the tree argument the branch is given by its graph, so the proof never has to extract a succession of representatives.
 
 This check concerns particular proofs in Lean. It does not establish the independence results about choice in Section~\ref{sec:compactness}. Conversely a dependency on choice may come from a library implementation. In an earlier proof of Generation it came from rearranging four summands. Two ordinary addition laws sufficed to remove it.
 
-\newpage
 \section{Conclusion}
 
 Return to the problem of marking off a third of a unit with dyadic rulers. In Section~\ref{sec:fine} we laid down copies of each ruler and stopped just before three copies of the resulting length would overshoot the unit. In Section~\ref{sec:contraction} we moved a mark $p$ to $(p+1)/4$ and recorded how far it moved. Why should these quite different measurements give the very same point?
