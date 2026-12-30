@@ -58,6 +58,13 @@ Write $y^6$ as $(y^2)^3$ and use the chain rule's slope $S(g(x), g(y))\,T(x, y)$
 With $g(y) = y^2$, $T = x + y$, and $f(u) = u^3$, $S(u, v) = u^2 + uv + v^2$. The slope is $(x^4 + x^2y^2 + y^4)(x + y)$. At $y = x$ it is $3x^4 \cdot 2x = 6x^5$.
 \end{solution}
 
+\begin{problem}
+Use bounded accumulation to trap $\int_1^2 \tfrac1x\,dx$ with one piece, then with two pieces.
+\end{problem}
+\begin{solution}
+One piece: $\tfrac1x$ is between $\tfrac12$ and $1$, so the integral is in $\ival{\tfrac12}{1}$. Two pieces: $\ival{\tfrac23 \cdot \tfrac12}{1 \cdot \tfrac12} + \ival{\tfrac12 \cdot \tfrac12}{\tfrac23 \cdot \tfrac12} = \ival{\tfrac13}{\tfrac12} + \ival{\tfrac14}{\tfrac13} = \ival{\tfrac{7}{12}}{\tfrac56}$. (The integral is $\ln 2 = 0.693\ldots$, Chapter~12.)
+\end{solution}
+
 \problemgroup{Practice}
 
 \begin{problem}
@@ -114,6 +121,20 @@ Is $x^2\sin(1/x)$ (with value $0$ at $0$) uniformly differentiable on $\ival{0.1
 \end{problem}
 \begin{solution}
 On $\ival{0.1}{1}$, yes: it is built from uniformly differentiable pieces by the rules, and $x$ stays away from $0$. On $\ival{-1}{1}$ and on $\ival01$, no: every piece containing $0$ contains points where $f' = -1$ and points where $f' = 1$, so its slope interval never gets narrower than about $2$.
+\end{solution}
+
+\begin{problem}
+How many equal pieces does the chapter's method need to trap $\int_0^1 \tfrac{1}{1 + x^2}\,dx$ in an interval of width less than $10^{-4}$? What does that say about computing $\pi$ this way, compared with Chapter~11?
+\end{problem}
+\begin{solution}
+$U_n - L_n = \tfrac{1}{2n} < 10^{-4}$ needs $n > 5000$. Multiplying by $4$ gives $\pi$ only to within $4 \times 10^{-4}$, so this is far slower than Archimedes' doubling or the series of Appendix~D's Machin project. Rectangle sums are certain but slow; faster rules need derivative bounds.
+\end{solution}
+
+\begin{problem}
+Let $G(x) = \int_0^x t^2\,dt$. Using only bounded accumulation, find the interval of slopes of $G$ on $\ival{1}{1.1}$, and compare with the slope interval of $\tfrac{x^3}{3}$ there.
+\end{problem}
+\begin{solution}
+On $\ival{1}{1.1}$, $t^2$ lies in $\ival{1}{1.21}$, so every slope of $G$ there lies in $\ival{1}{1.21}$. The slopes of $\tfrac{x^3}{3}$ are $\tfrac{u^2 + uv + v^2}{3}$, which also fill $\ival{1}{1.21}$. Both functions have the same slope intervals on every piece; this is why they differ by a constant.
 \end{solution}
 
 \problemgroup{Challenge}
@@ -201,6 +222,14 @@ so $(A - \varepsilon)(b - a) \le f(b) - f(a) \le (B + \varepsilon)(b - a)$. If $
 \end{problem}
 \begin{solution}
 The function $(L + \varepsilon)g - f$ has derivative $(L + \varepsilon)g' - f' \ge 0$, so it never decreases; it is $0$ at $a$, so it is at least $0$ at $x$. That gives $f(x) \le (L + \varepsilon)g(x)$. In the same way $(L - \varepsilon)g(x) \le f(x)$. Divide by $g(x) > 0$. For the example, $f(x) = \sqrt{1 + x} - 1$ and $g(x) = x$ give $\tfrac{f'}{g'} = \tfrac{1}{2\sqrt{1 + x}}$, which is within any $\varepsilon$ of $\tfrac12$ near $0$, so the quotient closes in on $\tfrac12$. (Directly: $\tfrac{\sqrt{1 + x} - 1}{x} = \tfrac{1}{\sqrt{1 + x} + 1}$, the slope function of $\sqrt y$ at $1$.)
+\end{solution}
+
+\begin{problem}
+\label{p:ftc-slopes}
+Prove that if $f$ has a tight interval rule on $\ival{a}{b}$, then $G(x) = \int_a^x f$ is uniformly differentiable with $G' = f$.
+\end{problem}
+\begin{solution}
+For $u < v$ in $\ival{a}{b}$, $G(v) - G(u) = \int_u^v f$, which by bounded accumulation lies in $F(\ival{u}{v})\cdot(v - u)$. So every slope of $G$ on a piece $P$ lies in $F(P)$. Given $\varepsilon$, tightness gives $\delta$ with $F(P)$ of width at most $\varepsilon$ when $P$ has width less than $\delta$. So the slope intervals of $G$ shrink, and since $f(x)$ lies in $F(P)$ for every piece $P$ containing $x$, they shrink to $f(x)$.
 \end{solution}
 
 \problemgroup{Applications}

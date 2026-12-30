@@ -8,7 +8,7 @@ A self-study course on real numbers for high school through early college, built
 
 Build with `latexmk -pdf measure.tex` and `latexmk -pdf solutions.tex` (needs texlive-latex-extra and texlive-fonts-extra).
 
-[Review notes](REVIEW.md) give the chapter-by-chapter findings of the content review of the first fifteen chapters (the polynomial chapter, then Chapter 15, is now Chapter 18). Chapters 15 (calculus proofs with intervals), 16 (slopes and derivatives) and 17 (rulers, compasses and distances), Appendix C (fractions in pictures) and Appendix D (projects) were added later and have not had that review. The current draft has 597 problems and eleven extended proof boxes. The explorations at the ends of Chapters 14 and 18 connect exact intervals to compatibility, correlated coordinates, area by strips and crossings, and Sturm's rule.
+[Review notes](REVIEW.md) give the chapter-by-chapter findings of the content review of the first fifteen chapters (the polynomial chapter, then Chapter 15, is now Chapter 19). Chapters 15 (calculus proofs with intervals), 16 (slopes, derivatives and integrals), 17 (rulers, compasses and distances) and 18 (differential equations), Appendix C (fractions in pictures) and Appendix D (projects) were added later and have not had that review. The current draft has 597 problems and eleven extended proof boxes. The explorations at the ends of Chapters 14 and 19 connect exact intervals to compatibility, correlated coordinates, area by strips and crossings, and Sturm's rule.
 
 ## Checking the worked examples
 

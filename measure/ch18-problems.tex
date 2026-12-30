@@ -3,256 +3,255 @@
 \problemgroup{Warm-up}
 
 \begin{problem}
-Use synthetic division to divide $2x^3 - 3x^2 + 5$ by $x - 1$. What is the value of the polynomial at $1$?
+Check that $y = 5e^{2t}$ solves $y' = 2y$ with $y(0) = 5$, using the chain rule and $(e^t)' = e^t$.
 \end{problem}
 \begin{solution}
-Coefficients $2, -3, 0, 5$ give $2, -1, -1 \mid 4$. So $2x^3 - 3x^2 + 5 = (x - 1)(2x^2 - x - 1) + 4$, and the value at $1$ is $4$.
+$y' = 5e^{2t}\cdot 2 = 2y$, and $y(0) = 5$.
 \end{solution}
 
 \begin{problem}
-Show that $3$ is a root of $x^3 - 6x^2 + 11x - 6$ and factor it completely.
+Check that $y = t - 1 + Ce^{-t}$ solves $y' = t - y$ for every constant $C$. Which $C$ gives $y(0) = 2$?
 \end{problem}
 \begin{solution}
-Synthetic division by $x - 3$: $1, -3, 2 \mid 0$. So it is $(x - 3)(x^2 - 3x + 2) = (x - 3)(x - 1)(x - 2)$.
+$y' = 1 - Ce^{-t}$ and $t - y = 1 - Ce^{-t}$. $y(0) = C - 1 = 2$ gives $C = 3$.
 \end{solution}
 
 \begin{problem}
-Divide $x^4 - 16$ by $x - 2$.
+For $y' = y - t$, is the line $y = t$ a lower fence or an upper fence?
 \end{problem}
 \begin{solution}
-$1, 0, 0, 0, -16$ gives $1, 2, 4, 8 \mid 0$: $x^4 - 16 = (x - 2)(x^3 + 2x^2 + 4x + 8)$.
+Its slope is $1$, and $f(t, t) = 0 < 1$. The curve rises faster than the field allows, so it is an upper fence.
 \end{solution}
 
 \begin{problem}
-Write down the derivatives of $x^4 - 3x + 1$ and $5x^3 - x^2 + 7$.
+For $y' = y$, $y(0) = 1$, and $Y = \ival{1}{1.5}$, for which $h$ does the inclusion check pass?
 \end{problem}
 \begin{solution}
-$4x^3 - 3$ and $15x^2 - 2x$.
+$1 + \ival0h\cdot\ival{1}{1.5} = \ival{1}{1 + 1.5h}$, which lies in $\ival{1}{1.5}$ when $h \le \tfrac13$.
 \end{solution}
 
 \begin{problem}
-Use Descartes' rule to say how many positive and negative roots $x^3 - 3x + 1$ can have.
+Write $y' = t + y$, $y(0) = 0$, in integral form.
 \end{problem}
 \begin{solution}
-Signs $+, -, +$: two or zero positive roots. $p(-x) = -x^3 + 3x + 1$: signs $-, +, +$, one change, exactly one negative root.
+$y(t) = \int_0^t (s + y(s))\,ds$.
 \end{solution}
 
 \begin{problem}
-Find the root bound from the formula for $x^3 - 3x + 1$, and isolate all three roots with sign checks at integers.
+Take one interval step of size $h = 0.1$ for $y' = y$ from $Y_0 = \ival11$. Compare with $e^{0.1}$.
 \end{problem}
 \begin{solution}
-$1 + 3 = 4$, so roots are in $\ival{-4}{4}$. $p(-2) = -1$, $p(-1) = 3$, $p(0) = 1$, $p(1) = -1$, $p(2) = 3$. Roots in $\ival{-2}{-1}$, $\ival{0}{1}$, $\ival{1}{2}$.
+$Y_1 = \ival{1.1}{\tfrac{1}{0.9}} \approx \ival{1.1}{1.1111}$, and $e^{0.1} = 1.10517\ldots$ lies inside.
 \end{solution}
 
 \begin{problem}
-Narrow the root of $x^3 - 3x + 1$ in $\ival{1}{2}$ to width $0.01$.
+Start Picard's map for $y' = y$, $y(0) = 1$, from the function $z_0 = 1$. Find $z_1 = P(z_0)$ and $z_2 = P(z_1)$.
 \end{problem}
 \begin{solution}
-$p(1.5) = -0.125$, so it is in $\ival{1.5}{2}$. Then $p(1.53) \approx -0.0084$ and $p(1.54) \approx 0.0323$: the root is in $\ival{1.53}{1.54}$.
+$z_1 = 1 + \int_0^t 1\,ds = 1 + t$, and $z_2 = 1 + \int_0^t (1 + s)\,ds = 1 + t + \tfrac{t^2}{2}$.
 \end{solution}
 
 \begin{problem}
-Why does the sign test fail for $(x - 1)^2$ near $1$?
+Find two different solutions of $y' = 2\sqrt{|y|}$ with $y(0) = 0$.
 \end{problem}
 \begin{solution}
-$(x - 1)^2 \ge 0$ everywhere, so there is no sign change around the root $1$.
+$y = 0$, and $y = t^2$ for $t \ge 0$, since $(t^2)' = 2t = 2\sqrt{t^2}$.
 \end{solution}
 
 \problemgroup{Practice}
 
 \begin{problem}
-Re-expand $x^3 - 6x^2 + 11x - 6$ at $2$. What does it tell you about the root at $2$?
+Use fences to show $1 + t \le e^t$ for $t \ge 0$.
 \end{problem}
 \begin{solution}
-Repeated synthetic division by $x - 2$ gives $0, -1, 0, 1$: the polynomial is $-(x - 2) + (x - 2)^3$. The constant is $0$ (so $2$ is a root) and the slope there is $-1$ (so it is a simple root, crossing downward).
+$\ell = 1 + t$ has $\ell' = 1 \le 1 + t = f(t, \ell)$ for $t \ge 0$, so it is a lower fence for $y' = y$ starting at $1$. Since $f(t, y) = y$ has slopes in $y$ equal to $1$, the version with $\le$ applies.
 \end{solution}
 
 \begin{problem}
-Re-expand $x^4 - 3x + 1$ at $2$ and deduce that it has no roots above $2$.
+Show that $2 - c$ and $2 + c$ form a funnel for $y' = -2y + 4$ for every $c > 0$. What do all solutions approach?
 \end{problem}
 \begin{solution}
-The coefficients are $11, 29, 24, 8, 1$, all positive. For $x > 2$ every term is positive.
+At $y = 2 - c$, $f = -2(2 - c) + 4 = 2c > 0$, the slope of the constant line; so it is a lower fence. At $y = 2 + c$, $f = -2c < 0$, an upper fence. Solutions are trapped in narrower and narrower funnels around $2$, and approach $2$.
 \end{solution}
 
 \begin{problem}
-Find $\gcd(p, p')$ for $p(x) = x^4 - 2x^3 + 2x - 1$, and the polynomial with the same roots, each once.
+For $y' = y^2$, $y(0) = 1$, and $Y = \ival1c$ with $c > 1$, find the largest $h$ that passes the inclusion check. Which $c$ allows the longest step?
 \end{problem}
 \begin{solution}
-$p' = 4x^3 - 6x^2 + 2 = 2(x - 1)^2(2x + 1)$. Euclid's algorithm (or the factoring $p = (x - 1)^3(x + 1)$) gives $\gcd = (x - 1)^2$. Then $\tfrac{p}{(x-1)^2} = x^2 - 1$, with roots $1$ and $-1$.
+$1 + \ival0h\cdot\ival{1}{c^2} = \ival{1}{1 + hc^2}$ lies in $\ival1c$ when $h \le \tfrac{c - 1}{c^2}$. This is largest at $c = 2$, where it is $\tfrac14$.
 \end{solution}
 
 \begin{problem}
-Take two Newton steps for $x^3 - 3x + 1$ from $x = 0$, and certify an interval of width $0.01$.
+Take two interval steps of size $\tfrac12$ for $y' = y$ from $Y_0 = \ival11$. What interval for $e$ results?
 \end{problem}
 \begin{solution}
-$p'(x) = 3x^2 - 3$. From $0$: $0 - \tfrac{1}{-3} = \tfrac13$. Then $p(\tfrac13) = \tfrac{1}{27}$, $p'(\tfrac13) = -\tfrac83$, so $\tfrac13 + \tfrac{1}{72} = \tfrac{25}{72} \approx 0.3472$. Signs: $p(0.34) \approx 0.0193 > 0$ and $p(0.35) \approx -0.0071 < 0$. The root is in $\ival{0.34}{0.35}$.
+Each step multiplies the lower end by $1.5$ and the upper end by $2$. After two steps, $\ival{2.25}{4}$.
 \end{solution}
 
 \begin{problem}
-Find the real roots of $x^3 - 3x^2 + x + 1$, given that $1$ is a root.
+Evaluate Picard's second tube $1 + t + \tfrac{t^2}{2}\ival12$ for $y' = y$ at $t = \tfrac14$, and compare with $e^{1/4}$.
 \end{problem}
 \begin{solution}
-Dividing by $x - 1$ gives $x^2 - 2x - 1$, with roots $1 \pm \sqrt2$. So the roots are $1$, $1 + \sqrt2 \approx 2.414$ and $1 - \sqrt2 \approx -0.414$, the last two obtained by shifting $\sqrt2$ and its negative by $1$.
+$1.25 + 0.03125\cdot\ival12 = \ival{1.28125}{1.3125}$, and $e^{1/4} = 1.28403\ldots$ lies inside.
 \end{solution}
 
 \begin{problem}
-Show that $x^2 - x - 1$ has the golden ratio as a root, and use Newton from $2$ to trap it to four places.
+Use the fences $1 - t$ and $1 - t + \tfrac{t^2}{2}$ to trap $e^{-1/2}$, the solution of $y' = -y$, $y(0) = 1$, at $t = \tfrac12$.
 \end{problem}
 \begin{solution}
-By Chapter~11, $\varphi^2=\varphi+1$. Newton: $x' = x - \tfrac{x^2 - x - 1}{2x - 1} = \tfrac{x^2 + 1}{2x - 1}$. From $2$: $\tfrac53$, then $\tfrac{34}{21} \approx 1.61905$, then $\tfrac{1597}{987} \approx 1.618034$. Signs: $1.618^2 - 1.618 - 1 < 0 < 1.6181^2 - 1.6181 - 1$. So $\varphi$ is in $\ival{1.618}{1.6181}$. Since $1.61805^2-1.61805-1>0$, the fourth-place rounding is $1.6180$. (The Newton steps jump along the Fibonacci ratios.)
+$\ell = 1 - t$ has $\ell' = -1 \le t - 1 = -\ell$ for $t \ge 0$, a lower fence. $u = 1 - t + \tfrac{t^2}{2}$ has $u' = t - 1 \ge -u = t - 1 - \tfrac{t^2}{2}$, an upper fence. So $e^{-1/2}$ lies in $\ival{0.5}{0.625}$. (In fact $0.6065\ldots$.)
 \end{solution}
 
 \begin{problem}
-Approximately factor $2x^2 - 3x - 1$ into linear factors with coefficients to three places.
+For $y' = y^2$ on $Y = \ival12$, find a bound $L$ for the slopes in $y$, and the steps $h$ for which Picard's map is a contraction.
 \end{problem}
 \begin{solution}
-Roots $\tfrac{3 \pm \sqrt{17}}{4}$, about $1.781$ and $-0.281$. So $2x^2 - 3x - 1 \approx 2(x - 1.781)(x + 0.281)$.
+The slope of $y^2$ between $y$ and $z$ is $y + z$, at most $4$ on $\ival12$. Picard's map is a contraction when $4h < 1$, so $h < \tfrac14$.
 \end{solution}
 
 \begin{problem}
-$x^3 - 2x - 5$ has root $r$ in $\ival{2.09455}{2.09456}$. Show that the quadratic factor $x^2 + rx + (r^2 - 2)$ has no real roots, for every $r$ in that interval.
+Show that $f(y) = 2\sqrt{|y|}$ has no bound on its slopes near $0$.
 \end{problem}
 \begin{solution}
-The discriminant is $r^2 - 4(r^2 - 2) = 8 - 3r^2$. With $r \ge 2.09455$, $3r^2 \ge 13.16$, so the discriminant is below $-5$.
+The slope between $0$ and $y > 0$ is $\tfrac{2\sqrt y}{y} = \tfrac{2}{\sqrt y}$, which exceeds any bound when $y$ is small enough.
 \end{solution}
 
 \problemgroup{Challenge}
 
 \begin{problem}
-$x^3 - 7x + 7$ has two roots very close together. Use Descartes' rule and sign checks at $1$, $1.5$, $2$ to isolate them, and find the third root.
+For $y' = y^2$, suppose each step from the exact value at time $t$ uses the longest step $\tfrac{1 - t}{4}$. Show that $1 - t_k = \bigl(\tfrac34\bigr)^k$, and find how many steps reach $t = 0.99$.
 \end{problem}
 \begin{solution}
-Signs $+, -, +$: two or zero positive roots. $p(1) = 1$, $p(1.5) = -0.125$, $p(2) = 1$, so one root in $\ival{1}{1.5}$ and one in $\ival{1.5}{2}$ (about $1.357$ and $1.692$). $p(-x)$ has one sign change, so one negative root; $p(-3) = 1$ and $p(-4) = -29$ put it in $\ival{-4}{-3}$ (about $-3.049$). Without the check at $1.5$, the two close roots would be easy to miss.
+$1 - t_{k+1} = (1 - t_k) - \tfrac{1 - t_k}{4} = \tfrac34(1 - t_k)$, and $t_0 = 0$. We need $\bigl(\tfrac34\bigr)^k \le 0.01$, so $k \ge \tfrac{\ln 0.01}{\ln 0.75} \approx 16.01$: $17$ steps.
 \end{solution}
 
 \begin{problem}
-Using the exact identity $p(x) = (x - \tilde r)\tilde q(x) + p(\tilde r)$, bound the relative error in replacing $p(x)$ by $(x - \tilde r)\tilde q(x)$ for $x$ in $\ival{3}{4}$, for the cubic with $\tilde r = 2.094551$.
+Describe all solutions of $y' = 2\sqrt{|y|}$ with $y(0) = 0$ for $t \ge 0$, and check that they all lie in the inclusion enclosure $\ival{0}{4h^2}$ on $\ival0h$.
 \end{problem}
 \begin{solution}
-$|p(\tilde r)| < 6 \times 10^{-6}$ and $p(x) \ge p(3) = 16$ on $\ival{3}{4}$ ($p$ increases there). So the relative error is below $4 \times 10^{-7}$.
+Solutions never decrease, since $y' \ge 0$, so they stay at least $0$. Where $y > 0$, $(\sqrt y)' = \tfrac{y'}{2\sqrt y} = 1$, so $\sqrt y$ grows at rate $1$. So each solution is $0$ until some time $c \ge 0$ (possibly forever) and $(t - c)^2$ afterwards. On $\ival0h$ these are at most $h^2 \le 4h^2$.
 \end{solution}
 
 \begin{problem}
-For $x^4 - 3x + 1$, use the two real roots to find the quadratic factor with those roots, then divide to get the other factor. Check by multiplying.
+Show that the stepping enclosure $\ival{(1 + \tfrac1n)^n}{(1 - \tfrac1n)^{-n}}$ for $e$ has width about $\tfrac en$ for large $n$.
 \end{problem}
 \begin{solution}
-Using the nine-place brackets in the chapter, the exact sum $s$ and product $t$ round to $1.645153$ and $0.441495$. Multiply $(x^2-sx+t)(x^2+sx+c)$ and compare coefficients. We need $c=s^2-t=1/t$. Using the unrounded bounds gives $c\approx2.265033$. With the three displayed rounded coefficients, the coefficients of $x^2,x,1$ are within $0.000003$ of $0,-3,1$ respectively. Taking the reciprocal after rounding $t$ loses digits.
+The ratio of the ends is $\bigl(\tfrac{1}{(1 + 1/n)(1 - 1/n)}\bigr)^n = \bigl(1 - \tfrac1{n^2}\bigr)^{-n}$, which is about $1 + \tfrac1n$ for large $n$ (Chapter~12). Both ends are near $e$, so the width is about $\tfrac en$. For $n = 100$ this gives $0.0272$, as in the table.
+\end{solution}
+
+\begin{problem}
+For $y' = t - y$, show that the gap $d = y - z$ between two solutions satisfies $d' = -d$, and that the map from a starting value to the value at time $1$ shrinks distances by the factor $e^{-1}$.
+\end{problem}
+\begin{solution}
+$d' = (t - y) - (t - z) = -d$, so $d(t) = d(0)e^{-t}$ (Chapter~12, or from the formula $t - 1 + Ce^{-t}$, where $d = (C_1 - C_2)e^{-t}$). At $t = 1$ the gap is $e^{-1}$ times the starting gap.
 \end{solution}
 
 \problemgroup{Proofs}
 
 \begin{problem}
-Explain why the quotient when dividing $p$ by $x - r$ is $x^2 + rx + (r^2 - 2)$ for $p = x^3 - 2x - 5$.
+Prove the fences fact in detail, including why there is a first time at which the solution reaches the lower fence.
 \end{problem}
 \begin{solution}
-For a root $r$, synthetic division with $r$: $1$; $0 + r = r$; $-2 + r \cdot r = r^2 - 2$; remainder $-5 + r(r^2 - 2) = p(r) = 0$.
+Let $g = y - \ell$, which is uniformly differentiable and positive at $0$. If $g$ is ever $0$ or less, the set of such times has a greatest lower bound $t_*$, found by bisection as in Chapter~15. Since $g$ is continuous and positive before $t_*$, $g(t_*) = 0$, and $t_* > 0$. The slopes of $g$ between $t$ and $t_*$, for $t$ just before $t_*$, are $\tfrac{0 - g(t)}{t_* - t} < 0$, so $g'(t_*) \le 0$. But $g'(t_*) = f(t_*, \ell(t_*)) - \ell'(t_*) > 0$. This contradiction shows that $g$ stays positive.
 \end{solution}
 
 \begin{problem}
-Prove the root bound: if $M = \max_{0\le i<n} |\tfrac{a_i}{a_n}|$ and $|x| \ge 1 + M$, then $p(x) \ne 0$.
+Show that a uniformly differentiable $y$ solves $y' = f(t, y)$ with $y(0) = y_0$ exactly when $y(t) = y_0 + \int_0^t f(s, y(s))\,ds$.
 \end{problem}
 \begin{solution}
-If $M=0$ then $p(x)=a_nx^n$ and $|x|\ge1$. Otherwise $|x|>1$ and the lower terms have total absolute value at most $M|a_n|(|x|^n-1)/(|x|-1)\le |a_n|(|x|^n-1)<|a_n||x|^n$. In both cases the leading term wins.
+If $y$ solves the equation, then $y(t) - y(0) = \int_0^t y'$ by the fundamental theorem (Chapter~16), and $y' = f(s, y(s))$. Conversely, if the integral equation holds, $s \mapsto f(s, y(s))$ has a tight interval rule, so by Problem~\ref{p:ftc-slopes} the right side is uniformly differentiable with derivative $f(t, y(t))$, and its value at $0$ is $y_0$.
 \end{solution}
 
 \begin{problem}
-Show that if every coefficient of the re-expansion at $a$ is positive, the same holds at every $b > a$.
+Prove the first part of the inclusion fact: if $y_0 + \ival0h\cdot F(\ival0h, Y)$ lies in $Y$ and $z$ has values in $Y$, then so does $P(z)$ on $\ival0h$.
 \end{problem}
 \begin{solution}
-The re-expansion at $b$ is obtained by substituting $x - a = (x - b) + (b - a)$ and expanding. With $b - a > 0$ and all $c_k > 0$, every resulting coefficient is a sum of positive terms.
+For $s$ in $\ival0h$, $f(s, z(s))$ lies in $F(\ival0h, Y)$. By bounded accumulation, $\int_0^t f(s, z(s))\,ds$ lies in $t\cdot F(\ival0h, Y)$, which is inside $\ival0h\cdot F(\ival0h, Y)$. Adding $y_0$ gives a value in $Y$.
 \end{solution}
 
 \begin{problem}
-Prove Descartes' rule for quadratics $x^2 + bx + c$ with $c \ne 0$.
+Suppose $|f(s, y) - f(s, w)| \le L|y - w|$ for $y, w$ in $Y$. Show that if $z$ and $w$ have values in $Y$ and differ by at most $d$ on $\ival0h$, then $P(z)$ and $P(w)$ differ by at most $Lhd$ there.
 \end{problem}
 \begin{solution}
-If $c < 0$, there is one sign change whatever $b$ is, and the roots have product $c < 0$, so exactly one is positive. If $c > 0$, the product is positive, so real roots have the same sign, which is the sign of their sum $-b$. If $b < 0$ there are two changes and the roots are positive or not real (zero positive roots); if $b > 0$ there are no changes and no positive roots. When $b=0$ and $c>0$, the two nonzero coefficients are positive and there are no real roots.
+$P(z)(t) - P(w)(t) = \int_0^t \bigl(f(s, z(s)) - f(s, w(s))\bigr)\,ds$. The integrand is at most $Ld$ in size, so by bounded accumulation the integral is at most $Ltd \le Lhd$ in size.
 \end{solution}
 
 \begin{problem}
-Prove that a repeated root of $p$ is a root of $p'$. \emph{Hint:} write $p(x) = (x - r)^2 q(x)$ and re-expand at $r$.
+Using the previous problem, show that two solutions on $\ival0h$ with the same starting value and values in $Y$ are equal when $Lh < 1$.
 \end{problem}
 \begin{solution}
-In powers of $x - r$, $p$ has no constant or first-power term, since $(x - r)^2$ divides it. So $c_1 = p'(r) = 0$.
+Both are fixed by $P$. If they differ by at most $d$, they differ by at most $Lhd$. Repeating, they differ by at most $(Lh)^k d$ for every $k$, which shrinks to $0$. So they are equal.
 \end{solution}
 
 \begin{problem}
-Show that Newton's method for $(x - 1)^2$ halves the distance to $1$ at each step before reaching the root.
+Show that the stepping rule is correct: if $y(t_n)$ lies in $Y_n$ and $Y_n + \ival0h\cdot F(\ival{t_n}{t_n + h}, B)$ lies in $B$, then $y(t_n + h)$ lies in $Y_n + h\cdot F(\ival{t_n}{t_n + h}, B)$.
 \end{problem}
 \begin{solution}
-$x' = x - \tfrac{(x-1)^2}{2(x-1)} = x - \tfrac{x - 1}{2}$, so $x' - 1 = \tfrac{x - 1}{2}$.
+By the inclusion fact, starting from $y(t_n)$, which lies in $Y_n$ and hence in $B$, the solution stays in $B$ during the step (here we use the slope bound, so that the solution found by inclusion is the solution). Then $y(t_n + h) = y(t_n) + \int_{t_n}^{t_n + h} f(s, y(s))\,ds$, and the integrand lies in $F(\ival{t_n}{t_n + h}, B)$. By bounded accumulation the integral lies in $h\cdot F(\ival{t_n}{t_n + h}, B)$.
 \end{solution}
 
 \problemgroup{Applications}
 
 \begin{problem}
-A box is made from a $20 \times 30$~cm sheet by cutting squares of side $x$ from the corners. For which $x$ is the volume $x(20 - 2x)(30 - 2x)$ equal to $1000$~cm$^3$? Trap both answers to $0.01$~cm.
+Coffee at $90$\,\textdegree C cools in a $20$\,\textdegree C room by $y' = -k(y - 20)$, with $k$ known only to lie in $\ival{0.10}{0.12}$ per minute. The solution is $y = 20 + 70e^{-kt}$. Trap the temperature after $10$ minutes.
 \end{problem}
 \begin{solution}
-$4x^3 - 100x^2 + 600x - 1000 = 0$, or $x^3 - 25x^2 + 150x - 250 = 0$, with $0 < x < 10$. Trying whole numbers, $x = 5$ is a root ($125 - 625 + 750 - 250 = 0$). Dividing by $x - 5$ leaves $x^2 - 20x + 50$, with roots $10 \pm 5\sqrt2$. Only $10 - 5\sqrt2$ is in range, and $\sqrt2$ in $\ival{1.414}{1.4143}$ puts it in $\ival{2.9285}{2.93}$. So $x = 5$~cm or $x \approx 2.93$~cm.
+$70e^{-10k}$ decreases in $k$, so $y(10)$ lies in $\ival{20 + 70e^{-1.2}}{20 + 70e^{-1}} \approx \ival{41.08}{45.75}$\,\textdegree C.
 \end{solution}
 
 \begin{problem}
-An investment of $\$1000$ returns $\$400$ at the end of each of three years. The yearly return $i$ satisfies $1000(1 + i)^3 = 400\bigl((1 + i)^2 + (1 + i) + 1\bigr)$. Trap $i$.
+Without solving, use a fence to show that the coffee of the previous problem with $k = 0.1$ is still at least $55$\,\textdegree C after $5$ minutes.
 \end{problem}
 \begin{solution}
-With $y = 1 + i$: $10y^3 - 4y^2 - 4y - 4 = 0$. Descartes: one positive root. Signs: $y = 1.09$ gives about $-0.16$ and $y = 1.10$ gives $0.07$; Newton gives $y \approx 1.0970$. The signs trap $i$ between $9\%$ and $10\%$, with estimate $9.7\%$.
+$\ell = 20 + 70(1 - 0.1t)$ has $\ell' = -7$, and $f(t, \ell) = -0.1\cdot 70(1 - 0.1t) = -7 + 0.7t \ge -7$. So $\ell$ is a lower fence, and $y(5) \ge 20 + 35 = 55$. (In fact $y(5) = 62.46\ldots$.)
 \end{solution}
 
 \begin{problem}
-A ball thrown upward at $20$~m/s from $1.5$~m has height $1.5 + 20t - 4.9t^2$. When does it land? Trap the time.
+A population follows the logistic equation $y' = y(1 - y)$ in suitable units. Show that the lines $1 - c$ and $1 + c$ form a funnel for $0 < c < 1$.
 \end{problem}
 \begin{solution}
-$4.9t^2 - 20t - 1.5 = 0$; the positive root is $\tfrac{20 + \sqrt{400 + 29.4}}{9.8}$, in $\ival{4.155}{4.156}$~s.
+At $y = 1 - c$, $f = (1 - c)c > 0$, so the constant line is a lower fence. At $y = 1 + c$, $f = -(1 + c)c < 0$, an upper fence. Populations near $1$ are trapped ever closer to $1$, the carrying capacity.
 \end{solution}
 
 \begin{problem}
-A spherical tank of radius $1$~m is filled to depth $h$, holding $\tfrac{\pi h^2(3 - h)}{3}$. For which depth is it a quarter full? This gives $h^2(3 - h) = 1$, or $h^3 - 3h^2 + 1 = 0$. Find $h$.
+A falling object with air resistance has $v' = 9.8 - 0.0049v^2$ (metres and seconds). Find the speed at which $v' = 0$ and show it is the neck of a funnel.
 \end{problem}
 \begin{solution}
-Roots of $h^3 - 3h^2 + 1$ in $\ival{0}{2}$: $p(0.6) = 0.136$, $p(0.7) = -0.127$. The derivative $3h(h-2)$ is negative inside this physical range, so the answer is unique. Newton gives $h \approx 0.6527$~m.
+$v^2 = \tfrac{9.8}{0.0049} = 2000$, so $v = \sqrt{2000} \approx 44.7$~m/s. Below it $v' > 0$ and above it $v' < 0$, so the lines $\sqrt{2000} \pm c$ are lower and upper fences, and every falling speed approaches $44.7$~m/s.
 \end{solution}
 
 \begin{problem}
-In a chemistry equilibrium problem, the concentration $x$ satisfies $x^2 = 1.8 \times 10^{-5}(0.1 - x)$. Find $x$ and explain why the usual shortcut $x^2 \approx 1.8 \times 10^{-6}$ works.
+\label{p:torricelli}
+Water drains from a tank by Torricelli's law, $h' = -0.1\sqrt h$, with depth $h$ in metres and $t$ in minutes, starting at $h(0) = 4$. Check that $\sqrt h = 2 - 0.05t$ until the tank is empty, and find when it empties. If you find the tank empty at $t = 50$, can you tell when it emptied?
 \end{problem}
 \begin{solution}
-$x^2 + 1.8 \times 10^{-5}x - 1.8 \times 10^{-6} = 0$, positive root about $0.0013327$. The shortcut gives $\sqrt{1.8 \times 10^{-6}} \approx 0.0013416$, within $1\%$, because $x$ is small compared with $0.1$.
+$(\sqrt h)' = \tfrac{h'}{2\sqrt h} = -0.05$, so $\sqrt h = 2 - 0.05t$, which reaches $0$ at $t = 40$. An empty tank satisfies the equation forever, and a tank that emptied at any earlier time looks the same at $t = 50$. Run backward from $h = 0$, the equation has many solutions, like $y' = 2\sqrt{|y|}$: the slopes of $\sqrt h$ are unbounded near $0$.
 \end{solution}
 
 \begin{problem}
-A beam's deflection is $y = \tfrac{w}{24EI}(x^4 - 2Lx^3 + L^3x)$. For $L = 1$, find where the slope is zero by solving $4x^3 - 6x^2 + 1 = 0$ in $\ival{0}{1}$.
+Continuous interest at $5\%$ a year gives $y' = 0.05y$. Use ten yearly interval steps to trap the value of $\$1000$ after ten years, and compare with $1000e^{0.5}$.
 \end{problem}
 \begin{solution}
-$x = \tfrac12$ is a root ($\tfrac12 - \tfrac32 + 1 = 0$): the middle, by symmetry. The other roots, $\tfrac{1 \pm \sqrt3}{2}$, are outside $\ival{0}{1}$.
+Each step multiplies the lower end by $1.05$ and the upper end by $\tfrac{1}{0.95}$, so the value lies in $\ival{1000\cdot1.05^{10}}{1000\cdot0.95^{-10}} \approx \ival{1628.89}{1670.19}$. The exact value is $1000e^{0.5} \approx 1648.72$.
 \end{solution}
 
 \begin{problem}
-An engineer's control system is stable when all roots of $s^3 + 3s^2 + 3s + k$ have negative real parts. For $k = 1$, find the roots.
+A drug is cleared by $y' = -ky$ with $k$ in $\ival{0.20}{0.25}$ per hour. Starting with $100$~mg, how much remains after $4$ hours?
 \end{problem}
 \begin{solution}
-$s^3 + 3s^2 + 3s + 1 = (s + 1)^3$: a triple root at $-1$. The gcd step finds it: $\gcd(p, p') = (s + 1)^2$.
+$y = 100e^{-4k}$ lies in $\ival{100e^{-1}}{100e^{-0.8}} \approx \ival{36.8}{44.9}$~mg.
 \end{solution}
 
 \begin{problem}
-A designer wants a rectangle with area $10$ and perimeter $14$. Find its sides.
+Bacteria grow by $y' = ry$ with $r$ in $\ival{0.69}{0.70}$ per hour, from $1000$ cells. Trap the count after $10$ hours. How does a $1.4\%$ uncertainty in $r$ become the uncertainty in the count?
 \end{problem}
 \begin{solution}
-Sides are roots of $x^2 - 7x + 10 = (x - 2)(x - 5)$: $2$ and $5$.
+$1000e^{10r}$ lies in $\ival{1000e^{6.9}}{1000e^{7}} \approx \ival{992{,}000}{1{,}097{,}000}$. The relative uncertainty is about $e^{0.1} - 1 \approx 10.5\%$: uncertainty in a growth rate is multiplied by the elapsed time in the exponent.
 \end{solution}
 
 \begin{problem}
-In the population model $x_{\text{next}} = 2.5\,x(1 - x)$, a steady state satisfies $x = 2.5\,x(1 - x)$. Find the steady states.
+Lorenz restarted a simulation with $0.506$ in place of $0.506127$. In a system where nearby solutions separate like $e^{t}$ (time in days), roughly how long until a difference of $0.000127$ grows to $1$? What does that suggest about forecasts?
 \end{problem}
 \begin{solution}
-$x = 0$, or dividing by $x$, $1 = 2.5(1 - x)$, so $x = 0.6$. (A quadratic with a known root $0$: divide it out first.)
-\end{solution}
-
-\problemgroup{Further exploration}
-
-\begin{problem}
-Use Sturm's rule from the toolkit to count the roots of $f(x)=x^3-3x+1$ in $(-2,2)$ and in $(0,2)$. Why is it safe to replace each negative remainder by a positive multiple of itself?
-\end{problem}
-\begin{solution}
-Divide by $3x^2-3$. The remainder is $-2x+1$, so take $2x-1$ next. Dividing $3x^2-3$ by $2x-1$ leaves $-9/4$, so finish with $9/4$. The signs at $-2,0,2$ are respectively $(-,+,-,+)$, $(+,-,-,+)$ and $(+,+,+,+)$. Thus the counts are $3-0=3$ and $2-0=2$. Positive rescaling preserves each sign. Scaling the dividend scales its remainder the same way and scaling the divisor leaves the remainder unchanged, so later signs are preserved too.
+We need $0.000127e^t \approx 1$, so $t \approx \ln(7874) \approx 9$ days. However small the starting error, it costs only a few more days of forecast to wipe out; each factor of $10$ in accuracy buys about $\ln 10 \approx 2.3$ days. Interval forecasts make that limit visible.
 \end{solution}

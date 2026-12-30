@@ -120,6 +120,42 @@ For $f(y) = y^3 - 2y$ on $\ival12$, $f'(y) = 3y^2 - 2$ lies in $\ival{1}{10}$. S
 
 The same argument with two functions gives the \emph{generalized law}: if $g' > 0$ and $Ag' \le f' \le Bg'$ on $\ival{a}{b}$, then $f(b) - f(a)$ lies in $\ival{A(g(b) - g(a))}{B(g(b) - g(a))}$. It is the key to L'H\^opital's rule (Problem~\ref{p:lhopital}). Bridger and Stolzenberg also carry the law to higher dimensions, where the mean value theorem fails but the law survives: $f(q) - f(p)$ lies in every closed convex set containing all the values $f'(u)(q - p)$ for $u$ on the segment from $p$ to $q$.
 
+\section{Integrals: bounded accumulation}
+
+Turned around, the law of bounded change becomes a law about areas. As in Chapter~15, the integral $\int_a^b f$ of a function with a tight interval rule $F$ is the real number trapped by the sums $\sum F(P)\cdot(\text{width of } P)$ over the pieces $P$ of a cut of $\ival{a}{b}$. Every such sum is an interval containing the integral.
+
+\begin{fact}[Law of bounded accumulation]
+If $m \le f \le M$ on $\ival{a}{b}$, then $\int_a^b f$ lies in $\ival{m(b - a)}{M(b - a)}$.
+\end{fact}
+
+That is the coarsest cut, a single piece. Integrals also add over pieces: $\int_a^b f = \int_a^c f + \int_c^b f$, because a cut of $\ival{a}{c}$ and a cut of $\ival{c}{b}$ together make a cut of $\ival{a}{b}$.
+
+\subsection*{The fundamental theorem as one fact read twice}
+
+Slopes bound change, and heights bound accumulation. The fundamental theorem of calculus says these are the same fact.
+
+\emph{From heights to slopes.} Let $G(x) = \int_a^x f$. Over a piece $P = \ival{u}{v}$, $G$ changes by $\int_u^v f$, which by bounded accumulation lies in $F(P)\cdot(v - u)$. So every slope of $G$ on $P$ lies in $F(P)$. When $P$ is short, $F(P)$ is narrow, because $F$ is tight. So the slope intervals of $G$ shrink to the heights of $f$: $G$ is uniformly differentiable and $G' = f$. This is Bridger and Stolzenberg's proof of the fundamental theorem, in one line.
+
+\emph{From slopes to heights.} If $f$ is uniformly differentiable, cut $\ival{a}{b}$ into pieces. The change $f(b) - f(a)$ is exactly the sum of slope times width over the pieces, and the slope over each piece lies in the slope interval of that piece, which is within $\varepsilon$ of the values of $f'$ there. So $f(b) - f(a)$ lies within $\varepsilon(b - a)$ of every rectangle sum for $f'$ with short pieces, and hence $f(b) - f(a) = \int_a^b f'$.
+
+\subsection*{Integration with a certificate}
+
+Rectangle sums with an interval rule give an answer together with a guarantee. Take $\int_0^1 \tfrac{1}{1 + x^2}\,dx$, which equals $\tfrac\pi4 = 0.785398\ldots$ (a fact from calculus we quote). Since $\tfrac{1}{1 + x^2}$ decreases on $\ival01$, $F(\ival{a}{b}) = \ival{\tfrac{1}{1 + b^2}}{\tfrac{1}{1 + a^2}}$. With $n$ equal pieces the lower and upper sums $L_n$ and $U_n$ differ by $\tfrac{1}{n}\bigl(1 - \tfrac12\bigr) = \tfrac{1}{2n}$:
+\begin{center}
+\begin{tabular}{rlll}
+\toprule
+$n$ & $L_n$ & $U_n$ & $U_n - L_n$ \\
+\midrule
+$4$ & $0.72029$ & $0.84530$ & $0.125$ \\
+$16$ & $0.76961$ & $0.80087$ & $0.03125$ \\
+$64$ & $0.78148$ & $0.78930$ & $0.0078125$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row is a proof that $\tfrac\pi4$ lies in its interval (rounding the decimals outward). Each piece contributes its own width $\bigl(f(a) - f(b)\bigr)\cdot(b - a)$ to the total, so a program can split only the pieces that contribute the most. That is the branch and bound idea of Chapter~15, applied to areas.
+
+Textbooks also give faster rules, such as Simpson's, with error formulas like ``at most $\tfrac{(b - a)h^4}{180}$ times the largest value of $|f''''|$''. The formula is only as good as that bound, which the reader must supply. Interval arithmetic can supply it too, by trapping $f''''$ on each piece, so that fast rules also come with certificates. This is how validated integration software works.
+
 \section{Exploration: \texorpdfstring{$x^2\sin(1/x)$}{x squared sin(1/x)}}
 
 Uniform derivatives leave something out. The standard example is
