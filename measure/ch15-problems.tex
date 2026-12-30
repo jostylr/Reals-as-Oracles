@@ -99,7 +99,7 @@ $\tfrac{z^3 - y^3}{z - y} = y^2 + yz + z^2$, which on $\ival{1}{1.1}$ lies in $\
 Trap $\sqrt[3]{28}$ using slopes of $\sqrt[3]{y}$ on $\ival{27}{28}$. \emph{Hint:} $\tfrac{\sqrt[3]z - \sqrt[3]y}{z - y} = \tfrac{1}{u^2 + uv + v^2}$ with $u = \sqrt[3]z$, $v = \sqrt[3]y$.
 \end{problem}
 \begin{solution}
-With $v = 3$ and $u \ge 3$, the slope is at most $\tfrac1{27}$, so $\sqrt[3]{28} \le 3 + \tfrac1{27} \approx 3.0370$. Using $u \le 3.04$, the slope is at least $\tfrac{1}{3.04^2 + 3 \cdot 3.04 + 9} \approx \tfrac{1}{27.36}$, so $\sqrt[3]{28} \ge 3.0365$. (In fact $3.03659$.)
+With $v = 3$ and $u \ge 3$, the slope is at most $\tfrac1{27}$, so $\sqrt[3]{28} \le 3 + \tfrac1{27} \approx 3.0370$. Using $u \le 3.04$, the slope is at least $\tfrac{1}{3.04^2 + 3 \cdot 3.04 + 9} = \tfrac{1}{27.3616}$, so $\sqrt[3]{28} \ge 3.0365$. (In fact $3.03659$.)
 \end{solution}
 
 \begin{problem}
@@ -127,7 +127,7 @@ The slope is $\tfrac{x^2 + x(x+h) + (x+h)^2}{3}$, the average of three numbers e
 Use the intermediate value theorem to show that $\cos y = y$ has a solution in $\ival01$, given $\cos 0 = 1$ and $\cos 1 \approx 0.5403$.
 \end{problem}
 \begin{solution}
-$f(y) = \cos y - y$ has $f(0) = 1 > 0$ and $f(1) \approx -0.46 < 0$, and cosine has a tight interval rule (Chapter~16 traps it with slopes). So $f$ has a root in $\ival01$.
+$f(y) = \cos y - y$ has $f(0) = 1 > 0$ and $f(1) \approx -0.46 < 0$, and cosine has a tight interval rule, since its slopes lie between $-1$ and $1$. So $f$ has a root in $\ival01$.
 \end{solution}
 
 \problemgroup{Challenge}

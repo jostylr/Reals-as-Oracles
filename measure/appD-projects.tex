@@ -1,0 +1,95 @@
+\chapter{Projects: Intervals over the Long Haul}
+
+The chapters show intervals one calculation at a time. Their real value appears over long calculations, where small errors pile up, and over long-lived measurements, where we need to know what we actually know. The projects below each take a few weeks of part-time work. They can be done with RiX (\url{https://rix.ratmath.com}), a spreadsheet, or any programming language. Each ends with a short report: what you computed, what the intervals told you, and what an ordinary calculation would have told you instead.
+
+Each project lists the chapters it draws on. None needs anything beyond them.
+
+\section*{Project 1. A recurrence that lies}
+
+\emph{Chapters 8 and 10.} Start with $x_0 = 2$ and $x_1 = -4$ and compute
+\[
+  x_{n+1} = 111 - \frac{1130}{x_n} + \frac{3000}{x_n\,x_{n-1}} .
+\]
+This example is due to Jean-Michel Muller.
+\begin{enumerate}
+  \item Compute $x_2, \dots, x_{30}$ with ordinary decimals (a spreadsheet or a program using floating point). Where does the sequence seem to go?
+  \item Compute the same terms with exact fractions. Where does it go now? (With exact arithmetic the terms approach $6$; in double precision they approach $100$ by about $x_{20}$.)
+  \item Explain the difference. The recurrence has three fixed points, $5$, $6$ and $100$. Show that $x_n = \tfrac{a\cdot 5^{n+1} + b\cdot 6^{n+1} + c\cdot 100^{n+1}}{a\cdot 5^{n} + b\cdot 6^{n} + c\cdot 100^{n}}$ satisfies the recurrence for any $a, b, c$, and that the starting values give $c = 0$ exactly. A tiny rounding error makes $c$ slightly nonzero, and $100^n$ wins.
+  \item Now start with intervals: $x_0$ in $\ival{2 - 10^{-12}}{2 + 10^{-12}}$ and $x_1$ exactly $-4$. Follow the interval widths. At which step does the interval become too wide to say anything? What does that tell you about trusting the floating-point answer?
+\end{enumerate}
+\emph{The lesson:} floating point gave a confident wrong answer; intervals would have warned you.
+
+\section*{Project 2. Chaos and the cost of knowing}
+
+\emph{Chapters 8, 10 and 16.} The map $x \mapsto 4x(1 - x)$ keeps numbers in $\ival01$ and is the simplest model of chaos.
+\begin{enumerate}
+  \item Start at $x_0 = 0.1$ and iterate $60$ times in floating point. Then start at $0.1 + 10^{-15}$. When do the two runs disagree in the first decimal?
+  \item Iterate with exact fractions for as long as you can. Count the digits in the denominator. (It roughly doubles each step: about $700$ digits at step $10$, about $730{,}000$ at step $20$.) Why is exact arithmetic hopeless here over the long run?
+  \item Iterate an interval of width $2 \times 10^{-15}$ around $0.1$, computing the exact range of $4x(1-x)$ on each interval (watch for the top of the hump at $\tfrac12$). Record the width every $10$ steps. (It passes $10^{-9}$ around step $20$ and covers half of $\ival01$ by about step $49$.)
+  \item Write up the trade-off: exact arithmetic is correct but its cost explodes; floating point is cheap but silently wrong after about $50$ steps; intervals are cheap and tell you when to stop believing the numbers. Compare with weather forecasts, which lose skill after about ten days for the same reason.
+\end{enumerate}
+
+\section*{Project 3. A sum that stops growing}
+
+\emph{Chapters 10 and 13.} The harmonic sum $1 + \tfrac12 + \tfrac13 + \cdots$ grows without bound.
+\begin{enumerate}
+  \item Add it in single-precision floating point (about $7$ digits), as many older graphics programs and phone sensors do. Find the first $n$ at which adding $\tfrac1n$ no longer changes the total. (It is $n = 2{,}097{,}152$, with the total stuck at about $15.40$, although the true sum of that many terms is about $15.13$.)
+  \item Explain why: when $\tfrac1n$ is less than half the gap between neighbouring single-precision numbers near $15$, it rounds away.
+  \item Add the first two million terms with interval arithmetic, rounding the lower end down and the upper end up. Compare the interval with the bound $\ln n + 0.5772 + \tfrac{1}{2n}$.
+  \item Add in reverse order, from smallest to largest, in single precision. Explain why this is much more accurate.
+\end{enumerate}
+
+\section*{Project 4. Clock drift}
+
+\emph{Chapter 10.} The Patriot missile clock of Chapter~10 counted tenths of a second with $0.1$ stored in binary, chopped after $23$ binary places.
+\begin{enumerate}
+  \item Compute the stored value exactly as a fraction and its error. (The error is about $9.54 \times 10^{-8}$~s per tick.)
+  \item Find the accumulated error after $1$, $8$, $20$, $48$ and $100$ hours. (After $100$ hours: about $0.343$~s.)
+  \item An incoming missile travels about $1{,}700$~m/s. Plot the position error against running time.
+  \item Redesign the clock: store the tick as the exact fraction $\tfrac1{10}$, or count ticks as whole numbers and divide only when reporting. Show that the drift disappears.
+  \item Find another real case of accumulated drift (a stock index, a navigation system, a long-running simulation) and analyse it the same way.
+\end{enumerate}
+
+\section*{Project 5. A mortgage under uncertainty}
+
+\emph{Chapters 8, 12 and 13.} A $\$300{,}000$ loan is repaid monthly over $30$ years.
+\begin{enumerate}
+  \item With a fixed yearly rate of $6\%$ ($0.5\%$ a month), compute the payment exactly with the geometric sum of Chapter~13, and then month by month, rounding each balance to the cent as banks do. How far apart are the exact and rounded final balances?
+  \item Now suppose the rate is only known to be in $\ival{5.5\%}{6.5\%}$. Find the interval of payments, and the interval of total interest paid.
+  \item Suppose the rate resets every five years to anything in $\ival{4\%}{8\%}$. Track an interval for the balance through all six periods. Which period's uncertainty matters most?
+  \item Write a one-page note for a home buyer explaining the range of total costs, with your intervals.
+\end{enumerate}
+
+\section*{Project 6. Measuring gravity with an honest error budget}
+
+\emph{Chapters 1, 8 and 10.} A pendulum of length $L$ swinging through small angles has period $T \approx 2\pi\sqrt{L/g}$, so $g \approx \tfrac{4\pi^2 L}{T^2}$.
+\begin{enumerate}
+  \item Build a pendulum about $1$~m long. Measure $L$ as an interval (from the pivot to the centre of the bob). Time $20$ swings several times; turn your readings and your reaction time into an interval for $T$.
+  \item Compute an interval for $g$ by interval arithmetic. Which input contributes most to its width?
+  \item Improve the weakest measurement and repeat. How narrow can you get with household tools?
+  \item Compare with the accepted local value (about $9.80$~m/s$^2$ at mid latitudes). Does your interval contain it? If not, which assumption failed: the small-angle formula, air resistance, the length of a string that stretches?
+\end{enumerate}
+
+\section*{Project 7. Certifying digits of \texorpdfstring{$\pi$}{pi}}
+
+\emph{Chapters 11 and 13.} John Machin found in 1706 that
+\[
+  \pi = 16\arctan\tfrac15 - 4\arctan\tfrac1{239}, \qquad \arctan x = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots .
+\]
+\begin{enumerate}
+  \item Each arctangent series alternates with shrinking terms, so consecutive partial sums trap it (Chapter~13). Use exact fractions to trap $\arctan\tfrac15$ and $\arctan\tfrac{1}{239}$.
+  \item Combine the intervals (watch the signs: subtracting an interval swaps its ends) to trap $\pi$. How many terms of each series give $20$ certified digits? $50$?
+  \item Compare with Archimedes' polygons of Chapter~11: how many doublings would $20$ digits take?
+  \item Record the time and the size of the fractions involved. Where does exact arithmetic start to cost more than it is worth, and how would rounding the intervals outward at each step help?
+\end{enumerate}
+
+\section*{Project 8. Your own oracle library}
+
+\emph{Chapters 4--9.} Write, in RiX or another language, a small library of oracles.
+\begin{enumerate}
+  \item An oracle for $\sqrt[n]{a}$ by the direct test; one by bisection; one by mediants; one by Newton with partners. Each takes an interval and answers \Yes\ or \No.
+  \item A checker that tests the five rules of Chapter~7 on many random intervals. Run it on your oracles and on the fake oracles of Chapter~7. Does it catch every fake?
+  \item Arithmetic: given oracles for $x$ and $y$, build oracles for $x + y$ and $xy$ (Chapter~8). Test that $\sqrt2 \cdot \sqrt2$ answers like the oracle for $2$ on every interval you try that does not have $2$ as an endpoint, and explain what happens when it does.
+  \item Comparisons with a margin (Chapter~9): write \texttt{compare(x, y, eps)} returning ``less'', ``greater'' or ``within eps''. Measure how the work grows as \texttt{eps} shrinks.
+\end{enumerate}
+RiX's own \texttt{oracle} plugin implements several of these ideas; once your version works, compare the two.

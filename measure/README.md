@@ -4,19 +4,19 @@ A self-study course on real numbers for high school through early college, built
 
 - `measure.tex` builds the book; `solutions.tex` builds the solutions manual (which also holds full proofs).
 - `measure.sty` is the shared style. Problems use the `problem`, `solution` and `fullproof` environments; the book hides solutions, the manual shows them.
-- Each chapter has a text file `chNN-*.tex` and a problems file `chNN-problems.tex`.
+- Each chapter has a text file `chNN-*.tex` and a problems file `chNN-problems.tex`. Problems come in groups: Warm-up, Practice, Challenge, Proofs (in theory order), Applications.
 
 Build with `latexmk -pdf measure.tex` and `latexmk -pdf solutions.tex` (needs texlive-latex-extra and texlive-fonts-extra).
 
-[Review notes](REVIEW.md) give the chapter-by-chapter findings. The fifteen chapters, both appendices and the solutions have had a content review. The current draft has 520 problems and nine extended proof boxes. The new explorations at the ends of Chapters 14 and 15 connect exact intervals to compatibility, correlated coordinates, area by strips and crossings, and Sturm's rule.
+[Review notes](REVIEW.md) give the chapter-by-chapter findings of the content review of the first fifteen chapters (the polynomial chapter, then Chapter 15, is now Chapter 17). Chapters 15 (calculus proofs with intervals) and 16 (rulers, compasses and distances), Appendix C (fractions in pictures) and Appendix D (projects) were added later and have not had that review. The current draft has 597 problems and eleven extended proof boxes. The explorations at the ends of Chapters 14 and 17 connect exact intervals to compatibility, correlated coordinates, area by strips and crossings, and Sturm's rule.
 
 ## Checking the worked examples
 
-Run `python3 measure/check-examples.py` from the paper repository with Python 3.9+
-and Bun installed. The script reads the typeset inputs and answers, checks the
-polygon and factorial tables with rational bounds, and replays each tagged expression
-through the sibling RatCalc CLI. For a separate checkout, pass the path to
-`apps/calc/index.js` as the first argument.
+Run `python3 measure/check-examples.py /path/to/rix` with Python 3.9+ and Bun
+installed, where `/path/to/rix` is a checkout of https://github.com/ratmath/rix
+(after `bun install` there). The script reads the typeset inputs and answers, checks
+the polygon and factorial tables with rational bounds, and replays each "In RiX"
+expression through RiX with `rix-replay.mjs`, comparing exact values.
 
 Run `python3 measure/check-arithmetic.py` to recompute numerical statements recognized by the parser.
 It skips unsupported notation and does not judge prose or proofs.
