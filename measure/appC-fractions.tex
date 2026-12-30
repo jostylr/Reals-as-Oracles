@@ -1,0 +1,132 @@
+\chapter{Fractions in Pictures}
+
+Every answer an oracle gives in this book comes down to arithmetic with fractions: squaring an endpoint, comparing two fractions, finding a midpoint. This appendix goes back to that arithmetic and draws it. The aim is not new rules but a feel for why the familiar rules are true. One idea runs through all of it:
+
+\begin{keyidea}
+A fraction counts copies of a unit. To add, subtract or compare fractions, first make them count the \emph{same} unit. Then the arithmetic is just counting.
+\end{keyidea}
+
+\section{A fraction counts units}
+
+The fraction $\tfrac34$ means: cut the whole into $4$ equal pieces, and take $3$ of them. The bottom number names the unit (a quarter), and the top number counts how many of those units we have.
+\begin{center}
+\fbar{4}{3} \qquad $\tfrac34$: three quarters
+\end{center}
+Cut every quarter in half. The shaded part has not changed, but now it is counted in eighths:
+\begin{center}
+\begin{tabular}{l@{\qquad}l}
+\fbar{4}{3} & $\tfrac34$ \\[4pt]
+\fbar{8}{6} & $\tfrac68$
+\end{tabular}
+\end{center}
+So $\tfrac34 = \tfrac68$. Multiplying top and bottom by the same number does not change a fraction: it cuts each unit into that many smaller units, and so there are that many times as many of them. Reducing a fraction, such as $\tfrac68 = \tfrac34$, glues small units back into larger ones.
+
+\section{Adding means counting the same unit}
+
+Adding fractions with the same unit is counting: two fifths and one fifth make three fifths, just as two apples and one apple make three apples.
+\[
+  \tfrac25 + \tfrac15 = \tfrac35 .
+\]
+With different units, we cannot count yet. What is a third plus a quarter? Three of something plus four of something else is not seven of anything:
+\begin{center}
+\begin{tabular}{l@{\qquad}l}
+\fbar{3}{1} & $\tfrac13$ \\[4pt]
+\fbar{4}{1} & $\tfrac14$
+\end{tabular}
+\end{center}
+So we find a unit that fits both. Cutting each third into $4$ pieces and each quarter into $3$ pieces gives the same small piece, a twelfth, in both bars:
+\begin{center}
+\begin{tabular}{l@{\qquad}l}
+\fbar{12}{4} & $\tfrac13 = \tfrac{4}{12}$ \\[4pt]
+\fbar{12}{3} & $\tfrac14 = \tfrac{3}{12}$ \\[4pt]
+\fbar{12}{7} & $\tfrac{4}{12} + \tfrac{3}{12} = \tfrac{7}{12}$
+\end{tabular}
+\end{center}
+That is all a \emph{common denominator} is: a common unit, small enough to measure both pieces exactly. The product of the two denominators always works, since $\tfrac{1}{bd}$ fits into both $\tfrac1b$ and $\tfrac1d$:
+\[
+  \frac ab + \frac cd = \frac{ad}{bd} + \frac{cb}{bd} = \frac{ad + cb}{bd} .
+\]
+Sometimes a larger unit also works: for $\tfrac16 + \tfrac14$, twelfths suffice ($\tfrac{2}{12} + \tfrac{3}{12} = \tfrac5{12}$), and twenty-fourths give the same answer, $\tfrac{10}{24}$. The smallest count uses the least common multiple, but any common unit gives a correct answer.
+
+Subtraction is counting backwards in the common unit: $\tfrac13 - \tfrac14 = \tfrac4{12} - \tfrac3{12} = \tfrac1{12}$.
+
+\begin{tryit}
+Draw $\tfrac25$ and $\tfrac13$ as bars of the same length, find a common unit, and add them. Then check that tenths do not work but fifteenths do.
+\end{tryit}
+
+\section{Comparing is counting too}
+
+Which is bigger, $\tfrac35$ or $\tfrac23$? In a common unit, we only have to count. Fifteenths fit both:
+\begin{center}
+\begin{tabular}{l@{\qquad}l}
+\fbar{15}{9} & $\tfrac35 = \tfrac{9}{15}$ \\[4pt]
+\fbar{15}{10} & $\tfrac23 = \tfrac{10}{15}$
+\end{tabular}
+\end{center}
+Ten fifteenths is more than nine, so $\tfrac23$ is bigger.
+
+A square cut into $5$ columns and $3$ rows shows where the counts $9$ and $10$ come from. Each small cell is a fifteenth. Three columns are $\tfrac35$ of the square; two rows are $\tfrac23$ of it:
+\begin{center}
+\fgrid[2.6]{5}{3}{3}{0} \qquad\qquad \fgrid[2.6]{5}{3}{0}{2}
+\end{center}
+Three columns of $3$ cells hold $3 \times 3 = 9$ cells. Two rows of $5$ cells hold $2 \times 5 = 10$ cells. These are exactly the two products in the usual cross-multiplication test:
+\[
+  \frac35 < \frac23 \quad\text{because}\quad 3 \times 3 < 2 \times 5 .
+\]
+
+\begin{fact}[Cross multiplication is counting]
+For positive denominators $b$ and $d$, $\tfrac ab < \tfrac cd$ exactly when $ad < cb$. The number $ad$ counts how many units of size $\tfrac{1}{bd}$ make up $\tfrac ab$, and $cb$ counts how many make up $\tfrac cd$.
+\end{fact}
+
+This is the test behind almost every oracle answer in the book. Asking whether $\sqrt2$ is in $\ival{\tfrac75}{\tfrac32}$ means comparing $\tfrac{49}{25}$ and $\tfrac94$ with $2$, and each comparison is a count in a common unit. Chapter~2's mediant and Farey neighbours are about the same counts: $\tfrac ab$ and $\tfrac cd$ are neighbours when the counts $cb$ and $ad$ differ by exactly one.
+
+\section{Multiplying: a part of a part}
+
+What is $\tfrac23$ of $\tfrac34$? Draw the whole as a square. Shade $\tfrac23$ of its width and $\tfrac34$ of its height. The doubly shaded block is $\tfrac23$ of $\tfrac34$ of the square:
+\begin{center}
+\fgrid[3]{3}{4}{2}{3}
+\end{center}
+The square is cut into $3 \times 4 = 12$ cells, and the dark block holds $2 \times 3 = 6$ of them. So
+\[
+  \frac23 \times \frac34 = \frac{2 \times 3}{3 \times 4} = \frac{6}{12} = \frac12 .
+\]
+Multiplying the bottoms counts the cells in the whole; multiplying the tops counts the cells in the block. This is also why the area of a rectangle with fraction sides is the product of the sides, which Chapter~1 used for the garden bed.
+
+\section{Dividing: how many fit?}
+
+Division asks how many times one amount fits into another. How many eighths fit in three quarters? Count them:
+\begin{center}
+\fbar{8}{6} \qquad $\tfrac34 = \tfrac68$, so six eighths fit.
+\end{center}
+So $\tfrac34 \div \tfrac18 = 6$. In the same way, $2 \div \tfrac13 = 6$, because each whole holds three thirds.
+
+When the units differ, use a common unit again. How many times does $\tfrac23$ fit in $\tfrac34$? In twelfths, $\tfrac34$ is $9$ units and $\tfrac23$ is $8$ units:
+\begin{center}
+\begin{tabular}{l@{\qquad}l}
+\fbar{12}{9} & $\tfrac34 = \tfrac{9}{12}$ \\[4pt]
+\fbar{12}{8} & $\tfrac23 = \tfrac{8}{12}$
+\end{tabular}
+\end{center}
+Eight units fit once, with one unit left over, which is $\tfrac18$ of another $\tfrac23$. So $\tfrac34 \div \tfrac23 = 9 \div 8 = \tfrac98$.
+
+The general rule comes out of the same count. In units of $\tfrac{1}{bd}$, $\tfrac ab$ is $ad$ units and $\tfrac cd$ is $cb$ units, so
+\[
+  \frac ab \div \frac cd = \frac{ad}{cb} = \frac ab \times \frac dc .
+\]
+``Invert and multiply'' is a shortcut for ``put both in the same unit and divide the counts''.
+
+\subsection*{Division as sharing and as rates}
+
+Division also answers ``how much for one?''. If $\tfrac34$ of a cup of flour makes $\tfrac12$ of a batch, a whole batch needs $\tfrac34 \div \tfrac12 = \tfrac32$ cups: the half batch fits into a whole batch twice, so we need twice the flour. A car that goes $\tfrac{3}{10}$ of a mile in $\tfrac{1}{2}$ minute goes $\tfrac{3}{10} \div \tfrac12 = \tfrac35$ of a mile per minute. Both readings, ``how many fit?'' and ``how much for one?'', give the same number, because both ask what to multiply the divisor by to get the dividend: $\tfrac12 \times \tfrac32 = \tfrac34$.
+
+\begin{sidebar}{Why not divide by zero?}
+How many times does $0$ fit into $\tfrac34$? Any number of copies of nothing is still nothing, so no count works. That is why $\tfrac ab$ needs $b \ne 0$, and why $\tfrac ab \div \tfrac cd$ needs $c \ne 0$. In interval arithmetic (Chapter~8) the same problem appears when the divisor's interval contains $0$.
+\end{sidebar}
+
+\section{Fractions on the ruler}
+
+Every picture above is also a ruler. The bar for twelfths has marks at $\tfrac{1}{12}, \tfrac{2}{12}, \ldots$, and a reading such as ``between $\tfrac{4}{12}$ and $\tfrac{5}{12}$'' is the interval $\ival{\tfrac13}{\tfrac5{12}}$. A common unit is a ruler fine enough to show both fractions exactly. Finer rulers show more fractions, and every fraction appears on some ruler. What no ruler shows exactly is a number like $\sqrt2$, which falls between marks on every ruler: that is where Chapter~3 begins.
+
+\teachingit
+
+Let students fold paper strips: halves, quarters and eighths by folding; thirds by folding in an S-shape. Adding $\tfrac13$ and $\tfrac14$ with strips makes the need for a common unit felt, because the pieces do not line up until both strips are folded into twelfths. For comparing, ask students to draw the grid for two fractions before they cross-multiply, and to say aloud what each product counts. For division, start with whole-number answers ($\tfrac34 \div \tfrac18$) and only then ask for leftovers ($\tfrac34 \div \tfrac23$), so that the leftover has a meaning: a fraction of the divisor, not of the whole.

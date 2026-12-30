@@ -112,3 +112,22 @@
 \NewEnviron{fullproof}[1]{%
   \ifsolutions\par\medskip
   \begin{sidebar}{Full proof: #1}\BODY\end{sidebar}\medskip\fi}
+
+% ---------- fraction pictures (Appendix C) ----------
+% \fbar[length]{parts}{shaded}: a bar of the given length (cm) cut into equal parts, some shaded
+\newcommand{\fbar}[3][6]{\begin{tikzpicture}[baseline=0.4ex]
+  \foreach \i in {1,...,#2}{\ifnum\i>#3\else
+    \fill[mteal!35] ({#1*(\i-1)/#2},0) rectangle ({#1*\i/#2},0.45);\fi}
+  \foreach \i in {0,...,#2}{\draw[mgray] ({#1*\i/#2},0) -- ({#1*\i/#2},0.45);}
+  \draw[mtealdark,thick] (0,0) rectangle (#1,0.45);
+\end{tikzpicture}}
+% \fgrid[size]{cols}{rows}{shaded cols}{shaded rows}: unit square cut into cols x rows cells;
+% the shaded columns and shaded rows overlap in the darker block
+\newcommand{\fgrid}[5][3]{\begin{tikzpicture}[baseline=0.4ex]
+  \fill[mteal!18] (0,0) rectangle ({#1*#4/#2},#1);
+  \fill[mamber!25] (0,0) rectangle (#1,{#1*#5/#3});
+  \fill[mteal!55] (0,0) rectangle ({#1*#4/#2},{#1*#5/#3});
+  \foreach \i in {0,...,#2}{\draw[mgray] ({#1*\i/#2},0) -- ({#1*\i/#2},#1);}
+  \foreach \j in {0,...,#3}{\draw[mgray] (0,{#1*\j/#3}) -- (#1,{#1*\j/#3});}
+  \draw[mtealdark,thick] (0,0) rectangle (#1,#1);
+\end{tikzpicture}}
