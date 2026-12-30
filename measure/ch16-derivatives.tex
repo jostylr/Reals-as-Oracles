@@ -1,0 +1,205 @@
+\chapter{Slopes and Derivatives}
+
+Chapter~15 trapped changes with slopes. This chapter turns that into a small, complete theory of derivatives. Its specific inspiration is a short article by Mark Bridger and Gabriel Stolzenberg, \emph{Uniform Calculus and the Law of Bounded Change} (American Mathematical Monthly 106, 1999, pages 628--635). They build calculus on two ideas. First, the change of a function factors as a slope times a step, with the slope defined even when the step is zero (an idea of Constantin Carath\'eodory). Second, derivatives should be \emph{uniform}: one tolerance works all along an interval. With these, the rules of differentiation become one-line pieces of algebra, and the mean value theorem is replaced by a fact that is easy to prove and does the same work, the \emph{law of bounded change}. Their treatment came from a theory of real numbers built on interval order and arithmetic, so it fits this book naturally. We redo it with slope intervals, and then look honestly at a function that the uniform theory leaves out.
+
+\section{The slope function}
+
+For $f(y) = y^2$,
+\[
+  f(y) - f(x) = y^2 - x^2 = (x + y)(y - x).
+\]
+The change is a slope, $x + y$, times the step $y - x$. The formula $x + y$ makes sense even when $y = x$, where it gives $2x$. In the same way,
+\[
+\begin{aligned}
+  y^3 - x^3 &= (x^2 + xy + y^2)(y - x), \\
+  \frac1y - \frac1x &= -\frac{1}{xy}\,(y - x), \\
+  \sqrt y - \sqrt x &= \frac{1}{\sqrt x + \sqrt y}\,(y - x).
+\end{aligned}
+\]
+
+\begin{definition}
+A \emph{slope function} for $f$ on an interval is a function $S(x, y)$, defined for all $x$ and $y$ in the interval, including $y = x$, with
+\[
+  f(y) - f(x) = S(x, y)\,(y - x).
+\]
+\end{definition}
+
+When $y \ne x$, $S(x, y)$ has to be the ordinary slope $\tfrac{f(y) - f(x)}{y - x}$. The only freedom is on the \emph{diagonal} $y = x$, and that is where the derivative will live. A slope function is symmetric, $S(x, y) = S(y, x)$, since the slope from $x$ to $y$ is the slope from $y$ to $x$.
+
+For an interval $I$, write $\Sigma(I)$ for an interval that contains every slope $S(x, y)$ with $x$ and $y$ in $I$. We call it a \emph{slope interval} for $I$. Interval arithmetic computes one from the formula: for $y^2$ on $I = \ival{a}{b}$ with $0 \le a$, the slope $x + y$ lies in $\Sigma(I) = \ival{2a}{2b}$.
+
+\section{Derivatives}
+
+\begin{definition}
+$f$ is \emph{uniformly differentiable} on $\ival{c}{d}$ if its slope intervals can be made as narrow as we like by taking short pieces: for every tolerance $\varepsilon > 0$ there is a $\delta > 0$ such that, on every piece $I$ of $\ival{c}{d}$ of width less than $\delta$, all slopes between points of $I$ lie in an interval of width at most $\varepsilon$.
+\end{definition}
+
+In the language of Chapter~15, the slope function has a tight interval rule. For $y^2$ on $\ival{-5}{5}$, the slopes on a piece $\ival{a}{b}$ fill $\ival{2a}{2b}$, of width $2(b - a)$, so $\delta = \tfrac\varepsilon2$ works.
+
+Now fix a point $x$ and take pieces around it, each inside the one before, shrinking to zero width. Their slope intervals are nested and shrink, so by Chapter~7 they pin down one real number. That number is the \emph{derivative} $f'(x)$. Every slope between two points of a piece containing $x$ of width less than $\delta$ is then within $\varepsilon$ of $f'(x)$. Bridger and Stolzenberg say the same thing with formulas: $S(x, y)$ is within $\varepsilon$ of $S(x, x) = f'(x)$ whenever $|y - x| < \delta$.
+
+\begin{example}
+For $y^3$ on a piece $\ival{x}{x + h}$ with $0 \le x$, the slopes $u^2 + uv + v^2$ lie in $\ival{3x^2}{3(x + h)^2}$, an interval of width $6xh + 3h^2$. As $h$ shrinks it closes in on $3x^2$, so the derivative of $y^3$ is $3x^2$.
+\end{example}
+
+Two facts come almost free.
+
+\begin{fact}
+If $f$ is uniformly differentiable on $\ival{c}{d}$, then $f'$ has a tight interval rule there, and $f$ itself has bounded slopes there, so it also has a tight interval rule.
+\end{fact}
+
+For the first part, if $x$ and $z$ are within $\delta$ of each other, then $f'(x)$ and $f'(z)$ are both within $\varepsilon$ of the slope between $x$ and $z$, so they are within $2\varepsilon$ of each other. For the second, $f'$ is bounded by the boundedness fact of Chapter~15, and slopes on short pieces are within $\varepsilon$ of values of $f'$. So uniform derivatives are automatically continuous. (Textbooks call these \emph{continuously differentiable} functions, and on a closed interval the two notions agree.)
+
+\section{The rules of differentiation, by algebra}
+
+Each rule comes from writing the change of a combination in terms of the changes of its parts. Let $S$ and $T$ be slope functions for $f$ and $g$.
+
+\begin{plist}{\textbf{Sum.}}
+$\bigl(f(y) + g(y)\bigr) - \bigl(f(x) + g(x)\bigr) = \bigl(S(x, y) + T(x, y)\bigr)(y - x)$.
+\end{plist}
+\begin{plist}{\textbf{Product.}}
+$f(y)g(y) - f(x)g(x) = g(y)\bigl(f(y) - f(x)\bigr) + f(x)\bigl(g(y) - g(x)\bigr)$, so the slope is $g(y)S(x, y) + f(x)T(x, y)$.
+\end{plist}
+\begin{plist}{\textbf{Reciprocal.}}
+$\dfrac{1}{f(y)} - \dfrac{1}{f(x)} = -\dfrac{f(y) - f(x)}{f(x)f(y)}$, so the slope is $-\dfrac{S(x, y)}{f(x)f(y)}$.
+\end{plist}
+\begin{plist}{\textbf{Chain.}}
+$f(g(y)) - f(g(x)) = S\bigl(g(x), g(y)\bigr)\bigl(g(y) - g(x)\bigr) = S\bigl(g(x), g(y)\bigr)\,T(x, y)\,(y - x)$.
+\end{plist}
+\begin{plist}{\textbf{Inverse.}}
+If $h$ undoes $f$, then $y - x = f(h(y)) - f(h(x)) = S\bigl(h(x), h(y)\bigr)\bigl(h(y) - h(x)\bigr)$, so the slope of $h$ is $\dfrac{1}{S(h(x), h(y))}$.
+\end{plist}
+
+Putting $y = x$ gives the familiar rules: $(f + g)' = f' + g'$, $(fg)' = f'g + fg'$, $(1/f)' = -f'/f^2$, $(f \circ g)' = f'(g)\,g'$ and $h' = 1/f'(h)$. For example, $\sqrt y$ undoes $y^2$, so its slope is $\tfrac{1}{\sqrt x + \sqrt y}$, which is what we found directly, and its derivative is $\tfrac{1}{2\sqrt x}$.
+
+Why are the new slope functions still tight? On a short piece $I$ around $x$, each ingredient is trapped in a narrow interval: $g(y)$ in $G(I)$, which is near $g(x)$; $S(x, y)$ in $\Sigma(I)$, which is near $f'(x)$; and so on. Interval arithmetic on narrow, bounded intervals gives narrow results (Chapter~8). This is the whole proof, once we ask for what it needs: the functions and slopes involved must be bounded, and for the reciprocal and the inverse, the quantity we divide by must stay away from zero.
+
+\begin{example}
+Take $f(y) = y^2$ and $g(y) = y$ on $I = \ival{1}{1.1}$. The product rule's slope $g(y)S(x, y) + f(x)T(x, y)$ lies in
+\[
+  \ival{1}{1.1} \cdot \ival{2}{2.2} + \ival{1}{1.21} \cdot 1 = \ival{2}{2.42} + \ival{1}{1.21} = \ival{3}{3.63}.
+\]
+The slopes of $y^3$ on $I$ are $u^2 + uv + v^2$, which fill exactly $\ival{3}{3.63}$.
+\end{example}
+
+The chain rule shows the value of having the slope on the diagonal. The usual textbook argument writes the slope of $f(g)$ as $\tfrac{f(g(y)) - f(g(x))}{g(y) - g(x)}\cdot\tfrac{g(y) - g(x)}{y - x}$, which breaks down when $g(y) = g(x)$. The slope function needs no division: when $g(y) = g(x)$ it simply uses $S(g(x), g(x)) = f'(g(x))$.
+
+\section{The law of bounded change}
+
+\begin{fact}[Law of bounded change]
+If $f$ is uniformly differentiable on $\ival{a}{b}$ and every value of $f'$ there lies in $\ival{A}{B}$, then
+\[
+  f(b) - f(a) \text{ lies in } \ival{A(b - a)}{B(b - a)}.
+\]
+\end{fact}
+
+\begin{proof}[Reason]
+Pick a tolerance $\varepsilon$ and its $\delta$. Cut $\ival{a}{b}$ into pieces of width less than $\delta$. On each piece the slope between its ends is within $\varepsilon$ of the value of $f'$ at the left end, so it lies in $\ival{A - \varepsilon}{B + \varepsilon}$. The change over $\ival{a}{b}$ is the sum of the changes over the pieces, each a slope times a length, so it lies in $\ival{(A - \varepsilon)(b - a)}{(B + \varepsilon)(b - a)}$. This holds for every $\varepsilon > 0$, so it holds with $\varepsilon = 0$.
+\end{proof}
+
+This is Chapter~15's slope bounds, with the bounds now coming from the derivative alone. It is everything the mean value theorem is usually used for:
+\begin{itemize}
+  \item If $f' = 0$ on an interval, $f$ is constant there ($A = B = 0$).
+  \item If $f' \ge 0$, $f$ never decreases. If $f' \ge A > 0$, then $f(z) - f(y) \ge A(z - y)$ for $y < z$, so $f$ increases and its inverse has slopes at most $\tfrac1A$.
+  \item If $f'$ stays within $\varepsilon$ of $f'(x)$ on a piece, every slope on that piece is within $\varepsilon$ of $f'(x)$. So the tangent line at $x$ misses $f(y)$ by at most $\varepsilon|y - x|$ there.
+  \item If $|f'| \le k < 1$, then $|f(z) - f(y)| \le k|z - y|$: $f$ shrinks distances, and the contraction mapping theorem of Chapter~17 applies.
+\end{itemize}
+In the other direction, the law follows from its special case ``$f' \ge 0$ means $f$ never decreases'', applied to $Bx - f(x)$ and $f(x) - Ax$. Bridger and Stolzenberg ask whether there is any simpler or essentially different proof that a function with zero derivative is constant. It is a good question to sit with.
+
+\begin{example}
+Trap $\sqrt{4.1}$. On $\ival{4}{4.1}$ the derivative $\tfrac{1}{2\sqrt y}$ is at most $\tfrac14$. Since $2.025^2 = 4.100625$, $\sqrt y < 2.025$ there, so the derivative is more than $\tfrac{1}{4.05}$. By the law,
+\[
+  \sqrt{4.1} - 2 \text{ lies in } \ival{\tfrac{0.1}{4.05}}{\tfrac{0.1}{4}}, \quad\text{so}\quad \sqrt{4.1} \text{ lies in } \ival{\tfrac{164}{81}}{\tfrac{81}{40}} \approx \ival{2.02469}{2.025}.
+\]
+(In fact $\sqrt{4.1} = 2.0248456\ldots$.)
+\end{example}
+
+\begin{example}
+For $f(y) = y^3 - 2y$ on $\ival12$, $f'(y) = 3y^2 - 2$ lies in $\ival{1}{10}$. So $f$ increases there, and $f(2) - f(1) = 4 - (-1) = 5$ lies in $\ival{1}{10}$, as the law promises.
+\end{example}
+
+The same argument with two functions gives the \emph{generalized law}: if $g' > 0$ and $Ag' \le f' \le Bg'$ on $\ival{a}{b}$, then $f(b) - f(a)$ lies in $\ival{A(g(b) - g(a))}{B(g(b) - g(a))}$. It is the key to L'H\^opital's rule (Problem~\ref{p:lhopital}). Bridger and Stolzenberg also carry the law to higher dimensions, where the mean value theorem fails but the law survives: $f(q) - f(p)$ lies in every closed convex set containing all the values $f'(u)(q - p)$ for $u$ on the segment from $p$ to $q$.
+
+\section{Exploration: \texorpdfstring{$x^2\sin(1/x)$}{x squared sin(1/x)}}
+
+Uniform derivatives leave something out. The standard example is
+\[
+  f(x) = x^2 \sin\frac1x \quad (x \ne 0), \qquad f(0) = 0.
+\]
+Its graph wiggles faster and faster as it approaches $0$, squeezed between the parabolas $y = x^2$ and $y = -x^2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=22,yscale=45]
+  \draw[->,mgray] (-0.26,0) -- (0.27,0) node[right] {$x$};
+  \draw[->,mgray] (0,-0.07) -- (0,0.075);
+  \draw[mamber,dashed,domain=-0.26:0.26,samples=60] plot (\x,{(\x)*(\x)});
+  \draw[mamber,dashed,domain=-0.26:0.26,samples=60] plot (\x,{-(\x)*(\x)});
+  \draw[mteal,thick,samples=900,domain=0.0045:0.26] plot (\x,{(\x)*(\x)*sin(deg(1/(\x)))});
+  \draw[mteal,thick,samples=900,domain=-0.26:-0.0045] plot (\x,{(\x)*(\x)*sin(deg(1/(\x)))});
+  \node[mamber,font=\small,right] at (0.26,0.0676) {$x^2$};
+  \node[mamber,font=\small,right] at (0.26,-0.0676) {$-x^2$};
+\end{tikzpicture}
+\caption{$x^2\sin(1/x)$ between the parabolas $\pm x^2$.}
+\end{figure}
+
+\subsection*{At the point: a perfectly good derivative}
+
+The slope from $0$ to $y$ is $\tfrac{y^2\sin(1/y)}{y} = y\sin(1/y)$, which lies in $\ival{-|y|}{|y|}$. These slopes shrink to $0$, so $f$ has derivative $0$ at $0$ in the usual pointwise sense. The tangent line there is the axis, and it fits very well: $|f(y) - 0| \le y^2$.
+
+\subsection*{Near the point: slopes that never settle}
+
+Away from $0$ the rules of this chapter apply (with sine's derivative being cosine), and
+\[
+  f'(x) = 2x\sin\frac1x - \cos\frac1x \qquad (x \ne 0).
+\]
+At $x = \tfrac{1}{2\pi k}$ this is $-1$, and at $x = \tfrac{1}{(2k + 1)\pi}$ it is $+1$. Every piece containing $0$, however short, contains such points, and slopes on tiny pieces around them are close to $-1$ and to $+1$. So the slope interval of every piece containing $0$ is at least about $2$ wide. (Slopes between a point left of $0$ and a point right of $0$ are small: they are at most the width of the piece. The large slopes come from pairs of nearby points on the same side.) It never shrinks, and $f$ is not uniformly differentiable on any interval containing $0$. On any interval that avoids $0$, it is.
+
+\subsection*{Is that a problem?}
+
+It depends on the question. Two different questions hide behind the word ``derivative''.
+\begin{enumerate}
+  \item \emph{Which line through the point fits the graph best?} At $0$ the answer is the axis, with error at most $y^2$. The pointwise derivative answers this, and $0$ is the right answer.
+  \item \emph{How do values at nearby points compare?} Near $0$ the slopes between nearby points range over about $\ival{-1}{1}$, and no shrinking of the piece improves that. The slope intervals answer this honestly. The pointwise $0$ says nothing about it.
+\end{enumerate}
+The uniform theory answers only the second question, which is the one every theorem above uses. It does not hide the trouble: near $0$ the slope intervals simply refuse to shrink, which tells us exactly where and how badly the function misbehaves. For most purposes we treat $0$ as a special point, as we treat the corner of $|x|$, and use the uniform theory on each side.
+
+\subsection*{What goes wrong when it is swept under the rug}
+
+Reading the pointwise derivative as if it answered the second question leads to real mistakes.
+\begin{itemize}
+  \item \emph{A positive derivative at a point does not mean increasing near it.} Let $g(x) = x + 2x^2\sin(1/x)$ with $g(0) = 0$. Then $g'(0) = 1$, yet $g'(x) = 1 + 4x\sin(1/x) - 2\cos(1/x)$ equals $-1$ at every $x = \tfrac{1}{2\pi k}$. So $g$ decreases on tiny intervals as close to $0$ as we like, and is not one-to-one on any interval around $0$. The usual inverse function theorem needs a continuous derivative for exactly this reason. With a uniform derivative, $f'(x_0) > 0$ does mean $f' > 0$ on a whole piece around $x_0$, and the law of bounded change makes $f$ increase there.
+  \item \emph{The derivative cannot be computed from approximations.} Use $p(x) = x^2\sin(\pi/x)$, $p(0) = 0$, with $p'(x) = 2x\sin(\pi/x) - \pi\cos(\pi/x)$ for $x \ne 0$ and $p'(0) = 0$. Feed it the Goldbach number $g$ of Chapter~9. If Goldbach's conjecture holds, $g = 0$ and $p'(g) = 0$. If not, $g = 2^{-n}$ for an even $n$, so $\sin(2^n\pi) = 0$ and $\cos(2^n\pi) = 1$, and $p'(g) = -\pi$. Knowing $p'(g)$ to within $1$ would settle Goldbach's conjecture. Yet $p(g) = 0$ in both cases, and $p$ has a tight interval rule. A uniform derivative has a tight interval rule, so it can always be computed from the oracle of $x$.
+  \item \emph{The fundamental theorem can fail.} Vito Volterra built in 1881 a function whose derivative exists at every point and is bounded but is so badly discontinuous that the rectangle sums of Chapter~15 for $\int_a^b f'$ never settle. So $f(b) - f(a) = \int_a^b f'$ fails for that integral. (We quote this; the construction is beyond the book.) For uniform derivatives the fundamental theorem always holds.
+\end{itemize}
+
+\subsection*{What the pointwise view lets us ask}
+
+The pointwise derivative is still worth having, because it lets us ask questions the uniform theory cannot even state.
+\begin{itemize}
+  \item \emph{At which points does a derivative exist?} Here, everywhere. For $|x|$, everywhere but $0$. There are continuous functions with a derivative at no point at all (Weierstrass, 1872).
+  \item \emph{Which functions are derivatives?} A derivative need not be continuous, but Darboux showed in 1875 that it always has the intermediate value property. Near $0$, $f'$ takes every value between $-1$ and $1$ infinitely often, though it jumps around.
+  \item \emph{How bad can a derivative be?} The points where a derivative is continuous always fill out a dense set (a theorem of Baire). Volterra's function shows the bad points can still be numerous enough to spoil the rectangle sums.
+\end{itemize}
+Physics gives a way to see both views together. A particle at position $x^2\sin(1/x)$ at time $x$ has velocity exactly $0$ at time $0$. An instrument measures average velocity over a short window of time, which is a slope over a piece. A window of length $w$ that contains time $0$ reports an average of size at most $w$, since the position stays within $\pm x^2$; such windows agree with the pointwise velocity. But a short enough window just beside time $0$, however close, can report anything in about $\ival{-1}{1}$. The velocity at the instant is a fact about windows through that instant; it does not tell us what windows near it will show. As in Chapter~10, what we can measure are slopes over pieces, and the uniform theory is the theory of those.
+
+\begin{keyidea}
+A derivative is what the slope intervals of short pieces close in on. The rules of differentiation are algebra on slopes, and the law of bounded change, proved by adding up slopes, does the work of the mean value theorem. Where slope intervals refuse to shrink, as near $0$ for $x^2\sin(1/x)$, the pointwise derivative may still exist, but it answers a different question.
+\end{keyidea}
+
+\teachingit
+
+Start with the factorizations $y^2 - x^2 = (x + y)(y - x)$ and $y^3 - x^3 = (x^2 + xy + y^2)(y - x)$, and ask students to read off the slope at $y = x$. Many find this more convincing than a limit. Then have them guess the product rule by expanding $f(y)g(y) - f(x)g(x)$ themselves. Save $x^2\sin(1/x)$ for a discussion: graph it with technology at several zoom levels, and let students argue about whether $0$ is a ``good'' slope at the origin. Both sides have a point, and the two questions above sort it out.
+
+\inratmath
+
+The first line is the product rule's slope interval for $y^2 \cdot y$ on $\ival{1}{1.1}$; the second computes the slopes $u^2 + uv + v^2$ directly. The next two lines are the bounds for $\sqrt{4.1}$, and the last is the range of $f' = 3y^2 - 2$ on $\ival12$.
+\begin{rix}
+(1:1.1)*(2:2.2) + (1:1.21)*1 & 3:363/100 \\
+(1:1.1)\textasciicircum{}2 + (1:1.1)*(1:1.1) + (1:1.1)\textasciicircum{}2 & 3:363/100 \\
+2 + 0.1/4.05 & 164/81 \\
+2 + 0.1/4 & 81/40 \\
+3*(1:2)\textasciicircum{}2 - 2 & 1:10
+\end{rix}
+
+\input{ch16-problems}
