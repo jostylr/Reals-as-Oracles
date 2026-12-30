@@ -116,14 +116,37 @@ $x^3 - 2x - 5$ has root $r$ in $\ival{2.09455}{2.09456}$. Show that the quadrati
 The discriminant is $r^2 - 4(r^2 - 2) = 8 - 3r^2$. With $r \ge 2.09455$, $3r^2 \ge 13.16$, so the discriminant is below $-5$.
 \end{solution}
 
+\problemgroup{Challenge}
+
+\begin{problem}
+$x^3 - 7x + 7$ has two roots very close together. Use Descartes' rule and sign checks at $1$, $1.5$, $2$ to isolate them, and find the third root.
+\end{problem}
+\begin{solution}
+Signs $+, -, +$: two or zero positive roots. $p(1) = 1$, $p(1.5) = -0.125$, $p(2) = 1$, so one root in $\ival{1}{1.5}$ and one in $\ival{1.5}{2}$ (about $1.357$ and $1.692$). $p(-x)$ has one sign change, so one negative root; $p(-3) = 1$ and $p(-4) = -29$ put it in $\ival{-4}{-3}$ (about $-3.049$). Without the check at $1.5$, the two close roots would be easy to miss.
+\end{solution}
+
+\begin{problem}
+Using the exact identity $p(x) = (x - \tilde r)\tilde q(x) + p(\tilde r)$, bound the relative error in replacing $p(x)$ by $(x - \tilde r)\tilde q(x)$ for $x$ in $\ival{3}{4}$, for the cubic with $\tilde r = 2.094551$.
+\end{problem}
+\begin{solution}
+$|p(\tilde r)| < 6 \times 10^{-6}$ and $p(x) \ge p(3) = 16$ on $\ival{3}{4}$ ($p$ increases there). So the relative error is below $4 \times 10^{-7}$.
+\end{solution}
+
+\begin{problem}
+For $x^4 - 3x + 1$, use the two real roots to find the quadratic factor with those roots, then divide to get the other factor. Check by multiplying.
+\end{problem}
+\begin{solution}
+Using the nine-place brackets in the chapter, the exact sum $s$ and product $t$ round to $1.645153$ and $0.441495$. Multiply $(x^2-sx+t)(x^2+sx+c)$ and compare coefficients. We need $c=s^2-t=1/t$. Using the unrounded bounds gives $c\approx2.265033$. With the three displayed rounded coefficients, the coefficients of $x^2,x,1$ are within $0.000003$ of $0,-3,1$ respectively. Taking the reciprocal after rounding $t$ loses digits.
+\end{solution}
+
+\problemgroup{Proofs}
+
 \begin{problem}
 Explain why the quotient when dividing $p$ by $x - r$ is $x^2 + rx + (r^2 - 2)$ for $p = x^3 - 2x - 5$.
 \end{problem}
 \begin{solution}
 For a root $r$, synthetic division with $r$: $1$; $0 + r = r$; $-2 + r \cdot r = r^2 - 2$; remainder $-5 + r(r^2 - 2) = p(r) = 0$.
 \end{solution}
-
-\problemgroup{Challenge}
 
 \begin{problem}
 Prove the root bound: if $M = \max_{0\le i<n} |\tfrac{a_i}{a_n}|$ and $|x| \ge 1 + M$, then $p(x) \ne 0$.
@@ -140,10 +163,10 @@ The re-expansion at $b$ is obtained by substituting $x - a = (x - b) + (b - a)$ 
 \end{solution}
 
 \begin{problem}
-$x^3 - 7x + 7$ has two roots very close together. Use Descartes' rule and sign checks at $1$, $1.5$, $2$ to isolate them, and find the third root.
+Prove Descartes' rule for quadratics $x^2 + bx + c$ with $c \ne 0$.
 \end{problem}
 \begin{solution}
-Signs $+, -, +$: two or zero positive roots. $p(1) = 1$, $p(1.5) = -0.125$, $p(2) = 1$, so one root in $\ival{1}{1.5}$ and one in $\ival{1.5}{2}$ (about $1.357$ and $1.692$). $p(-x)$ has one sign change, so one negative root; $p(-3) = 1$ and $p(-4) = -29$ put it in $\ival{-4}{-3}$ (about $-3.049$). Without the check at $1.5$, the two close roots would be easy to miss.
+If $c < 0$, there is one sign change whatever $b$ is, and the roots have product $c < 0$, so exactly one is positive. If $c > 0$, the product is positive, so real roots have the same sign, which is the sign of their sum $-b$. If $b < 0$ there are two changes and the roots are positive or not real (zero positive roots); if $b > 0$ there are no changes and no positive roots. When $b=0$ and $c>0$, the two nonzero coefficients are positive and there are no real roots.
 \end{solution}
 
 \begin{problem}
@@ -158,27 +181,6 @@ Show that Newton's method for $(x - 1)^2$ halves the distance to $1$ at each ste
 \end{problem}
 \begin{solution}
 $x' = x - \tfrac{(x-1)^2}{2(x-1)} = x - \tfrac{x - 1}{2}$, so $x' - 1 = \tfrac{x - 1}{2}$.
-\end{solution}
-
-\begin{problem}
-Prove Descartes' rule for quadratics $x^2 + bx + c$ with $c \ne 0$.
-\end{problem}
-\begin{solution}
-If $c < 0$, there is one sign change whatever $b$ is, and the roots have product $c < 0$, so exactly one is positive. If $c > 0$, the product is positive, so real roots have the same sign, which is the sign of their sum $-b$. If $b < 0$ there are two changes and the roots are positive or not real (zero positive roots); if $b > 0$ there are no changes and no positive roots. When $b=0$ and $c>0$, the two nonzero coefficients are positive and there are no real roots.
-\end{solution}
-
-\begin{problem}
-Using the exact identity $p(x) = (x - \tilde r)\tilde q(x) + p(\tilde r)$, bound the relative error in replacing $p(x)$ by $(x - \tilde r)\tilde q(x)$ for $x$ in $\ival{3}{4}$, for the cubic with $\tilde r = 2.094551$.
-\end{problem}
-\begin{solution}
-$|p(\tilde r)| < 6 \times 10^{-6}$ and $p(x) \ge p(3) = 16$ on $\ival{3}{4}$ ($p$ increases there). So the relative error is below $4 \times 10^{-7}$.
-\end{solution}
-
-\begin{problem}
-For $x^4 - 3x + 1$, use the two real roots to find the quadratic factor with those roots, then divide to get the other factor. Check by multiplying.
-\end{problem}
-\begin{solution}
-Using the nine-place brackets in the chapter, the exact sum $s$ and product $t$ round to $1.645153$ and $0.441495$. Multiply $(x^2-sx+t)(x^2+sx+c)$ and compare coefficients. We need $c=s^2-t=1/t$. Using the unrounded bounds gives $c\approx2.265033$. With the three displayed rounded coefficients, the coefficients of $x^2,x,1$ are within $0.000003$ of $0,-3,1$ respectively. Taking the reciprocal after rounding $t$ loses digits.
 \end{solution}
 
 \problemgroup{Applications}

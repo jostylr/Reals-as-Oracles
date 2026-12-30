@@ -75,13 +75,6 @@ $\tfrac11, \tfrac21, \tfrac31$ are all below ($9 < 10$), then $\tfrac41$ is abov
 \end{solution}
 
 \begin{problem}
-Show that if the endpoints are neighbours with denominators $q$ and $s$, then after the next test the width is $\tfrac{1}{q(q+s)}$ or $\tfrac{1}{s(q+s)}$. Which is smaller?
-\end{problem}
-\begin{solution}
-The new interval pairs the mediant (denominator $q + s$) with one old endpoint. Its width is $\tfrac{1}{q(q+s)}$ if $\tfrac pq$ is kept and $\tfrac{1}{s(q+s)}$ if $\tfrac rs$ is kept. The one keeping the larger denominator is smaller.
-\end{solution}
-
-\begin{problem}
 Explain why a long run in one direction shrinks the interval slowly. Illustrate with the five ``down'' moves for $\sqrt[3]{2}$.
 \end{problem}
 \begin{solution}
@@ -109,6 +102,27 @@ $\tfrac11$ up, $\tfrac21$ down, $\tfrac32$ up, $\tfrac53$ down, $\tfrac85$ up, $
 Count individual tests and runs separately. Alternating sides replaces the older, smaller denominator each time, giving maximal growth per test from denominators $(1,1)$. Indeed, from $a\le b$ the sorted pair $(b,a+b)$ dominates $(a,a+b)$ in both entries. Repeating this choice gives the Fibonacci recurrence. A long run adds the same denominator repeatedly, giving linear growth within that run. Per continued-fraction convergent the comparison reverses. In $q_{k+1}=a_{k+1}q_k+q_{k-1}$, all ones give the smallest growth for fixed initial denominators.
 \end{solution}
 
+\problemgroup{Challenge}
+
+\begin{problem}
+Describe how to skip a long run efficiently. If the current neighbours are $\tfrac pq$ (below the root) and $\tfrac rs$ (above), and the next $k$ moves are all ``down'', then the new right endpoint is $\tfrac{r + kp}{s + kq}$. For an irrational target $\sqrt a$, show how to find $k$ by trying $k = 1, 2, 4, 8, \ldots$ and bisecting.
+\end{problem}
+\begin{solution}
+The candidates $\tfrac{r + jp}{s + jq}$ for $j = 1, 2, \ldots$ decrease toward $\tfrac pq$. The run ends at the last $j$ for which the candidate is still above the root. Doubling $j$ until a candidate falls below, then bisecting on $j$, finds $k$ with about $2\log_2 k$ tests instead of $k$. This finds a continued fraction term without testing each intermediate fraction. See the full proof below.
+\end{solution}
+\begin{fullproof}{Mediant runs and continued fractions}
+Let $x > 0$ not be a fraction, and let $\tfrac{p_{-1}}{q_{-1}} = \tfrac10$, $\tfrac{p_{-2}}{q_{-2}} = \tfrac01$. Define $a_0, a_1, \ldots$ as the run lengths of the mediant path to $x$ (with the first run, of ``up'' moves, having length $a_0 = \lfloor x \rfloor$; if $x < 1$, $a_0 = 0$). During run $k$, one endpoint is the turning point $\tfrac{p_{k-1}}{q_{k-1}}$ and the other moves through $\tfrac{p_{k-2} + j p_{k-1}}{q_{k-2} + j q_{k-1}}$ for $j = 1, \ldots, a_k$. Setting $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$ gives the next turning point, and these are the standard recurrences for the convergents $[a_0; a_1, \ldots, a_k]$. One checks by induction that $[a_0; a_1, \ldots, a_{k-1}, t] = \tfrac{t p_{k-1} + p_{k-2}}{t q_{k-1} + q_{k-2}}$ for every $t > 0$, which identifies the mediant path with the continued fraction of $x$.
+\end{fullproof}
+
+\begin{problem}
+Compare the mediant method and bisection for the golden ratio: after $10$ midpoint tests from $\ival12$ or $10$ mediant tests from the initial markers, which has the narrower interval?
+\end{problem}
+\begin{solution}
+Bisection from $\ival{1}{2}$: width $\tfrac{1}{1024}$ after $10$ tests from the given bracket. Mediants: after $10$ tests the endpoints are consecutive Fibonacci ratios $\tfrac{55}{34}$ and $\tfrac{89}{55}$, width $\tfrac{1}{34 \cdot 55} = \tfrac{1}{1870}$. The mediant method wins slightly, in this comparison, with much simpler fractions.
+\end{solution}
+
+\problemgroup{Proofs}
+
 \begin{problem}
 Show that every fraction that appears as an endpoint in the mediant method is in lowest terms.
 \end{problem}
@@ -117,13 +131,18 @@ The endpoints are Farey neighbours, and Problem~\ref{p:neighbours-lowest} shows 
 \end{solution}
 
 \begin{problem}
+Show that if the endpoints are neighbours with denominators $q$ and $s$, then after the next test the width is $\tfrac{1}{q(q+s)}$ or $\tfrac{1}{s(q+s)}$. Which is smaller?
+\end{problem}
+\begin{solution}
+The new interval pairs the mediant (denominator $q + s$) with one old endpoint. Its width is $\tfrac{1}{q(q+s)}$ if $\tfrac pq$ is kept and $\tfrac{1}{s(q+s)}$ if $\tfrac rs$ is kept. The one keeping the larger denominator is smaller.
+\end{solution}
+
+\begin{problem}
 Using the width formula, show that after reaching neighbours $\tfrac pq$ and $\tfrac rs$ strictly enclosing a number $x$, the endpoint $\tfrac pq$ satisfies $\bigl|x - \tfrac pq\bigr| < \tfrac{1}{q^2}$ if $s \ge q$.
 \end{problem}
 \begin{solution}
 $\bigl|x - \tfrac pq\bigr| \le \tfrac{1}{qs} \le \tfrac{1}{q^2}$, and the first inequality is strict when $x$ is not an endpoint.
 \end{solution}
-
-\problemgroup{Challenge}
 
 \begin{problem}
 Prove that the mediant method finds any positive fraction root exactly, after finitely many tests.\label{p:mediant-finds}
@@ -138,16 +157,6 @@ Show that the number of tests the mediant method needs to reach a fraction $\tfr
 \begin{solution}
 In the coefficient pair of Problem~\ref{p:mediant-finds}, each miss subtracts the smaller entry from the larger one. Grouping these subtractions gives Euclidean division, whose quotients are the continued fraction terms by repeated inversion of the fractional remainder. The last division stops at equality, one subtraction before zero. Each test after the first is one move along the path, and the path to $\tfrac xy$ is made of runs whose lengths are the terms, except that the last run is one move short, since the last test lands on the fraction instead of passing it. So the number of moves is the sum of the terms minus one, and the number of tests is one more. For $\tfrac75$ the tests are $\tfrac11, \tfrac21, \tfrac32, \tfrac43, \tfrac75$: five, and $1 + 2 + 2 = 5$. For $\tfrac53$: $\tfrac11, \tfrac21, \tfrac32, \tfrac53$, four, and $1 + 1 + 2 = 4$.
 \end{solution}
-
-\begin{problem}
-Describe how to skip a long run efficiently. If the current neighbours are $\tfrac pq$ (below the root) and $\tfrac rs$ (above), and the next $k$ moves are all ``down'', then the new right endpoint is $\tfrac{r + kp}{s + kq}$. For an irrational target $\sqrt a$, show how to find $k$ by trying $k = 1, 2, 4, 8, \ldots$ and bisecting.
-\end{problem}
-\begin{solution}
-The candidates $\tfrac{r + jp}{s + jq}$ for $j = 1, 2, \ldots$ decrease toward $\tfrac pq$. The run ends at the last $j$ for which the candidate is still above the root. Doubling $j$ until a candidate falls below, then bisecting on $j$, finds $k$ with about $2\log_2 k$ tests instead of $k$. This finds a continued fraction term without testing each intermediate fraction. See the full proof below.
-\end{solution}
-\begin{fullproof}{Mediant runs and continued fractions}
-Let $x > 0$ not be a fraction, and let $\tfrac{p_{-1}}{q_{-1}} = \tfrac10$, $\tfrac{p_{-2}}{q_{-2}} = \tfrac01$. Define $a_0, a_1, \ldots$ as the run lengths of the mediant path to $x$ (with the first run, of ``up'' moves, having length $a_0 = \lfloor x \rfloor$; if $x < 1$, $a_0 = 0$). During run $k$, one endpoint is the turning point $\tfrac{p_{k-1}}{q_{k-1}}$ and the other moves through $\tfrac{p_{k-2} + j p_{k-1}}{q_{k-2} + j q_{k-1}}$ for $j = 1, \ldots, a_k$. Setting $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$ gives the next turning point, and these are the standard recurrences for the convergents $[a_0; a_1, \ldots, a_k]$. One checks by induction that $[a_0; a_1, \ldots, a_{k-1}, t] = \tfrac{t p_{k-1} + p_{k-2}}{t q_{k-1} + q_{k-2}}$ for every $t > 0$, which identifies the mediant path with the continued fraction of $x$.
-\end{fullproof}
 
 \begin{problem}
 Explain why the path for $\sqrt{a}$ (with $a$ a whole number that is not a square) cannot end, but the path for any fraction does.
@@ -168,13 +177,6 @@ A fraction $\tfrac pq$ is a \emph{best approximation} to $x$ if every fraction c
 \end{problem}
 \begin{solution}
 Any fraction strictly between the two neighbours has denominator at least $q + s$, which exceeds both $q$ and $s$. A fraction between $\tfrac pq$ and $x$ lies strictly between the neighbours, so its denominator is larger than $q$.
-\end{solution}
-
-\begin{problem}
-Compare the mediant method and bisection for the golden ratio: after $10$ midpoint tests from $\ival12$ or $10$ mediant tests from the initial markers, which has the narrower interval?
-\end{problem}
-\begin{solution}
-Bisection from $\ival{1}{2}$: width $\tfrac{1}{1024}$ after $10$ tests from the given bracket. Mediants: after $10$ tests the endpoints are consecutive Fibonacci ratios $\tfrac{55}{34}$ and $\tfrac{89}{55}$, width $\tfrac{1}{34 \cdot 55} = \tfrac{1}{1870}$. The mediant method wins slightly, in this comparison, with much simpler fractions.
 \end{solution}
 
 \problemgroup{Applications}

@@ -61,27 +61,6 @@ One possibility is that the second rounded $\sqrt2$ to about $16$ digits and squ
 \problemgroup{Practice}
 
 \begin{problem}
-Show that the order of the chapter agrees with the usual order on fractions: for fractions $p < q$, the oracle of $p$ is less than the oracle of $q$.
-\end{problem}
-\begin{solution}
-$\ival{p}{p}$ is a \Yes\ interval of $p$ and $\ival{q}{q}$ of $q$, and every number of the first is less than every number of the second.
-\end{solution}
-
-\begin{problem}
-Show that if $x < y$ and $y < z$ then $x < z$.
-\end{problem}
-\begin{solution}
-Take $I$ (for $x$) left of $J$ (for $y$), and $J'$ (for $y$) left of $K$ (for $z$). The intervals $J$ and $J'$ overlap at some point $m$. Every number of $I$ is below every number of $J$, so below $m$; every number of $K$ is above every number of $J'$, so above $m$. So $I$ is left of $K$.
-\end{solution}
-
-\begin{problem}
-Show that between any two real numbers $x < y$ there is a fraction.
-\end{problem}
-\begin{solution}
-Take $I$ left of $J$, with right end $b$ of $I$ and left end $c$ of $J$, $b < c$. Any fraction strictly between $b$ and $c$, such as $\tfrac{b+c}{2}$, is above $x$ and below $y$.
-\end{solution}
-
-\begin{problem}
 Decide $\sqrt{2} + \sqrt{6}$ versus $\sqrt{15}$ by algebra rather than intervals. (Square both.)
 \end{problem}
 \begin{solution}
@@ -130,27 +109,6 @@ $\sqrt{50}$ is in $\ival{7.07}{7.08}$, so $\lfloor\sqrt{50}\rfloor = 7$, from in
 \problemgroup{Challenge}
 
 \begin{problem}
-Prove the trichotomy fact of the chapter in detail, using the facts about overlapping and separating \Yes\ intervals from Chapter~7.
-\end{problem}
-\begin{solution}
-If $x = y$, they have the same \Yes\ intervals, and any two of those overlap, so neither $x < y$ nor $y < x$. If $x \ne y$, they disagree on some interval, so they have disjoint \Yes\ intervals $I$ and $J$, and one is to the left of the other. If both $x < y$ and $y < x$ held, some \Yes\ interval of $y$ would lie left of a \Yes\ interval $I_1$ of $x$ and another right of a \Yes\ interval $I_2$ of $x$; since $I_1$ and $I_2$ overlap, those two \Yes\ intervals of $y$ would be separated by their common point and would be disjoint, impossible.
-\end{solution}
-
-\begin{problem}
-A procedure is given, one at a time, intervals that contain $x$ strictly inside, narrower and narrower, and must eventually stop and say ``$x = 0$'' or ``$x \ne 0$''. Show that no such procedure is correct for every $x$.
-\end{problem}
-\begin{solution}
-Feed it the intervals $\ival{-10^{-k}}{10^{-k}}$, $k = 1, 2, \ldots$, which all contain $0$ strictly inside. If it never stops, it fails for $x = 0$. If it stops after seeing $k$ of them and says ``$x = 0$'', then it would have seen exactly the same intervals for $x = 10^{-k-1}$, so it says the same thing there, wrongly. If it says ``$x \ne 0$'', it is wrong for $x = 0$.
-\end{solution}
-
-\begin{problem}
-Explain why the Goldbach number's oracle satisfies Inward.
-\end{problem}
-\begin{solution}
-If $g = 0$, then $\ival{0}{0}$ is \Yes\ and Inward is only needed for \Yes\ intervals $\ival{a}{b}$ with $a \ne 0$; such an interval contains $0$ strictly or has $0$ as its other end, and a fraction $c$ between $a$ and $0$ works. If $g = 2^{-n}$, the same reasoning applies with $2^{-n}$ in place of $0$. Inward holds for the oracle of any fraction.
-\end{solution}
-
-\begin{problem}
 Suppose an oracle represents a nonnegative number, and we are told the number is either $0$ or a positive power of $\tfrac12$. Explain why ``is the number positive?'' is equivalent to ``is $\ival{-1}{0}$ a \No\ interval?''.
 \end{problem}
 \begin{solution}
@@ -176,6 +134,50 @@ The table-maker's dilemma: to round $e^{x}$ to $k$ digits, one may need many mor
 \end{problem}
 \begin{solution}
 A computed interval decides the rounding unless it contains a half-way point. For rounding to $k$ decimal places and $m\ge1$, the danger strip of radius $10^{-k-m}$ around each boundary occupies a fraction $2\cdot10^{-m}$ of a cell of width $10^{-k}$. This gives the probability under the stated assumption. But some inputs land very near half-way points, and without a theorem bounding how near, no fixed $m$ works for all.
+\end{solution}
+
+\problemgroup{Proofs}
+
+\begin{problem}
+Show that the order of the chapter agrees with the usual order on fractions: for fractions $p < q$, the oracle of $p$ is less than the oracle of $q$.
+\end{problem}
+\begin{solution}
+$\ival{p}{p}$ is a \Yes\ interval of $p$ and $\ival{q}{q}$ of $q$, and every number of the first is less than every number of the second.
+\end{solution}
+
+\begin{problem}
+Show that if $x < y$ and $y < z$ then $x < z$.
+\end{problem}
+\begin{solution}
+Take $I$ (for $x$) left of $J$ (for $y$), and $J'$ (for $y$) left of $K$ (for $z$). The intervals $J$ and $J'$ overlap at some point $m$. Every number of $I$ is below every number of $J$, so below $m$; every number of $K$ is above every number of $J'$, so above $m$. So $I$ is left of $K$.
+\end{solution}
+
+\begin{problem}
+Prove the trichotomy fact of the chapter in detail, using the facts about overlapping and separating \Yes\ intervals from Chapter~7.
+\end{problem}
+\begin{solution}
+If $x = y$, they have the same \Yes\ intervals, and any two of those overlap, so neither $x < y$ nor $y < x$. If $x \ne y$, they disagree on some interval, so they have disjoint \Yes\ intervals $I$ and $J$, and one is to the left of the other. If both $x < y$ and $y < x$ held, some \Yes\ interval of $y$ would lie left of a \Yes\ interval $I_1$ of $x$ and another right of a \Yes\ interval $I_2$ of $x$; since $I_1$ and $I_2$ overlap, those two \Yes\ intervals of $y$ would be separated by their common point and would be disjoint, impossible.
+\end{solution}
+
+\begin{problem}
+Show that between any two real numbers $x < y$ there is a fraction.
+\end{problem}
+\begin{solution}
+Take $I$ left of $J$, with right end $b$ of $I$ and left end $c$ of $J$, $b < c$. Any fraction strictly between $b$ and $c$, such as $\tfrac{b+c}{2}$, is above $x$ and below $y$.
+\end{solution}
+
+\begin{problem}
+Explain why the Goldbach number's oracle satisfies Inward.
+\end{problem}
+\begin{solution}
+If $g = 0$, then $\ival{0}{0}$ is \Yes\ and Inward is only needed for \Yes\ intervals $\ival{a}{b}$ with $a \ne 0$; such an interval contains $0$ strictly or has $0$ as its other end, and a fraction $c$ between $a$ and $0$ works. If $g = 2^{-n}$, the same reasoning applies with $2^{-n}$ in place of $0$. Inward holds for the oracle of any fraction.
+\end{solution}
+
+\begin{problem}
+A procedure is given, one at a time, intervals that contain $x$ strictly inside, narrower and narrower, and must eventually stop and say ``$x = 0$'' or ``$x \ne 0$''. Show that no such procedure is correct for every $x$.
+\end{problem}
+\begin{solution}
+Feed it the intervals $\ival{-10^{-k}}{10^{-k}}$, $k = 1, 2, \ldots$, which all contain $0$ strictly inside. If it never stops, it fails for $x = 0$. If it stops after seeing $k$ of them and says ``$x = 0$'', then it would have seen exactly the same intervals for $x = 10^{-k-1}$, so it says the same thing there, wrongly. If it says ``$x \ne 0$'', it is wrong for $x = 0$.
 \end{solution}
 
 \problemgroup{Applications}

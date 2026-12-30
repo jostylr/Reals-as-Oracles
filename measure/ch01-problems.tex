@@ -68,13 +68,6 @@ $x + y$ is in $\ival{7}{10}$. For $y - x$, the smallest value is $5 - 3 = 2$ and
 \end{solution}
 
 \begin{problem}
-Explain why the width of the interval for $x+y$ is the sum of the widths for $x$ and $y$. Is the same true for $y - x$?
-\end{problem}
-\begin{solution}
-If $x$ is in $\ival{a}{b}$ and $y$ in $\ival{c}{d}$ (with $a \le b$, $c \le d$), then $x+y$ is in $\ival{a+c}{b+d}$, whose width is $(b-a) + (d-c)$. For $y - x$ the interval is $\ival{c-b}{d-a}$ with width $(d-c) + (b-a)$, again the sum. Subtracting does not cancel uncertainty.
-\end{solution}
-
-\begin{problem}
 The interval $m \pm r$ is multiplied by $3$. What is the new midpoint and radius? What if it is multiplied by $-3$?
 \end{problem}
 \begin{solution}
@@ -93,13 +86,6 @@ Three people measure the same desk: Ana gets $\ival{120.2}{120.4}$, Ben $\ival{1
 \end{problem}
 \begin{solution}
 Ana and Ben overlap on $\ival{120.3}{120.4}$; Ben and Cy on $\ival{120.5}{120.6}$; Ana and Cy do not overlap. So at least one of Ana and Cy made an error, and all three cannot be correct.
-\end{solution}
-
-\begin{problem}
-Show that if three intervals on a line overlap in pairs, then some number lies in all three. (Hint: consider the largest left endpoint and the smallest right endpoint.)
-\end{problem}
-\begin{solution}
-For intervals on a line, let $L$ be the largest left endpoint and $R$ the smallest right endpoint. Say $L$ belongs to interval $I$ and $R$ to interval $J$. Since $I$ and $J$ overlap, $L \le R$, and then every number in $\ival{L}{R}$ lies in all three intervals. (Things do go wrong for regions in the plane: three disks can overlap in pairs without a common point. That is why the ``line'' in the problem matters.)
 \end{solution}
 
 \begin{problem}
@@ -154,13 +140,6 @@ The rule ``smallest minus largest'' assumes the two inputs can vary independentl
 \end{solution}
 
 \begin{problem}
-\label{p:midpoint}Show that the midpoint of $\ival{a}{b}$ lies in the interval and that it splits the interval into two pieces of equal width.
-\end{problem}
-\begin{solution}
-Suppose $a \le b$ and let $m = \tfrac{a+b}{2}$. Then $m - a = \tfrac{b-a}{2} \ge 0$ and $b - m = \tfrac{b-a}{2} \ge 0$, so $a \le m \le b$, and the two pieces $\ival{a}{m}$ and $\ival{m}{b}$ each have width $\tfrac{b-a}{2}$.
-\end{solution}
-
-\begin{problem}
 In a twenty-questions game on lengths between $0$ and $1$, a player may ask about any interval, not just halves. Is there any strategy that pins the length to width $\tfrac{1}{100}$ in fewer than $7$ questions, no matter what the answers are? Explain.
 \end{problem}
 \begin{solution}
@@ -172,6 +151,29 @@ Explain why, if one person's interval for a length is inside another's, the firs
 \end{problem}
 \begin{solution}
 An interval inside another excludes everything the outer one excludes and possibly more, so it carries at least as much information. The converse fails: $\ival{1.0}{1.1}$ is narrower than $\ival{1.05}{1.25}$ but is not inside it. Both may still be honest, as long as they overlap, and then their overlap $\ival{1.05}{1.1}$ is better than either.
+\end{solution}
+
+\problemgroup{Proofs}
+
+\begin{problem}
+\label{p:midpoint}Show that the midpoint of $\ival{a}{b}$ lies in the interval and that it splits the interval into two pieces of equal width.
+\end{problem}
+\begin{solution}
+Suppose $a \le b$ and let $m = \tfrac{a+b}{2}$. Then $m - a = \tfrac{b-a}{2} \ge 0$ and $b - m = \tfrac{b-a}{2} \ge 0$, so $a \le m \le b$, and the two pieces $\ival{a}{m}$ and $\ival{m}{b}$ each have width $\tfrac{b-a}{2}$.
+\end{solution}
+
+\begin{problem}
+Explain why the width of the interval for $x+y$ is the sum of the widths for $x$ and $y$. Is the same true for $y - x$?
+\end{problem}
+\begin{solution}
+If $x$ is in $\ival{a}{b}$ and $y$ in $\ival{c}{d}$ (with $a \le b$, $c \le d$), then $x+y$ is in $\ival{a+c}{b+d}$, whose width is $(b-a) + (d-c)$. For $y - x$ the interval is $\ival{c-b}{d-a}$ with width $(d-c) + (b-a)$, again the sum. Subtracting does not cancel uncertainty.
+\end{solution}
+
+\begin{problem}
+Show that if three intervals on a line overlap in pairs, then some number lies in all three. (Hint: consider the largest left endpoint and the smallest right endpoint.)
+\end{problem}
+\begin{solution}
+For intervals on a line, let $L$ be the largest left endpoint and $R$ the smallest right endpoint. Say $L$ belongs to interval $I$ and $R$ to interval $J$. Since $I$ and $J$ overlap, $L \le R$, and then every number in $\ival{L}{R}$ lies in all three intervals. (Things do go wrong for regions in the plane: three disks can overlap in pairs without a common point. That is why the ``line'' in the problem matters.)
 \end{solution}
 
 \problemgroup{Applications}

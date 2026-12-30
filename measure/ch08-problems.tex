@@ -89,13 +89,6 @@ Plain: $\ival{1}{9} - \ival{2}{6} = \ival{-5}{7}$. Rewritten: $(x-1)$ in $\ival{
 \end{solution}
 
 \begin{problem}
-Explain why every \Yes\ interval of $\sqrt3 \times \sqrt3$ contains $3$, and conclude that $\sqrt3 \times \sqrt3 = 3$.
-\end{problem}
-\begin{solution}
-Intersect both \Yes\ intervals with each other and with $\ival12$. By Chapter~7 the result $\ival ab$ is still \Yes, with $1\le a\le b\le2$. Thus $a^2\le3\le b^2$. The original product contains $\ival{a^2}{b^2}$, so every product contains $3$. Since we can make the products arbitrarily narrow, any closed interval missing $3$ misses some product. The resulting oracle is exactly that of $3$.
-\end{solution}
-
-\begin{problem}
 Using the decimal search intervals $\ival{1.4}{1.5}$, $\ival{1.41}{1.42}$, $\ival{1.414}{1.415}$ for $\sqrt2$, compute the squares. Does any of them decide whether $\sqrt2 \cdot \sqrt2$ is in $\ival{1.9}{2}$?
 \end{problem}
 \begin{solution}
@@ -110,13 +103,6 @@ $0.1089$, $0.110889$, $0.11108889$; $\tfrac19 = 0.1111\ldots$. Each step correct
 \end{solution}
 
 \begin{problem}
-Show that interval addition is commutative and associative, and that interval multiplication distributes over addition only as an inclusion: $I(J + K) \subseteq IJ + IK$. Show that the two sides are equal when all three intervals are positive, and give an example where they differ.
-\end{problem}
-\begin{solution}
-Sums of endpoints commute and associate. A product in $I(J+K)$ uses the same number from $I$ for both terms, while $IJ + IK$ may use different ones, so the second contains the first. For positive intervals $\ival{a}{b}$, $\ival{c}{d}$, $\ival{e}{f}$ both sides are $\ival{a(c+e)}{b(d+f)}$. With mixed signs they can differ: for $I = \ival{-1}{1}$, $J = \ival11$, $K = \ival{-1}{-1}$: $I(J+K) = \ival00$ but $IJ + IK = \ival{-2}{2}$.
-\end{solution}
-
-\begin{problem}
 Trap $\tfrac{\sqrt2}{\sqrt3}$ using $\ival{1.41}{1.42}$ and $\ival{1.73}{1.74}$.
 \end{problem}
 \begin{solution}
@@ -126,31 +112,10 @@ $\ival{1.41}{1.42} \times \ival{\tfrac{1}{1.74}}{\tfrac{1}{1.73}} \approx \ival{
 \problemgroup{Challenge}
 
 \begin{problem}
-Prove that the sums $I + J$ (with $I$ a \Yes\ interval of $x$ and $J$ of $y$) all overlap one another, and that they can be made as narrow as we like. Conclude that $x + y$ is a real number.
-\end{problem}
-\begin{solution}
-Given $I_1 + J_1$ and $I_2 + J_2$: $I_1$ and $I_2$ overlap at some fraction $p$ (both are \Yes\ for $x$, and the overlap of two \Yes\ intervals is \Yes, so contains fractions), and $J_1, J_2$ at some $q$; then $p + q$ is in both sums. Widths add, and each input has arbitrarily narrow \Yes\ intervals. By Problem~\ref{p:family-real} of Chapter~7, the ``overlaps every'' rule then defines a real number.
-\end{solution}
-
-\begin{problem}
-Show that if $x$ is a real number other than $0$, then $x$ has a \Yes\ interval not containing $0$. Why does this matter for $\tfrac1x$?
-\end{problem}
-\begin{solution}
-The oracle of $0$ says \Yes\ exactly to intervals containing $0$. Since $x \ne 0$, the two oracles differ, and by the disagreement fact of Chapter~7 they have disjoint \Yes\ intervals; $x$'s is one that misses $0$. Only such intervals have a reciprocal interval, so $\tfrac1x$ can be computed from them.
-\end{solution}
-
-\begin{problem}
 For $x$ with \Yes\ interval $\ival{a}{b}$, $0 < a\le b$, find the width of $1/\ival{a}{b}$ and explain why the reciprocal is badly behaved when $a$ is close to $0$.
 \end{problem}
 \begin{solution}
 Width $\tfrac1a - \tfrac1b = \tfrac{b-a}{ab}$. When $a$ is small and $b$ stays bounded, $\tfrac{1}{ab}$ is large, magnifying the input width.
-\end{solution}
-
-\begin{problem}
-Prove that $\sqrt2 + \sqrt8 = \sqrt{18}$ using oracles: show every sum of \Yes\ intervals overlaps every \Yes\ interval of $\sqrt{18}$. (Hint: $\sqrt8 = 2\sqrt2$ and $\sqrt{18} = 3\sqrt2$.)
-\end{problem}
-\begin{solution}
-Take arbitrary \Yes\ brackets $I,J,K$ for $\sqrt2,\sqrt8,\sqrt{18}$ respectively. By the direct root test, $I,J/2,K/3$ all trap $\sqrt2$ (first intersect each rescaled bracket with $\ival12$ to work with positive endpoints). Their common intersection is \Yes\ and contains a fraction $p$. Then $p+2p=3p$ lies in both $I+J$ and $K$. The generated brackets overlap crosswise, and each family has arbitrarily narrow brackets, so the numbers agree.
 \end{solution}
 
 \begin{problem}
@@ -168,6 +133,22 @@ Every input bracket contains $\sqrt2$ strictly inside it. Its intersection with 
 \end{solution}
 
 \begin{problem}
+What can go wrong if you try to print the decimal digits of a sum or product as soon as you have read the corresponding input digits? Contrast two known copies of $\tfrac19$ with two unknown decimals whose sum may be exactly one.
+\end{problem}
+\begin{solution}
+Knowing the repeating rule gives $\tfrac19+\tfrac19=\tfrac29$ and $(\tfrac19)^2=\tfrac1{81}$ by fraction arithmetic. With prefixes alone, a carry can propagate through a run of nines. Any finite prefixes of $0.4999\ldots$ and $0.5000\ldots$ allow sums just below one and sums at least one. For products use two prefixes of $\sqrt2$ whose possible continuations give squares on opposite sides of two.
+\end{solution}
+
+\problemgroup{Proofs}
+
+\begin{problem}
+Show that interval addition is commutative and associative, and that interval multiplication distributes over addition only as an inclusion: $I(J + K) \subseteq IJ + IK$. Show that the two sides are equal when all three intervals are positive, and give an example where they differ.
+\end{problem}
+\begin{solution}
+Sums of endpoints commute and associate. A product in $I(J+K)$ uses the same number from $I$ for both terms, while $IJ + IK$ may use different ones, so the second contains the first. For positive intervals $\ival{a}{b}$, $\ival{c}{d}$, $\ival{e}{f}$ both sides are $\ival{a(c+e)}{b(d+f)}$. With mixed signs they can differ: for $I = \ival{-1}{1}$, $J = \ival11$, $K = \ival{-1}{-1}$: $I(J+K) = \ival00$ but $IJ + IK = \ival{-2}{2}$.
+\end{solution}
+
+\begin{problem}
 Show that for intervals of radius $u$ around $x$ and $v$ around $y$, the product interval has radius at most $|x|v + |y|u + uv$.
 \end{problem}
 \begin{solution}
@@ -175,10 +156,31 @@ For $x + s$ and $y + t$ with $|s| \le u$, $|t| \le v$: $(x+s)(y+t) - xy = xt + y
 \end{solution}
 
 \begin{problem}
-What can go wrong if you try to print the decimal digits of a sum or product as soon as you have read the corresponding input digits? Contrast two known copies of $\tfrac19$ with two unknown decimals whose sum may be exactly one.
+Prove that the sums $I + J$ (with $I$ a \Yes\ interval of $x$ and $J$ of $y$) all overlap one another, and that they can be made as narrow as we like. Conclude that $x + y$ is a real number.
 \end{problem}
 \begin{solution}
-Knowing the repeating rule gives $\tfrac19+\tfrac19=\tfrac29$ and $(\tfrac19)^2=\tfrac1{81}$ by fraction arithmetic. With prefixes alone, a carry can propagate through a run of nines. Any finite prefixes of $0.4999\ldots$ and $0.5000\ldots$ allow sums just below one and sums at least one. For products use two prefixes of $\sqrt2$ whose possible continuations give squares on opposite sides of two.
+Given $I_1 + J_1$ and $I_2 + J_2$: $I_1$ and $I_2$ overlap at some fraction $p$ (both are \Yes\ for $x$, and the overlap of two \Yes\ intervals is \Yes, so contains fractions), and $J_1, J_2$ at some $q$; then $p + q$ is in both sums. Widths add, and each input has arbitrarily narrow \Yes\ intervals. By Problem~\ref{p:family-real} of Chapter~7, the ``overlaps every'' rule then defines a real number.
+\end{solution}
+
+\begin{problem}
+Explain why every \Yes\ interval of $\sqrt3 \times \sqrt3$ contains $3$, and conclude that $\sqrt3 \times \sqrt3 = 3$.
+\end{problem}
+\begin{solution}
+Intersect both \Yes\ intervals with each other and with $\ival12$. By Chapter~7 the result $\ival ab$ is still \Yes, with $1\le a\le b\le2$. Thus $a^2\le3\le b^2$. The original product contains $\ival{a^2}{b^2}$, so every product contains $3$. Since we can make the products arbitrarily narrow, any closed interval missing $3$ misses some product. The resulting oracle is exactly that of $3$.
+\end{solution}
+
+\begin{problem}
+Prove that $\sqrt2 + \sqrt8 = \sqrt{18}$ using oracles: show every sum of \Yes\ intervals overlaps every \Yes\ interval of $\sqrt{18}$. (Hint: $\sqrt8 = 2\sqrt2$ and $\sqrt{18} = 3\sqrt2$.)
+\end{problem}
+\begin{solution}
+Take arbitrary \Yes\ brackets $I,J,K$ for $\sqrt2,\sqrt8,\sqrt{18}$ respectively. By the direct root test, $I,J/2,K/3$ all trap $\sqrt2$ (first intersect each rescaled bracket with $\ival12$ to work with positive endpoints). Their common intersection is \Yes\ and contains a fraction $p$. Then $p+2p=3p$ lies in both $I+J$ and $K$. The generated brackets overlap crosswise, and each family has arbitrarily narrow brackets, so the numbers agree.
+\end{solution}
+
+\begin{problem}
+Show that if $x$ is a real number other than $0$, then $x$ has a \Yes\ interval not containing $0$. Why does this matter for $\tfrac1x$?
+\end{problem}
+\begin{solution}
+The oracle of $0$ says \Yes\ exactly to intervals containing $0$. Since $x \ne 0$, the two oracles differ, and by the disagreement fact of Chapter~7 they have disjoint \Yes\ intervals; $x$'s is one that misses $0$. Only such intervals have a reciprocal interval, so $\tfrac1x$ can be computed from them.
 \end{solution}
 
 \problemgroup{Applications}
