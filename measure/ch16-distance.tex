@@ -1,0 +1,162 @@
+\chapter{From Rulers and Compasses to Distances}
+
+So far every real number has lived on a line, and every question has been about an interval: is the number between $a$ and $b$? An interval is also what a ruler reading gives: the number is within some distance of a mark. This chapter takes that second description seriously. In the plane, the question ``is the point within $r$ of $p$?'' is answered by swinging a compass. The same Yes/No rules that defined real numbers then fill in the missing points of the plane, and of any space where distance makes sense. We end with one of the most useful theorems of analysis, the contraction mapping theorem, which locates a point by a sequence of shrinking compass sweeps.
+
+The ideas follow the paper \emph{Completing Metric Spaces with Rulers and Compasses} in this project. Here we keep to pictures and examples.
+
+\section{Intervals are sweeps}
+
+The interval $\ival{1.4}{1.5}$ can be described as ``within $0.05$ of $1.45$''. In general, $\ival{a}{b}$ with $a \le b$ is the set of numbers within $\tfrac{b - a}{2}$ of the midpoint $\tfrac{a + b}{2}$. Put one end of a ruler of length $r$ at the mark $p$ and swing it both ways along the line: it sweeps out $\ival{p - r}{p + r}$. So the question ``is $x$ in $\ival{a}{b}$?'' is the same as ``does the sweep of radius $r$ from $p$ reach $x$?'', with $p$ the midpoint and $r$ the radius.
+
+In the plane, the same swing traces a disk: all points within $r$ of $p$. We take as the old points those with fraction coordinates, such as $(\tfrac12, \tfrac13)$, and as rulers the positive fractions. The distance between old points is given by Pythagoras, so ``is $q$ within $r$ of $p$?'' means $(q_1 - p_1)^2 + (q_2 - p_2)^2 \le r^2$, a comparison of fractions.
+
+\section{Locating a new point}
+
+Draw an equilateral triangle on the base from $(0,0)$ to $(1,0)$. Its top corner is $T = (\tfrac12, \tfrac{\sqrt3}{2})$, which has no fraction coordinates. Yet we can answer every sweep question about it. Is $T$ within $r$ of $p = (p_1, p_2)$? That asks whether
+\[
+  \bigl(p_1 - \tfrac12\bigr)^2 + \bigl(p_2 - \tfrac{\sqrt3}{2}\bigr)^2 \le r^2 ,
+\]
+and since $\sqrt3$ is a real number we can trap, the question can be settled (when it is not right on the edge, with a margin as in Chapter~9). For example, $T$ is within $0.01$ of $(0.5, 0.866)$, since $\tfrac{\sqrt3}2$ is in $\ival{0.8660}{0.8661}$; it is not within $0.1$ of $(0.5, 0.7)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=3.2]
+  \draw[mgray!60] (-0.1,0) -- (1.2,0);
+  \draw[mtealdark, thick] (0,0) -- (1,0) -- (0.5,0.866) -- cycle;
+  \fill[mtealdark] (0,0) circle (0.02) node[below left, font=\small] {$(0,0)$};
+  \fill[mtealdark] (1,0) circle (0.02) node[below right, font=\small] {$(1,0)$};
+  \draw[mamber, thick] (0.5,0.866) circle (0.06);
+  \draw[mamber, dashed] (0.47,0.8) circle (0.12);
+  \fill[white] (0.5,0.866) circle (0.022); \draw[mtealdark] (0.5,0.866) circle (0.022);
+  \node[above, font=\small] at (0.5,0.95) {$T$};
+  \draw[mamber, dashed] (0.5,0.55) circle (0.1);
+  \fill[mamber] (0.5,0.55) circle (0.012);
+\end{tikzpicture}
+\end{center}
+\noindent Solid dots are old points; the open dot is $T$. Two sweeps that reach $T$ (solid and dashed circles around it) and one that does not.
+
+A list of answers like this is what we take a point to be. Whatever the answers, they must obey some rules. These are the rules of Chapter~7, restated for sweeps; we write ``the sweep $(p, r)$ reaches $x$'' and call it a \Yes\ sweep.
+\begin{enumerate}
+  \item \textbf{Existence.} Some sweep reaches $x$.
+  \item \textbf{Consistency.} If $(p, r)$ reaches $x$ and $q$ is within $t$ of $p$, then the bigger sweep $(q, r + t)$ also reaches $x$. (Go from $q$ to $p$, then on to $x$.)
+  \item \textbf{Meeting.} If $(p, r)$ and $(q, s)$ both reach $x$, then $q$ is within $r + s$ of $p$. (Go from $p$ to $x$ and on to $q$.)
+  \item \textbf{Shrinking.} There are \Yes\ sweeps with radius as small as we like.
+  \item \textbf{Closed.} If $(p, s)$ reaches $x$ for every $s$ larger than $r$, then $(p, r)$ reaches $x$.
+\end{enumerate}
+Consistency and Meeting are the rules about trips: putting two rulers end to end gives enough reach for the whole trip. Shrinking is the rule that makes $x$ a \emph{point} and not a blur. Closed is a tidiness rule that settles the edge cases.
+
+\begin{sidebar}{Why Shrinking matters}
+Take just two old points, $p$ and $q$, one unit apart, and nothing else. We could propose a point $x$ by declaring that $x$ is within $\tfrac12$ of each (and so within any larger radius). These answers obey Existence, Consistency, Meeting and Closed. They describe a ``midpoint''. But we could equally declare $x$ to be within $1$ of each and get a third corner of an equilateral triangle. With only two old points, the trip rules cannot tell these apart, and neither proposal can be refined. Shrinking rules both out: we only accept points that old points come arbitrarily close to. This changes the question from adding new points to \emph{filling gaps}, which is what the real numbers did for the fractions.
+\end{sidebar}
+
+On a line, these five rules say exactly what the oracle rules of Chapter~7 say, with sweeps in place of intervals. In the plane with fraction points, every point of the ordinary plane gives such a list of answers, and every list obeying the rules comes from exactly one point of the ordinary plane: its coordinates are the real numbers trapped by the projections of the sweeps.
+
+\section{Distances become real numbers}
+
+Once two points are located, their distance is trapped. If $(p, r)$ reaches $x$ and $(q, s)$ reaches $y$, then by two trips,
+\[
+  d(x, y) \text{ is in } \ival{d(p,q) - r - s}{d(p,q) + r + s} .
+\]
+Shrinking makes these intervals as narrow as we like, so $d(x, y)$ is a real number in the sense of Chapter~7. For the old points themselves, $d(p, q) = \sqrt{(q_1-p_1)^2 + (q_2 - p_2)^2}$ is already a square root of a fraction, trapped by Chapters~3--6.
+
+For example, the distance from the corner $T$ to the old point $(2, 0)$ is $\sqrt{(\tfrac32)^2 + \tfrac34} = \sqrt3$. Using the sweep $((0.5, 0.866), 0.0001)$, which reaches $T$, the distance is within $0.0001$ of $\sqrt{1.5^2 + 0.866^2} = \sqrt{2.999956}$, so in $\ival{1.73193}{1.73214}$, and indeed $\sqrt3 \approx 1.73205$.
+
+\section{Other ways to measure distance}
+
+Nothing above used much about the plane. What we used were three properties of distance, which hold far more widely:
+\begin{itemize}
+  \item the distance from a point to itself is $0$, and between different points it is positive;
+  \item the distance from $p$ to $q$ equals the distance from $q$ to $p$;
+  \item going from $p$ to $q$ by way of $z$ is never shorter: $d(p, q) \le d(p, z) + d(z, q)$ (the \emph{triangle inequality}).
+\end{itemize}
+A set with a distance obeying these rules is called a \emph{metric space}. Some examples:
+\begin{itemize}
+  \item \textbf{City blocks.} On a street grid, $d(p, q) = |p_1 - q_1| + |p_2 - q_2|$. The sweeps are diamonds instead of disks.
+  \item \textbf{Chessboard.} A king's distance, $d(p,q) = \max(|p_1 - q_1|, |p_2 - q_2|)$. The sweeps are squares.
+  \item \textbf{Travel on a globe.} The length of the shortest path along the surface. Sweeps are caps of the sphere.
+  \item \textbf{Words.} The number of single-letter changes needed to turn one word into another (``cat'' to ``cot'' is $1$, ``cat'' to ``dog'' is $3$). Spell checkers use distances like this one.
+\end{itemize}
+In each, the five rules fill in the gaps of a starting set of points, exactly as for the plane. With fraction points and city-block distance we again get the whole plane, now with diamond sweeps; the same points, a different ruler.
+
+\begin{keyidea}
+A point is the list of compass sweeps that reach it. The rules that make a real number from intervals make a point from sweeps, in any space where distance makes sense.
+\end{keyidea}
+
+The paper goes one step further: the rulers need not be numbers at all. All we use is that rulers can be compared and laid end to end, and that there are arbitrarily short ones. Numbers for lengths can be assigned afterwards, as in Chapter~1, where measuring came before naming real numbers.
+
+\section{The contraction mapping theorem}
+
+Lay a small map of your town on a table in the town. Then exactly one point of the map lies directly over the spot it represents. The reason is that the map \emph{shrinks distances}: any two places are closer together on the map than in the town. This is the contraction mapping theorem, also called Banach's fixed point theorem.
+
+\begin{definition}
+A map $f$ from a space to itself is a \emph{contraction} with factor $k$, where $0 \le k < 1$, if $d(f(p), f(q)) \le k\, d(p, q)$ for all points $p$ and $q$.
+\end{definition}
+
+\begin{fact}[Contraction mapping theorem]
+A contraction $f$ of the plane (or of any complete metric space) has exactly one fixed point $z$, where $f(z) = z$. If $f$ moves a point $p$ by at most $a$, so $d(p, f(p)) \le a$, then the sweep $\bigl(p, \tfrac{a}{1-k}\bigr)$ reaches $z$, and so does the sweep $\bigl(f^n(p), \tfrac{k^n a}{1-k}\bigr)$ after $n$ steps.
+\end{fact}
+
+\noindent\emph{Why.} Start at $p$ and keep applying $f$. The first step has length at most $a$; the next at most $ka$, since $f$ shrinks the distance from $p$ to $f(p)$; then $k^2 a$, and so on. The whole trip, however long, is at most the geometric sum of Chapter~13:
+\[
+  a + ka + k^2 a + \cdots = \frac{a}{1 - k} .
+\]
+So every later point $f^n(p)$ is within $\tfrac{a}{1-k}$ of $p$, and starting the same argument at $f^n(p)$ shows every later point is within $\tfrac{k^n a}{1-k}$ of $f^n(p)$. These sweeps shrink and each reaches all the later points, so they obey the five rules and locate a point $z$. Since $f$ shrinks distances, a sweep $(q, r)$ that reaches $z$ is carried to a sweep $(f(q), kr)$ that reaches $f(z)$. So the sweep $\bigl(f^{n+1}(p), \tfrac{k^{n+1}a}{1-k}\bigr)$ reaches both $z$ and $f(z)$, and by Meeting $d(z, f(z))$ is at most twice its radius. That holds for every $n$, so $d(z, f(z)) = 0$ and $f(z) = z$. And there is only one fixed point: if $f(z) = z$ and $f(w) = w$, then $d(z, w) = d(f(z), f(w)) \le k\, d(z, w)$, which forces $d(z, w) = 0$. \qed
+
+\subsection*{Example: the golden ratio again}
+
+The map $f(x) = 1 + \tfrac1x$ takes $\ival{\tfrac32}{2}$ into itself, since $f(\tfrac32) = \tfrac53$ and $f(2) = \tfrac32$, and $f$ decreases. Between two points of that interval, $|f(x) - f(y)| = \tfrac{|x - y|}{xy} \le \tfrac49 |x - y|$, so $f$ is a contraction with $k = \tfrac49$. Starting at $p = \tfrac32$: $f(p) = \tfrac53$, so $a = \tfrac16$ and the fixed point is within $\tfrac{1/6}{5/9} = \tfrac{3}{10}$ of $\tfrac32$. After that, each step shrinks the radius by $\tfrac49$:
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+$n$ & $f^n(\tfrac32)$ & radius $\tfrac{3}{10}(\tfrac49)^n$ & sweep as an interval \\
+\midrule
+$0$ & $3/2$ & $0.3$ & $\ival{1.2}{1.8}$ \\
+$1$ & $5/3$ & $0.1333$ & $\ival{1.533}{1.800}$ \\
+$2$ & $8/5$ & $0.0593$ & $\ival{1.540}{1.660}$ \\
+$3$ & $13/8$ & $0.0263$ & $\ival{1.598}{1.652}$ \\
+$4$ & $21/13$ & $0.0117$ & $\ival{1.603}{1.628}$ \\
+$5$ & $34/21$ & $0.0052$ & $\ival{1.613}{1.625}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The fixed point is the golden ratio $\varphi$, since $\varphi = 1 + \tfrac1\varphi$, and the iterates are the Fibonacci ratios of Chapter~13. (Those had a better bound from Farey neighbours; the contraction bound works for any contraction, which is its value.)
+
+\subsection*{Example: a map of the plane}
+
+Let $f(x, y) = \bigl(1 - \tfrac y2,\ \tfrac x2\bigr)$: turn a quarter turn, shrink by half, and shift right by $1$. Every distance is exactly halved, so $k = \tfrac12$. From $p = (0,0)$, $f(p) = (1, 0)$, so $a = 1$ and the fixed point is within $\tfrac{1}{1 - 1/2} = 2$ of the origin. The iterates spiral in:
+\[
+  (0,0),\ (1,0),\ (1, \tfrac12),\ (\tfrac34, \tfrac12),\ (\tfrac34, \tfrac38),\ (\tfrac{13}{16}, \tfrac38),\ \dots
+\]
+\begin{center}
+\begin{tikzpicture}[scale=4]
+  \draw[mgray!60,->] (-0.1,0) -- (1.2,0) node[right, font=\small] {$x$};
+  \draw[mgray!60,->] (0,-0.1) -- (0,0.7) node[above, font=\small] {$y$};
+  \draw[mamber, thick] (0,0) -- (1,0) -- (1,0.5) -- (0.75,0.5) -- (0.75,0.375) -- (0.8125,0.375) -- (0.8125,0.40625) -- (0.796875,0.40625);
+  \foreach \p in {(0,0),(1,0),(1,0.5),(0.75,0.5),(0.75,0.375),(0.8125,0.375)} \fill[mtealdark] \p circle (0.015);
+  \draw[mteal] (0.75,0.375) circle (0.125);
+  \fill[white] (0.8,0.4) circle (0.018); \draw[mtealdark] (0.8,0.4) circle (0.018);
+  \draw[mgray, -{Stealth[length=4pt]}] (1.25,0.2) node[right, font=\small, black] {$z = (\tfrac45, \tfrac25)$} -- (0.82,0.39);
+\end{tikzpicture}
+\end{center}
+After four steps, at $(\tfrac34, \tfrac38)$, the sweep of radius $\tfrac{2}{16} = \tfrac18$ (drawn) reaches the fixed point. Solving $x = 1 - \tfrac y2$, $y = \tfrac x2$ gives $z = (\tfrac45, \tfrac25)$.
+
+\subsection*{Example: square roots once more}
+
+The Babylonian step $f(x) = \tfrac12\bigl(x + \tfrac2x\bigr)$ of Chapter~6 takes $\ival{1}{2}$ into $\ival{\tfrac43}{\tfrac32}$ (its smallest value there is $\sqrt2$, at $x = \sqrt2$), and there $|f(x) - f(y)| = \tfrac12\bigl|1 - \tfrac{2}{xy}\bigr|\,|x - y| \le \tfrac12|x - y|$. So it is a contraction with $k = \tfrac12$, and the theorem locates its fixed point $\sqrt2$. Here the theorem is far from the best tool: Newton's method actually doubles the digits at each step, while the contraction bound only promises one more binary digit. A contraction bound is a guarantee, not a speed limit.
+
+\teachingit
+
+The map-on-the-table picture is worth acting out with a printed map of the school. Then have students iterate $1 + \tfrac1x$ and $\cos x$ on calculators (in radians, press cos over and over). Ask why the cosine iterates settle down. The contraction factor is the answer; drawing the sweeps as intervals around each iterate shows the guarantee shrinking along with the numbers.
+
+For the plane, the square-root argument of Chapter~3 has a counterpart: the corner of the equilateral triangle has no fraction coordinates, yet every sweep question about it has an answer. Students can check a few sweeps with the $\sqrt3$ oracle before seeing the five rules.
+
+\inratmath
+
+The first three lines run the golden-ratio contraction: one step from $\tfrac32$, the starting radius, and the radius after three steps. The last line checks the sweep from $(0.5, 0.866)$ to $(2, 0)$.
+\begin{rix}
+1 + 1/(3/2) & 5/3 \\
+(1/6)/(1 - 4/9) & 3/10 \\
+3/10 * (4/9)\textasciicircum{}3 & 32/1215 \\
+(2 - 0.5)\textasciicircum{}2 + 0.866\textasciicircum{}2 & 749989/250000
+\end{rix}
+
+\input{ch16-problems}

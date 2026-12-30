@@ -1,0 +1,152 @@
+\chapter{Calculus Proofs with Intervals}
+
+Calculus courses state a handful of theorems that everything else rests on: a continuous function that changes sign has a root, a continuous function on a closed interval has a largest value, a function whose slopes are small changes little, and the area under a curve is the limit of sums of rectangles. The usual proofs appeal to the completeness of the real numbers in a way that can feel like a trick. With intervals, each of these proofs is a procedure you can run. This chapter goes through them in that style. The arguments are sketches; the solutions manual has fuller versions.
+
+\section{Functions with interval rules}
+
+Throughout this chapter a function comes with an \emph{interval rule}: given an interval $I$ with fraction endpoints, we can compute an interval $F(I)$ that contains every value $f(y)$ for $y$ in $I$. Interval arithmetic (Chapter~8) gives such a rule for any formula built from $+$, $-$, $\times$ and $\div$. For $f(y) = y - y^3$ on $I = \ival{a}{b}$ with $0 \le a \le b$,
+\[
+  F(I) = \ival{a - b^3}{b - a^3},
+\]
+since $y$ is at least $a$ and at most $b$, and $y^3$ is at least $a^3$ and at most $b^3$.
+
+\begin{definition}
+An interval rule is \emph{tight} on an interval $\ival{c}{d}$ if the width of $F(I)$ goes to zero with the width of $I$: for every positive tolerance $\varepsilon$ there is a $\delta$ such that every $I$ inside $\ival{c}{d}$ of width less than $\delta$ has $F(I)$ of width less than $\varepsilon$.
+\end{definition}
+
+A tight interval rule is the computational form of continuity from Chapter~14, with the same $\delta$ working all along $\ival{c}{d}$ (what textbooks call \emph{uniform} continuity). For polynomials on a bounded interval, the rule from interval arithmetic is tight: for $y - y^3$ on $\ival01$, the width of $F(I)$ is $(b - a) + (b^3 - a^3) \le 4(b - a)$, so $\delta = \tfrac\varepsilon4$ works.
+
+The value $f(x)$ at a real number $x$ is then itself a real number: its intervals are the $F(I)$ for \Yes\ intervals $I$ of $x$. They all overlap, since any two \Yes\ intervals of $x$ share a point, and they shrink to zero width, so by Chapter~7 they define a real number.
+
+\section{The intermediate value theorem}
+
+\begin{fact}[Intermediate value theorem]
+If $f$ has a tight interval rule on $\ival{a}{b}$, $f(a) < 0$ and $f(b) > 0$, then $f(c) = 0$ for some real number $c$ in $\ival{a}{b}$.
+\end{fact}
+
+\noindent\emph{The procedure.} Bisect, keeping a half on which the sign changes. Take the midpoint $m$. If $f(m) \le 0$, keep $\ival{m}{b}$; otherwise keep $\ival{a}{m}$. Each kept interval $I_n$ has $f \le 0$ at its left end and $f \ge 0$ at its right end, and its width is $\tfrac{b - a}{2^n}$.
+
+\noindent\emph{Why it works.} The intervals $I_n$ are nested and shrink, so they define a real number $c$. Each $F(I_n)$ contains a value $\le 0$ and a value $\ge 0$, so it contains $0$. These intervals are the intervals of the real number $f(c)$, and all of them contain $0$. A real number whose intervals all contain $0$ is $0$ (Chapter~9). \qed
+
+For $f(x) = x^3 + x - 1$ on $\ival01$: $f(0) = -1$, $f(1) = 1$. The midpoints give
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+interval & midpoint $m$ & $f(m)$ & keep \\
+\midrule
+$\ival{0}{1}$ & $0.5$ & $-0.375$ & right \\
+$\ival{0.5}{1}$ & $0.75$ & $0.171875$ & left \\
+$\ival{0.5}{0.75}$ & $0.625$ & $-0.130859\ldots$ & right \\
+$\ival{0.625}{0.75}$ & $0.6875$ & $0.012451\ldots$ & left \\
+\bottomrule
+\end{tabular}
+\end{center}
+so the root is in $\ival{0.625}{0.6875}$. This is Chapter~4's bisection, now for any function with a tight interval rule.
+
+\begin{sidebar}{Where is the catch?}
+The procedure needs the exact sign of $f(m)$. For a polynomial with fraction coefficients at a fraction $m$, that is exact arithmetic. If $f(m)$ is only known through intervals, and $f(m)$ happens to be $0$ or extremely close to it, the sign may never be settled, just as in Chapter~9. A partial cure is to test two points, one third and two thirds of the way across, narrowing both value intervals in turn, and to continue with whichever shows a clear sign first; the kept interval then shrinks by a factor of at most $\tfrac23$ at each step. This can still stall, but only if $f$ is exactly $0$ at both test points. What always works is the \emph{approximate} theorem: for any tolerance $\varepsilon > 0$, a finite search finds a fraction $x$ with $f(x)$ in $\ival{-\varepsilon}{\varepsilon}$. The exact theorem says a root exists; the approximate one says how to get as close to it as you like in value.
+\end{sidebar}
+
+\section{Bounds and largest values}
+
+\begin{fact}[Boundedness]
+If $f$ has a tight interval rule on $\ival{a}{b}$, then $f$ is bounded there, and its largest value can be trapped in intervals as narrow as we like.
+\end{fact}
+
+\noindent\emph{The procedure.} Cut $\ival{a}{b}$ into $n$ equal pieces and apply the interval rule to each. The largest upper end of the $F(\text{piece})$ is an upper bound for every value of $f$. The largest value of $f$ at the cut points is a lower bound for the largest value. As $n$ grows, the pieces narrow, the $F(\text{piece})$ narrow, and the two bounds come together.
+
+For $f(y) = y - y^3$ on $\ival01$:
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+pieces $n$ & largest value at a cut point & largest upper end \\
+\midrule
+$4$ & $0.375$ & $0.625$ \\
+$16$ & $0.38452\ldots$ & $0.44702\ldots$ \\
+$64$ & $0.38489\ldots$ & $0.40052\ldots$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+So the largest value is in $\ival{0.38489}{0.40053}$. (Calculus gives $\tfrac{2}{3\sqrt3} \approx 0.384900$, at $y = \tfrac{1}{\sqrt3}$.)
+
+There is no need to split every piece again. A piece whose upper end is below the best value found so far cannot hold the maximum, so we discard it and split only the others. This \emph{branch and bound} method is how computers find guaranteed largest values in practice. Locating \emph{where} the largest value occurs can be harder: if two humps have nearly equal heights, no finite amount of work may tell which is taller.
+
+\section{Small slopes, small changes}
+
+The slope of $f$ between two points $y$ and $z$ is $\tfrac{f(z) - f(y)}{z - y}$. Often we can trap all such slopes on an interval without any calculus. For $f(y) = \sqrt y$,
+\[
+  \frac{\sqrt z - \sqrt y}{z - y} = \frac{1}{\sqrt z + \sqrt y},
+\]
+so on $\ival{100}{101}$ every slope is between $\tfrac{1}{2\sqrt{101}}$ and $\tfrac{1}{2\sqrt{100}} = \tfrac{1}{20}$.
+
+\begin{fact}[Slope bounds]
+If every slope of $f$ between two points of $\ival{a}{b}$ lies in $\ival{m}{M}$, then $f(b) - f(a)$ lies in $\ival{m(b - a)}{M(b - a)}$.
+\end{fact}
+
+That is just the slope between $a$ and $b$ themselves. The fact becomes useful with a refinement: we only need slope bounds on \emph{short} pieces. Cut $\ival{a}{b}$ into pieces; the change of $f$ over the whole interval is the sum of the changes over the pieces (the middle values cancel), and each piece's change is trapped by its own slope bounds times its length. Adding the bounds traps the whole change.
+
+\begin{example}
+$\sqrt{101} - \sqrt{100}$ is in $\ival{\tfrac{1}{2\sqrt{101}}}{\tfrac1{20}}$, so $\sqrt{101}$ is at most $10.05$. Feeding that back in: the slope between $100$ and $101$ is exactly $\tfrac{1}{\sqrt{101} + 10}$, which is more than $\tfrac{1}{20.05} = \tfrac{20}{401}$. So $\sqrt{101}$ is in $\ival{10 + \tfrac{20}{401}}{10.05} \approx \ival{10.049875}{10.05}$. (In fact $\sqrt{101} = 10.0498756\ldots$.)
+\end{example}
+
+The calculus version is the \emph{mean value theorem}: if $f'$ lies in $\ival{m}{M}$ on $\ival{a}{b}$, then so does the slope between $a$ and $b$. In particular a function whose slopes are all $0$ is constant, and a function whose slopes are all positive is increasing. With intervals these are not deep facts about the real numbers; they are the observation that changes add up.
+
+\section{Derivatives as shrinking slope intervals}
+
+For $f(y) = y^2$, the slope between $y$ and $z$ is $\tfrac{z^2 - y^2}{z - y} = y + z$. On a short interval $\ival{x - h}{x + h}$ every slope lies in $\ival{2x - 2h}{2x + 2h}$. As $h$ shrinks, these slope intervals shrink around $2x$. That is the derivative: the real number whose intervals are the slope ranges on shrinking intervals around $x$. For $y^3$, the slope is $y^2 + yz + z^2$, which on short intervals around $x$ is trapped near $3x^2$.
+
+This view explains why the derivative controls Newton's method (Appendix~A): on a short interval, $f$ is trapped between two lines through a point, with slopes at the ends of the slope interval.
+
+\section{Area as a squeeze}
+
+The area under $f(y) = y^2$ from $0$ to $1$ is trapped by rectangles. Cut $\ival01$ into $n$ equal pieces. Since $y^2$ increases, on each piece its smallest value is at the left end and its largest at the right end. The rectangles under the curve have total area
+\[
+  L_n = \frac1n\Bigl(0^2 + \Bigl(\frac1n\Bigr)^2 + \cdots + \Bigl(\frac{n-1}{n}\Bigr)^2\Bigr),
+\]
+and those over it have total area $U_n$, the same sum shifted by one piece. The difference is the last rectangle minus the first: $U_n - L_n = \tfrac1n(1^2 - 0^2) = \tfrac1n$.
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+$n$ & $L_n$ & $U_n$ \\
+\midrule
+$4$ & $7/32 = 0.21875$ & $15/32 = 0.46875$ \\
+$10$ & $0.285$ & $0.385$ \\
+$100$ & $0.32835$ & $0.33835$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every $L_n$ is below every $U_m$ (both are compared with the sums for $nm$ pieces), so the intervals $\ival{L_n}{U_n}$ overlap and shrink: they define a real number, the area, and the table shows it is $\tfrac13$.
+
+\begin{fact}[Area of an increasing function]
+If $f$ increases on $\ival{a}{b}$, the lower and upper rectangle sums with $n$ equal pieces differ by $\tfrac{b - a}{n}\bigl(f(b) - f(a)\bigr)$. So they always trap a single number, the area.
+\end{fact}
+
+For a function with a tight interval rule that goes up and down, use $F(\text{piece})$ for the height range of each piece: the lower and upper sums still trap the area, and the gap shrinks because each $F(\text{piece})$ does.
+
+\section{The fundamental theorem, by intervals}
+
+Let $A(x)$ be the area under $y^2$ from $0$ to $x$. Over a short step from $x$ to $x + h$, the extra area is a thin strip whose height is between $x^2$ and $(x + h)^2$, so
+\[
+  x^2 h \;\le\; A(x + h) - A(x) \;\le\; (x + h)^2 h .
+\]
+Dividing by $h$, the slopes of $A$ near $x$ are trapped in $\ival{x^2}{(x+h)^2}$, which shrinks to $x^2$. So the derivative of the area function is the height of the curve. That is the fundamental theorem of calculus, and the argument works for any function with a tight interval rule: the strip's height is trapped by $F$ applied to the step. It also shows how to find areas: $\tfrac{x^3}{3}$ has slopes trapped in the same way (its slope between $x$ and $x+h$ is $\tfrac{x^2 + x(x+h) + (x+h)^2}{3}$, also in $\ival{x^2}{(x+h)^2}$), so $A(x)$ and $\tfrac{x^3}{3}$ change by amounts that differ by at most a shrinking fraction of each step; adding up the steps from $0$ to $x$ shows they differ by nothing. So $A(1) = \tfrac13$.
+
+\begin{keyidea}
+The great theorems of calculus are statements about trapping. Sign changes trap roots, finite covers trap largest values, slope intervals trap changes, and rectangles trap areas. Each proof is a procedure that produces the intervals.
+\end{keyidea}
+
+\teachingit
+
+Run each procedure by hand on one example before discussing the general fact. The bisection table, the branch and bound table, and the rectangle table each take a class period with calculators and produce a convincing picture. Then ask what could go wrong: a function with a jump (no tight rule), a sign that is hard to read (the sidebar), or two humps of nearly equal height. Students who see where a procedure can stall understand the hypotheses of the theorem far better than students who memorize them.
+
+\inratmath
+
+RiX applies interval rules automatically: give it an interval and it returns an interval for the value. The first line is the rule $F$ for $y - y^3$ on the piece $\ival{0.625}{0.6875}$. The second is the slope bound for $\sqrt{101}$. The last two lines are $L_4$ and $U_4$ for the area under $y^2$.
+\begin{rix}
+0.625:0.6875 - (0.625:0.6875)\textasciicircum{}3 & 1229/4096:227/512 \\
+(101 - 100)/(10 + 10.05) & 20/401 \\
+(0 + 1/16 + 1/4 + 9/16)/4 & 7/32 \\
+(1/16 + 1/4 + 9/16 + 1)/4 & 15/32
+\end{rix}
+
+\input{ch15-problems}

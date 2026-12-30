@@ -12,7 +12,7 @@ def read(stem):
 def structure():
     chapters = re.findall(r"\\input\{(ch\d\d-[^}]+)\}", read("measure"))
     manual = re.findall(r"(?m)^\\chapterproblems\{(.+?)\}\{(.+?)\}", read("solutions"))
-    assert len(chapters) == len(manual) == 15
+    assert len(chapters) == len(manual) == 17
     total = proofs = 0
     for i, (stem, (name, problems)) in enumerate(zip(chapters, manual), 1):
         prefix = f"ch{i:02d}-"
@@ -26,7 +26,7 @@ def structure():
         assert all(s.strip() for _, s in blocks), stem
         total += len(blocks)//2
         proofs += body.count(r"\begin{fullproof}")
-    print(f"15 matching chapters, {total} problem/solution pairs, {proofs} full proof boxes.")
+    print(f"17 matching chapters, {total} problem/solution pairs, {proofs} full proof boxes.")
 
 
 def rows(stem, columns, indices):
@@ -79,7 +79,7 @@ def cases():
         i = Q(annual)/1200
         assert Q("386.6559") < 20000*i/(1-(1+i)**-60) < Q("386.6562")
         assert annual in read("ch14-problems")
-    polynomial = read("ch15-polynomials")
+    polynomial = read("ch17-polynomials")
     for lo, hi in [("0.337666765","0.337666766"), ("1.307486100","1.307486101")]:
         a, b = Q(lo), Q(hi)
         assert (a**4-3*a+1)*(b**4-3*b+1) < 0 and lo in polynomial and hi in polynomial
