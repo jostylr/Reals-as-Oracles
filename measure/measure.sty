@@ -80,13 +80,16 @@
 
 % ---------- teaching and RatMath sections ----------
 \newcommand{\teachingit}{\section*{Teaching it}\addcontentsline{toc}{section}{Teaching it}}
-\newcommand{\inratmath}{\section*{In RatMath}\addcontentsline{toc}{section}{In RatMath}}
+\newcommand{\inratmath}{\section*{In RiX}\addcontentsline{toc}{section}{In RiX}}
 % RatMath sessions: \begin{rix} input & result \\ ... \end{rix}
 \newenvironment{rix}{\par\smallskip\begin{tcolorbox}[colback=mgray!6,colframe=mgray!6,arc=1pt,boxrule=0pt,left=6pt,top=3pt,bottom=3pt]\small\begin{tabular}{@{}>{\ttfamily}l@{\qquad}>{\color{mgray}\ttfamily}l@{}}}{\end{tabular}\end{tcolorbox}}
 
 % ---------- intervals ----------
 % a:b is the interval of all numbers between a and b, endpoints included, in either order
-\newcommand{\ival}[2]{#1\mathbin{:}#2}
+% The interval symbol of the papers: three vertical dots (see papers/realoracles.sty).
+\newcommand{\rintlow}{\rotatebox[origin=c]{90}{\ensuremath{\cdot\mkern-5mu\cdot\mkern-5mu\cdot}}}
+\newcommand{\rint}{\mathbin{\raisebox{1pt}{\rintlow}}}
+\newcommand{\ival}[2]{#1\rint#2}
 \newcommand{\Yes}{\textsf{Yes}}
 \newcommand{\No}{\textsf{No}}
 
