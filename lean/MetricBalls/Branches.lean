@@ -1,6 +1,6 @@
 import MetricBalls.Rulers
 
-/-! # New points of a prefix tree (Proposition 11.2)
+/-! # New points of a prefix tree (Proposition A.1)
 
 A node cut at depth n is unchanged if it is shorter. The sweep at scale n
 is equality after that cut. No enumeration or finiteness of a level is assumed.

@@ -1,6 +1,21 @@
 \documentclass[12pt]{article}
 \usepackage{personal}
 \usepackage{realoracles}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{sweep}{RGB}{31,95,153}
+\definecolor{newpt}{RGB}{176,58,30}
+\tikzset{
+  ruler/.style={line width=1.1pt, sweep, {Bar[width=5pt]}-{Bar[width=5pt]}},
+  trip/.style={line width=.9pt, sweep},
+  test/.style={line width=.9pt, newpt, densely dashed},
+  edge/.style={sweep, line width=.8pt},
+  region/.style={edge, fill=sweep, fill opacity=.10},
+  every picture/.style={font=\small}}
+% an old point is a solid dot, a new point is an open one
+\newcommand{\old}[1]{\fill #1 circle[radius=1.6pt];}
+\newcommand{\miss}[1]{\fill[black!35] #1 circle[radius=1.6pt];}
+\newcommand{\new}[1]{\draw[newpt, fill=white, line width=1pt] #1 circle[radius=2.2pt];}
 
 
 \AtBeginBibliography{\small\linespread{0.92}\selectfont\raggedright\setlength{\bibitemsep}{0pt}}
@@ -37,7 +52,7 @@ Put rulers end to end and record which points a compass sweep reaches. What answ
 
 \section{Introduction}
 
-Plant one end of a ruler at $p$ and swing it around. Include everything swept out, right up to and including the far end. For each ruler $r$ we have a set $S(p,r)$ of points. If I can reach $q$ from $p$ and then $z$ from $q$, putting the two rulers end to end should give me enough reach to get from $p$ to $z$. I need never have a ruler exactly as long as the separation of $p$ and $z$.
+Plant one end of a ruler at $p$ and swing it around. Include everything swept out, right up to and including the far end. For each ruler $r$ we have a set $S(p,r)$ of points. If I can reach $q$ from $p$ and then $z$ from $q$, putting the two rulers end to end should give me enough reach to get from $p$ to $z$ (Figure~\ref{fig:sweeps}). I need never have a ruler exactly as long as the separation of $p$ and $z$.
 
 We take as familiar the comparison of lengths, the placement of rulers end to end, and the sweeping of a compass. We make the idealization that these operations can be repeated as often as desired. We make one further idealization. Whenever one ruler is shorter than another, there is a positive ruler sufficiently short that adding it to the shorter ruler still leaves it shorter than the longer one. We do not suppose that every conceivable length is available to us, nor even that we can divide a given ruler into two equal parts. We shall see how much of the usual mathematical structure of measurement follows from these assumptions.
 
@@ -51,6 +66,8 @@ Suppose I tell you that a few particular sweeps reach the mark. Which other swee
 
 For rational rulers the sweep axioms are Richman's premetric axioms \cite{richman2008}. His description of the largest representative in each class of regular families already gives the substance of Generation in that case. O'Connor \cite{oconnor2007} starts from nearly the same axioms at positive rational radii and measures distances in the completion by the same three-leg test we use in Section~\ref{sec:completion}. Direct conditions on the positive layers also occur in \cite{unimathfilters}. Section~\ref{sec:related} gives the comparisons, including the translation to Vickers' open formal balls \cite{vickers}.
 
+What does the ruler and compass add? Each ingredient has a history, given in Section~\ref{sec:related}. Laying rods end to end is the standard way to motivate the measurement of length, and distances have been given values in ordered monoids before. Here the same two instruments supply the axioms, the pictures and the proofs. A rule such as concatenation is something we can draw, and a proof is usually a trip whose legs we add up. In the end, nothing more general than a metric is described. By Theorems~\ref{thm:calibrate} and~\ref{thm:metric} a ruler-and-compass space is a metric space together with a supply of lengths, closed under addition and dense in $[0,\infty)$. What changes is the order in which things are done. We can say what a missing point is, add it and compute with it while the real numbers are still to come.
+
 We begin by asking exactly which answers permit us to add one point while keeping the old points dense. This gives five rules for a family of answers, including the answers at radius zero. We can recognize a point by these rules alone. Maximality of the family is then a theorem. The argument works with the rulers we have, even when many lengths are missing.
 
 We first complete the space with the rulers at hand. We then put numbers on the rulers and show that the order of these two operations makes no difference. Two questions help test the construction. If we change how we measure, when do we get the same completion over the old points? And how much can we prove with the rulers alone? The contraction mapping theorem, for instance, will locate a fixed point even when we lack the ruler giving the usual error bound.
@@ -58,6 +75,34 @@ We first complete the space with the rulers at hand. We then put numbers on the 
 Our arguments are classical. A description of a set of answers need not give an algorithm for deciding membership in it. Where choice matters we indicate what is being selected.
 
 \section{Rulers and sweeps}\label{sec:balls}
+
+Table~\ref{tab:notation} collects the notation as a reference. Each entry is explained where it first appears.
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+\hline
+Notation & Meaning & Section\\ \hline
+$L$ & the system of rulers, with least element $0$ & \ref{sec:balls}\\
+$S(p,r)$ & the sweep, all points of $E$ reached from $p$ with ruler $r$ & \ref{sec:balls}\\
+$\ball p r$ & the ball, the pair of a center and a ruler & \ref{sec:balls}\\
+$x_r$ & the centers $p$ with $\ball p r\in x$ & \ref{sec:locating}\\
+$\completed p$, $\rootexpr{f(p)}$ & the family of all balls reaching $p$, or reaching $f(p)$ & \ref{sec:locating}\\
+$\cE$ & the completion, the set of all locating families of $E$ & \ref{sec:locating}\\
+$\Must$, $\May$ & the balls forced by, and possible with, given measurements & \ref{sec:fine}\\
+$\gen{\mathcal F}$ & the point generated by the fine family $\mathcal F$ & \ref{sec:fine}\\
+$\compS(x,u)$ & the sweep about a point $x$ of the completion & \ref{sec:completion}\\
+$\lambda$ & a calibration, assigning a number to each ruler & \ref{sec:calibration}\\
+$d$, $\cd$ & the distance on $E$ and on $\cE$ & \ref{sec:calibration}\\
+$\gap A B$, $\spn A B$ & the gap and the span of two balls & \ref{sec:distance}\\
+$\rad(p)$ & the distance from an old point $p$ to $x$ & \ref{sec:distance}\\
+$\completed f$ & the extension of a map $f$ to the completions & \ref{sec:maps}\\
+$C_Y(A)$ & the points of $Y$ approached by centers from $A$ & \ref{sec:overlap}\\
+$\kappa$, $\mathcal F_f$ & a rule shortening rulers, and the successful estimates for $f$ & \ref{sec:contraction}\\ \hline
+\end{tabular}
+\caption{Notation. A boldface letter or a bar marks the passage to the completion.}\label{tab:notation}
+\end{table}
 
 A \textbf{system of rulers} is a nontrivial linearly ordered commutative monoid $L$ with least element $0$. Addition preserves strict order, so that
 \[
@@ -88,6 +133,31 @@ A \textbf{ruler-and-compass space} consists of a nonempty set $E$, a system of r
 \end{enumerate}
 Concatenation works in one direction. On a two-point space a long ruler may reach across even though there is nowhere to put the joint between two shorter ones. Closed concerns the order of the rulers. It asks for no sweep at a missing length. By Room we could equally intersect the $S(p,r+t)$ for $t>0$, or even the $S(p,r+t+t)$. We shall repeatedly remove a small excess in this way.
 
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+ % (a) one sweep: radius 1.5
+ \filldraw[region] (0,0) circle[radius=1.5];
+ \draw[ruler] (0,0) -- node[above,sloped,black]{$r$} (30:1.5);
+ \foreach \P in {(0,0),(30:1.5),(-.7,.6),(-.35,-.9),(.75,-.35),(-1.1,-.3),(.05,1.05)} {\old{\P}}
+ \foreach \P in {(1.75,1.35),(-1.6,1.1),(1.45,-1.25),(-1.45,-1.35),(2,-.2)} {\miss{\P}}
+ \node[left] at (0,0) {$p$};
+ \node[below] at (0,-1.85) {(a) the sweep $S(p,r)$};
+ % (b) two rulers end to end: |pq|=1.12<1.3, |qz|=.78<.9, |pz|=1.9<2.2
+ \begin{scope}[shift={(6.6,0)}]
+  \filldraw[region] (0,0) circle[radius=1.5];
+  \filldraw[region] (1.2,.5) circle[radius=1.3];
+  \draw[edge,densely dashed] (-41:2.8) arc[start angle=-41,end angle=42,radius=2.8];
+  \draw[trip] (0,0) -- node[above,sloped,black]{$r$} (1.2,.5) -- node[above,sloped,black]{$s$} (2.2,.2);
+  \draw[test] (0,0) to[bend right=30] node[pos=.33,below,black]{$r+s$} (2.2,.2);
+  \old{(0,0)}\old{(1.2,.5)}\old{(2.2,.2)}
+  \node[left] at (0,0) {$p$}; \node[below] at (1.2,.46) {$q$}; \node[above] at (2.2,.22) {$z$};
+  \node[below] at (.7,-1.85) {(b) two rulers end to end};
+ \end{scope}
+\end{tikzpicture}
+\caption{The dots are the points of $E$. A sweep keeps those it reaches, including the one at the very end of the ruler. In (b) the ruler $r$ reaches $q$ from $p$ and $s$ reaches $z$ from $q$, so $r+s$ reaches $z$ from $p$.}\label{fig:sweeps}
+\end{figure}
+
 If we start with positive rulers alone, require that each sweep reach its own center and that for each $p\ne q$ some positive sweep from $p$ miss $q$. Then
 \[
                  S(p,0)=\bigcap_{r>0}S(p,r)=\{p\}.
@@ -100,7 +170,31 @@ Write $\ball{p}{r}$ for the pair $(p,r)$ and call it a \textbf{ball}. Its trace 
 \]
 with ordinary rational sweeps, $\ball{0}{1/2}$ and $\ball{0}{1}$ both have trace $\{0\}$. When we put in $1$ only the second reaches it.
 
-Two balls $\ball{p}{r}$ and $\ball{q}{s}$ \textbf{meet} if $q\in S(p,r+s)$. A common point implies meeting by concatenation. The two half-unit balls of the two-point example meet even though they have no common point, and never will in its completion. We say $\ball{q}{u}$ \textbf{encloses} $\ball{p}{r}$ if some $t$ satisfies $q\in S(p,t)$ and $r+t\le u$. This implies inclusion of traces. For restricted rulers the difference of two radii may be unavailable.
+Two balls $\ball{p}{r}$ and $\ball{q}{s}$ \textbf{meet} if $q\in S(p,r+s)$. A common point implies meeting by concatenation. The two half-unit balls of the two-point example meet even though they have no common point, and never will in its completion. We say $\ball{q}{u}$ \textbf{encloses} $\ball{p}{r}$ if some $t$ satisfies $q\in S(p,t)$ and $r+t\le u$. This implies inclusion of traces. For restricted rulers the difference of two radii may be unavailable. Figure~\ref{fig:meet} shows both relations.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+ % (a) unit = 2cm, half-unit balls
+ \filldraw[region] (0,0) circle[radius=1];
+ \filldraw[region] (2,0) circle[radius=1];
+ \draw[trip] (0,0) -- node[above,black]{$r$} (1,0) -- node[above,black]{$s$} (2,0);
+ \old{(0,0)}\old{(2,0)}
+ \node[left] at (0,0) {$p$}; \node[right] at (2,0) {$q$};
+ \node[below] at (1,-1.75) {(a) meeting, $q\in S(p,r+s)$};
+ % (b) |qp|=.75, r=.65, u=1.55 >= 1.4
+ \begin{scope}[shift={(7,0)}]
+  \filldraw[region] (0,0) circle[radius=1.55];
+  \filldraw[region] (20:.75) circle[radius=.65];
+  \draw[trip] (0,0) -- node[above,sloped,black]{$t$} (20:.75) -- node[above,sloped,black]{$r$} (20:1.4);
+  \draw[ruler] (0,0) -- node[left,black]{$u$} (-75:1.55);
+  \old{(0,0)}\old{(20:.75)}
+  \node[left] at (0,0) {$q$}; \node[below] at (20:.78) {$p$};
+  \node[below] at (0,-1.75) {(b) enclosing, $r+t\le u$};
+ \end{scope}
+\end{tikzpicture}
+\caption{In (a) the whole space consists of $p$ and $q$. The balls $\ball p r$ and $\ball q s$ meet although nothing lies where the two rulers touch. In (b) the ball $\ball q u$ encloses $\ball p r$. Both relations are read off from centers and rulers.}\label{fig:meet}
+\end{figure}
 
 \section{One more point}\label{sec:locating}
 
@@ -116,7 +210,34 @@ We call the members of $x$ \textbf{$x$-balls}. Think of $x_r$ as the old points 
 \item \textbf{Shrinking.} If $\ball p r\in x$ and $s+s>r$, then some $x$-ball has radius strictly less than $s$.
 \item \textbf{Closed.} If $p\in x_s$ for every $s>r$, then $p\in x_r$.
 \end{enumerate}
-In Consistency take $t=0$ to see that the $x_r$ increase with $r$. Thus Closed says exactly $x_r=\bigcap_{s>r}x_s$. Write $\cE$ for the set of locating families, with the rulers and sweeps understood.
+In Consistency take $t=0$ to see that the $x_r$ increase with $r$. Thus Closed says exactly $x_r=\bigcap_{s>r}x_s$. Write $\cE$ for the set of locating families, with the rulers and sweeps understood. Figure~\ref{fig:trips} shows the two rules about trips.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+ \draw[trip] (0,0) -- node[above,sloped,black]{$t$} (1.5,1) -- node[above,sloped,black]{$r$} (3.1,.55);
+ \draw[test] (0,0) to[bend right=14] node[below,sloped,black]{$r+t$} (3.1,.55);
+ \old{(0,0)}\old{(1.5,1)}\new{(3.1,.55)}
+ \node[left] at (0,0) {$q$}; \node[above] at (1.5,1.03) {$p$}; \node[right] at (3.15,.55) {$x$};
+ \node[below] at (1.6,-.75) {(a) Consistency};
+ \begin{scope}[shift={(5,0)}]
+  \draw[trip] (0,0) -- node[above,sloped,black]{$r$} (1.6,1) -- node[above,sloped,black]{$s$} (3.1,.2);
+  \draw[test] (0,0) to[bend right=14] node[below,sloped,black]{$r+s$} (3.1,.2);
+  \old{(0,0)}\new{(1.6,1)}\old{(3.1,.2)}
+  \node[left] at (0,0) {$p$}; \node[above] at (1.6,1.05) {$x$}; \node[right] at (3.15,.2) {$q$};
+  \node[below] at (1.55,-.75) {(b) Meeting};
+ \end{scope}
+ \begin{scope}[shift={(10,0)}]
+  \draw[trip] (0,0) -- (1,0) -- (2,0);
+  \draw[test] (0,0) -- (60:2) -- (2,0);
+  \old{(0,0)}\old{(2,0)}\new{(1,0)}\new{(60:2)}
+  \node[left] at (0,0) {$p$}; \node[right] at (2,0) {$q$};
+  \node[below] at (1,-.05) {$x$}; \node[above] at (1,1.8) {$x'$};
+  \node[below] at (1,-.75) {(c) excluded by Shrinking};
+ \end{scope}
+\end{tikzpicture}
+\caption{Solid dots are old points and open dots are proposed ones. In (a) and (b) the solid trip is given and the dashed one is required. In (c) the points $p,q$ are a unit apart. A mark $x$ half a unit from each and a mark $x'$ a unit from each both obey the rules about trips, but no short ruler reaches either from an old point.}\label{fig:trips}
+\end{figure}
 
 \begin{lemma}[Fine]\label{lem:fine}
 Existence and Shrinking together are equivalent to having a member of radius less than $t$ for every $t>0$.
@@ -199,8 +320,27 @@ Consistency forces every ball in $\Must$. This family itself fits. Every ball en
 
 Meeting requires that every accepted ball belong to $\May$. Conversely, if $A\in\May$, adjoin $A$ to $\mathcal F$ and take all enclosing balls as above. This gives a family fitting $\mathcal F$ and accepting $A$.
 
-Finally, if $\ball p r$ meets $\ball c h$, we can get from $p$ to $c$ with $r+h$. One more $h$ encloses the whole measurement $\ball c h$.
+Finally, if $\ball p r$ meets $\ball c h$, we can get from $p$ to $c$ with $r+h$ (Figure~\ref{fig:mustmay}). One more $h$ encloses the whole measurement $\ball c h$.
 \end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+ % c=0, h=.5, p at distance 2.2, r=1.9 (meets: 2.2<=2.4); r+2h=2.9>=2.7 encloses
+ \begin{scope}
+  \clip (-3.2,-1.75) rectangle (1.1,1.75);
+  \filldraw[region] (-2.2,0) circle[radius=1.9];
+  \draw[edge,densely dashed] (-2.2,0) circle[radius=2.9];
+ \end{scope}
+ \filldraw[newpt,line width=.8pt,fill=newpt,fill opacity=.15] (0,0) circle[radius=.5];
+ \draw[trip] (-2.2,0) -- node[above,sloped,black]{$r$} ([shift={(14:1.9)}]-2.2,0);
+ \draw[trip,densely dashed] (-2.2,0) -- node[pos=.33,below,sloped,black]{$r+h+h$} ([shift={(-32:2.9)}]-2.2,0);
+ \old{(-2.2,0)}\old{(0,0)}
+ \node[left] at (-2.2,0) {$p$}; \node[right] at (0,0) {$c$};
+ \node[right] at (.95,.75) {$\ball c h$}; \draw[newpt] (.95,.72) -- (40:.5);
+\end{tikzpicture}
+\caption{The mark lies somewhere within $h$ of $c$. The solid sweep about $p$ meets $\ball c h$, so it might reach the mark. Two more copies of $h$ carry it past every place the mark could be, so the dashed sweep must reach it.}\label{fig:mustmay}
+\end{figure}
 
 Thus the measurements determine a unique family exactly when $\Must=\May$. The possible balls need not all be possible \emph{together}. Take just two old marks $a,b$ one graduation apart and the single measurement $\ball a h$. Both $\ball a0$ and $\ball b0$ are possible, but they do not meet. From $b$ the first forced radius is $h+h$. Indeed the mark could be $b$ or it could be a graduation beyond $a$ on the other side. This also shows that the bound is sharp.
 
@@ -261,7 +401,27 @@ There is a last such mark by the Archimedean property. The next mark overshoots,
 \[
           p+p+p\le 1 < (p+t)+(p+t)+(p+t).
 \]
-Record $\ball p t$. If another measurement gives $\ball q s$ with $p\le q$, then $q<p+t$ by comparing the triples. Thus the balls meet and they are fine. Call the generated point $x$.
+Record $\ball p t$. If another measurement gives $\ball q s$ with $p\le q$, then $q<p+t$ by comparing the triples. Thus the balls meet and they are fine. Call the generated point $x$. Figure~\ref{fig:third} shows the first few.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=11cm]
+ \draw[black!55] (0,0) -- (1,0);
+ \foreach \v/\l in {0/0,1/1} {\draw[black!55] (\v,-.08)--(\v,.08); \node[below] at (\v,-.1) {$\l$};}
+ \draw[newpt,densely dashed,line width=.9pt] (1/3,-.12) -- (1/3,2.75);
+ \node[newpt,below] at (1/3,-.12) {the mark $x$};
+ \foreach \y/\t/\p/\lab in {2.4/.25/.25/{1/4},1.8/.125/.25/{1/8},1.2/.0625/.3125/{1/16},.6/.03125/.3125/{1/32}} {
+   \draw[ruler] ({\p-\t},\y) -- ({\p+\t},\y);
+   \old{(\p,\y)}
+   \node[left] at (-.02,\y) {$t=\lab$};}
+ \node[right] at (.56,2.4) {$p=1/4$};
+ \node[right] at (.56,1.8) {$p=1/4$};
+ \node[right] at (.56,1.2) {$p=5/16$};
+ \node[right] at (.56,.6) {$p=5/16$};
+\end{tikzpicture}
+\caption{Locating a third of a unit with dyadic rulers. For each ruler $t$ the dot is the last mark $p$ with $p+p+p\le1$, and the bar is the ball $\ball p t$. All the balls meet, and no dyadic point lies in all of them.}\label{fig:third}
+\end{figure}
+
 
 We can even say exactly which sweeps reach it. Write $T(a)=a+a+a$. Then
 \[
@@ -284,6 +444,19 @@ We know what to say about a trip between an old point and a new one. How much re
  q\in S(p,r+u+s)
  \quad\text{for all }\ball p r\in x,\ \ball q s\in y .
 \end{equation}
+Figure~\ref{fig:test} shows one of the tests.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+ \draw[trip] (0,0) -- node[above,sloped,black]{$r$} (1.3,.95) -- node[above,black]{$u$} (4.7,.95) -- node[above,sloped,black]{$s$} (6,0);
+ \draw[test] (0,0) -- node[below,black]{$r+u+s$} (6,0);
+ \old{(0,0)}\old{(6,0)}\new{(1.3,.95)}\new{(4.7,.95)}
+ \node[left] at (0,0) {$p$}; \node[right] at (6,0) {$q$};
+ \node[above] at (1.3,1) {$x$}; \node[above] at (4.7,1) {$y$};
+\end{tikzpicture}
+\caption{Testing whether $u$ reaches from $x$ to $y$. The three legs together must reach between the old points $p$ and $q$, whichever members $\ball p r$ of $x$ and $\ball q s$ of $y$ we use.}\label{fig:test}
+\end{figure}
 
 \begin{theorem}[Completed sweeps]\label{thm:balls-are-balls}
 The sweeps \eqref{eq:trip} make $\cE$ a ruler-and-compass space, and
@@ -645,7 +818,27 @@ With countable choice the homeomorphism test also says that the same sequences a
  d_\ell(p,q)&=|\ell(p)-\ell(q)|,\qquad \ell(p)=\log(p/(1-p)).
  \end{aligned}
 \]
-All three give the usual topology on $E$. The first adds two endpoints. The second is arc distance on a circle of circumference one with a point removed, so adds just one. The third makes $E$ isometric to the complete real line and adds none. For the circle's missing point every small sweep contains points close to both ends. Their $d$-distances approach one. This is exactly the failure of (c) in the direction from the circle to the interval. In the other direction $d_c\le d$, and the extension identifies the endpoints. For $d_\ell$ even one end of the interval has unbounded image in every neighborhood.
+All three give the usual topology on $E$. The first adds two endpoints. The second is arc distance on a circle of circumference one with a point removed, so adds just one. The third makes $E$ isometric to the complete real line and adds none. For the circle's missing point every small sweep contains points close to both ends. Their $d$-distances approach one. This is exactly the failure of (c) in the direction from the circle to the interval. In the other direction $d_c\le d$, and the extension identifies the endpoints. For $d_\ell$ even one end of the interval has unbounded image in every neighborhood. Figure~\ref{fig:ends} shows the three completions.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+ \draw[line width=1.1pt] (0,0) -- (3,0);
+ \new{(0,0)}\new{(3,0)}
+ \node[below] at (0,-.1) {$0$}; \node[below] at (3,-.1) {$1$};
+ \node[below] at (1.5,-1.1) {$d$, two new points};
+ \begin{scope}[shift={(5.6,0)}]
+  \draw[line width=1.1pt] (0,0) circle[radius=.8];
+  \new{(90:.8)}
+  \node[below] at (0,-1.1) {$d_c$, one new point};
+ \end{scope}
+ \begin{scope}[shift={(8.2,0)}]
+  \draw[line width=1.1pt,{Stealth}-{Stealth}] (0,0) -- (4,0);
+  \node[below] at (2,-1.1) {$d_\ell$, no new point};
+ \end{scope}
+\end{tikzpicture}
+\caption{The open interval $(0,1)$ with three distances, drawn so that nearby in the picture means nearby in the distance. The solid part is the old space and the open dots are the points of the completion that are new.}\label{fig:ends}
+\end{figure}
 
 \emph{The same points with different uniform behavior.} On $\mathbb Q$ compare $|p-q|$ and $|p^3-q^3|$. The cube and its inverse extend continuously on the real line, so after identifying the old points both completions are homeomorphic. Yet $n$ and $n+1/n$ approach each other in the first distance and move apart in the second. There is no uniform homeomorphism fixing the rationals. For a uniform homeomorphism which is no isometry take $d$ and $\min\{1,d\}$ on the same line.
 
@@ -657,7 +850,29 @@ All three give the usual topology on $E$. The first adds two endpoints. The seco
  \text{second}&1/(2n)&n+1
  \end{array}
 \]
-Every old point is isolated in both spaces. Each adds only zero. The two zeros overlap at arbitrarily short rulers by way of the $a_n$, and no other matching is possible. But $b_n$ approaches zero only in the first space. Refinement fails there. Mere overlap can miss an entire way of approaching the proposed point.
+Every old point is isolated in both spaces. Each adds only zero. The two zeros overlap at arbitrarily short rulers by way of the $a_n$, and no other matching is possible. But $b_n$ approaches zero only in the first space. Refinement fails there. Mere overlap can miss an entire way of approaching the proposed point. See Figure~\ref{fig:overlap}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+ % first placement, 16cm per unit up to .5
+ \node[left] at (-.4,1.5) {first};
+ \draw[black!45] (0,1.5) -- (8.6,1.5);
+ \foreach \n in {1,...,9} {\fill[sweep] ({16/(2*\n)},1.5) circle[radius=2pt];
+   \draw[newpt,line width=.9pt] ({16/(2*\n+1)-.07},1.43) rectangle ++(.14,.14);}
+ \foreach \n in {1,2,3} {\node[above,sweep] at ({16/(2*\n)},1.58) {$a_\n$}; \node[above,newpt] at ({16/(2*\n+1)},1.58) {$b_\n$};}
+ \new{(0,1.5)}
+ % second placement, 2cm per unit
+ \node[left] at (-.4,0) {second};
+ \draw[black!45] (0,0) -- (8.6,0);
+ \foreach \n in {1,...,9} \fill[sweep] ({2/(2*\n)},0) circle[radius=2pt];
+ \foreach \n in {1,2,3} {\draw[newpt,line width=.9pt] ({2*(\n+1)-.07},-.07) rectangle ++(.14,.14); \node[above,newpt] at ({2*(\n+1)},.08) {$b_\n$};}
+ \node[above,sweep] at (1,.08) {$a_1$};
+ \node[newpt] at (8.95,0) {$\cdots$};
+ \new{(0,0)}
+\end{tikzpicture}
+\caption{The two placements, drawn to different scales. The open dot is the point each completion adds. In both the $a_n$ (dots) crowd toward it. The $b_n$ (squares) do so only in the first.}\label{fig:overlap}
+\end{figure}
 
 \subsection{When overlap suffices}\label{sec:overlap}
 
@@ -797,96 +1012,7 @@ There is also a proof using the ultrafilter lemma. Extend $\mathcal A$ to an ult
 
 For a concrete example, consider the dyadic points of $[0,1]$ with dyadic rulers. At radius $1/2^n$ list the multiples of this ruler from $0$ to $1$ in order. The proof gives compactness of the completion directly from the lists.
 
-\subsection{What if the covers are supplied as finite sets?}
-
-There is a precise difference between having a list at each scale and having an unordered finite set at each scale. Write $\mathrm{AC}_{\omega}^{\mathrm{fin}}$ for the assertion that every sequence of nonempty finite sets has a choice function.
-
-Let $T$ be any nonempty tree of finite strings over a set, closed under initial segments. Write $[T]$ for the infinite strings all of whose finite initial segments belong to $T$. Use dyadic rulers and put $r_n=2^{-n}$ for $n\ge0$. Distinct strings have distance $r_n$ if their longest common initial segment has length $n$. Agreement through a given place is transitive, so this is an ultrametric. For $p$ of length $n$, $S(p,r_n)$ consists of $p$ and its extensions. Every shorter ruler isolates $p$.
-
-\begin{proposition}[Completion of a tree]\label{prop:strings}
-In ZF there is a canonical bijection
-\[
-            \completed T\setminus\{\completed p:p\in T\}
-            \quad\longleftrightarrow\quad [T].
-\]
-Thus $T$ is complete exactly when it has no infinite branch. It is totally bounded exactly when every level is finite.
-\end{proposition}
-\begin{proof}
-Clemens gives this description for trees on the natural numbers \cite[proof of Proposition~14]{clemens2007}. We recover the branch directly from a locating family.
-
-Given a branch with initial segments $p_n$ of length $n$, the balls $\ball{p_n}{r_n}$ have nested traces and arbitrarily small radii. By Theorem~\ref{thm:generation} they generate a unique locating family. It is unrooted since no finite string extends every $p_n$ (Corollary~\ref{cor:generation}(e)).
-
-Conversely, let $x$ be unrooted. By Meeting any two strings in the nonempty layer $x_{r_{n+1}}$ are at distance at most $r_{n+1}+r_{n+1}=r_n$. A string of length less than $n$ would be isolated at this radius, forcing this layer and every smaller positive layer to be the same singleton. Closed at zero would give a root. Thus the layer has a unique common initial segment of length $n$. In fact the graph of the branch, written in terms of its successive initial segments, is
-\[
-   G(n,p)\quad\Longleftrightarrow\quad
-   p\text{ has length }n\text{ and every }q\in x_{r_{n+1}}\text{ extends }p .
-\]
-There is exactly one such $p$ at each level. Nesting of the layers gives coherence. Write $p_n$ for this unique $p$. We have made no selection of a string from each layer.
-
-Starting with a branch we recover $p_n$ since $p_{n+1}\in x_{r_{n+1}}$. Starting with $x$, for any $u>r_n$ take $0<t\le r_{n+1}$ with $r_n+t<u$. Every $q\in x_t$ extends $p_n$, so Consistency gives $p_n\in x_u$. Closed gives $p_n\in x_{r_n}$, and uniqueness in Generation recovers $x$.
-
-Finally, the nodes through level $n$ cover $T$ at radius $r_n$. Conversely, by the ultrametric inequality each such sweep meets level $n$ in at most one node.
-\end{proof}
-
-\begin{corollary}[Choice functions]\label{cor:strings-complete}
-For nonempty finite sets $A_1,A_2,\ldots$, let $T$ consist of all finite strings $(a_1,\ldots,a_k)$ with $a_i\in A_i$, including the empty string. The new points are exactly the choice functions for $(A_i)$. The space $T$ is discrete and totally bounded, yet noncompact. If there is no choice function, $T$ is \textbf{already complete}.
-\end{corollary}
-\begin{proof}
-Here $[T]=\prod_{i\ge1}A_i$, as in the tree argument of \cite[proof of Proposition~5.16]{halbeisen2011}. Each level is finite and nonempty by finite choice, so Proposition~\ref{prop:strings} gives specified finite covers at every $r_n$. The strings of length at least $n$ form nested nonempty closed sets by discreteness, with empty intersection. Thus $T$ is never compact. When there is no choice function it is also complete, since there is then no branch to add.
-\end{proof}
-
-Keremedis \cite[Example~13]{keremedis2012} pads the strings with a fresh symbol $\infty$ to form a subset $G$ of $Y=\prod_{i\ge1}(A_i\cup\{\infty\})$. Assuming no infinite subfamily admits a choice function, he shows that $Y$ is totally bounded and Cantor complete, yet $G$ has no limit point in $Y$. His distance $1/m$ at first disagreement $m$ gives the same prefix neighborhoods. Including the padded empty string in $G$, we have for any $(A_i)$
-\[
-                      \operatorname{cl}_Y G=G\cup\prod_{i\ge1}A_i .
-\]
-Prefixes approximate every choice function, while a gap followed by a genuine entry excludes a whole neighborhood from $G$. For $G$ itself, absence of a full choice function suffices for completeness.
-
-\begin{proposition}\label{prop:compact-choice}
-Over ZF, the assertion of Theorem~\ref{thm:compact-lists} with supplied finite sets of centers in place of lists, for all ruler-and-compass spaces, is equivalent to $\mathrm{AC}_{\omega}^{\mathrm{fin}}$.
-\end{proposition}
-\begin{proof}
-For each finite set its possible linear orders form a nonempty finite set. The indicated choice principle selects an order at each stage, giving the lists. Conversely, if some sequence of nonempty finite sets lacks a choice function, its finite strings have the specified covers. By Corollary~\ref{cor:strings-complete} their completion is the original noncompact space up to the identification $p\mapsto\completed p$.
-\end{proof}
-
-Even a sequence of pairs can lack a choice function in a model of ZF \cite[Section~5.4]{jechchoice}. For related results with sequential completeness and Cantor completeness see \cite[Theorem~14]{keremedis2016}. The equivalence just proved concerns the case of a \emph{supplied sequence} of finite covers. Bare total boundedness does not supply that sequence.
-
-\subsection{What if no covers are supplied?}
-
-For metric spaces, completeness as used here is \emph{Cantor completeness} in ZF. Indeed, for nested nonempty closed sets $F_n$ of diameters tending to zero, take all balls centered in some $F_n$ with radius its diameter (discard any unbounded initial terms). They form a fine family. For any fixed $n$, balls from later sets put the root arbitrarily close to $F_n$, hence in $F_n$ by closedness. Conversely, the layers $x_{2^{-n}}$ of a locating family are nonempty and closed by the radius formula, and their diameters tend to zero by Meeting. A common point is a root by Closed.
-
-\begin{proposition}[Without supplied covers]\label{prop:compact-unsupplied}
-Over ZF the following are equivalent.
-\begin{enumerate}[label=(\alph*)]
-\item Every totally bounded metric space has compact completion.
-\item Every complete totally bounded metric space is compact.
-\item Every complete totally bounded metric space is separable.
-\item Given a sequence of nonempty complete totally bounded metric spaces $(X_n,d_n)$, there exists a choice function $x_n\in X_n$.
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-(a) and (b) are equivalent by completeness of the completion and Proposition~\ref{prop:finite-net}. For (b) to (d), truncate the metrics at one and adjoin an isolated point $\infty$ at distance one to each $X_n$. Form
-\[
- Y=\prod_{n\ge1}(X_n\cup\{\infty\}),\qquad
- d(y,z)=\sup_{n\ge1}2^{-n}d_n(y_n,z_n).
-\]
-The all-$\infty$ point is available. At any one scale, cover finitely many initial factors and pad with $\infty$. This gives total boundedness. To check completeness, let $F_j$ be nested nonempty closed subsets of $Y$ of diameters tending to zero. For each $n$ the sets $\overline{\pi_n[F_j]}$ are nested, and their diameters are bounded by $2^n\operatorname{diam}F_j$. Each enlarged factor is complete, so these sets determine a unique $y_n$. Uniqueness gives the tuple $y$ without choice. If $z\in F_j$, then
-\[
-    2^{-n}d_n(z_n,y_n)\le\operatorname{diam}F_j
-    \qquad\text{for every }n .
-\]
-Taking the supremum gives the same bound for $d(z,y)$. Thus $y$ is arbitrarily close to every $F_j$ by nesting and belongs to each by closedness. By (b) the nested closed sets requiring the first $n$ entries to differ from $\infty$, nonempty by finite choice, have a common point.
-
-For (d) to (c), let $X$ be nonempty, complete and totally bounded. Let $k_n$ be the least number of closed balls of radius $2^{-n}$ covering $X$. Consider \emph{all} ordered covers of this size,
-\[
- C_n=\bigcap_{q\in X}\left\{p\in X^{k_n}:
-                \min_{1\le i\le k_n}d(q,p_i)\le 2^{-n}\right\}.
-\]
-Here the closed boundary matters. Each $C_n$ is nonempty and closed in a complete totally bounded finite power with the maximum metric. Hence it is complete. To see total boundedness, cover the power at half the desired radius. For each of the finitely many balls meeting $C_n$ take a center in that intersection and double the radius. Applying (d) gives a list at each scale. Concatenating the lists gives a countable dense set.
-
-Finally, given a dense sequence, the first initial segment covering at each radius $2^{-n}$ exists by total boundedness at half that radius. Theorem~\ref{thm:compact-lists} gives (b). The empty case is immediate.
-\end{proof}
-
-Keremedis proves (b) implies (c) and records the product facts used above \cite[Theorems~2 and~14]{keremedis2016}. Equivalently, (d) asks for a locating family in each of a sequence of nonempty totally bounded spaces, by passing to their completions. Taking finite discrete spaces in (d) gives $\mathrm{AC}_{\omega}^{\mathrm{fin}}$. The converse fails, since $\mathrm{AC}_{\omega}^{\mathrm{fin}}$ alone allows a nonseparable compact metric space \cite[Proposition~5.1]{ktw2021} (see also \cite[p.~38]{keremediswajch2021}). On the other hand, (a)--(d) are strictly weaker than countable choice. The ultrafilter lemma suffices by the argument above and holds in the Halpern--L\'evy model with an infinite Dedekind-finite set \cite[Theorem~1 and its proof]{repickybpi}.
+Can we do without the order on each list? Not in ZF. Handing over just the finite \emph{sets} of centers makes the first assertion of the theorem equivalent to choosing one element from each of a sequence of nonempty finite sets. If no covers are supplied at all, the assertion that every totally bounded space has compact completion is stronger than that and still weaker than countable choice. Appendix~\ref{sec:choice} gives the proofs. Nothing outside the appendix depends on them.
 
 \section{The Contraction Mapping Theorem}\label{sec:contraction}
 
@@ -924,6 +1050,7 @@ Put all the successful estimates into one family,
    \mathcal F_f=\{\ball p r:\text{ for some }a,\quad
                f(p)\in S(p,a),\quad a+\kappa(r)\le r\}.
 \]
+Figure~\ref{fig:contraction}(a) shows such an estimate and what the map does to it.
 
 \begin{theorem}[Contraction mapping]\label{thm:contraction}
 The extension $\completed f$ to $\cE$ obeys the same contraction rule. The family $\mathcal F_f$ is fine and generates the unique fixed point $z$ of $\completed f$. For every $\ball p r\in\mathcal F_f$ and $n\ge0$,
@@ -984,7 +1111,42 @@ Indeed, the sweep rule bounds the left side by $k\lambda(r)$ for every $r$ reach
 The supply of rulers matters. The multiplier must satisfy $k\lambda(L)\subseteq\lambda(L)$. With dyadic rulers we cannot take an exact third of every ruler, though a map contracting distances by a factor of $1/3$ also satisfies the weaker bound $1/2$.
 
 \paragraph{An unavailable radius.}
-Use dyadic rationals for the points and nonnegative dyadic rationals for the rulers, with the ordinary sweeps. For $f(p)=(p+1)/4$ take $\kappa(r)=r/4$. At zero, $\ball 0{1/2}$ works since $1/4+1/8\le1/2$. Its first two images give $\ball{1/4}{1/8}$ and $\ball{5/16}{1/32}$. The fixed point is $1/3$. Neither that point nor the least sufficient radius about zero is available in the original space.
+Use dyadic rationals for the points and nonnegative dyadic rationals for the rulers, with the ordinary sweeps. For $f(p)=(p+1)/4$ take $\kappa(r)=r/4$. At zero, $\ball 0{1/2}$ works since $1/4+1/8\le1/2$. Its first two images give $\ball{1/4}{1/8}$ and $\ball{5/16}{1/32}$. The fixed point is $1/3$. Neither that point nor the least sufficient radius about zero is available in the original space. Figure~\ref{fig:contraction}(b) shows the three balls.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+ % (a) kappa=.45r, r=2, a=.9: a+kr=1.8<=2
+ \filldraw[region] (0,0) circle[radius=2];
+ \coordinate (B) at (20:.9);
+ \coordinate (C) at ([shift={(100:.38)}]B);
+ \coordinate (D) at ([shift={(170:.16)}]C);
+ \filldraw[region] (B) circle[radius=.9];
+ \filldraw[region] (C) circle[radius=.405];
+ \filldraw[region] (D) circle[radius=.182];
+ \draw[ruler] (0,0) -- node[left,black]{$r$} (-110:2);
+ \draw[trip] (0,0) -- node[above,sloped,black]{$a$} (B);
+ \draw[ruler] (B) -- ([shift={(-60:.9)}]B); \node[right] at (1.75,-1.35) {$\kappa(r)$}; \draw[black!55] (1.75,-1.3) -- ([shift={(-60:.5)}]B);
+ \old{(0,0)}\old{(B)}\old{(C)}
+ \node[left] at (0,0) {$p$}; \node[right] at (1.95,.95) {$f(p)$}; \draw[black!55] (1.95,.92) -- ([shift={(15:.08)}]B);
+ \node[below] at (0,-2.2) {(a) a successful estimate};
+ % (b) the map (p+1)/4
+ \begin{scope}[shift={(6.4,-.9)},x=3.6cm]
+  \draw[black!55] (-.55,0) -- (1.05,0);
+  \foreach \v/\l in {0/0,1/1} {\draw[black!55] (\v,-.08)--(\v,.08); \node[below] at (\v,-.1) {$\l$};}
+  \draw[newpt,densely dashed,line width=.9pt] (1/3,-.12) -- (1/3,2.3);
+  \node[newpt,below] at (1/3,-.1) {$z$};
+  \draw[ruler] (-.5,1.9) -- (.5,1.9); \old{(0,1.9)}
+  \draw[ruler] (.125,1.25) -- (.375,1.25); \old{(.25,1.25)}
+  \draw[ruler] (.28125,.6) -- (.34375,.6); \old{(.3125,.6)}
+  \node[right] at (.58,1.9) {$\ball0{1/2}$};
+  \node[right] at (.58,1.25) {$\ball{1/4}{1/8}$};
+  \node[right] at (.58,.6) {$\ball{5/16}{1/32}$};
+  \node[below] at (.25,-1.3) {(b) $f(p)=(p+1)/4$};
+ \end{scope}
+\end{tikzpicture}
+\caption{In (a) the ruler $r$ is long enough to get from $p$ to $f(p)$ and still have $\kappa(r)$ left over. The shaded ball about $f(p)$ then lies inside the ball about $p$, and repeating the map gives a nest of balls about the fixed point. In (b) three such balls close in on a point the dyadic marks do not have.}\label{fig:contraction}
+\end{figure}
 
 \paragraph{The familiar metric bound.}
 With all nonnegative real rulers and $\kappa(r)=kr$, $0\le k<1$, put $m_p=d(p,f(p))$. The test reduces to $m_p+kr\le r$. Thus at each center the \emph{least} successful radius is $m_p/(1-k)$. Keeping just those balls still gives a fine family generating $z$, since each retained ball is no larger than any discarded one at its center. The estimate becomes
@@ -1105,6 +1267,14 @@ This is the test \eqref{eq:trip} on the chosen centers. We keep all the accepted
 
 There is also a direct axiomatization very close to ours in the Agda Unimath library \cite{unimathfilters}. For positive rational radii its properness gives a center at each radius, its saturation gives Closed, and its two locality rules give Meeting and transport of centers. Enlargement follows by transport at the same center. Conversely our five rules imply those conditions. In the separated case the zero layer is recovered by intersection. Thus neither canonical representatives nor direct conditions on positive rational layers are peculiar to this presentation. Our order of development comes from asking which answers extend the original sweeps by one point.
 
+\subsection{Rulers as the values of a distance}\label{sec:values}
+
+The placement of rods end to end is where the theory of measurement begins. Krantz, Luce, Suppes and Tversky \cite[Section~1.1]{krantz1971} open their account this way, compare rods laid side by side and build the sequence of copies of a given rod. That theory assigns numbers to the rods. Our Theorem~\ref{thm:calibrate} belongs to it. We go on to ask what the rods, before they have numbers, say about the points of a space.
+
+Distances with values other than numbers have also been studied for some time. Kopperman \cite{kopperman1988} uses value semigroups and Flagg \cite{flagg1997} value quantales, both to obtain every topology from a generalized metric. Weiss \cite{weiss2018} compares them and replaces the halving of values by the requirement that each positive $\varepsilon$ have a positive $\delta$ with $\delta+\delta\le\varepsilon$, which is a consequence of Room here. Conant \cite{conant2016} takes distances in a totally ordered commutative monoid. Chand and Weiss \cite{chandweiss2015} complete spaces with values in a quantale by minimal Cauchy filters, so completing before there are real numbers is not new in itself. A quantale is a complete lattice, and a distance there is a single value. We allow the ruler matching a separation to be missing, and so record only which rulers reach.
+
+We have not found an earlier account that takes the ruler and the compass as the starting point for general metric spaces.
+
 \subsection{Vickers and the boundary of a ball}
 
 For the order on formal balls see Weihrauch and Schreier \cite{weihrauchschreier1981} and Edalat and Heckmann \cite{edalatheckmann1998}. The latter also derive Banach's fixed point theorem from it. Vickers \cite[Sections~4 and~6]{vickers} studies localic completion for generalized metric spaces. We compare only the ordinary symmetric case at the level of points. Write $B^\circ(p,r)$ for his formal open ball with positive rational radius. Strict refinement of $B^\circ(p,r)$ by $B^\circ(q,s)$ means
@@ -1143,7 +1313,7 @@ The \href{https://github.com/jostylr/Reals-as-Oracles}{accompanying Lean develop
 
 A separate check in \textnormal{MetricBalls.ChoiceAudit} examines the dependencies of selected results, including the two proofs of Generation, Lemma~\ref{lem:excess} and the ruler proof of Theorem~\ref{thm:contraction}. It permits propositional extensionality and quotient soundness and excludes \textnormal{Classical.choice}. The hypotheses matter. For example, the proof with listed covers takes excluded middle explicitly and uses the formulation of compactness by cluster points of filters. In the tree argument the branch is given by its graph, so the proof never has to extract a succession of representatives.
 
-This check concerns particular proofs in Lean. It does not establish the independence results about choice in Section~\ref{sec:compactness}. Conversely a dependency on choice may come from a library implementation. In an earlier proof of Generation it came from rearranging four summands. Two ordinary addition laws sufficed to remove it.
+This check concerns particular proofs in Lean. It does not establish the independence results about choice in Appendix~\ref{sec:choice}. Conversely a dependency on choice may come from a library implementation. In an earlier proof of Generation it came from rearranging four summands. Two ordinary addition laws sufficed to remove it.
 
 \section{Conclusion}
 
@@ -1156,6 +1326,102 @@ We can check this with the rulers themselves. Work on the nonnegative dyadic lin
 Add three units to each side of both inequalities and take a quarter. We obtain exactly the test for $\ball{(p+1)/4}{r/4}$. Thus $x$ accepts the contracted image of every one of its balls. Those images form a fine family, so Generation makes $x$ a fixed point. Uniqueness identifies it with the point of the second experiment.
 
 Neither experiment required a ruler a third of a unit long. Arbitrarily short rulers let us narrow the estimates. Closed settled the answers at the boundaries we could ask about. Once we admit the mark as a center, the zero ruler identifies it. Calibration tells us that its distance from zero is $1/3$. We knew the two marks coincided before we gave that distance a number.
+
+\appendix
+\section{Finite covers without a list}\label{sec:choice}
+
+This appendix continues Section~\ref{sec:compactness}. Theorem~\ref{thm:compact-lists} started from a list of centers at each scale. We now ask what happens with less. The arguments take place in ZF, and the examples are trees whose new points are choice functions.
+
+\subsection{Covers supplied as finite sets}
+
+There is a precise difference between having a list at each scale and having an unordered finite set at each scale. Write $\mathrm{AC}_{\omega}^{\mathrm{fin}}$ for the assertion that every sequence of nonempty finite sets has a choice function.
+
+Let $T$ be any nonempty tree of finite strings over a set, closed under initial segments. Write $[T]$ for the infinite strings all of whose finite initial segments belong to $T$. Use dyadic rulers and put $r_n=2^{-n}$ for $n\ge0$. Distinct strings have distance $r_n$ if their longest common initial segment has length $n$. Agreement through a given place is transitive, so this is an ultrametric. For $p$ of length $n$, $S(p,r_n)$ consists of $p$ and its extensions. Every shorter ruler isolates $p$.
+
+\begin{proposition}[Completion of a tree]\label{prop:strings}
+In ZF there is a canonical bijection
+\[
+            \completed T\setminus\{\completed p:p\in T\}
+            \quad\longleftrightarrow\quad [T].
+\]
+Thus $T$ is complete exactly when it has no infinite branch. It is totally bounded exactly when every level is finite.
+\end{proposition}
+\begin{proof}
+Clemens gives this description for trees on the natural numbers \cite[proof of Proposition~14]{clemens2007}. We recover the branch directly from a locating family.
+
+Given a branch with initial segments $p_n$ of length $n$, the balls $\ball{p_n}{r_n}$ have nested traces and arbitrarily small radii. By Theorem~\ref{thm:generation} they generate a unique locating family. It is unrooted since no finite string extends every $p_n$ (Corollary~\ref{cor:generation}(e)).
+
+Conversely, let $x$ be unrooted. By Meeting any two strings in the nonempty layer $x_{r_{n+1}}$ are at distance at most $r_{n+1}+r_{n+1}=r_n$. A string of length less than $n$ would be isolated at this radius, forcing this layer and every smaller positive layer to be the same singleton. Closed at zero would give a root. Thus the layer has a unique common initial segment of length $n$. In fact the graph of the branch, written in terms of its successive initial segments, is
+\[
+   G(n,p)\quad\Longleftrightarrow\quad
+   p\text{ has length }n\text{ and every }q\in x_{r_{n+1}}\text{ extends }p .
+\]
+There is exactly one such $p$ at each level. Nesting of the layers gives coherence. Write $p_n$ for this unique $p$. We have made no selection of a string from each layer.
+
+Starting with a branch we recover $p_n$ since $p_{n+1}\in x_{r_{n+1}}$. Starting with $x$, for any $u>r_n$ take $0<t\le r_{n+1}$ with $r_n+t<u$. Every $q\in x_t$ extends $p_n$, so Consistency gives $p_n\in x_u$. Closed gives $p_n\in x_{r_n}$, and uniqueness in Generation recovers $x$.
+
+Finally, the nodes through level $n$ cover $T$ at radius $r_n$. Conversely, by the ultrametric inequality each such sweep meets level $n$ in at most one node.
+\end{proof}
+
+\begin{corollary}[Choice functions]\label{cor:strings-complete}
+For nonempty finite sets $A_1,A_2,\ldots$, let $T$ consist of all finite strings $(a_1,\ldots,a_k)$ with $a_i\in A_i$, including the empty string. The new points are exactly the choice functions for $(A_i)$. The space $T$ is discrete and totally bounded, yet noncompact. If there is no choice function, $T$ is \textbf{already complete}.
+\end{corollary}
+\begin{proof}
+Here $[T]=\prod_{i\ge1}A_i$, as in the tree argument of \cite[proof of Proposition~5.16]{halbeisen2011}. Each level is finite and nonempty by finite choice, so Proposition~\ref{prop:strings} gives specified finite covers at every $r_n$. The strings of length at least $n$ form nested nonempty closed sets by discreteness, with empty intersection. Thus $T$ is never compact. When there is no choice function it is also complete, since there is then no branch to add.
+\end{proof}
+
+Keremedis \cite[Example~13]{keremedis2012} pads the strings with a fresh symbol $\infty$ to form a subset $G$ of $Y=\prod_{i\ge1}(A_i\cup\{\infty\})$. Assuming no infinite subfamily admits a choice function, he shows that $Y$ is totally bounded and Cantor complete, yet $G$ has no limit point in $Y$. His distance $1/m$ at first disagreement $m$ gives the same prefix neighborhoods. Including the padded empty string in $G$, we have for any $(A_i)$
+\[
+                      \operatorname{cl}_Y G=G\cup\prod_{i\ge1}A_i .
+\]
+Prefixes approximate every choice function, while a gap followed by a genuine entry excludes a whole neighborhood from $G$. For $G$ itself, absence of a full choice function suffices for completeness.
+
+\begin{proposition}\label{prop:compact-choice}
+Over ZF, the assertion of Theorem~\ref{thm:compact-lists} with supplied finite sets of centers in place of lists, for all ruler-and-compass spaces, is equivalent to $\mathrm{AC}_{\omega}^{\mathrm{fin}}$.
+\end{proposition}
+\begin{proof}
+For each finite set its possible linear orders form a nonempty finite set. The indicated choice principle selects an order at each stage, giving the lists. Conversely, if some sequence of nonempty finite sets lacks a choice function, its finite strings have the specified covers. By Corollary~\ref{cor:strings-complete} their completion is the original noncompact space up to the identification $p\mapsto\completed p$.
+\end{proof}
+
+Even a sequence of pairs can lack a choice function in a model of ZF \cite[Section~5.4]{jechchoice}. For related results with sequential completeness and Cantor completeness see \cite[Theorem~14]{keremedis2016}. The equivalence just proved concerns the case of a \emph{supplied sequence} of finite covers. Bare total boundedness does not supply that sequence.
+
+\subsection{No covers supplied}
+
+For metric spaces, completeness as used here is \emph{Cantor completeness} in ZF. Indeed, for nested nonempty closed sets $F_n$ of diameters tending to zero, take all balls centered in some $F_n$ with radius its diameter (discard any unbounded initial terms). They form a fine family. For any fixed $n$, balls from later sets put the root arbitrarily close to $F_n$, hence in $F_n$ by closedness. Conversely, the layers $x_{2^{-n}}$ of a locating family are nonempty and closed by the radius formula, and their diameters tend to zero by Meeting. A common point is a root by Closed.
+
+\begin{proposition}[Without supplied covers]\label{prop:compact-unsupplied}
+Over ZF the following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item Every totally bounded metric space has compact completion.
+\item Every complete totally bounded metric space is compact.
+\item Every complete totally bounded metric space is separable.
+\item Given a sequence of nonempty complete totally bounded metric spaces $(X_n,d_n)$, there exists a choice function $x_n\in X_n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) and (b) are equivalent by completeness of the completion and Proposition~\ref{prop:finite-net}. For (b) to (d), truncate the metrics at one and adjoin an isolated point $\infty$ at distance one to each $X_n$. Form
+\[
+ Y=\prod_{n\ge1}(X_n\cup\{\infty\}),\qquad
+ d(y,z)=\sup_{n\ge1}2^{-n}d_n(y_n,z_n).
+\]
+The all-$\infty$ point is available. At any one scale, cover finitely many initial factors and pad with $\infty$. This gives total boundedness. To check completeness, let $F_j$ be nested nonempty closed subsets of $Y$ of diameters tending to zero. For each $n$ the sets $\overline{\pi_n[F_j]}$ are nested, and their diameters are bounded by $2^n\operatorname{diam}F_j$. Each enlarged factor is complete, so these sets determine a unique $y_n$. Uniqueness gives the tuple $y$ without choice. If $z\in F_j$, then
+\[
+    2^{-n}d_n(z_n,y_n)\le\operatorname{diam}F_j
+    \qquad\text{for every }n .
+\]
+Taking the supremum gives the same bound for $d(z,y)$. Thus $y$ is arbitrarily close to every $F_j$ by nesting and belongs to each by closedness. By (b) the nested closed sets requiring the first $n$ entries to differ from $\infty$, nonempty by finite choice, have a common point.
+
+For (d) to (c), let $X$ be nonempty, complete and totally bounded. Let $k_n$ be the least number of closed balls of radius $2^{-n}$ covering $X$. Consider \emph{all} ordered covers of this size,
+\[
+ C_n=\bigcap_{q\in X}\left\{p\in X^{k_n}:
+                \min_{1\le i\le k_n}d(q,p_i)\le 2^{-n}\right\}.
+\]
+Here the closed boundary matters. Each $C_n$ is nonempty and closed in a complete totally bounded finite power with the maximum metric. Hence it is complete. To see total boundedness, cover the power at half the desired radius. For each of the finitely many balls meeting $C_n$ take a center in that intersection and double the radius. Applying (d) gives a list at each scale. Concatenating the lists gives a countable dense set.
+
+Finally, given a dense sequence, the first initial segment covering at each radius $2^{-n}$ exists by total boundedness at half that radius. Theorem~\ref{thm:compact-lists} gives (b). The empty case is immediate.
+\end{proof}
+
+Keremedis proves (b) implies (c) and records the product facts used above \cite[Theorems~2 and~14]{keremedis2016}. Equivalently, (d) asks for a locating family in each of a sequence of nonempty totally bounded spaces, by passing to their completions. Taking finite discrete spaces in (d) gives $\mathrm{AC}_{\omega}^{\mathrm{fin}}$. The converse fails, since $\mathrm{AC}_{\omega}^{\mathrm{fin}}$ alone allows a nonseparable compact metric space \cite[Proposition~5.1]{ktw2021} (see also \cite[p.~38]{keremediswajch2021}). On the other hand, (a)--(d) are strictly weaker than countable choice. The ultrafilter lemma suffices by the argument after Theorem~\ref{thm:compact-lists} and holds in the Halpern--L\'evy model with an infinite Dedekind-finite set \cite[Theorem~1 and its proof]{repickybpi}.
 
 \medskip
 \normalem
