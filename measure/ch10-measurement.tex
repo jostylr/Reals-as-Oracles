@@ -65,7 +65,7 @@ Floating-point arithmetic hides its uncertainty, and occasionally that matters.
   \item Subtracting nearly equal numbers, as in Problem~\ref{p:cancel}, can turn $16$ correct digits into none.
 \end{itemize}
 
-Modern computers make the honest alternative affordable. Exact fractions and interval arithmetic, which this book uses throughout, cost more per operation but are routine for a laptop. Interval methods have been used to give computer-assisted proofs: for example, the existence of the strange attractor in the Lorenz weather equations is proved in \href{https://doi.org/10.1007/s002080010018}{Warwick Tucker's 2002 paper}. Calculators like RatMath show their uncertainty instead of hiding it.
+Modern computers make the honest alternative affordable. Exact fractions and interval arithmetic, which this book uses throughout, cost more per operation but are routine for a laptop. Interval methods have been used to give computer-assisted proofs: for example, the existence of the strange attractor in the Lorenz weather equations is proved in \href{https://doi.org/10.1007/s002080010018}{Warwick Tucker's 2002 paper}. Calculators like RiX show their uncertainty instead of hiding it.
 
 \begin{keyidea}
 The traditional real numbers were a good idealization for a world where measurement limited everything. With cheap exact and interval computation, we can now carry the uncertainty along honestly and know exactly what we have computed.
@@ -92,11 +92,11 @@ The Patriot and Vancouver stories are useful for students headed into programmin
 
 \inratmath
 
-Compare the tagged sum with bare JavaScript. Then compute relative radius and full relative width.
+Compare the exact sum with what an ordinary calculator or spreadsheet shows for $0.1 + 0.2$. Then compute relative radius and full relative width.
 \begin{rix}
-R\textasciigrave{}0.1 + 0.2\textasciigrave{} & 0.3 \\
-R\textasciigrave{}1/1000000\textasciigrave{} & 0.000001 \\
-R\textasciigrave{}2/1000000\textasciigrave{} & 1/500000
+0.1 + 0.2 & 0.3 \\
+1/1000000 & 0.000001 \\
+2/1000000 & 1/500000
 \end{rix}
 
 \input{ch10-problems}

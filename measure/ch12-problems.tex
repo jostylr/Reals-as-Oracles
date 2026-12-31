@@ -10,13 +10,6 @@ $L_3 = (\tfrac43)^3 = \tfrac{64}{27} \approx 2.370$ and $U_3 = (\tfrac43)^4 = \t
 \end{solution}
 
 \begin{problem}
-Show that $U_n - L_n = \tfrac{L_n}{n}$.
-\end{problem}
-\begin{solution}
-$U_n = L_n\bigl(1 + \tfrac1n\bigr) = L_n + \tfrac{L_n}{n}$.
-\end{solution}
-
-\begin{problem}
 Compute $S_5$ and the interval $\ival{S_5}{S_5 + \tfrac{1}{5!\cdot 5}}$ for $e$.
 \end{problem}
 \begin{solution}
@@ -59,20 +52,6 @@ $\ival{6.93}{6.94}$ years.
 \end{solution}
 
 \problemgroup{Practice}
-
-\begin{problem}\label{p:U-decreases}
-Show that $U_{n+1} \le U_n$. \emph{Hint:} $\tfrac{1}{U_n} = \bigl(1 - \tfrac{1}{n+1}\bigr)^{n+1}$. Apply AM--GM to $n + 2$ numbers: $1 - \tfrac{1}{n+1}$ taken $n+1$ times, and $1$.
-\end{problem}
-\begin{solution}
-$\tfrac{1}{U_n} = \bigl(\tfrac{n}{n+1}\bigr)^{n+1} = \bigl(1 - \tfrac{1}{n+1}\bigr)^{n+1}$. The $n+2$ numbers have sum $(n+1) - 1 + 1 = n + 1$, so average $\tfrac{n+1}{n+2} = 1 - \tfrac1{n+2}$, and product $\tfrac{1}{U_n}$. AM--GM gives $\tfrac{1}{U_n} \le \bigl(1 - \tfrac1{n+2}\bigr)^{n+2} = \tfrac{1}{U_{n+1}}$, so $U_{n+1} \le U_n$.
-\end{solution}
-
-\begin{problem}
-Show that $L_n < 3$ for every $n$, using $U_5$.
-\end{problem}
-\begin{solution}
-$U_5 = (1.2)^6 = 2.985984 < 3$, and the fact says $L_n < U_5$.
-\end{solution}
 
 \begin{problem}
 Give a sufficient $n$ so that $\ival{L_n}{U_n}$ has width less than $0.001$? Compare with the series.
@@ -133,41 +112,6 @@ $\tfrac{72}{8} = 9$. The interpolated time is in $\ival{9}{9.01}$ (about $9.006$
 \problemgroup{Challenge}
 
 \begin{problem}
-Show that for any fraction $x > 0$, $\bigl(1 + \tfrac{x}{n}\bigr)^n$ increases with $n$.
-\end{problem}
-\begin{solution}
-AM--GM on $1 + \tfrac xn$ taken $n$ times and $1$: average $1 + \tfrac{x}{n+1}$, product $\bigl(1 + \tfrac xn\bigr)^n$. So $\bigl(1 + \tfrac xn\bigr)^n \le \bigl(1 + \tfrac{x}{n+1}\bigr)^{n+1}$.
-\end{solution}
-
-\begin{problem}
-Show that $(1 + x)^n \ge 1 + nx$ for $x \ge 0$ (Bernoulli's inequality), and deduce $L_n \ge 2$.
-\end{problem}
-\begin{solution}
-Expand: $(1+x)^n = 1 + nx + (\text{terms} \ge 0)$. With $x = \tfrac1n$, $L_n \ge 2$.
-\end{solution}
-
-\begin{problem}
-Show that $L_n \le S_n$. \emph{Hint:} expand $L_n$ by the binomial theorem and compare term by term.
-\end{problem}
-\begin{solution}
-The $j$-th term is $\binom nj \tfrac{1}{n^j} = \tfrac{1}{j!} \cdot \tfrac nn \cdot \tfrac{n-1}{n} \cdots \tfrac{n-j+1}{n} \le \tfrac{1}{j!}$. Summing over $j = 0, \dots, n$ gives $L_n \le S_n$.
-\end{solution}
-
-\begin{problem}
-Show that $e$ is irrational. \emph{Hint:} if $e = \tfrac pq$, look at $q!\,(e - S_q)$.
-\end{problem}
-\begin{solution}
-If $e = \tfrac pq$, then $N = q!\,(e - S_q)$ is a whole number, since $q!\,e = (q-1)!\,p$ and $q!\,S_q$ are whole. But $e$ is strictly inside $\ival{S_q}{S_q + \tfrac{1}{q!\,q}}$ (the tail is positive and the bound is strict), so $0 < N < \tfrac1q \le 1$. No whole number lies strictly between $0$ and $1$.
-\end{solution}
-
-\begin{problem}
-Show that the tail of $e^x$ after the term $\tfrac{x^k}{k!}$ is less than $\tfrac{x^{k+1}}{(k+1)!} \cdot \tfrac{1}{1 - x/(k+2)}$ when $0 < x \le 1$.
-\end{problem}
-\begin{solution}
-The tail is $\tfrac{x^{k+1}}{(k+1)!}\bigl(1 + \tfrac{x}{k+2} + \tfrac{x^2}{(k+2)(k+3)} + \cdots\bigr)$, and each ratio of successive terms is at most $\tfrac{x}{k+2}$, so the bracket is less than the geometric sum $\tfrac{1}{1 - x/(k+2)}$.
-\end{solution}
-
-\begin{problem}
 Using only the oracles, show that $\ln 4$ is in $\ival{2a}{2b}$ exactly when $\ln 2$ is in $\ival{a}{b}$.
 \end{problem}
 \begin{solution}
@@ -181,6 +125,50 @@ For $n\ge2$ show that the intervals $\ival{(1 - \tfrac1n)^n}{(1 - \tfrac1n)^{n-1
 $(1 - \tfrac1n)^{n-1} = \bigl(\tfrac{n-1}{n}\bigr)^{n-1} = \tfrac{1}{L_{n-1}}$ and $(1 - \tfrac1n)^n = \bigl(\tfrac{n-1}{n}\bigr)^{n} = \tfrac{1}{U_{n-1}}$. So the interval is the reciprocal of $\ival{L_{n-1}}{U_{n-1}}$, which traps $e$. For $n = 100$: $\ival{0.36603}{0.36973}$.
 \end{solution}
 
+\problemgroup{Proofs}
+
+\begin{problem}
+Show that $U_n - L_n = \tfrac{L_n}{n}$.
+\end{problem}
+\begin{solution}
+$U_n = L_n\bigl(1 + \tfrac1n\bigr) = L_n + \tfrac{L_n}{n}$.
+\end{solution}
+
+\begin{problem}\label{p:U-decreases}
+Show that $U_{n+1} \le U_n$. \emph{Hint:} $\tfrac{1}{U_n} = \bigl(1 - \tfrac{1}{n+1}\bigr)^{n+1}$. Apply AM--GM to $n + 2$ numbers: $1 - \tfrac{1}{n+1}$ taken $n+1$ times, and $1$.
+\end{problem}
+\begin{solution}
+$\tfrac{1}{U_n} = \bigl(\tfrac{n}{n+1}\bigr)^{n+1} = \bigl(1 - \tfrac{1}{n+1}\bigr)^{n+1}$. The $n+2$ numbers have sum $(n+1) - 1 + 1 = n + 1$, so average $\tfrac{n+1}{n+2} = 1 - \tfrac1{n+2}$, and product $\tfrac{1}{U_n}$. AM--GM gives $\tfrac{1}{U_n} \le \bigl(1 - \tfrac1{n+2}\bigr)^{n+2} = \tfrac{1}{U_{n+1}}$, so $U_{n+1} \le U_n$.
+\end{solution}
+
+\begin{problem}
+Show that $L_n < 3$ for every $n$, using $U_5$.
+\end{problem}
+\begin{solution}
+$U_5 = (1.2)^6 = 2.985984 < 3$, and the fact says $L_n < U_5$.
+\end{solution}
+
+\begin{problem}
+Show that $(1 + x)^n \ge 1 + nx$ for $x \ge 0$ (Bernoulli's inequality), and deduce $L_n \ge 2$.
+\end{problem}
+\begin{solution}
+Expand: $(1+x)^n = 1 + nx + (\text{terms} \ge 0)$. With $x = \tfrac1n$, $L_n \ge 2$.
+\end{solution}
+
+\begin{problem}
+Show that for any fraction $x > 0$, $\bigl(1 + \tfrac{x}{n}\bigr)^n$ increases with $n$.
+\end{problem}
+\begin{solution}
+AM--GM on $1 + \tfrac xn$ taken $n$ times and $1$: average $1 + \tfrac{x}{n+1}$, product $\bigl(1 + \tfrac xn\bigr)^n$. So $\bigl(1 + \tfrac xn\bigr)^n \le \bigl(1 + \tfrac{x}{n+1}\bigr)^{n+1}$.
+\end{solution}
+
+\begin{problem}
+\label{p:Ln-Sn}Show that $L_n \le S_n$. \emph{Hint:} expand $L_n$ by the binomial theorem and compare term by term.
+\end{problem}
+\begin{solution}
+The $j$-th term is $\binom nj \tfrac{1}{n^j} = \tfrac{1}{j!} \cdot \tfrac nn \cdot \tfrac{n-1}{n} \cdots \tfrac{n-j+1}{n} \le \tfrac{1}{j!}$. Summing over $j = 0, \dots, n$ gives $L_n \le S_n$.
+\end{solution}
+
 \begin{problem}
 Every interval $\ival{S_k}{S_k + \tfrac{1}{k!\,k}}$ overlaps every $\ival{L_n}{U_n}$. Sketch why, so the two definitions of $e$ agree.
 \end{problem}
@@ -190,7 +178,7 @@ See the full proof below.
 \begin{fullproof}{The series and compound interest give the same $e$}
 Write $T_k = S_k + \tfrac{1}{k!\,k}$. We need $L_n \le T_k$ and $S_k \le U_n$ for all $n, k$.
 
-\emph{$L_n \le T_k$.} By the previous problems, $L_n \le S_n$. If $n \le k$, then $S_n \le S_k \le T_k$. If $n > k$, then $S_n - S_k$ is part of the tail after $\tfrac{1}{k!}$, which is less than $\tfrac{1}{k!\,k}$; so $S_n < T_k$.
+\emph{$L_n \le T_k$.} By Problem~\ref{p:Ln-Sn}, $L_n \le S_n$. If $n \le k$, then $S_n \le S_k \le T_k$. If $n > k$, then $S_n - S_k$ is part of the tail after $\tfrac{1}{k!}$, which is less than $\tfrac{1}{k!\,k}$; so $S_n < T_k$.
 
 \emph{$S_k \le U_n$.} Take any $m \ge k$. Keeping only the terms $j \le k$ of the binomial expansion,
 \[
@@ -198,6 +186,20 @@ Write $T_k = S_k + \tfrac{1}{k!\,k}$. We need $L_n \le T_k$ and $S_k \le U_n$ fo
 \]
 using $(1 - a_1)\cdots(1 - a_r) \ge 1 - (a_1 + \cdots + a_r)$ for $0 \le a_i \le 1$. The subtracted part is $\tfrac{1}{2m}\sum_{j=2}^{k} \tfrac{1}{(j-2)!} \le \tfrac{3}{2m}$, since the sum is empty for $k=1$ and otherwise is $S_{k-2}<3$ (use $j!\ge2^{j-1}$ for $j\ge1$ and sum the finite geometric bound). So $S_k \le L_m + \tfrac{3}{2m} \le U_n + \tfrac{3}{2m}$ for every $m \ge k$ (the last step by the fact in the chapter). A fixed fraction $S_k - U_n$ that is at most $\tfrac{3}{2m}$ for every large $m$ cannot be positive. So $S_k \le U_n$.
 \end{fullproof}
+
+\begin{problem}
+Show that the tail of $e^x$ after the term $\tfrac{x^k}{k!}$ is less than $\tfrac{x^{k+1}}{(k+1)!} \cdot \tfrac{1}{1 - x/(k+2)}$ when $0 < x \le 1$.
+\end{problem}
+\begin{solution}
+The tail is $\tfrac{x^{k+1}}{(k+1)!}\bigl(1 + \tfrac{x}{k+2} + \tfrac{x^2}{(k+2)(k+3)} + \cdots\bigr)$, and each ratio of successive terms is at most $\tfrac{x}{k+2}$, so the bracket is less than the geometric sum $\tfrac{1}{1 - x/(k+2)}$.
+\end{solution}
+
+\begin{problem}
+Show that $e$ is irrational. \emph{Hint:} if $e = \tfrac pq$, look at $q!\,(e - S_q)$.
+\end{problem}
+\begin{solution}
+If $e = \tfrac pq$, then $N = q!\,(e - S_q)$ is a whole number, since $q!\,e = (q-1)!\,p$ and $q!\,S_q$ are whole. But $e$ is strictly inside $\ival{S_q}{S_q + \tfrac{1}{q!\,q}}$ (the tail is positive and the bound is strict), so $0 < N < \tfrac1q \le 1$. No whole number lies strictly between $0$ and $1$.
+\end{solution}
 
 \problemgroup{Applications}
 

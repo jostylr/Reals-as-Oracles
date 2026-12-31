@@ -1,6 +1,6 @@
 \chapter{Partial Fractions with Approximate Factors}
 
-In calculus, a fraction of polynomials such as $\tfrac{1}{x^3 - 2x - 5}$ is integrated by breaking it into simple pieces, called \emph{partial fractions}. Textbooks choose examples whose denominators factor nicely. Real problems rarely do. This appendix shows how the approximate factors of Chapter~15 work for a cubic away from its zeros, and how to keep track of the error.
+In calculus, a fraction of polynomials such as $\tfrac{1}{x^3 - 2x - 5}$ is integrated by breaking it into simple pieces, called \emph{partial fractions}. Textbooks choose examples whose denominators factor nicely. Real problems rarely do. This appendix shows how the approximate factors of Chapter~19 work for a cubic away from its zeros, and how to keep track of the error.
 
 \section{The pieces and their integrals}
 
@@ -33,7 +33,7 @@ To see why, write $p(x)=(x-r)q(x)$. Multiply the decomposition by $x-r$ and set 
 
 \section{The cubic}
 
-From Chapter~15, $x^3 - 2x - 5 = (x - r)(x^2 + rx + c)$ with $r \approx 2.0945515$ and $c = r^2 - 2 \approx 2.3871459$, exactly, for the true root $r$. Write
+From Chapter~19, $x^3 - 2x - 5 = (x - r)(x^2 + rx + c)$ with $r \approx 2.0945515$ and $c = r^2 - 2 \approx 2.3871459$, exactly, for the true root $r$. Write
 \[
   \frac{1}{x^3 - 2x - 5} = \frac{A}{x - r} + \frac{Bx + C}{x^2 + rx + c}.
 \]
@@ -50,7 +50,7 @@ Every number in the answer ($r$, $c$, $A$, $k$) is a real number known through i
 
 \section{How good is an approximate factorization?}
 
-In practice we use a fraction $\tilde r$ near $r$ and the exact identity of Chapter~15:
+In practice we use a fraction $\tilde r$ near $r$ and the exact identity of Chapter~19:
 \[
   p(x) = (x - \tilde r)\,\tilde q(x) + p(\tilde r) .
 \]
@@ -91,7 +91,7 @@ A repeated factor needs extra pieces: for $\tfrac{1}{(x - 1)^2(x + 2)}$,
 \]
 and $\tfrac{1}{(x-1)^2}$ integrates to $-\tfrac{1}{x - 1}$, not to a logarithm.
 
-This is where Chapter~15's exact gcd step matters. Suppose rounding turned the double root into two roots $1$ and $1 + \varepsilon$. Then
+This is where Chapter~19's exact gcd step matters. Suppose rounding turned the double root into two roots $1$ and $1 + \varepsilon$. Then
 \[
   \frac{1}{(x - 1)(x - 1 - \varepsilon)} = \frac{1}{\varepsilon}\Bigl(\frac{1}{x - 1 - \varepsilon} - \frac{1}{x - 1}\Bigr):
 \]
@@ -100,7 +100,7 @@ two huge coefficients $\pm\tfrac1\varepsilon$ that nearly cancel. Relative error
 \section{The recipe}
 
 \begin{enumerate}
-\item Identify repeated factors exactly with $\gcd(p, p')$ (Chapter~15); they give powers in the partial fractions.
+\item Identify repeated factors exactly with $\gcd(p, p')$ (Chapter~19); they give powers in the partial fractions.
 \item Trap each real root and divide it out; what remains splits into quadratics with no real roots.
 \item Find each coefficient: the cover-up rule $\tfrac{1}{p'(r)}$ for simple real roots, comparing coefficients for the rest.
 \item Simple factors give logarithms and arctangents as above. Higher powers may also give rational terms. For a repeated quadratic put $D=z^2+k^2$ and $I_j=\int D^{-j}\,dz$. Differentiating $z/D^{j-1}$ gives $2(j-1)k^2 I_j=z/D^{j-1}+(2j-3)I_{j-1}$ for $j>1$. A numerator proportional to $z$ is handled by substitution.

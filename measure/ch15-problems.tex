@@ -3,254 +3,301 @@
 \problemgroup{Warm-up}
 
 \begin{problem}
-Use synthetic division to divide $2x^3 - 3x^2 + 5$ by $x - 1$. What is the value of the polynomial at $1$?
+Use the interval rule of the chapter to find $F(\ival{\tfrac12}{\tfrac34})$ for $f(y) = y - y^3$.
 \end{problem}
 \begin{solution}
-Coefficients $2, -3, 0, 5$ give $2, -1, -1 \mid 4$. So $2x^3 - 3x^2 + 5 = (x - 1)(2x^2 - x - 1) + 4$, and the value at $1$ is $4$.
+$\ival{\tfrac12 - \tfrac{27}{64}}{\tfrac34 - \tfrac18} = \ival{\tfrac{5}{64}}{\tfrac58}$.
 \end{solution}
 
 \begin{problem}
-Show that $3$ is a root of $x^3 - 6x^2 + 11x - 6$ and factor it completely.
+Give an interval rule for $f(y) = y^2 + 1$ on intervals $\ival{a}{b}$ with $0 \le a \le b$. What is its width?
 \end{problem}
 \begin{solution}
-Synthetic division by $x - 3$: $1, -3, 2 \mid 0$. So it is $(x - 3)(x^2 - 3x + 2) = (x - 3)(x - 1)(x - 2)$.
+$\ival{a^2 + 1}{b^2 + 1}$, of width $b^2 - a^2 = (b - a)(b + a)$.
 \end{solution}
 
 \begin{problem}
-Divide $x^4 - 16$ by $x - 2$.
+Continue the bisection for $x^3 + x - 1$ one more step from $\ival{0.625}{0.6875}$.
 \end{problem}
 \begin{solution}
-$1, 0, 0, 0, -16$ gives $1, 2, 4, 8 \mid 0$: $x^4 - 16 = (x - 2)(x^3 + 2x^2 + 4x + 8)$.
+The midpoint $0.65625$ gives $0.65625^3 + 0.65625 - 1 \approx -0.0611 < 0$, so keep $\ival{0.65625}{0.6875}$.
 \end{solution}
 
 \begin{problem}
-Write down the derivatives of $x^4 - 3x + 1$ and $5x^3 - x^2 + 7$.
+Bisect $x^2 - 2$ on $\ival12$ four times.
 \end{problem}
 \begin{solution}
-$4x^3 - 3$ and $15x^2 - 2x$.
+$\ival{1}{1.5}$, $\ival{1.25}{1.5}$, $\ival{1.375}{1.5}$, $\ival{1.375}{1.4375}$.
 \end{solution}
 
 \begin{problem}
-Use Descartes' rule to say how many positive and negative roots $x^3 - 3x + 1$ can have.
+Find the slope of $f(y) = y^2$ between $3$ and $3.1$, and the interval of all slopes between points of $\ival{3}{3.1}$.
 \end{problem}
 \begin{solution}
-Signs $+, -, +$: two or zero positive roots. $p(-x) = -x^3 + 3x + 1$: signs $-, +, +$, one change, exactly one negative root.
+$3 + 3.1 = 6.1$. All slopes $y + z$ lie in $\ival{6}{6.2}$.
 \end{solution}
 
 \begin{problem}
-Find the root bound from the formula for $x^3 - 3x + 1$, and isolate all three roots with sign checks at integers.
+Compute the lower and upper rectangle sums for the area under $y^3$ from $0$ to $1$ with $4$ pieces.
 \end{problem}
 \begin{solution}
-$1 + 3 = 4$, so roots are in $\ival{-4}{4}$. $p(-2) = -1$, $p(-1) = 3$, $p(0) = 1$, $p(1) = -1$, $p(2) = 3$. Roots in $\ival{-2}{-1}$, $\ival{0}{1}$, $\ival{1}{2}$.
+$L_4 = \tfrac14(0 + \tfrac1{64} + \tfrac{8}{64} + \tfrac{27}{64}) = \tfrac{9}{64}$ and $U_4 = \tfrac14(\tfrac1{64} + \tfrac8{64} + \tfrac{27}{64} + 1) = \tfrac{25}{64}$.
 \end{solution}
 
 \begin{problem}
-Narrow the root of $x^3 - 3x + 1$ in $\ival{1}{2}$ to width $0.01$.
+Trap $\sqrt{26}$ using slopes of $\sqrt y$ on $\ival{25}{26}$, as in the chapter's example.
 \end{problem}
 \begin{solution}
-$p(1.5) = -0.125$, so it is in $\ival{1.5}{2}$. Then $p(1.53) \approx -0.0084$ and $p(1.54) \approx 0.0323$: the root is in $\ival{1.53}{1.54}$.
+Slopes are at most $\tfrac1{10}$, so $\sqrt{26} \le 5.1$. The slope between $25$ and $26$ is $\tfrac{1}{\sqrt{26} + 5} > \tfrac{1}{10.1}$. So $\sqrt{26}$ is in $\ival{5 + \tfrac1{10.1}}{5.1} \approx \ival{5.0990}{5.1}$.
 \end{solution}
 
 \begin{problem}
-Why does the sign test fail for $(x - 1)^2$ near $1$?
+Why does a function with a jump, such as $0$ for $y < 1$ and $1$ for $y \ge 1$, have no tight interval rule on $\ival02$?
 \end{problem}
 \begin{solution}
-$(x - 1)^2 \ge 0$ everywhere, so there is no sign change around the root $1$.
+Every interval containing points on both sides of $1$, however narrow, contains values $0$ and $1$, so $F$ of it has width at least $1$.
 \end{solution}
 
 \problemgroup{Practice}
 
 \begin{problem}
-Re-expand $x^3 - 6x^2 + 11x - 6$ at $2$. What does it tell you about the root at $2$?
+Show that the interval rule $\ival{a^2+1}{b^2+1}$ is tight on $\ival{0}{3}$, and give $\delta$ for a tolerance $\varepsilon$.
 \end{problem}
 \begin{solution}
-Repeated synthetic division by $x - 2$ gives $0, -1, 0, 1$: the polynomial is $-(x - 2) + (x - 2)^3$. The constant is $0$ (so $2$ is a root) and the slope there is $-1$ (so it is a simple root, crossing downward).
+Width $(b-a)(b+a) \le 6(b - a)$, so $\delta = \tfrac\varepsilon6$.
 \end{solution}
 
 \begin{problem}
-Re-expand $x^4 - 3x + 1$ at $2$ and deduce that it has no roots above $2$.
+Use bisection to show that $x^3 + x - 1$ has a root in $\ival{0.65}{0.7}$ by checking signs at the ends.
 \end{problem}
 \begin{solution}
-The coefficients are $11, 29, 24, 8, 1$, all positive. For $x > 2$ every term is positive.
+$0.65^3 + 0.65 - 1 = -0.075375$ and $0.7^3 + 0.7 - 1 = 0.043$. Opposite signs, so a root is in $\ival{0.65}{0.7}$.
 \end{solution}
 
 \begin{problem}
-Find $\gcd(p, p')$ for $p(x) = x^4 - 2x^3 + 2x - 1$, and the polynomial with the same roots, each once.
+With $8$ pieces, find the largest upper end of $F(\text{piece})$ for $y - y^3$ on $\ival01$, and the largest value at a cut point.
 \end{problem}
 \begin{solution}
-$p' = 4x^3 - 6x^2 + 2 = 2(x - 1)^2(2x + 1)$. Euclid's algorithm (or the factoring $p = (x - 1)^3(x + 1)$) gives $\gcd = (x - 1)^2$. Then $\tfrac{p}{(x-1)^2} = x^2 - 1$, with roots $1$ and $-1$.
+Upper ends $b - a^3$ on the pieces $\ival{\tfrac{k}{8}}{\tfrac{k+1}{8}}$ are $0.125$, $0.248$, $0.359$, $0.447$, $0.5$, $0.506$, $0.453$, $0.330$ (to three places). The largest is on $\ival{\tfrac58}{\tfrac34}$: $\tfrac34 - \tfrac{125}{512} = \tfrac{259}{512} \approx 0.5059$. The largest cut-point value is $f(\tfrac58) = \tfrac58 - \tfrac{125}{512} = \tfrac{195}{512} \approx 0.3809$. So the largest value is in $\ival{0.3808}{0.5059}$.
 \end{solution}
 
 \begin{problem}
-Take two Newton steps for $x^3 - 3x + 1$ from $x = 0$, and certify an interval of width $0.01$.
+Trap $\sqrt{50}$ using slopes on $\ival{49}{50}$.
 \end{problem}
 \begin{solution}
-$p'(x) = 3x^2 - 3$. From $0$: $0 - \tfrac{1}{-3} = \tfrac13$. Then $p(\tfrac13) = \tfrac{1}{27}$, $p'(\tfrac13) = -\tfrac83$, so $\tfrac13 + \tfrac{1}{72} = \tfrac{25}{72} \approx 0.3472$. Signs: $p(0.34) \approx 0.0193 > 0$ and $p(0.35) \approx -0.0071 < 0$. The root is in $\ival{0.34}{0.35}$.
+Slopes are at most $\tfrac1{14}$, so $\sqrt{50} \le 7 + \tfrac1{14} \approx 7.0714$. The slope is $\tfrac{1}{\sqrt{50} + 7} > \tfrac{1}{14.0715}$, so $\sqrt{50} > 7.07106$. (In fact $7.071068$.)
 \end{solution}
 
 \begin{problem}
-Find the real roots of $x^3 - 3x^2 + x + 1$, given that $1$ is a root.
+Find the slope of $y^3$ between $y$ and $z$, and trap all slopes on $\ival{1}{1.1}$.
 \end{problem}
 \begin{solution}
-Dividing by $x - 1$ gives $x^2 - 2x - 1$, with roots $1 \pm \sqrt2$. So the roots are $1$, $1 + \sqrt2 \approx 2.414$ and $1 - \sqrt2 \approx -0.414$, the last two obtained by shifting $\sqrt2$ and its negative by $1$.
+$\tfrac{z^3 - y^3}{z - y} = y^2 + yz + z^2$, which on $\ival{1}{1.1}$ lies in $\ival{3}{3.63}$.
 \end{solution}
 
 \begin{problem}
-Show that $x^2 - x - 1$ has the golden ratio as a root, and use Newton from $2$ to trap it to four places.
+Trap $\sqrt[3]{28}$ using slopes of $\sqrt[3]{y}$ on $\ival{27}{28}$. \emph{Hint:} $\tfrac{\sqrt[3]z - \sqrt[3]y}{z - y} = \tfrac{1}{u^2 + uv + v^2}$ with $u = \sqrt[3]z$, $v = \sqrt[3]y$.
 \end{problem}
 \begin{solution}
-By Chapter~11, $\varphi^2=\varphi+1$. Newton: $x' = x - \tfrac{x^2 - x - 1}{2x - 1} = \tfrac{x^2 + 1}{2x - 1}$. From $2$: $\tfrac53$, then $\tfrac{34}{21} \approx 1.61905$, then $\tfrac{1597}{987} \approx 1.618034$. Signs: $1.618^2 - 1.618 - 1 < 0 < 1.6181^2 - 1.6181 - 1$. So $\varphi$ is in $\ival{1.618}{1.6181}$. Since $1.61805^2-1.61805-1>0$, the fourth-place rounding is $1.6180$. (The Newton steps jump along the Fibonacci ratios.)
+With $v = 3$ and $u \ge 3$, the slope is at most $\tfrac1{27}$, so $\sqrt[3]{28} \le 3 + \tfrac1{27} \approx 3.0370$. Using $u \le 3.04$, the slope is at least $\tfrac{1}{3.04^2 + 3 \cdot 3.04 + 9} = \tfrac{1}{27.3616}$, so $\sqrt[3]{28} \ge 3.0365$. (In fact $3.03659$.)
 \end{solution}
 
 \begin{problem}
-Approximately factor $2x^2 - 3x - 1$ into linear factors with coefficients to three places.
+Trap the area under $\tfrac1y$ from $1$ to $2$ with $4$ pieces. (The function decreases, so the roles of the ends swap.)
 \end{problem}
 \begin{solution}
-Roots $\tfrac{3 \pm \sqrt{17}}{4}$, about $1.781$ and $-0.281$. So $2x^2 - 3x - 1 \approx 2(x - 1.781)(x + 0.281)$.
+Lower sum uses right ends: $\tfrac14(\tfrac45 + \tfrac46 + \tfrac47 + \tfrac48) \approx 0.6345$. Upper uses left ends: $\tfrac14(1 + \tfrac45 + \tfrac46 + \tfrac47) \approx 0.7595$. The area, which is $\ln 2 \approx 0.6931$, is inside.
 \end{solution}
 
 \begin{problem}
-$x^3 - 2x - 5$ has root $r$ in $\ival{2.09455}{2.09456}$. Show that the quadratic factor $x^2 + rx + (r^2 - 2)$ has no real roots, for every $r$ in that interval.
+How many equal pieces guarantee the area under $y^2$ from $0$ to $1$ to within $0.001$?
 \end{problem}
 \begin{solution}
-The discriminant is $r^2 - 4(r^2 - 2) = 8 - 3r^2$. With $r \ge 2.09455$, $3r^2 \ge 13.16$, so the discriminant is below $-5$.
+$U_n - L_n = \tfrac1n$, so $n = 1000$.
 \end{solution}
 
 \begin{problem}
-Explain why the quotient when dividing $p$ by $x - r$ is $x^2 + rx + (r^2 - 2)$ for $p = x^3 - 2x - 5$.
+Show that for $x \ge 0$ and $h > 0$, the slope of $\tfrac{y^3}{3}$ between $x$ and $x + h$ lies in $\ival{x^2}{(x+h)^2}$.
 \end{problem}
 \begin{solution}
-For a root $r$, synthetic division with $r$: $1$; $0 + r = r$; $-2 + r \cdot r = r^2 - 2$; remainder $-5 + r(r^2 - 2) = p(r) = 0$.
+The slope is $\tfrac{x^2 + x(x+h) + (x+h)^2}{3}$, the average of three numbers each between $x^2$ and $(x+h)^2$.
+\end{solution}
+
+\begin{problem}
+Use the intermediate value theorem to show that $\cos y = y$ has a solution in $\ival01$, given $\cos 0 = 1$ and $\cos 1 \approx 0.5403$.
+\end{problem}
+\begin{solution}
+$f(y) = \cos y - y$ has $f(0) = 1 > 0$ and $f(1) \approx -0.46 < 0$, and cosine has a tight interval rule, since its slopes lie between $-1$ and $1$. So $f$ has a root in $\ival01$.
 \end{solution}
 
 \problemgroup{Challenge}
 
 \begin{problem}
-Prove the root bound: if $M = \max_{0\le i<n} |\tfrac{a_i}{a_n}|$ and $|x| \ge 1 + M$, then $p(x) \ne 0$.
+On $\ival{-1}{1}$, compare $f(y) = y - \tfrac13$ with $f(y) = y + g$, where $g$ is the Goldbach number of Chapter~9. Both have tight interval rules and $f(-1) < 0 < f(1)$. For which does bisection run without trouble?
 \end{problem}
 \begin{solution}
-If $M=0$ then $p(x)=a_nx^n$ and $|x|\ge1$. Otherwise $|x|>1$ and the lower terms have total absolute value at most $M|a_n|(|x|^n-1)/(|x|-1)\le |a_n|(|x|^n-1)<|a_n||x|^n$. In both cases the leading term wins.
+For $y - \tfrac13$, every midpoint is a fraction with a power of two as denominator, never $\tfrac13$, so every sign is decided by exact arithmetic. For $y + g$, the first midpoint is $0$ and $f(0) = g$. Deciding whether $g \le 0$ means settling Goldbach's conjecture, so the plain procedure stalls at its first step. The approximate theorem still works: $f(0)$ is within any $\varepsilon$ of $0$ after a finite check.
 \end{solution}
 
 \begin{problem}
-Show that if every coefficient of the re-expansion at $a$ is positive, the same holds at every $b > a$.
+Branch and bound: for $y - y^3$ on $\ival01$ with $4$ pieces, which pieces can be discarded immediately once $f(\tfrac12) = \tfrac38$ is known?
 \end{problem}
 \begin{solution}
-The re-expansion at $b$ is obtained by substituting $x - a = (x - b) + (b - a)$ and expanding. With $b - a > 0$ and all $c_k > 0$, every resulting coefficient is a sum of positive terms.
+Upper ends: $\ival{0}{\tfrac14}$ gives $\tfrac14 < \tfrac38$, so discard it. The others have upper ends $\tfrac{31}{64}$, $\tfrac58$ and $\tfrac{37}{64}$, all above $\tfrac38$, so keep them.
 \end{solution}
 
 \begin{problem}
-$x^3 - 7x + 7$ has two roots very close together. Use Descartes' rule and sign checks at $1$, $1.5$, $2$ to isolate them, and find the third root.
+For $f(y) = y^2$ on $\ival{0}{1}$, show that $L_n \le U_m$ for all $n$ and $m$.
 \end{problem}
 \begin{solution}
-Signs $+, -, +$: two or zero positive roots. $p(1) = 1$, $p(1.5) = -0.125$, $p(2) = 1$, so one root in $\ival{1}{1.5}$ and one in $\ival{1.5}{2}$ (about $1.357$ and $1.692$). $p(-x)$ has one sign change, so one negative root; $p(-3) = 1$ and $p(-4) = -29$ put it in $\ival{-4}{-3}$ (about $-3.049$). Without the check at $1.5$, the two close roots would be easy to miss.
+Splitting each of the $n$ pieces into $m$ pieces can only raise the lower sum, so $L_n \le L_{nm}$. Similarly $U_{nm} \le U_m$. And $L_{nm} \le U_{nm}$.
 \end{solution}
 
 \begin{problem}
-Prove that a repeated root of $p$ is a root of $p'$. \emph{Hint:} write $p(x) = (x - r)^2 q(x)$ and re-expand at $r$.
+Let $f(y) = 1 - y^2(y - 1)^2 + \varepsilon y$ on $\ival{-\tfrac12}{\tfrac32}$, where $\varepsilon$ is a tiny number whose sign we do not know. Explain why the largest value can be trapped but its location may not be.
 \end{problem}
 \begin{solution}
-In powers of $x - r$, $p$ has no constant or first-power term, since $(x - r)^2$ divides it. So $c_1 = p'(r) = 0$.
+Without the $\varepsilon y$ term there are two humps, at $0$ and $1$, both of height $1$. If $\varepsilon > 0$ the hump near $1$ is taller; if $\varepsilon < 0$, the one near $0$; and for $\varepsilon = 0$ they tie. The \emph{value} of the maximum changes by at most about $|\varepsilon|$, so branch and bound traps it as usual. Its \emph{location} jumps from near $0$ to near $1$ as $\varepsilon$ changes sign, so if the sign of $\varepsilon$ is undecidable (take $\varepsilon = g$ or $-g$ for the Goldbach number), so is the location.
 \end{solution}
 
 \begin{problem}
-Show that Newton's method for $(x - 1)^2$ halves the distance to $1$ at each step before reaching the root.
+Find the area under $y^2$ from $0$ to $2$ by rectangles, using the formula $1^2 + 2^2 + \cdots + k^2 = \tfrac{k(k+1)(2k+1)}{6}$.
 \end{problem}
 \begin{solution}
-$x' = x - \tfrac{(x-1)^2}{2(x-1)} = x - \tfrac{x - 1}{2}$, so $x' - 1 = \tfrac{x - 1}{2}$.
+With $n$ pieces of width $\tfrac2n$, $U_n = \tfrac2n \sum_{k=1}^{n} \tfrac{4k^2}{n^2} = \tfrac{8}{n^3}\cdot\tfrac{n(n+1)(2n+1)}{6}$ and $U_n - L_n = \tfrac2n \cdot 4$. As $n$ grows, $U_n \to \tfrac{16}{6} = \tfrac83$. The area is $\tfrac83$.
+\end{solution}
+
+\problemgroup{Proofs}
+
+\begin{problem}
+Show that the real number $f(x)$ is well defined: if $f$ has a tight interval rule and $x$ is a real number in its domain, the intervals $F(I)$ for \Yes\ intervals $I$ of $x$ all overlap and become arbitrarily narrow.
+\end{problem}
+\begin{solution}
+Two \Yes\ intervals $I$ and $J$ of $x$ overlap (Chapter~7); at a common point $y$, $f(y)$ lies in both $F(I)$ and $F(J)$. Since $x$ has \Yes\ intervals of every positive width and the rule is tight, the $F(I)$ get as narrow as we like.
 \end{solution}
 
 \begin{problem}
-Prove Descartes' rule for quadratics $x^2 + bx + c$ with $c \ne 0$.
+Prove the slope bound fact: if every slope between points of $\ival{a}{b}$ lies in $\ival{m}{M}$, then $f(b) - f(a)$ lies in $\ival{m(b-a)}{M(b-a)}$. Then prove the piecewise version: if $a = t_0 < t_1 < \cdots < t_n = b$ and slopes on $\ival{t_{i-1}}{t_i}$ lie in $\ival{m_i}{M_i}$, then $f(b) - f(a)$ lies in $\ival{\sum m_i(t_i - t_{i-1})}{\sum M_i(t_i - t_{i-1})}$.
 \end{problem}
 \begin{solution}
-If $c < 0$, there is one sign change whatever $b$ is, and the roots have product $c < 0$, so exactly one is positive. If $c > 0$, the product is positive, so real roots have the same sign, which is the sign of their sum $-b$. If $b < 0$ there are two changes and the roots are positive or not real (zero positive roots); if $b > 0$ there are no changes and no positive roots. When $b=0$ and $c>0$, the two nonzero coefficients are positive and there are no real roots.
+The first is the slope between $a$ and $b$ multiplied by $b - a$. For the second, $f(b) - f(a) = \sum \bigl(f(t_i) - f(t_{i-1})\bigr)$, and each term is in $\ival{m_i(t_i - t_{i-1})}{M_i(t_i - t_{i-1})}$ by the first part. Sums of intervals add endpoints.
 \end{solution}
 
 \begin{problem}
-Using the exact identity $p(x) = (x - \tilde r)\tilde q(x) + p(\tilde r)$, bound the relative error in replacing $p(x)$ by $(x - \tilde r)\tilde q(x)$ for $x$ in $\ival{3}{4}$, for the cubic with $\tilde r = 2.094551$.
+Prove that a function whose slopes are all positive on an interval is increasing there, and one whose slopes are all $0$ is constant.
 \end{problem}
 \begin{solution}
-$|p(\tilde r)| < 6 \times 10^{-6}$ and $p(x) \ge p(3) = 16$ on $\ival{3}{4}$ ($p$ increases there). So the relative error is below $4 \times 10^{-7}$.
+If $y < z$, the slope between them is positive, so $f(z) - f(y) = \text{slope} \times (z - y) > 0$. If all slopes are $0$, the same calculation gives $f(z) = f(y)$.
 \end{solution}
 
 \begin{problem}
-For $x^4 - 3x + 1$, use the two real roots to find the quadratic factor with those roots, then divide to get the other factor. Check by multiplying.
+Prove the intermediate value theorem as sketched in the chapter, including why $F(I_n)$ contains $0$.
 \end{problem}
 \begin{solution}
-Using the nine-place brackets in the chapter, the exact sum $s$ and product $t$ round to $1.645153$ and $0.441495$. Multiply $(x^2-sx+t)(x^2+sx+c)$ and compare coefficients. We need $c=s^2-t=1/t$. Using the unrounded bounds gives $c\approx2.265033$. With the three displayed rounded coefficients, the coefficients of $x^2,x,1$ are within $0.000003$ of $0,-3,1$ respectively. Taking the reciprocal after rounding $t$ loses digits.
+See the full proof below.
+\end{solution}
+\begin{fullproof}{The intermediate value theorem by bisection}
+Let $I_0 = \ival{a}{b}$. Given $I_n = \ival{a_n}{b_n}$ with $f(a_n) \le 0 \le f(b_n)$, let $m$ be its midpoint and set $I_{n+1} = \ival{m}{b_n}$ if $f(m) \le 0$, otherwise $\ival{a_n}{m}$. The invariant is kept, and $I_{n+1}$ lies inside $I_n$ with half the width. Nested intervals whose widths go to zero all overlap, so by Chapter~7 they define a real number $c$, and every $I_n$ is a \Yes\ interval of $c$.
+
+Since $f(a_n)$ and $f(b_n)$ lie in $F(I_n)$ and an interval containing a number $\le 0$ and a number $\ge 0$ contains $0$, every $F(I_n)$ contains $0$. Now take any \Yes\ interval $J$ of $f(c)$, with $f(c)$ strictly inside. By tightness, $F(I)$ lies inside $J$ for all short enough \Yes\ intervals $I$ of $c$, in particular for $I_n$ with $n$ large, so $0$ is in $J$. A real number all of whose intervals (with it strictly inside) contain $0$ is $0$: otherwise some \Yes\ interval would miss $0$ (Chapter~9). So $f(c) = 0$.
+\end{fullproof}
+
+\begin{problem}
+Prove that a function with a tight interval rule on $\ival{a}{b}$ is bounded there.
+\end{problem}
+\begin{solution}
+Take $\varepsilon = 1$ and its $\delta$. Cut $\ival{a}{b}$ into finitely many pieces of width less than $\delta$. Each $F(\text{piece})$ is an interval of width less than $1$; the largest of their finitely many upper ends bounds every value of $f$.
+\end{solution}
+
+\begin{problem}
+Prove that for an increasing $f$ on $\ival{a}{b}$, $U_n - L_n = \tfrac{b - a}{n}\bigl(f(b) - f(a)\bigr)$ with $n$ equal pieces.
+\end{problem}
+\begin{solution}
+With $t_k = a + k\tfrac{b - a}{n}$, $L_n = \tfrac{b-a}{n}\sum_{k=0}^{n-1} f(t_k)$ and $U_n = \tfrac{b-a}{n}\sum_{k=1}^{n} f(t_k)$. The difference keeps only $f(t_n) - f(t_0)$.
+\end{solution}
+
+\begin{problem}
+Prove that the area function $A(x)$ under $y^2$ from $0$ to $x$ equals $\tfrac{x^3}{3}$ for every fraction $x > 0$.
+\end{problem}
+\begin{solution}
+Let $D(x) = A(x) - \tfrac{x^3}{3}$. Over a step from $t$ to $t + h$ both $A$ and $\tfrac{y^3}{3}$ change by amounts in $\ival{t^2 h}{(t+h)^2 h}$, so $D$ changes by at most $\bigl((t+h)^2 - t^2\bigr)h$. Cutting $\ival0x$ into $n$ equal steps, the total change of $D$ is at most $\sum \bigl(t_{k+1}^2 - t_k^2\bigr)\tfrac xn = \tfrac{x^3}{n}$, by telescoping. Since $D(0) = 0$ and this holds for every $n$, $D(x) = 0$.
+\end{solution}
+
+\begin{problem}
+Prove that if slopes of $f$ on $\ival{x - h}{x + h}$ lie in intervals that shrink to a single real number $d$ as $h \to 0$, then the slope intervals determine $d$ as a real number in the sense of Chapter~7.
+\end{problem}
+\begin{solution}
+For $h' < h$ the slope interval on the smaller interval lies inside the one for the larger, since its slopes are among the larger set. So the slope intervals are nested; they shrink to zero width by assumption, and nested intervals that shrink define a real number.
 \end{solution}
 
 \problemgroup{Applications}
 
 \begin{problem}
-A box is made from a $20 \times 30$~cm sheet by cutting squares of side $x$ from the corners. For which $x$ is the volume $x(20 - 2x)(30 - 2x)$ equal to $1000$~cm$^3$? Trap both answers to $0.01$~cm.
+A car's speedometer shows between $50$ and $60$ km/h over a $12$-minute stretch. Trap the distance travelled.
 \end{problem}
 \begin{solution}
-$4x^3 - 100x^2 + 600x - 1000 = 0$, or $x^3 - 25x^2 + 150x - 250 = 0$, with $0 < x < 10$. Trying whole numbers, $x = 5$ is a root ($125 - 625 + 750 - 250 = 0$). Dividing by $x - 5$ leaves $x^2 - 20x + 50$, with roots $10 \pm 5\sqrt2$. Only $10 - 5\sqrt2$ is in range, and $\sqrt2$ in $\ival{1.414}{1.4143}$ puts it in $\ival{2.9285}{2.93}$. So $x = 5$~cm or $x \approx 2.93$~cm.
+The slope of distance is the speed, in $\ival{50}{60}$, over $0.2$ hours: distance in $\ival{10}{12}$~km.
 \end{solution}
 
 \begin{problem}
-An investment of $\$1000$ returns $\$400$ at the end of each of three years. The yearly return $i$ satisfies $1000(1 + i)^3 = 400\bigl((1 + i)^2 + (1 + i) + 1\bigr)$. Trap $i$.
+A tank fills at a rate that increases from $2$ to $5$ litres per minute over $10$ minutes. Trap the volume added.
 \end{problem}
 \begin{solution}
-With $y = 1 + i$: $10y^3 - 4y^2 - 4y - 4 = 0$. Descartes: one positive root. Signs: $y = 1.09$ gives about $-0.16$ and $y = 1.10$ gives $0.07$; Newton gives $y \approx 1.0970$. The signs trap $i$ between $9\%$ and $10\%$, with estimate $9.7\%$.
+Between $2 \times 10 = 20$ and $5 \times 10 = 50$ litres. With two $5$-minute pieces and the rate known to be between $2$ and $3.5$, then $3.5$ and $5$: between $27.5$ and $42.5$ litres.
 \end{solution}
 
 \begin{problem}
-A ball thrown upward at $20$~m/s from $1.5$~m has height $1.5 + 20t - 4.9t^2$. When does it land? Trap the time.
+A thermometer reads $18.0^\circ$C at 6 am and $26.0^\circ$C at noon. Show that at some moment it read exactly $21.7^\circ$C, assuming temperature changes continuously.
 \end{problem}
 \begin{solution}
-$4.9t^2 - 20t - 1.5 = 0$; the positive root is $\tfrac{20 + \sqrt{400 + 29.4}}{9.8}$, in $\ival{4.155}{4.156}$~s.
+$T(t) - 21.7$ is negative at 6 am and positive at noon; by the intermediate value theorem it is zero at some time between.
 \end{solution}
 
 \begin{problem}
-A spherical tank of radius $1$~m is filled to depth $h$, holding $\tfrac{\pi h^2(3 - h)}{3}$. For which depth is it a quarter full? This gives $h^2(3 - h) = 1$, or $h^3 - 3h^2 + 1 = 0$. Find $h$.
+A hiker climbs a mountain from 8 am to 4 pm one day and descends by the same path from 8 am to 4 pm the next. Show some spot on the path is passed at the same time of day on both days.
 \end{problem}
 \begin{solution}
-Roots of $h^3 - 3h^2 + 1$ in $\ival{0}{2}$: $p(0.6) = 0.136$, $p(0.7) = -0.127$. The derivative $3h(h-2)$ is negative inside this physical range, so the answer is unique. Newton gives $h \approx 0.6527$~m.
+Let $f(t)$ be the height on day one minus the height on day two at time $t$. At 8 am it is negative (bottom minus top), at 4 pm positive. It crosses zero, and since heights match along one path, positions match.
 \end{solution}
 
 \begin{problem}
-In a chemistry equilibrium problem, the concentration $x$ satisfies $x^2 = 1.8 \times 10^{-5}(0.1 - x)$. Find $x$ and explain why the usual shortcut $x^2 \approx 1.8 \times 10^{-6}$ works.
+A bridge's deflection under load, $D(w)$, has slope between $0.02$ and $0.025$ cm per tonne for loads up to $40$ tonnes. If $D(0) = 0$, what is the most the deflection can be at $40$ tonnes?
 \end{problem}
 \begin{solution}
-$x^2 + 1.8 \times 10^{-5}x - 1.8 \times 10^{-6} = 0$, positive root about $0.0013327$. The shortcut gives $\sqrt{1.8 \times 10^{-6}} \approx 0.0013416$, within $1\%$, because $x$ is small compared with $0.1$.
+$D(40)$ is in $\ival{0.8}{1}$~cm. At most $1$~cm.
 \end{solution}
 
 \begin{problem}
-A beam's deflection is $y = \tfrac{w}{24EI}(x^4 - 2Lx^3 + L^3x)$. For $L = 1$, find where the slope is zero by solving $4x^3 - 6x^2 + 1 = 0$ in $\ival{0}{1}$.
+Estimate the area of a field bounded by a straight road and a curved stream, measured as distances from the road every $10$~m along $40$~m: $0, 12, 18, 21, 22$~m, with distance increasing.
 \end{problem}
 \begin{solution}
-$x = \tfrac12$ is a root ($\tfrac12 - \tfrac32 + 1 = 0$): the middle, by symmetry. The other roots, $\tfrac{1 \pm \sqrt3}{2}$, are outside $\ival{0}{1}$.
+Lower sum $10(0 + 12 + 18 + 21) = 510$~m$^2$, upper $10(12 + 18 + 21 + 22) = 730$~m$^2$. The area is in $\ival{510}{730}$; the average, $620$, is the trapezoid estimate.
 \end{solution}
 
 \begin{problem}
-An engineer's control system is stable when all roots of $s^3 + 3s^2 + 3s + k$ have negative real parts. For $k = 1$, find the roots.
+A rocket's mass decreases as it burns fuel, so its acceleration increases from $20$ to $35$ m/s$^2$ during a $60$-second burn. Trap its gain in speed.
 \end{problem}
 \begin{solution}
-$s^3 + 3s^2 + 3s + 1 = (s + 1)^3$: a triple root at $-1$. The gcd step finds it: $\gcd(p, p') = (s + 1)^2$.
+Between $1200$ and $2100$ m/s. With finer pieces of the acceleration record, the interval narrows.
 \end{solution}
 
 \begin{problem}
-A designer wants a rectangle with area $10$ and perimeter $14$. Find its sides.
+A company's profit as a function of price is continuous, negative at $\$2$ and positive at $\$5$. What can be said about the break-even price?
 \end{problem}
 \begin{solution}
-Sides are roots of $x^2 - 7x + 10 = (x - 2)(x - 5)$: $2$ and $5$.
+There is a break-even price in $\ival{2}{5}$; bisection with profit calculations at $\$3.50$, and so on, narrows it.
 \end{solution}
 
 \begin{problem}
-In the population model $x_{\text{next}} = 2.5\,x(1 - x)$, a steady state satisfies $x = 2.5\,x(1 - x)$. Find the steady states.
+A drug concentration curve is measured every hour: $0, 4.1, 6.0, 5.2, 3.9$~mg/L. The total exposure is the area under the curve. Why can't the rectangle method trap it from these data alone, and what extra information would let it?
 \end{problem}
 \begin{solution}
-$x = 0$, or dividing by $x$, $1 = 2.5(1 - x)$, so $x = 0.6$. (A quadratic with a known root $0$: divide it out first.)
+The curve rises then falls, and between measurements it could do anything. A bound on its slope, say at most $5$~mg/L per hour in size, gives a height range on each hour and so an interval for the area.
 \end{solution}
 
-\problemgroup{Further exploration}
-
 \begin{problem}
-Use Sturm's rule from the toolkit to count the roots of $f(x)=x^3-3x+1$ in $(-2,2)$ and in $(0,2)$. Why is it safe to replace each negative remainder by a positive multiple of itself?
+Banks compute daily interest on a balance that changes during the day. Explain using rectangle sums why the bank's ``average daily balance'' method traps the continuous-time interest.
 \end{problem}
 \begin{solution}
-Divide by $3x^2-3$. The remainder is $-2x+1$, so take $2x-1$ next. Dividing $3x^2-3$ by $2x-1$ leaves $-9/4$, so finish with $9/4$. The signs at $-2,0,2$ are respectively $(-,+,-,+)$, $(+,-,-,+)$ and $(+,+,+,+)$. Thus the counts are $3-0=3$ and $2-0=2$. Positive rescaling preserves each sign. Scaling the dividend scales its remainder the same way and scaling the divisor leaves the remainder unchanged, so later signs are preserved too.
+Interest is the area under the balance curve times the rate. Taking each day's lowest and highest balance gives lower and upper rectangle sums; the bank's end-of-day balance is one of the heights in each day's range, so its sum lies between them.
 \end{solution}

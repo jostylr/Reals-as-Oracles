@@ -68,13 +68,6 @@ It is in $\ival{1.41}{1.42}$, since it is in $\ival{1.40}{1.43}$ with at least $
 \end{solution}
 
 \begin{problem}
-Show that two \Yes\ intervals of a coarse oracle with resolution $\eta$ overlap by at least $2\eta$.
-\end{problem}
-\begin{solution}
-The quantity $q$ is at least $\eta$ inside each, so $\ival{q - \eta}{q + \eta}$ lies inside both. Its width is $2\eta$.
-\end{solution}
-
-\begin{problem}
 A sequence of instruments has resolutions $0.1, 0.01, 0.001, \ldots$, and each gives a \Yes\ interval of width $4$ times its resolution, all overlapping. Explain why this defines a real number.
 \end{problem}
 \begin{solution}
@@ -133,13 +126,6 @@ Test $a+\eta\le\sqrt2\le b-\eta$ for \Yes, and $\sqrt2\le a-\eta$ or $\sqrt2\ge 
 \end{solution}
 
 \begin{problem}
-Two quantities $q < q'$ differ by less than $2\eta$. Show that no question is answered \Yes\ for one and \No\ for the other by a coarse oracle with resolution $\eta$.
-\end{problem}
-\begin{solution}
-Suppose $\ival{a}{b}$ (with $a < b$) is \Yes\ for $q$, so $a + \eta \le q \le b - \eta$. A \No\ for $q'$ needs $q' \ge b + \eta$ or $q' \le a - \eta$. The second is impossible since $q' > q$. The first gives $q' - q \ge (b + \eta) - (b - \eta) = 2\eta$, contradicting the assumption. The same argument works with the roles of $q$ and $q'$ swapped.
-\end{solution}
-
-\begin{problem}
 Relative precision $p$ and absolute width $w$ are related by $w = p \times |q|$. For which quantities is the absolute width more meaningful, and for which the relative one?
 \end{problem}
 \begin{solution}
@@ -172,6 +158,22 @@ Is the claim ``this rod is exactly $1$~m long'' ever decidable by measurement? W
 \end{problem}
 \begin{solution}
 A single positive-width bracket can rule equality out if it misses $1$. If it contains $1$, it cannot certify equality by itself. A tolerance band can be certified by containment or refuted by disjointness. A bracket straddling a boundary leaves even that question open.
+\end{solution}
+
+\problemgroup{Proofs}
+
+\begin{problem}
+Show that two \Yes\ intervals of a coarse oracle with resolution $\eta$ overlap by at least $2\eta$.
+\end{problem}
+\begin{solution}
+The quantity $q$ is at least $\eta$ inside each, so $\ival{q - \eta}{q + \eta}$ lies inside both. Its width is $2\eta$.
+\end{solution}
+
+\begin{problem}
+Two quantities $q < q'$ differ by less than $2\eta$. Show that no question is answered \Yes\ for one and \No\ for the other by a coarse oracle with resolution $\eta$.
+\end{problem}
+\begin{solution}
+Suppose $\ival{a}{b}$ (with $a < b$) is \Yes\ for $q$, so $a + \eta \le q \le b - \eta$. A \No\ for $q'$ needs $q' \ge b + \eta$ or $q' \le a - \eta$. The second is impossible since $q' > q$. The first gives $q' - q \ge (b + \eta) - (b - \eta) = 2\eta$, contradicting the assumption. The same argument works with the roles of $q$ and $q'$ swapped.
 \end{solution}
 
 \problemgroup{Applications}

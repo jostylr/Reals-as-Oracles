@@ -75,13 +75,6 @@ $L$ is the fractions below $\tfrac12$, $U$ those above, and $\tfrac12$ is in nei
 \end{solution}
 
 \begin{problem}
-Show that the chapter's rule ``$q$ is in $L$ exactly when some \Yes\ interval lies entirely above $q$'' gives $L = \{q : q < \sqrt2\}$ for the $\sqrt2$ oracle.
-\end{problem}
-\begin{solution}
-If a \Yes\ interval $\ival{a}{b}$ has $q < a$, then $q < a \le \sqrt2$. If $q < \sqrt2$, bisection produces \Yes\ intervals of width less than $\sqrt2 - q$ (in fact less than any fraction below it), and such an interval lies above $q$.
-\end{solution}
-
-\begin{problem}
 Give a Cauchy sequence with a rate for $\sqrt2$ using Newton's method (Chapter~6), and state the rate.
 \end{problem}
 \begin{solution}
@@ -93,13 +86,6 @@ Translate ``the sum of $\tfrac{1}{k^2}$ converges'' into a prover's strategy for
 \end{problem}
 \begin{solution}
 Given $\varepsilon$, choose $N > \tfrac1\varepsilon$. The tail after $N$ is less than $\tfrac1N < \varepsilon$, so every partial sum from $S_N$ on is within $\varepsilon$ of the sum.
-\end{solution}
-
-\begin{problem}
-Show that $x_n = (-1)^n$ has no limit by giving the skeptic a winning $\varepsilon$.
-\end{problem}
-\begin{solution}
-$\varepsilon = \tfrac12$. Consecutive terms differ by $2$, so no number is within $\tfrac12$ of both, and there is no $N$ after which all terms are within $\tfrac12$ of a single $L$.
 \end{solution}
 
 \begin{problem}
@@ -117,13 +103,6 @@ Take $\ival{1/2-1/n}{1/2+1/n}$ for $n>2$. Each bracket includes points rounding 
 \end{solution}
 
 \begin{problem}
-Two nested-interval lists for $\sqrt2$ come from bisection and from mediants. Show that every interval of one overlaps every interval of the other.
-\end{problem}
-\begin{solution}
-Each contains $\sqrt2$, so any two share at least that point. (Without naming $\sqrt2$: each bisection interval and each mediant interval passes the direct test, so each has $p^2 \le 2 \le q^2$; if two such intervals were disjoint, one would be entirely below the other, giving $q^2 < p'^2$ with $q^2 \ge 2 \ge p'^2$, impossible.)
-\end{solution}
-
-\begin{problem}
 Explain why the rate matters: give two Cauchy sequences whose first million terms are equal but whose limits differ.
 \end{problem}
 \begin{solution}
@@ -131,32 +110,6 @@ $x_n = 0$ for all $n$; $y_n = 0$ for $n \le 10^6$ and $y_n = 1$ after. Both are 
 \end{solution}
 
 \problemgroup{Challenge}
-
-\begin{problem}
-Prove that if $x_n \to L$ and $y_n \to M$ (with rates), then $x_n + y_n \to L + M$, and give a rate.
-\end{problem}
-\begin{solution}
-Given $\varepsilon$, choose $N_1$ for $x$ with $\tfrac\varepsilon2$ and $N_2$ for $y$ with $\tfrac\varepsilon2$. For $n \ge \max(N_1, N_2)$, $|x_n + y_n - L - M| \le |x_n - L| + |y_n - M| < \varepsilon$. In the chapter's Cauchy convention use $N(k)=\max(N_x(2k),N_y(2k))$. The two differences are then at most $1/(2k)$ each.
-\end{solution}
-
-\begin{problem}
-Prove that a sequence cannot have two different limits.
-\end{problem}
-\begin{solution}
-If $L < M$ are both limits, take $\varepsilon = \tfrac{M - L}{2}$. Eventually every term is within $\varepsilon$ of both, but the intervals $\ival{L - \varepsilon}{L + \varepsilon}$ and $\ival{M - \varepsilon}{M + \varepsilon}$ meet only at their shared endpoint, and the strict inequalities exclude it.
-\end{solution}
-
-\begin{problem}
-Show that the cut and oracle translations are inverse: starting from an oracle, building the cut, and building an oracle from that cut gives back the same \Yes\ answers.
-\end{problem}
-\begin{solution}
-See the full proof below.
-\end{solution}
-\begin{fullproof}{Cuts and oracles match}
-Let $x$ be the number of the oracle. By the Practice problem for $\sqrt2$ (whose argument works for any oracle), $L = \{q : q < x\}$ and $U = \{q : q > x\}$, where ``$q < x$'' means some \Yes\ interval lies above $q$. The oracle built from the cut says $\ival{a}{b}$ (with $a \le b$) is \Yes\ when $a \notin U$ and $b \notin L$, that is, when no \Yes\ interval lies below $a$ and none lies above $b$. If the original oracle says \Yes\ to $\ival{a}{b}$, then every \Yes\ interval overlaps $\ival{a}{b}$ (Chapter~7), so none lies entirely below $a$ or above $b$. Conversely, if the original oracle says \No\ to $\ival{a}{b}$, bisect a \Yes\ interval until a \Yes\ interval is found that misses $\ival{a}{b}$ (the proof of separation of disagreeing oracles in Chapter~7 gives a disjoint bracket for this very query, so sufficiently narrow brackets also miss it); it lies entirely below $a$ or entirely above $b$, so the new oracle also says \No.
-
-In the reverse direction choose a lower endpoint in $L$ and an upper one in $U$. Bisect repeatedly, moving a tested fraction to its own side. If a midpoint belongs to neither side, use that singleton forever. The shrinking brackets give an oracle by Chapter~7. Given $q\in L$, choose $q'\in L$ above it. Every upper endpoint is above $q'$, so eventually the whole bracket is above $q$. Conversely if $q\notin L$, every lower endpoint is at most $q$, so no passing interval can lie strictly above $q$ (it must meet every bracket). Likewise for $U$. This recovers both strict sides, hence also the cut's original interval answers by the first direction.
-\end{fullproof}
 
 \begin{problem}
 Suppose a Cauchy sequence with a known rate stays in an interval on which $f$ has a supplied uniform modulus $\delta(\varepsilon)>0$. Give a rate for its image.
@@ -184,6 +137,55 @@ Given a refinement procedure and the promise that $x$ is no terminating decimal,
 \end{problem}
 \begin{solution}
 To get each digit, request finer brackets for the absolute value until a \Yes\ interval lies between two consecutive cut points $\tfrac{m}{10^k}$ and $\tfrac{m+1}{10^k}$. Since $x$ is not a cut point, it is strictly between two, and narrow enough intervals eventually fit. But if $x$ is very close to a cut point, the narrowing needed is very fine, and there is no uniform precision bound depending only on $k$. Recover the sign separately by narrowing until zero is excluded.
+\end{solution}
+
+\problemgroup{Proofs}
+
+\begin{problem}
+Two nested-interval lists for $\sqrt2$ come from bisection and from mediants. Show that every interval of one overlaps every interval of the other.
+\end{problem}
+\begin{solution}
+Each contains $\sqrt2$, so any two share at least that point. (Without naming $\sqrt2$: each bisection interval and each mediant interval passes the direct test, so each has $p^2 \le 2 \le q^2$; if two such intervals were disjoint, one would be entirely below the other, giving $q^2 < p'^2$ with $q^2 \ge 2 \ge p'^2$, impossible.)
+\end{solution}
+
+\begin{problem}
+Show that the chapter's rule ``$q$ is in $L$ exactly when some \Yes\ interval lies entirely above $q$'' gives $L = \{q : q < \sqrt2\}$ for the $\sqrt2$ oracle.
+\end{problem}
+\begin{solution}
+If a \Yes\ interval $\ival{a}{b}$ has $q < a$, then $q < a \le \sqrt2$. If $q < \sqrt2$, bisection produces \Yes\ intervals of width less than $\sqrt2 - q$ (in fact less than any fraction below it), and such an interval lies above $q$.
+\end{solution}
+
+\begin{problem}
+Show that the cut and oracle translations are inverse: starting from an oracle, building the cut, and building an oracle from that cut gives back the same \Yes\ answers.
+\end{problem}
+\begin{solution}
+See the full proof below.
+\end{solution}
+\begin{fullproof}{Cuts and oracles match}
+Let $x$ be the number of the oracle. By the Practice problem for $\sqrt2$ (whose argument works for any oracle), $L = \{q : q < x\}$ and $U = \{q : q > x\}$, where ``$q < x$'' means some \Yes\ interval lies above $q$. The oracle built from the cut says $\ival{a}{b}$ (with $a \le b$) is \Yes\ when $a \notin U$ and $b \notin L$, that is, when no \Yes\ interval lies below $a$ and none lies above $b$. If the original oracle says \Yes\ to $\ival{a}{b}$, then every \Yes\ interval overlaps $\ival{a}{b}$ (Chapter~7), so none lies entirely below $a$ or above $b$. Conversely, if the original oracle says \No\ to $\ival{a}{b}$, bisect a \Yes\ interval until a \Yes\ interval is found that misses $\ival{a}{b}$ (the proof of separation of disagreeing oracles in Chapter~7 gives a disjoint bracket for this very query, so sufficiently narrow brackets also miss it); it lies entirely below $a$ or entirely above $b$, so the new oracle also says \No.
+
+In the reverse direction choose a lower endpoint in $L$ and an upper one in $U$. Bisect repeatedly, moving a tested fraction to its own side. If a midpoint belongs to neither side, use that singleton forever. The shrinking brackets give an oracle by Chapter~7. Given $q\in L$, choose $q'\in L$ above it. Every upper endpoint is above $q'$, so eventually the whole bracket is above $q$. Conversely if $q\notin L$, every lower endpoint is at most $q$, so no passing interval can lie strictly above $q$ (it must meet every bracket). Likewise for $U$. This recovers both strict sides, hence also the cut's original interval answers by the first direction.
+\end{fullproof}
+
+\begin{problem}
+Show that $x_n = (-1)^n$ has no limit by giving the skeptic a winning $\varepsilon$.
+\end{problem}
+\begin{solution}
+$\varepsilon = \tfrac12$. Consecutive terms differ by $2$, so no number is within $\tfrac12$ of both, and there is no $N$ after which all terms are within $\tfrac12$ of a single $L$.
+\end{solution}
+
+\begin{problem}
+Prove that a sequence cannot have two different limits.
+\end{problem}
+\begin{solution}
+If $L < M$ are both limits, take $\varepsilon = \tfrac{M - L}{2}$. Eventually every term is within $\varepsilon$ of both, but the intervals $\ival{L - \varepsilon}{L + \varepsilon}$ and $\ival{M - \varepsilon}{M + \varepsilon}$ meet only at their shared endpoint, and the strict inequalities exclude it.
+\end{solution}
+
+\begin{problem}
+Prove that if $x_n \to L$ and $y_n \to M$ (with rates), then $x_n + y_n \to L + M$, and give a rate.
+\end{problem}
+\begin{solution}
+Given $\varepsilon$, choose $N_1$ for $x$ with $\tfrac\varepsilon2$ and $N_2$ for $y$ with $\tfrac\varepsilon2$. For $n \ge \max(N_1, N_2)$, $|x_n + y_n - L - M| \le |x_n - L| + |y_n - M| < \varepsilon$. In the chapter's Cauchy convention use $N(k)=\max(N_x(2k),N_y(2k))$. The two differences are then at most $1/(2k)$ each.
 \end{solution}
 
 \problemgroup{Applications}

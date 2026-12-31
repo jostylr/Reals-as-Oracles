@@ -73,7 +73,7 @@ Lengths built with a straightedge and compass from a unit length are called \emp
 A regular octagon inscribed in a circle of radius $1$ has side $s = \sqrt{2 - \sqrt2}$. For this and the other positive lengths, order the endpoints, reject if $q<0$, and replace $p$ by $\max(p,0)$. An oracle for $s$: for $0 \le p \le q$, answer \Yes\ when $p^2 \le 2 - \sqrt2 \le q^2$, that is, when $2 - q^2 \le \sqrt2 \le 2 - p^2$. The last condition is a question about $\sqrt2$, answered by the full sign and square test in Problem~\ref{p:sqrt2-full-test}. Is $\sqrt2$ in $\ival{2 - q^2}{2 - p^2}$? For $\ival{0.76}{0.77}$: $2 - 0.77^2 = 1.4071$ and $2 - 0.76^2 = 1.4224$, and $\sqrt2$ is in $\ival{1.4071}{1.4224}$. So $s$ is in $\ival{0.76}{0.77}$.
 \end{example}
 
-For general constructions the algebra can be harder. Coordinates obtained by intersecting lines and circles solve linear or quadratic equations over earlier coordinates. Starting from fractions, this gives algebraic numbers, so the polynomial method of Chapter~15 applies once a polynomial and a bracket isolating the desired root are known.
+For general constructions the algebra can be harder. Coordinates obtained by intersecting lines and circles solve linear or quadratic equations over earlier coordinates. Starting from fractions, this gives algebraic numbers, so the polynomial method of Chapter~19 applies once a polynomial and a bracket isolating the desired root are known.
 
 \section{The golden ratio in the pentagon}
 
@@ -97,9 +97,9 @@ The octagon example shows how to turn a question about a nested root into a ques
 
 Test the outside hexagon bounds by squaring. Evaluate the next harmonic mean using a bracket for the outside perimeter.
 \begin{rix}
-R\textasciigrave{}3.4641\textasciicircum{}2 - 12\textasciigrave{} & -0.00001119 \\
-R\textasciigrave{}3.4642\textasciicircum{}2 - 12\textasciigrave{} & 0.00068164 \\
-R\textasciigrave{}6 * 3.4641:3.4642 / 6.4641:6.4642\textasciigrave{} & 103923/32321:69284/21547
+3.4641\textasciicircum{}2 - 12 & -0.00001119 \\
+3.4642\textasciicircum{}2 - 12 & 0.00068164 \\
+6 * 3.4641:3.4642 / 6.4641:6.4642 & 103923/32321:69284/21547
 \end{rix}
 
 \input{ch11-problems}

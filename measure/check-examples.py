@@ -1,4 +1,4 @@
-"""Replay the book's RatCalc examples and check outward rounding in its tables."""
+"""Replay the book's RiX examples and check outward rounding in its tables."""
 from fractions import Fraction as Q
 from math import factorial, isqrt
 from pathlib import Path
@@ -19,23 +19,22 @@ def examples():
             for name, literal in [(r"\textasciigrave{}", "`"), (r"\textasciitilde{}", "~"),
                                   (r"\textasciicircum{}", "^"), (r"\#", "#")]:
                 entry = entry.replace(name, literal)
-            # Only send arithmetic expressions, never JavaScript from arbitrary prose.
-            assert re.fullmatch(r"R`[0-9 #.+*:/^~()\-]+`", entry), entry
+            # Only send arithmetic expressions, never code from arbitrary prose.
+            assert re.fullmatch(r"[0-9 #.+*:/^~()\-]+", entry), entry
             yield path.name, entry, result
 
 
-def replay(calc):
+def replay(rix):
     rows = list(examples())
     data = "".join(entry + "\n" for _, entry, _ in rows)
-    actual = subprocess.run(["bun", str(calc)], text=True, input=data,
+    actual = subprocess.run(["bun", str(HERE / "rix-replay.mjs"), str(rix)], text=True, input=data,
                             stdout=subprocess.PIPE, check=True).stdout.splitlines()
-    assert len(rows) == len(actual) and len({r[0] for r in rows}) == 15
+    assert len(rows) == len(actual)
     for (path, entry, want), got in zip(rows, actual):
-        # The calculator can append a decimal display or an enclosure.
-        exact = got.split(" = ")[0].split(" ⊆ ")[0]
+        exact = got
         assert list(map(Q, exact.split(":"))) == list(map(Q, want.split(":"))), (
             path, entry, want, got)
-    print(f"{len(rows)} exact examples across 15 chapters agree with RatCalc.")
+    print(f"{len(rows)} exact examples across {len({r[0] for r in rows})} chapters agree with RiX.")
 
 
 def root_bounds(q):
@@ -71,4 +70,4 @@ def check_tables():
 
 if __name__ == "__main__":
     check_tables()
-    replay(Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[1]/"apps/calc/index.js")
+    replay(Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[1]/"rix")

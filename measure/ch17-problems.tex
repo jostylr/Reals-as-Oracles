@@ -1,0 +1,284 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+Write $\ival{2.3}{2.9}$ as a sweep: a center and a radius.
+\end{problem}
+\begin{solution}
+Center $2.6$, radius $0.3$.
+\end{solution}
+
+\begin{problem}
+Is the old point $(\tfrac35, \tfrac45)$ within $1$ of the origin? Within $\tfrac{99}{100}$?
+\end{problem}
+\begin{solution}
+$\tfrac{9}{25} + \tfrac{16}{25} = 1$, so its distance is exactly $1$: within $1$, \Yes; within $\tfrac{99}{100}$, \No.
+\end{solution}
+
+\begin{problem}
+Does the sweep $((0.5, 0.8), 0.07)$ reach the corner $T = (\tfrac12, \tfrac{\sqrt3}{2})$? Use $\tfrac{\sqrt3}{2}$ in $\ival{0.8660}{0.8661}$.
+\end{problem}
+\begin{solution}
+The distance is $\tfrac{\sqrt3}2 - 0.8$, in $\ival{0.066}{0.0661}$, which is less than $0.07$. \Yes.
+\end{solution}
+
+\begin{problem}
+Find the city-block and chessboard distances from $(0,0)$ to $(3, -4)$, and compare with the ordinary distance.
+\end{problem}
+\begin{solution}
+City block $3 + 4 = 7$; chessboard $\max(3, 4) = 4$; ordinary $5$. The ordinary distance is between the other two.
+\end{solution}
+
+\begin{problem}
+Find the word distance (single-letter changes, same length) from ``cold'' to ``warm''.
+\end{problem}
+\begin{solution}
+All four letters differ, so $4$. (A famous puzzle goes cold, cord, card, ward, warm, one change at a time through real words.)
+\end{solution}
+
+\begin{problem}
+Is $f(x) = \tfrac x3 + 1$ a contraction on the line? Find its fixed point and the radius of the first sweep from $p = 0$.
+\end{problem}
+\begin{solution}
+$|f(x) - f(y)| = \tfrac13|x - y|$, so $k = \tfrac13$. Fixed point: $x = \tfrac x3 + 1$, $x = \tfrac32$. From $0$, $a = 1$, radius $\tfrac{1}{2/3} = \tfrac32$: the sweep $\ival{-\tfrac32}{\tfrac32}$ just reaches $\tfrac32$.
+\end{solution}
+
+\begin{problem}
+Compute the next two iterates of the plane map $f(x,y) = (1 - \tfrac y2, \tfrac x2)$ after $(\tfrac{13}{16}, \tfrac38)$.
+\end{problem}
+\begin{solution}
+$(1 - \tfrac{3}{16}, \tfrac{13}{32}) = (\tfrac{13}{16}, \tfrac{13}{32})$, then $(1 - \tfrac{13}{64}, \tfrac{13}{32}) = (\tfrac{51}{64}, \tfrac{13}{32})$.
+\end{solution}
+
+\begin{problem}
+Explain why $f(x) = 2x$ is not a contraction and has fixed point $0$ that iteration from $1$ never finds.
+\end{problem}
+\begin{solution}
+It doubles distances. From $1$ the iterates $2, 4, 8, \dots$ run away from $0$.
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}
+Trap the distance from $T$ to the old point $(0, 1)$, using the sweep $((0.5, 0.866), 0.0001)$.
+\end{problem}
+\begin{solution}
+$\sqrt{0.25 + 0.134^2} = \sqrt{0.267956} \approx 0.517645$, so the distance is in $\ival{0.51754}{0.51775}$. (In fact $0.5176381$.)
+\end{solution}
+
+\begin{problem}
+Draw the sweeps of radius $1$ about the origin for ordinary, city-block and chessboard distance. Which contains which?
+\end{problem}
+\begin{solution}
+Diamond inside disk inside square: the city-block distance is the largest of the three, so its sweep is the smallest.
+\end{solution}
+
+\begin{problem}
+Show that $f(x) = \tfrac{1}{1 + x}$ takes $\ival{\tfrac12}{1}$ into itself and is a contraction there with $k = \tfrac49$. What is its fixed point?
+\end{problem}
+\begin{solution}
+$f(\tfrac12) = \tfrac23$ and $f(1) = \tfrac12$, and $f$ decreases, so the image is $\ival{\tfrac12}{\tfrac23}$. $|f(x) - f(y)| = \tfrac{|x - y|}{(1+x)(1+y)} \le \tfrac{|x-y|}{(3/2)^2}$. Fixed point: $x(1 + x) = 1$, $x = \tfrac{\sqrt5 - 1}{2} = \varphi - 1 \approx 0.618$.
+\end{solution}
+
+\begin{problem}
+For $\cos x$ on $\ival{0.5}{0.9}$: check that it maps the interval into itself, and use $|\cos x - \cos y| \le \sin(0.9)\,|x - y|$ with $\sin 0.9 < 0.784$ to trap the fixed point starting from $0.75$, given $\cos 0.75 \approx 0.73169$.
+\end{problem}
+\begin{solution}
+$\cos 0.5 \approx 0.878$ and $\cos 0.9 \approx 0.622$, both in the interval, and cosine decreases there. $a = 0.75 - 0.73169 = 0.01831$, radius $\tfrac{0.01831}{1 - 0.784} \approx 0.0848$. So the fixed point is in $\ival{0.665}{0.835}$. (It is $0.739085\ldots$.)
+\end{solution}
+
+\begin{problem}
+Show that the Babylonian step for $\sqrt3$, $f(x) = \tfrac12(x + \tfrac3x)$, is a contraction on $\ival{\tfrac32}{2}$ with $k = \tfrac16$.
+\end{problem}
+\begin{solution}
+$f(x) - f(y) = \tfrac12(x - y)\bigl(1 - \tfrac{3}{xy}\bigr)$, and for $xy$ in $\ival{\tfrac94}{4}$, $1 - \tfrac{3}{xy}$ is in $\ival{-\tfrac13}{\tfrac14}$. So $k = \tfrac16$. It maps into $\ival{\sqrt3}{\tfrac74}$, inside the interval.
+\end{solution}
+
+\begin{problem}
+How many steps of the golden-ratio contraction from $\tfrac32$ guarantee a sweep of radius less than $10^{-6}$?
+\end{problem}
+\begin{solution}
+Need $\tfrac{3}{10}(\tfrac49)^n < 10^{-6}$, that is $(\tfrac94)^n > 300000$. $(\tfrac94)^{15} \approx 191{,}751$ is too small, $(\tfrac94)^{16} \approx 431{,}440$ works. So $16$ steps.
+\end{solution}
+
+\begin{problem}
+A sweep $(p, r)$ reaches $x$ and $(q, s)$ reaches $y$. Show that $d(x, y) \ge d(p, q) - r - s$.
+\end{problem}
+\begin{solution}
+By the triangle inequality, $d(p, q) \le d(p, x) + d(x, y) + d(y, q) \le r + d(x, y) + s$.
+\end{solution}
+
+\begin{problem}
+With only the old points $0$ and $1$ on a line, list the sweep answers for the proposed ``midpoint'' and show that Shrinking fails.
+\end{problem}
+\begin{solution}
+The sweeps $(0, r)$ and $(1, r)$ reach $x$ exactly when $r \ge \tfrac12$. No \Yes\ sweep has radius below $\tfrac12$, so Shrinking fails.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+Show that the plane with city-block distance has the same points as with ordinary distance: a list of sweeps locates a point for one distance exactly when the matching list does for the other.
+\end{problem}
+\begin{solution}
+The ordinary distance $d$ and city-block distance $d_1$ satisfy $d \le d_1 \le 2d$ (in fact $\sqrt2 d$). A city-block sweep of radius $r$ lies inside the ordinary sweep of radius $r$, which lies inside the city-block sweep of radius $2r$. So arbitrarily small sweeps of one kind give arbitrarily small sweeps of the other, and they locate the same point.
+\end{solution}
+
+\begin{problem}
+Find the fixed point of $f(x, y) = (\tfrac y2, 1 - \tfrac x2)$ and the guaranteed radius from $(0,0)$.
+\end{problem}
+\begin{solution}
+$x = \tfrac y2$, $y = 1 - \tfrac x2$ gives $y = \tfrac45$, $x = \tfrac25$. $f(0,0) = (0, 1)$, $a = 1$, $k = \tfrac12$, radius $2$. (Actual distance $\sqrt{\tfrac{4}{25} + \tfrac{16}{25}} \approx 0.894$.)
+\end{solution}
+
+\begin{problem}
+A map only shrinks distances, $d(f(p), f(q)) < d(p, q)$, without a fixed factor $k < 1$. Show that $f(x) = x + \tfrac1x$ on $\ival{1}{\infty}$ does this yet has no fixed point.
+\end{problem}
+\begin{solution}
+$|f(x) - f(y)| = |x - y|\bigl(1 - \tfrac{1}{xy}\bigr) < |x - y|$ for $x, y \ge 1$ (not both $1$). But $f(x) = x$ would need $\tfrac1x = 0$. The iterates grow without bound. A fixed factor $k$ is essential.
+\end{solution}
+
+\begin{problem}
+Use the contraction bound to show the iterates of $f(x) = \sqrt{1 + x}$ on $\ival{1}{2}$ converge to $\varphi$, with $k = \tfrac{1}{2\sqrt2}$.
+\end{problem}
+\begin{solution}
+$f(x) - f(y) = \tfrac{x - y}{\sqrt{1+x} + \sqrt{1+y}}$, and each square root is at least $\sqrt2$, so $k = \tfrac{1}{2\sqrt2} \approx 0.354$. $f$ maps $\ival12$ into $\ival{\sqrt2}{\sqrt3}$. The fixed point solves $x^2 = 1 + x$, so it is $\varphi$.
+\end{solution}
+
+\begin{problem}
+Why does the theorem need a \emph{complete} space? Give a contraction of the fraction points of the line with no fraction fixed point.
+\end{problem}
+\begin{solution}
+The Babylonian step for $\sqrt2$ maps fractions in $\ival{1}{2}$ to fractions and contracts with $k = \tfrac12$, but its only fixed point $\sqrt2$ is not a fraction. Without the new points, the sweeps locate a gap.
+\end{solution}
+
+\problemgroup{Proofs}
+
+\begin{problem}
+Show that on a line, the sweep rules say the same as the oracle rules of Chapter~7: Meeting is the statement that two \Yes\ intervals overlap.
+\end{problem}
+\begin{solution}
+The sweep $(p, r)$ is $\ival{p - r}{p + r}$. Two intervals $\ival{p-r}{p+r}$ and $\ival{q-s}{q+s}$ overlap exactly when $|p - q| \le r + s$, which is Meeting.
+\end{solution}
+
+\begin{problem}
+Prove the trapping of distances: if $(p, r)$ reaches $x$ and $(q, s)$ reaches $y$, then $d(x, y)$ is in $\ival{d(p,q) - r - s}{d(p,q) + r + s}$.
+\end{problem}
+\begin{solution}
+Upper: $d(x, y) \le d(x, p) + d(p, q) + d(q, y) \le r + d(p, q) + s$. Lower: the earlier Practice problem.
+\end{solution}
+
+\begin{problem}
+Prove the trip bound: if $d(p, f(p)) \le a$ and $f$ is a contraction with factor $k$, then $d(p, f^n(p)) \le \tfrac{a}{1 - k}$ for every $n$.
+\end{problem}
+\begin{solution}
+$d(f^j(p), f^{j+1}(p)) \le k^j a$ by applying the contraction $j$ times. By the triangle inequality along the trip, $d(p, f^n(p)) \le a(1 + k + \cdots + k^{n-1}) < \tfrac{a}{1-k}$.
+\end{solution}
+
+\begin{problem}
+Prove the uniqueness part: a contraction has at most one fixed point.
+\end{problem}
+\begin{solution}
+If $f(z) = z$ and $f(w) = w$, then $d(z, w) \le k\, d(z, w)$, so $(1 - k)\,d(z, w) \le 0$ and $d(z, w) = 0$.
+\end{solution}
+
+\begin{problem}
+Prove that the sweeps $\bigl(f^n(p), \tfrac{k^n a}{1 - k}\bigr)$ obey Meeting with each other, so they describe a single point.
+\end{problem}
+\begin{solution}
+See the full proof below.
+\end{solution}
+\begin{fullproof}{The contraction sweeps locate one point}
+Write $p_n = f^n(p)$ and $r_n = \tfrac{k^n a}{1-k}$. The trip from $p_n$ to $p_m$, for $m \ge n$, has steps of length at most $k^n a, k^{n+1}a, \dots, k^{m-1}a$, so
+\[
+  d(p_n, p_m) \le (k^n - k^m)\frac{a}{1-k} = r_n - r_m .
+\]
+Declare that the sweep $(q, r)$ reaches the new point $x$ when, for every $\varepsilon > 0$, some $n$ has $d(q, p_n) + r_n \le r + \varepsilon$. We check the five rules.
+
+\emph{Existence and Shrinking.} $(p_n, r_n)$ reaches $x$ (take the same $n$), and $r_n$ shrinks to $0$.
+
+\emph{Consistency.} If $(q, r)$ reaches $x$ and $d(q', q) \le t$, then $d(q', p_n) + r_n \le t + d(q, p_n) + r_n \le r + t + \varepsilon$.
+
+\emph{Meeting.} Suppose $(q, r)$ and $(q', r')$ reach $x$. Given $\varepsilon$, take $n$ for $q$ and $m$ for $q'$; say $n \le m$. Then
+\[
+  d(q, q') \le d(q, p_n) + d(p_n, p_m) + d(p_m, q') \le (r + \varepsilon - r_n) + (r_n - r_m) + (r' + \varepsilon - r_m) \le r + r' + 2\varepsilon .
+\]
+This holds for every $\varepsilon$, so $d(q, q') \le r + r'$.
+
+\emph{Closed.} If $(q, s)$ reaches $x$ for every $s > r$, then for every $\varepsilon$ take $s = r + \tfrac\varepsilon2$ and its $n$ for $\tfrac\varepsilon2$; this gives the condition for $(q, r)$.
+
+So $x$ is a point. In a complete space it is an old point $z$, and the chapter's argument shows $f(z) = z$.
+\end{fullproof}
+
+\begin{problem}
+Prove that if $f$ is a contraction of the fraction points of the line with factor $k$, then it extends to a contraction of the real line with the same factor.
+\end{problem}
+\begin{solution}
+For a real $x$ with \Yes\ sweeps $(p, r)$, declare $(f(p), kr)$ to be sweeps of $f(x)$. These obey the five rules: Meeting because $d(f(p), f(q)) \le k\,d(p, q) \le k(r + s)$, and Shrinking because $kr$ shrinks with $r$. For two reals $x, y$, the distance bound passes through the sweeps, giving $d(f(x), f(y)) \le k\, d(x, y)$.
+\end{solution}
+
+\problemgroup{Applications}
+
+\begin{problem}
+Explain the map-on-the-table claim: a map of a city at scale $1{:}10000$ is dropped on the floor of the city hall. Why is exactly one point of the map directly over the place it represents?
+\end{problem}
+\begin{solution}
+Sending each place to the spot directly below its picture on the map shrinks every distance by a factor of $10000$. It is a contraction of the city (a closed bounded region of the plane) into itself, so it has exactly one fixed point.
+\end{solution}
+
+\begin{problem}
+A savings account adds $2\%$ interest each month and you withdraw $\$100$ at the end of each month. The balance follows $B \mapsto 1.02B - 100$. Is this a contraction? What is the steady balance and what happens near it?
+\end{problem}
+\begin{solution}
+It multiplies differences by $1.02$, so it is not a contraction. The steady balance $B = 5000$ is unstable: start above it and the balance grows, start below and it falls. Running the map backwards, $B \mapsto \tfrac{B + 100}{1.02}$, is a contraction toward $5000$.
+\end{solution}
+
+\begin{problem}
+A web of three pages links to each other. A ``random surfer'' model gives importance scores $x$ by $x \mapsto 0.85\,M x + 0.05\,(1,1,1)$ for a matrix $M$ that preserves total weight. Why does repeated application converge, whatever $M$ is?
+\end{problem}
+\begin{solution}
+With the city-block distance, $M$ does not increase distances, so the map contracts with $k = 0.85$. The contraction mapping theorem gives a unique steady score vector, found by iteration. This is the idea behind PageRank.
+\end{solution}
+
+\begin{problem}
+A thermostat-controlled room's temperature next hour is $T \mapsto 0.6\,T + 8$ (in $^\circ$C). Find the steady temperature and a bound on how far it is from today's $15^\circ$C reading.
+\end{problem}
+\begin{solution}
+Steady: $T = 0.6T + 8$, $T = 20$. From $15$, one step gives $17$, $a = 2$, $k = 0.6$, so within $\tfrac{2}{0.4} = 5$ of $15$; indeed $20$ is exactly $5$ away.
+\end{solution}
+
+\begin{problem}
+GPS finds a position from distances to satellites. Explain the position estimate as a list of sweeps, and what Shrinking corresponds to.
+\end{problem}
+\begin{solution}
+Each satellite range with its error gives a ring, and the position lies in their intersection, which is contained in a small sweep. More satellites and better clocks give smaller sweeps; Shrinking is the idealization that the error can be made as small as we like.
+\end{solution}
+
+\begin{problem}
+A spell checker suggests words within distance $1$ of a typo. For ``recieve'', why does the distance with swaps of neighbouring letters matter?
+\end{problem}
+\begin{solution}
+Replacing letters, ``recieve'' is distance $2$ from ``receive'' (positions 4 and 5 both differ). Counting a swap of neighbouring letters as one change makes it distance $1$. Different distances give different sweeps, and so different suggestions.
+\end{solution}
+
+\begin{problem}
+Engineers solve the steady temperature in a metal plate by repeatedly replacing each grid value with the average of its neighbours. Why does the process settle?
+\end{problem}
+\begin{solution}
+With fixed boundary values, the averaging map shrinks the largest difference between two candidate solutions by a factor below $1$ over enough sweeps (with the chessboard-style maximum distance). It is a contraction, so it has one steady state and iteration approaches it.
+\end{solution}
+
+\begin{problem}
+An economist models next year's price as $p \mapsto 3 + 0.4p$ in response to this year's. Find the equilibrium and how many years until the price is guaranteed within $\$0.01$ of it, starting at $p = 10$.
+\end{problem}
+\begin{solution}
+Equilibrium $p = 5$. From $10$: $a = |7 - 10| = 3$, radius $\tfrac{3}{0.6} = 5$, after $n$ years $5(0.4)^n < 0.01$ needs $0.4^n < 0.002$, so $n = 7$.
+\end{solution}
+
+\begin{problem}
+Photocopy a picture at $70\%$ again and again, each time placing the copy in the same corner. What single point stays put? Why?
+\end{problem}
+\begin{solution}
+The corner where copies are anchored: the reduction toward that corner is a contraction with $k = 0.7$, and its fixed point is the anchor corner. If copies are also shifted, the fixed point moves, but there is still exactly one.
+\end{solution}

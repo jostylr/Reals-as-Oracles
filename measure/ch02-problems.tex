@@ -61,13 +61,6 @@ $\tfrac01, \tfrac15, \tfrac14, \tfrac27, \tfrac13, \tfrac38, \tfrac25, \tfrac37,
 \problemgroup{Practice}
 
 \begin{problem}
-Show that $\tfrac{p}{q}$ and $\tfrac{p+1}{q}$ are Farey neighbours only when $q = 1$.
-\end{problem}
-\begin{solution}
-$(p+1)q - pq = q$, which equals $1$ only when $q = 1$.
-\end{solution}
-
-\begin{problem}
 Find the simplest fraction (smallest denominator) strictly between $\tfrac{3}{5}$ and $\tfrac{2}{3}$.
 \end{problem}
 \begin{solution}
@@ -82,13 +75,6 @@ No fraction with denominator $1$ lies strictly between, but $\tfrac12$ does, so 
 \end{solution}
 
 \begin{problem}
-\label{p:neighbours-lowest}Show that if $\tfrac{p}{q}$ and $\tfrac{r}{s}$ are Farey neighbours, then both are in lowest terms.
-\end{problem}
-\begin{solution}
-If a positive integer $d$ divides both $p$ and $q$, then $d$ divides $rq - ps = 1$, so $d = 1$. The same for $r$ and $s$.
-\end{solution}
-
-\begin{problem}
 Find the gap between the neighbours $\tfrac{8}{13}$ and $\tfrac{5}{8}$ without subtracting directly.
 \end{problem}
 \begin{solution}
@@ -100,13 +86,6 @@ Use long division to find the decimal of $\tfrac{3}{13}$. List the remainders an
 \end{problem}
 \begin{solution}
 Remainders $3, 4, 1, 10, 9, 12, 3, \ldots$ with digits $2, 3, 0, 7, 6, 9$. So $\tfrac{3}{13} = 0.\overline{230769}$, period $6 \le 12$.
-\end{solution}
-
-\begin{problem}
-Explain why the decimal of $\tfrac{p}{q}$ terminates when the only prime factors of $q$ are $2$ and $5$.
-\end{problem}
-\begin{solution}
-If $q = 2^a 5^b$, multiply top and bottom by $2^{c-a} 5^{c-b}$ where $c$ is the larger of $a$ and $b$. The denominator becomes $10^c$, so the decimal ends after $c$ places.
 \end{solution}
 
 \begin{problem}
@@ -133,30 +112,6 @@ Round 1: $\tfrac11$. Round 2: $\tfrac21$ (between $\tfrac11$ and $\tfrac10$). Ro
 \problemgroup{Challenge}
 
 \begin{problem}
-Show that if $\tfrac{p}{q} < \tfrac{r}{s}$ are neighbours, then the mediant is the \emph{only} fraction between them with denominator $q + s$.
-\end{problem}
-\begin{solution}
-From the chapter's argument, a fraction $\tfrac{x}{y}$ between them has $y \ge q+s$, with equality only if $xq - py = 1$ and $ry - xs = 1$. With $y = q+s$, the first gives $xq = 1 + p(q+s)$, so $x = \tfrac{1 + pq + ps}{q}$. Using $rq - ps = 1$, $1 + ps = rq$, so $x = p + r$.
-\end{solution}
-
-\begin{problem}
-Prove that every fraction $\tfrac{x}{y}$ strictly between $0$ and $1$, in lowest terms, eventually appears in the Farey table built from $\tfrac01$ and $\tfrac11$.
-\end{problem}
-\begin{solution}
-At each stage $\tfrac{x}{y}$ is strictly between two neighbours $\tfrac pq$ and $\tfrac rs$ in the table, or equal to a table entry. If it is strictly between, then $y \ge q + s$, and the mediant is inserted next. Either $\tfrac{x}{y}$ equals the mediant, or it lies strictly between it and one of the old neighbours, and the sum of the denominators of the new pair is larger. Since that sum can never exceed $y$, the process must stop with $\tfrac{x}{y}$ in the table. A full proof is in the box below.
-\end{solution}
-\begin{fullproof}{Every reduced fraction appears in the Farey table}
-Let $0 < \tfrac{x}{y} < 1$ in lowest terms. Define pairs of neighbours $(\tfrac{p_k}{q_k}, \tfrac{r_k}{s_k})$ by starting with $(\tfrac01, \tfrac11)$ and, if $\tfrac{x}{y}$ is not the mediant, replacing the pair by the half (left or right of the mediant) that contains $\tfrac{x}{y}$. Each pair is a pair of neighbours by property~2 of the chapter, and $\tfrac{x}{y}$ is strictly between them. By property~3, $y \ge q_k + s_k$. But $q_{k+1} + s_{k+1} \ge q_k + s_k + 1$ since one of the denominators was replaced by $q_k + s_k$, which is larger than either. So $q_k + s_k \ge k + 2$, and the process must stop by step $y$, which can only happen when $\tfrac{x}{y}$ is the mediant. Since every mediant appears in the table, so does $\tfrac{x}{y}$. It appears in lowest terms, by Problem~\ref{p:neighbours-lowest}, and only once, since mediants are strictly between their parents.
-\end{fullproof}
-
-\begin{problem}
-Show that between any two fractions $a < b$ there is a fraction whose decimal terminates.
-\end{problem}
-\begin{solution}
-Choose $n$ with $10^n > \tfrac{1}{b-a}$, so $\tfrac{1}{10^n} < b - a$. The multiples of $\tfrac{1}{10^n}$ are spaced more closely than the width of the interval, so at least one lies strictly between $a$ and $b$.
-\end{solution}
-
-\begin{problem}
 For a nonterminating decimal with $q>1$, show that the period of the decimal of $\tfrac{1}{q}$ is at most $q - 1$. Find a $q$ for which it equals $q - 1$, other than $7$.
 \end{problem}
 \begin{solution}
@@ -170,6 +125,46 @@ Explain why the fraction $\tfrac{p}{q}$ and its decimal expansion give two diffe
 Compare with both endpoints by cross-multiplication. Alternatively, for terminating decimal endpoints, carry long division through the last specified place and check the remainder. A positive remainder distinguishes equality from a strictly larger positive value with the same prefix. Handle signs first. Reading more digits alone might never certify equality. The fraction test settles both comparisons directly.
 \end{solution}
 
+\problemgroup{Proofs}
+
+\begin{problem}
+\label{p:neighbours-lowest}Show that if $\tfrac{p}{q}$ and $\tfrac{r}{s}$ are Farey neighbours, then both are in lowest terms.
+\end{problem}
+\begin{solution}
+If a positive integer $d$ divides both $p$ and $q$, then $d$ divides $rq - ps = 1$, so $d = 1$. The same for $r$ and $s$.
+\end{solution}
+
+\begin{problem}
+Show that $\tfrac{p}{q}$ and $\tfrac{p+1}{q}$ are Farey neighbours only when $q = 1$.
+\end{problem}
+\begin{solution}
+$(p+1)q - pq = q$, which equals $1$ only when $q = 1$.
+\end{solution}
+
+\begin{problem}
+Show that if $\tfrac{p}{q} < \tfrac{r}{s}$ are neighbours, then the mediant is the \emph{only} fraction between them with denominator $q + s$.
+\end{problem}
+\begin{solution}
+From the chapter's argument, a fraction $\tfrac{x}{y}$ between them has $y \ge q+s$, with equality only if $xq - py = 1$ and $ry - xs = 1$. With $y = q+s$, the first gives $xq = 1 + p(q+s)$, so $x = \tfrac{1 + pq + ps}{q}$. Using $rq - ps = 1$, $1 + ps = rq$, so $x = p + r$.
+\end{solution}
+
+\begin{problem}
+Show that any common factor of $p + r$ and $q + s$ divides $rq - ps$. Conclude that if $rq - ps = 2$, the mediant of $\tfrac{p}{q}$ and $\tfrac{r}{s}$ reduces by at most a factor of $2$, and give an example where it does reduce.
+\end{problem}
+\begin{solution}
+If $d$ divides $p + r$ and $q + s$, it divides $(p+r)q - p(q+s) = rq - ps$. With $rq - ps = 2$, the common factor is $1$ or $2$. Example: $\tfrac12$ and $\tfrac34$ give $3 \cdot 2 - 1 \cdot 4 = 2$, and the mediant $\tfrac46$ reduces to $\tfrac23$.
+\end{solution}
+
+\begin{problem}
+Prove that every fraction $\tfrac{x}{y}$ strictly between $0$ and $1$, in lowest terms, eventually appears in the Farey table built from $\tfrac01$ and $\tfrac11$.
+\end{problem}
+\begin{solution}
+At each stage $\tfrac{x}{y}$ is strictly between two neighbours $\tfrac pq$ and $\tfrac rs$ in the table, or equal to a table entry. If it is strictly between, then $y \ge q + s$, and the mediant is inserted next. Either $\tfrac{x}{y}$ equals the mediant, or it lies strictly between it and one of the old neighbours, and the sum of the denominators of the new pair is larger. Since that sum can never exceed $y$, the process must stop with $\tfrac{x}{y}$ in the table. A full proof is in the box below.
+\end{solution}
+\begin{fullproof}{Every reduced fraction appears in the Farey table}
+Let $0 < \tfrac{x}{y} < 1$ in lowest terms. Define pairs of neighbours $(\tfrac{p_k}{q_k}, \tfrac{r_k}{s_k})$ by starting with $(\tfrac01, \tfrac11)$ and, if $\tfrac{x}{y}$ is not the mediant, replacing the pair by the half (left or right of the mediant) that contains $\tfrac{x}{y}$. Each pair is a pair of neighbours by property~2 of the chapter, and $\tfrac{x}{y}$ is strictly between them. By property~3, $y \ge q_k + s_k$. But $q_{k+1} + s_{k+1} \ge q_k + s_k + 1$ since one of the denominators was replaced by $q_k + s_k$, which is larger than either. So $q_k + s_k \ge k + 2$, and the process must stop by step $y$, which can only happen when $\tfrac{x}{y}$ is the mediant. Since every mediant appears in the table, so does $\tfrac{x}{y}$. It appears in lowest terms, by Problem~\ref{p:neighbours-lowest}, and only once, since mediants are strictly between their parents.
+\end{fullproof}
+
 \begin{problem}
 Show that there are exactly $T(q)$ fractions in lowest terms in $\ival{0}{1}$ with denominator $q$ (for $q > 1$), where $T(q)$, Euler’s totient, counts the integers from $1$ to $q$ whose greatest common divisor with $q$ is $1$. Count them for $q = 12$.
 \end{problem}
@@ -178,10 +173,17 @@ $\tfrac{p}{q}$ with $1 \le p \le q$ is in lowest terms exactly when $\gcd(p,q)=1
 \end{solution}
 
 \begin{problem}
-Show that any common factor of $p + r$ and $q + s$ divides $rq - ps$. Conclude that if $rq - ps = 2$, the mediant of $\tfrac{p}{q}$ and $\tfrac{r}{s}$ reduces by at most a factor of $2$, and give an example where it does reduce.
+Explain why the decimal of $\tfrac{p}{q}$ terminates when the only prime factors of $q$ are $2$ and $5$.
 \end{problem}
 \begin{solution}
-If $d$ divides $p + r$ and $q + s$, it divides $(p+r)q - p(q+s) = rq - ps$. With $rq - ps = 2$, the common factor is $1$ or $2$. Example: $\tfrac12$ and $\tfrac34$ give $3 \cdot 2 - 1 \cdot 4 = 2$, and the mediant $\tfrac46$ reduces to $\tfrac23$.
+If $q = 2^a 5^b$, multiply top and bottom by $2^{c-a} 5^{c-b}$ where $c$ is the larger of $a$ and $b$. The denominator becomes $10^c$, so the decimal ends after $c$ places.
+\end{solution}
+
+\begin{problem}
+Show that between any two fractions $a < b$ there is a fraction whose decimal terminates.
+\end{problem}
+\begin{solution}
+Choose $n$ with $10^n > \tfrac{1}{b-a}$, so $\tfrac{1}{10^n} < b - a$. The multiples of $\tfrac{1}{10^n}$ are spaced more closely than the width of the interval, so at least one lies strictly between $a$ and $b$.
 \end{solution}
 
 \problemgroup{Applications}

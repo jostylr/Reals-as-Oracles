@@ -61,13 +61,6 @@ From $2$: $1.73205, 1.65289, 1.62877, 1.62135$. From $1$ after four steps: $1.61
 \problemgroup{Practice}
 
 \begin{problem}
-Show that $G_n = \tfrac{1 - r^n}{1-r}$ also holds for $r > 1$ and $r < 0$. What goes wrong with the infinite sum when $r \ge 1$?
-\end{problem}
-\begin{solution}
-The cancellation $G_n - rG_n = 1 - r^n$ never used $0 < r < 1$. For $r \ge 1$ the partial sums grow without bound, so there is no tail bound and no number.
-\end{solution}
-
-\begin{problem}
 For $-1 < r < 0$, the geometric sum alternates. Use the alternating fact to trap $1 - \tfrac12 + \tfrac14 - \tfrac18 + \cdots$ and compare with $\tfrac{1}{1-r}$.
 \end{problem}
 \begin{solution}
@@ -103,24 +96,10 @@ The error after $n$ terms is less than the next term $\tfrac1{n+1}$, so $n = 999
 \end{solution}
 
 \begin{problem}
-Show that the harmonic sum after $2^m$ terms is at least $1 + \tfrac m2$. How many terms guarantee it passes $10$?
-\end{problem}
-\begin{solution}
-The block from $\tfrac{1}{2^{j-1}+1}$ to $\tfrac1{2^j}$ has $2^{j-1}$ terms, each at least $\tfrac1{2^j}$, so the block adds at least $\tfrac12$. The first two terms give $1 + \tfrac12$, and the blocks for $j = 2, \dots, m$ add at least $\tfrac{m-1}{2}$, for a total of at least $1 + \tfrac m2$. Each block from $j=2$ on contributes strictly more than half. Passing $10$: $m = 18$, so $2^{18} = 262144$ terms suffice (in fact about $12{,}367$ are needed).
-\end{solution}
-
-\begin{problem}
 A ball dropped from $2$~m bounces back to $\tfrac34$ of its height each time. Find the total distance travelled.
 \end{problem}
 \begin{solution}
 Down $2$, then up and down $2 \cdot \tfrac34 \cdot 2 \cdot (1 + \tfrac34 + \cdots) = 3 \cdot 4 = 12$. Total $14$~m.
-\end{solution}
-
-\begin{problem}
-Show $\tfrac{x}{1} - \tfrac{x^2}{2} + \tfrac{x^3}{3} - \cdots$ satisfies the alternating fact for $0 < x \le 1$, and trap it for $x = \tfrac12$ with four and five terms.
-\end{problem}
-\begin{solution}
-The terms $x^k/k$ decrease to zero since $0<x\le1$. The fourth sum is $77/192$ and the fifth is $77/192+1/160$. Rounding outward gives $\ival{0.401041}{0.407292}$.
 \end{solution}
 
 \begin{problem}
@@ -130,14 +109,65 @@ Starting from $x = 1$, iterate $f(x) = 1 + \tfrac1x$ and show that the results a
 If $x = \tfrac{F_{n+1}}{F_n}$ then $1 + \tfrac1x = \tfrac{F_{n+1} + F_n}{F_{n+1}} = \tfrac{F_{n+2}}{F_{n+1}}$. Starting at $\tfrac11$ gives $\tfrac21, \tfrac32, \dots$.
 \end{solution}
 
+\problemgroup{Challenge}
+
 \begin{problem}
-Show that if $1 \le x < \varphi$ then $x < \sqrt{1 + x} < \varphi$.
+The sum $\tfrac{1}{1\cdot2} + \tfrac{1}{2\cdot3} + \tfrac{1}{3\cdot4} + \cdots$ telescopes. Find its partial sums and its value.
 \end{problem}
 \begin{solution}
-$\sqrt{1+x} < \sqrt{1+\varphi} = \varphi$. And $x < \sqrt{1+x}$ means $x^2 < 1 + x$, that is $x^2 - x - 1 < 0$, which holds for $x$ between the roots, so for $1 \le x < \varphi$.
+$\tfrac{1}{k(k+1)} = \tfrac1k - \tfrac1{k+1}$, so $S_n = 1 - \tfrac{1}{n+1}$. The intervals $\ival{S_n}{1}$ show the value is $1$.
 \end{solution}
 
-\problemgroup{Challenge}
+\begin{problem}
+The nested radical $\sqrt{2 + \sqrt{2 + \sqrt{2 + \cdots}}}$ comes from iterating $x \mapsto \sqrt{2 + x}$. Find its value and trap it after three steps from $0$ and from $3$.
+\end{problem}
+\begin{solution}
+The fixed point satisfies $x^2 = 2 + x$, so $x = 2$. From $0$: $1.41421, 1.84776, 1.96157$. From $3$: $2.23607, 2.05817, 2.01449$. Rounding outward gives $\ival{1.96157}{2.01450}$. The two sequences converge together since the difference after a step is the old difference divided by the sum of the two new roots, at least $2\sqrt2$.
+\end{solution}
+
+\begin{problem}
+Give an increasing sequence of fractions, each below $1$, for which you cannot tell from the first million terms whether the limit is below $0.5$.
+\end{problem}
+\begin{solution}
+Take $x_n=0.4-1/(10n)$ for all $n$. Another sequence agrees through $n=10^6$, then uses $0.6-1/(10n)$. Both are strictly increasing and stay below $1$. Their limits are $0.4$ and $0.6$, so the shared prefix cannot decide.
+\end{solution}
+
+\problemgroup{Proofs}
+
+\begin{problem}
+Show that $G_n = \tfrac{1 - r^n}{1-r}$ also holds for $r > 1$ and $r < 0$. What goes wrong with the infinite sum when $r \ge 1$?
+\end{problem}
+\begin{solution}
+The cancellation $G_n - rG_n = 1 - r^n$ never used $0 < r < 1$. For $r \ge 1$ the partial sums grow without bound, so there is no tail bound and no number.
+\end{solution}
+
+\begin{problem}
+Show that the reciprocal-squares intervals $\ival{S_n + \tfrac1{n+1}}{S_n + \tfrac1n}$ are nested.
+\end{problem}
+\begin{solution}
+From $n$ to $n+1$, the lower end changes by $\tfrac1{(n+1)^2} + \tfrac1{n+2} - \tfrac{1}{n+1} = \tfrac{1}{(n+1)^2} - \tfrac{1}{(n+1)(n+2)} > 0$, and the upper end by $\tfrac1{(n+1)^2} + \tfrac1{n+1} - \tfrac1n = \tfrac{1}{(n+1)^2} - \tfrac{1}{n(n+1)} < 0$.
+\end{solution}
+
+\begin{problem}
+Show that the harmonic sum after $2^m$ terms is at least $1 + \tfrac m2$. How many terms guarantee it passes $10$?
+\end{problem}
+\begin{solution}
+The block from $\tfrac{1}{2^{j-1}+1}$ to $\tfrac1{2^j}$ has $2^{j-1}$ terms, each at least $\tfrac1{2^j}$, so the block adds at least $\tfrac12$. The first two terms give $1 + \tfrac12$, and the blocks for $j = 2, \dots, m$ add at least $\tfrac{m-1}{2}$, for a total of at least $1 + \tfrac m2$. Each block from $j=2$ on contributes strictly more than half. Passing $10$: $m = 18$, so $2^{18} = 262144$ terms suffice (in fact about $12{,}367$ are needed).
+\end{solution}
+
+\begin{problem}
+Assume $a_n$ tends to zero. Prove the alternating fact: if $a_1 \ge a_2 \ge \cdots \ge 0$, then $S_{2m} \le S_{2m+2} \le S_{2m+1} \le S_{2m-1}$ for $S_n = a_1 - a_2 + \cdots \pm a_n$.
+\end{problem}
+\begin{solution}
+$S_{2m+2} - S_{2m} = a_{2m+1} - a_{2m+2} \ge 0$; $S_{2m+1} - S_{2m-1} = -a_{2m} + a_{2m+1} \le 0$; $S_{2m+1} - S_{2m+2} = a_{2m+2} \ge 0$. So the even sums rise, the odd sums fall, and every even sum is below every odd sum. The intervals $\ival{S_{2m}}{S_{2m+1}}$ are nested with width $a_{2m+1}$, which shrinks to zero.
+\end{solution}
+
+\begin{problem}
+Show $\tfrac{x}{1} - \tfrac{x^2}{2} + \tfrac{x^3}{3} - \cdots$ satisfies the alternating fact for $0 < x \le 1$, and trap it for $x = \tfrac12$ with four and five terms.
+\end{problem}
+\begin{solution}
+The terms $x^k/k$ decrease to zero since $0<x\le1$. The fourth sum is $77/192$ and the fifth is $77/192+1/160$. Rounding outward gives $\ival{0.401041}{0.407292}$.
+\end{solution}
 
 \begin{problem}
 Prove Cassini's identity $F_{n+1}F_{n-1} - F_n^2 = (-1)^n$ by showing the left side changes sign from one $n$ to the next.
@@ -161,38 +191,10 @@ $f(x) - \varphi = \tfrac1x - \tfrac1\varphi = -\tfrac{x - \varphi}{x\varphi}$. N
 \end{solution}
 
 \begin{problem}
-The sum $\tfrac{1}{1\cdot2} + \tfrac{1}{2\cdot3} + \tfrac{1}{3\cdot4} + \cdots$ telescopes. Find its partial sums and its value.
+Show that if $1 \le x < \varphi$ then $x < \sqrt{1 + x} < \varphi$.
 \end{problem}
 \begin{solution}
-$\tfrac{1}{k(k+1)} = \tfrac1k - \tfrac1{k+1}$, so $S_n = 1 - \tfrac{1}{n+1}$. The intervals $\ival{S_n}{1}$ show the value is $1$.
-\end{solution}
-
-\begin{problem}
-Assume $a_n$ tends to zero. Prove the alternating fact: if $a_1 \ge a_2 \ge \cdots \ge 0$, then $S_{2m} \le S_{2m+2} \le S_{2m+1} \le S_{2m-1}$ for $S_n = a_1 - a_2 + \cdots \pm a_n$.
-\end{problem}
-\begin{solution}
-$S_{2m+2} - S_{2m} = a_{2m+1} - a_{2m+2} \ge 0$; $S_{2m+1} - S_{2m-1} = -a_{2m} + a_{2m+1} \le 0$; $S_{2m+1} - S_{2m+2} = a_{2m+2} \ge 0$. So the even sums rise, the odd sums fall, and every even sum is below every odd sum. The intervals $\ival{S_{2m}}{S_{2m+1}}$ are nested with width $a_{2m+1}$, which shrinks to zero.
-\end{solution}
-
-\begin{problem}
-The nested radical $\sqrt{2 + \sqrt{2 + \sqrt{2 + \cdots}}}$ comes from iterating $x \mapsto \sqrt{2 + x}$. Find its value and trap it after three steps from $0$ and from $3$.
-\end{problem}
-\begin{solution}
-The fixed point satisfies $x^2 = 2 + x$, so $x = 2$. From $0$: $1.41421, 1.84776, 1.96157$. From $3$: $2.23607, 2.05817, 2.01449$. Rounding outward gives $\ival{1.96157}{2.01450}$. The two sequences converge together since the difference after a step is the old difference divided by the sum of the two new roots, at least $2\sqrt2$.
-\end{solution}
-
-\begin{problem}
-Give an increasing sequence of fractions, each below $1$, for which you cannot tell from the first million terms whether the limit is below $0.5$.
-\end{problem}
-\begin{solution}
-Take $x_n=0.4-1/(10n)$ for all $n$. Another sequence agrees through $n=10^6$, then uses $0.6-1/(10n)$. Both are strictly increasing and stay below $1$. Their limits are $0.4$ and $0.6$, so the shared prefix cannot decide.
-\end{solution}
-
-\begin{problem}
-Show that the reciprocal-squares intervals $\ival{S_n + \tfrac1{n+1}}{S_n + \tfrac1n}$ are nested.
-\end{problem}
-\begin{solution}
-From $n$ to $n+1$, the lower end changes by $\tfrac1{(n+1)^2} + \tfrac1{n+2} - \tfrac{1}{n+1} = \tfrac{1}{(n+1)^2} - \tfrac{1}{(n+1)(n+2)} > 0$, and the upper end by $\tfrac1{(n+1)^2} + \tfrac1{n+1} - \tfrac1n = \tfrac{1}{(n+1)^2} - \tfrac{1}{n(n+1)} < 0$.
+$\sqrt{1+x} < \sqrt{1+\varphi} = \varphi$. And $x < \sqrt{1+x}$ means $x^2 < 1 + x$, that is $x^2 - x - 1 < 0$, which holds for $x$ between the roots, so for $1 \le x < \varphi$.
 \end{solution}
 
 \problemgroup{Applications}

@@ -1,0 +1,298 @@
+\problemsheading
+
+\problemgroup{Warm-up}
+
+\begin{problem}
+Find a slope function for $f(y) = y^2 + 3y$ and use it to find $f'(x)$.
+\end{problem}
+\begin{solution}
+$(y^2 + 3y) - (x^2 + 3x) = (y - x)(x + y) + 3(y - x) = (x + y + 3)(y - x)$, so $S(x, y) = x + y + 3$ and $f'(x) = S(x, x) = 2x + 3$.
+\end{solution}
+
+\begin{problem}
+Using the slope function $-\tfrac{1}{xy}$ of $\tfrac1y$, find an interval containing every slope of $\tfrac1y$ between points of $\ival24$.
+\end{problem}
+\begin{solution}
+$xy$ lies in $\ival{4}{16}$, so $-\tfrac1{xy}$ lies in $\ival{-\tfrac14}{-\tfrac1{16}}$.
+\end{solution}
+
+\begin{problem}
+Find the slope interval of $y^2$ on $\ival{3}{3.2}$ and its width.
+\end{problem}
+\begin{solution}
+The slopes $x + y$ fill $\ival{6}{6.4}$, of width $0.4$.
+\end{solution}
+
+\begin{problem}
+Check that $y^4 - x^4 = (x^3 + x^2y + xy^2 + y^3)(y - x)$, and read off the derivative of $y^4$.
+\end{problem}
+\begin{solution}
+Multiplying out, every middle term cancels and leaves $y^4 - x^4$. At $y = x$ the slope is $4x^3$.
+\end{solution}
+
+\begin{problem}
+Use the product rule's slope $g(y)S(x, y) + f(x)T(x, y)$ with $f(y) = g(y) = y$ to find a slope interval for $y^2$ on $\ival{2}{2.1}$.
+\end{problem}
+\begin{solution}
+$S = T = 1$, so the slope is $y + x$, which lies in $\ival{2}{2.1} + \ival{2}{2.1} = \ival{4}{4.2}$.
+\end{solution}
+
+\begin{problem}
+On $\ival04$, $f'$ stays between $2$ and $3$, and $f(0) = 1$. What can you say about $f(4)$?
+\end{problem}
+\begin{solution}
+By the law of bounded change $f(4) - 1$ lies in $\ival{8}{12}$, so $f(4)$ lies in $\ival{9}{13}$.
+\end{solution}
+
+\begin{problem}
+Use the slope $\tfrac{1}{\sqrt x + \sqrt y}$ of $\sqrt y$ to find the derivative of $\sqrt y$ at $9$.
+\end{problem}
+\begin{solution}
+At $x = y = 9$ the slope is $\tfrac{1}{3 + 3} = \tfrac16$.
+\end{solution}
+
+\begin{problem}
+Write $y^6$ as $(y^2)^3$ and use the chain rule's slope $S(g(x), g(y))\,T(x, y)$ to find its slope function and its derivative.
+\end{problem}
+\begin{solution}
+With $g(y) = y^2$, $T = x + y$, and $f(u) = u^3$, $S(u, v) = u^2 + uv + v^2$. The slope is $(x^4 + x^2y^2 + y^4)(x + y)$. At $y = x$ it is $3x^4 \cdot 2x = 6x^5$.
+\end{solution}
+
+\begin{problem}
+Use bounded accumulation to trap $\int_1^2 \tfrac1x\,dx$ with one piece, then with two pieces.
+\end{problem}
+\begin{solution}
+One piece: $\tfrac1x$ is between $\tfrac12$ and $1$, so the integral is in $\ival{\tfrac12}{1}$. Two pieces: $\ival{\tfrac23 \cdot \tfrac12}{1 \cdot \tfrac12} + \ival{\tfrac12 \cdot \tfrac12}{\tfrac23 \cdot \tfrac12} = \ival{\tfrac13}{\tfrac12} + \ival{\tfrac14}{\tfrac13} = \ival{\tfrac{7}{12}}{\tfrac56}$. (The integral is $\ln 2 = 0.693\ldots$, Chapter~12.)
+\end{solution}
+
+\problemgroup{Practice}
+
+\begin{problem}
+Find the slope interval of $y^3$ on $\ival{2}{2.1}$ in two ways: directly from $u^2 + uv + v^2$, and from the product rule for $y^2 \cdot y$ with interval arithmetic.
+\end{problem}
+\begin{solution}
+Directly, $u^2 + uv + v^2$ lies in $\ival{12}{3 \cdot 2.1^2} = \ival{12}{13.23}$. With $f = y^2$ and $g = y$: $\ival{2}{2.1}\cdot\ival{4}{4.2} + \ival{4}{4.41}\cdot 1 = \ival{8}{8.82} + \ival{4}{4.41} = \ival{12}{13.23}$. The two agree.
+\end{solution}
+
+\begin{problem}
+Trap $\sqrt{9.2}$ with the law of bounded change, as in the chapter's example for $\sqrt{4.1}$.
+\end{problem}
+\begin{solution}
+On $\ival{9}{9.2}$ the derivative $\tfrac{1}{2\sqrt y}$ is at most $\tfrac16$. Since $3.04^2 = 9.2416$, $\sqrt y < 3.04$, so the derivative is more than $\tfrac1{6.08}$. Then $\sqrt{9.2} - 3$ lies in $\ival{\tfrac{0.2}{6.08}}{\tfrac{0.2}{6}}$, so $\sqrt{9.2}$ is in about $\ival{3.03289}{3.03334}$. (In fact $\sqrt{9.2} = 3.033150\ldots$.)
+\end{solution}
+
+\begin{problem}
+The cube root undoes $y^3$. Use the inverse rule to find its derivative, and trap $\sqrt[3]{8.3}$ with the law of bounded change. (Use $2.025^3 > 8.3$.)
+\end{problem}
+\begin{solution}
+The derivative is $\tfrac{1}{3h(x)^2}$ with $h(x) = \sqrt[3]{x}$. On $\ival{8}{8.3}$, $h$ lies in $\ival{2}{2.025}$, so the derivative lies in $\ival{\tfrac{1}{3 \cdot 4.100625}}{\tfrac1{12}} = \ival{\tfrac{1}{12.301875}}{\tfrac{1}{12}}$. So $\sqrt[3]{8.3} - 2$ lies in $\ival{\tfrac{0.3}{12.301875}}{\tfrac{0.3}{12}} \approx \ival{0.024386}{0.025}$, and $\sqrt[3]{8.3}$ is in about $\ival{2.024386}{2.025}$. (In fact $\sqrt[3]{8.3} = 2.024693\ldots$.)
+\end{solution}
+
+\begin{problem}
+Show that $f(y) = y^3 + y$ increases on every interval, and that its inverse has slopes at most $1$.
+\end{problem}
+\begin{solution}
+$f'(y) = 3y^2 + 1 \ge 1$. By the law of bounded change, $f(z) - f(y) \ge z - y$ for $y < z$, so $f$ increases. The inverse $h$ then satisfies $h(v) - h(u) \le v - u$ for $u < v$, so its slopes are at most $1$.
+\end{solution}
+
+\begin{problem}
+Use the reciprocal rule to find a slope function and the derivative of $\tfrac{1}{y^2 + 1}$.
+\end{problem}
+\begin{solution}
+With $f(y) = y^2 + 1$ and $S = x + y$, the slope is $-\tfrac{x + y}{(x^2 + 1)(y^2 + 1)}$. At $y = x$ the derivative is $-\tfrac{2x}{(x^2 + 1)^2}$.
+\end{solution}
+
+\begin{problem}
+Show that $f(y) = \tfrac{1}{1 + y}$ maps $\ival{\tfrac12}{1}$ into itself and shrinks distances there by a factor of at most $\tfrac49$.
+\end{problem}
+\begin{solution}
+$f$ decreases, with $f(\tfrac12) = \tfrac23$ and $f(1) = \tfrac12$, so the image is $\ival{\tfrac12}{\tfrac23}$. Its derivative $-\tfrac{1}{(1 + y)^2}$ lies in $\ival{-\tfrac49}{-\tfrac14}$, so by the law of bounded change $|f(z) - f(y)| \le \tfrac49|z - y|$.
+\end{solution}
+
+\begin{problem}
+On $\ival{1}{1.1}$ the derivative $3y^2$ of $y^3$ lies in $\ival{3}{3.63}$. Bound the error of the tangent line $1 + 3(y - 1)$ on that interval, and compare with the actual error at $y = 1.1$.
+\end{problem}
+\begin{solution}
+Every slope from $1$ to $y$ lies in $\ival{3}{3.63}$, so it is within $0.63$ of $3$. The error $|y^3 - 1 - 3(y - 1)|$ is at most $0.63\,|y - 1| \le 0.063$. At $y = 1.1$ the actual error is $1.331 - 1.3 = 0.031$.
+\end{solution}
+
+\begin{problem}
+Is $x^2\sin(1/x)$ (with value $0$ at $0$) uniformly differentiable on $\ival{0.1}{1}$? On $\ival{-1}{1}$? On $\ival{0}{1}$? Explain briefly.
+\end{problem}
+\begin{solution}
+On $\ival{0.1}{1}$, yes: it is built from uniformly differentiable pieces by the rules, and $x$ stays away from $0$. On $\ival{-1}{1}$ and on $\ival01$, no: every piece containing $0$ contains points where $f' = -1$ and points where $f' = 1$, so its slope interval never gets narrower than about $2$.
+\end{solution}
+
+\begin{problem}
+How many equal pieces does the chapter's method need to trap $\int_0^1 \tfrac{1}{1 + x^2}\,dx$ in an interval of width less than $10^{-4}$? What does that say about computing $\pi$ this way, compared with Chapter~11?
+\end{problem}
+\begin{solution}
+$U_n - L_n = \tfrac{1}{2n} < 10^{-4}$ needs $n > 5000$. Multiplying by $4$ gives $\pi$ only to within $4 \times 10^{-4}$, so this is far slower than Archimedes' doubling or the series of Appendix~D's Machin project. Rectangle sums are certain but slow; faster rules need derivative bounds.
+\end{solution}
+
+\begin{problem}
+Let $G(x) = \int_0^x t^2\,dt$. Using only bounded accumulation, find the interval of slopes of $G$ on $\ival{1}{1.1}$, and compare with the slope interval of $\tfrac{x^3}{3}$ there.
+\end{problem}
+\begin{solution}
+On $\ival{1}{1.1}$, $t^2$ lies in $\ival{1}{1.21}$, so every slope of $G$ there lies in $\ival{1}{1.21}$. The slopes of $\tfrac{x^3}{3}$ are $\tfrac{u^2 + uv + v^2}{3}$, which also fill $\ival{1}{1.21}$. Both functions have the same slope intervals on every piece; this is why they differ by a constant.
+\end{solution}
+
+\problemgroup{Challenge}
+
+\begin{problem}
+Show that $|y|$ is not uniformly differentiable on $\ival{-1}{1}$, but is on $\ival{0}{1}$.
+\end{problem}
+\begin{solution}
+Every piece containing $0$ in its interior contains the slope $-1$ (between two negative points) and the slope $1$ (between two positive points), so its slope interval has width at least $2$. On $\ival01$, $|y| = y$ has every slope equal to $1$.
+\end{solution}
+
+\begin{problem}
+For $f(x) = x^2\sin(1/x)$, $f(0) = 0$, show that every slope between two points of $\ival{-h}{h}$ lies in $\ival{-1 - 2h}{1 + 2h}$. So the slope intervals near $0$ stay about $\ival{-1}{1}$, no wider and no narrower.
+\end{problem}
+\begin{solution}
+For $x \ne 0$ in $\ival{-h}{h}$, $|f'(x)| \le 2|x| + 1 \le 1 + 2h$. For two points on the same side of $0$, the law of bounded change on the piece between them gives the bound. If $u < 0 < v$, write $f(v) - f(u) = (f(v) - f(0)) + (f(0) - f(u))$. For small $w > 0$, $|f(v) - f(w)| \le (1 + 2h)(v - w)$, and $f(w)$ goes to $0$ as $w$ shrinks, so $|f(v) - f(0)| \le (1 + 2h)v$; similarly $|f(0) - f(u)| \le (1 + 2h)|u|$. Adding, $|f(v) - f(u)| \le (1 + 2h)(v - u)$. The chapter's points where $f' = \pm1$ show the interval cannot be much narrower.
+\end{solution}
+
+\begin{problem}
+Let $g(x) = x + 2x^2\sin(1/x)$, $g(0) = 0$. Show that $g'(0) = 1$, and that near each point $x_k = \tfrac{1}{2\pi k}$ there is a small interval on which $g$ decreases.
+\end{problem}
+\begin{solution}
+The slope from $0$ to $y$ is $1 + 2y\sin(1/y)$, within $2|y|$ of $1$, so $g'(0) = 1$. Away from $0$, $g'(x) = 1 + 4x\sin(1/x) - 2\cos(1/x)$, which equals $-1$ at $x_k$. On an interval not containing $0$, $g$ is uniformly differentiable, so $g'$ is continuous there and stays below $0$ on some small interval around $x_k$. By the law of bounded change, $g$ decreases on that interval.
+\end{solution}
+
+\begin{problem}
+Find the slope function of $y^n$ and show that on $\ival{x}{x + h}$ with $x \ge 0$ the slopes lie in $\ival{nx^{n - 1}}{n(x + h)^{n - 1}}$. Conclude that the derivative of $y^n$ is $nx^{n - 1}$.
+\end{problem}
+\begin{solution}
+$y^n - x^n = (x^{n - 1} + x^{n - 2}y + \cdots + y^{n - 1})(y - x)$. Each of the $n$ terms $u^{n - 1 - k}v^k$ with $u, v$ in $\ival{x}{x + h}$ lies between $x^{n - 1}$ and $(x + h)^{n - 1}$. As $h$ shrinks, the interval closes in on $nx^{n - 1}$.
+\end{solution}
+
+\problemgroup{Proofs}
+
+\begin{problem}
+Show that a slope function is determined off the diagonal and is symmetric: $S(x, y) = S(y, x)$.
+\end{problem}
+\begin{solution}
+For $y \ne x$, dividing $f(y) - f(x) = S(x, y)(y - x)$ by $y - x$ forces $S(x, y)$ to be the ordinary slope. Swapping $x$ and $y$ gives $f(x) - f(y) = S(y, x)(x - y)$, which is the same equation, so $S(y, x) = S(x, y)$ off the diagonal, and trivially on it.
+\end{solution}
+
+\begin{problem}
+\label{p:deriv-within}
+Suppose $f$ is uniformly differentiable on $\ival{c}{d}$, with $\delta$ chosen for $\varepsilon$. Show that every slope between two points of a piece $P$ of width less than $\delta$ that contains $x$ is within $\varepsilon$ of $f'(x)$.
+\end{problem}
+\begin{solution}
+Let $I_n$ be the nested pieces around $x$ that define $f'(x)$. Since $P$ has width less than $\delta$ and $I_n$ shrinks, $P \cup I_n$ is a piece containing $x$ of width less than $\delta$ for large $n$. All slopes on it lie in one interval of width at most $\varepsilon$. That interval contains the slopes on $P$ and the slopes on $I_n$, which close in on $f'(x)$. So each slope on $P$ is within $\varepsilon$ of numbers as close to $f'(x)$ as we like, hence within $\varepsilon$ of $f'(x)$.
+\end{solution}
+
+\begin{problem}
+Show that a uniform derivative has a tight interval rule: if $|x - z| < \delta$, then $|f'(x) - f'(z)| \le 2\varepsilon$.
+\end{problem}
+\begin{solution}
+The piece between $x$ and $z$ has width less than $\delta$ and contains both. By Problem~\ref{p:deriv-within}, the slope between $x$ and $z$ is within $\varepsilon$ of $f'(x)$ and of $f'(z)$. So they are within $2\varepsilon$ of each other.
+\end{solution}
+
+\begin{problem}
+Suppose $f$ and $g$ are uniformly differentiable on $\ival{c}{d}$. Show that the product slope $g(y)S(x, y) + f(x)T(x, y)$ is within any tolerance of $g(x)f'(x) + f(x)g'(x)$ once $y$ is close enough to $x$, with the closeness not depending on $x$.
+\end{problem}
+\begin{solution}
+Let $M$ bound $|f|$, $|g|$, $|f'|$ and $|g'|$ on $\ival{c}{d}$ (each has a tight interval rule, so is bounded by Chapter~15). Write
+\[
+  g(y)S - g(x)f'(x) = g(y)\bigl(S - f'(x)\bigr) + \bigl(g(y) - g(x)\bigr)f'(x).
+\]
+The first term is at most $M\varepsilon$ when $|y - x| < \delta$ (Problem~\ref{p:deriv-within}); the second is at most $M\cdot M'|y - x|$, where $M'$ bounds the slopes of $g$. Similarly $f(x)T - f(x)g'(x)$ is at most $M\varepsilon$. So the product slope is within $2M\varepsilon + MM'|y - x|$ of $g(x)f'(x) + f(x)g'(x)$, which is as small as we like for $\varepsilon$ and $|y - x|$ small enough.
+\end{solution}
+
+\begin{problem}
+Prove the law of bounded change.
+\end{problem}
+\begin{solution}
+See the full proof.
+\end{solution}
+\begin{fullproof}{The law of bounded change}
+Let $f$ be uniformly differentiable on $\ival{a}{b}$ with $A \le f' \le B$ there. Fix $\varepsilon > 0$ and its $\delta$. Choose $n$ with $\tfrac{b - a}{n} < \delta$ and points $u_i = a + i\tfrac{b - a}{n}$. The piece $\ival{u_{i - 1}}{u_i}$ contains $u_{i - 1}$ and is shorter than $\delta$, so by Problem~\ref{p:deriv-within} the slope $s_i$ between its ends is within $\varepsilon$ of $f'(u_{i - 1})$, which lies in $\ival{A}{B}$. So $s_i$ lies in $\ival{A - \varepsilon}{B + \varepsilon}$. The middle values cancel in
+\[
+  f(b) - f(a) = \sum_{i = 1}^{n} \bigl(f(u_i) - f(u_{i - 1})\bigr) = \sum_{i = 1}^{n} s_i\,\frac{b - a}{n},
+\]
+so $(A - \varepsilon)(b - a) \le f(b) - f(a) \le (B + \varepsilon)(b - a)$. If $f(b) - f(a)$ were greater than $B(b - a)$, the inequality would fail for a small enough $\varepsilon$; the same holds below. So $f(b) - f(a)$ lies in $\ival{A(b - a)}{B(b - a)}$.
+\end{fullproof}
+
+\begin{problem}
+\label{p:lhopital}
+(L'H\^opital's rule.) Let $f$ and $g$ be uniformly differentiable on $\ival{a}{b}$ with $f(a) = g(a) = 0$ and $g' > 0$. Suppose $L - \varepsilon \le \tfrac{f'}{g'} \le L + \varepsilon$ on $\ival{a}{a + \delta}$. Show that $L - \varepsilon \le \tfrac{f(x)}{g(x)} \le L + \varepsilon$ for $a < x \le a + \delta$. Use it to find what $\tfrac{\sqrt{1 + x} - 1}{x}$ closes in on as $x$ shrinks to $0$.
+\end{problem}
+\begin{solution}
+The function $(L + \varepsilon)g - f$ has derivative $(L + \varepsilon)g' - f' \ge 0$, so it never decreases; it is $0$ at $a$, so it is at least $0$ at $x$. That gives $f(x) \le (L + \varepsilon)g(x)$. In the same way $(L - \varepsilon)g(x) \le f(x)$. Divide by $g(x) > 0$. For the example, $f(x) = \sqrt{1 + x} - 1$ and $g(x) = x$ give $\tfrac{f'}{g'} = \tfrac{1}{2\sqrt{1 + x}}$, which is within any $\varepsilon$ of $\tfrac12$ near $0$, so the quotient closes in on $\tfrac12$. (Directly: $\tfrac{\sqrt{1 + x} - 1}{x} = \tfrac{1}{\sqrt{1 + x} + 1}$, the slope function of $\sqrt y$ at $1$.)
+\end{solution}
+
+\begin{problem}
+\label{p:ftc-slopes}
+Prove that if $f$ has a tight interval rule on $\ival{a}{b}$, then $G(x) = \int_a^x f$ is uniformly differentiable with $G' = f$.
+\end{problem}
+\begin{solution}
+For $u < v$ in $\ival{a}{b}$, $G(v) - G(u) = \int_u^v f$, which by bounded accumulation lies in $F(\ival{u}{v})\cdot(v - u)$. So every slope of $G$ on a piece $P$ lies in $F(P)$. Given $\varepsilon$, tightness gives $\delta$ with $F(P)$ of width at most $\varepsilon$ when $P$ has width less than $\delta$. So the slope intervals of $G$ shrink, and since $f(x)$ lies in $F(P)$ for every piece $P$ containing $x$, they shrink to $f(x)$.
+\end{solution}
+
+\problemgroup{Applications}
+
+\begin{problem}
+The side of a square tile is measured to be in $\ival{2.98}{3.02}$~cm. Use slopes of $y^2$ to bound how far its area can be from $9$~cm$^2$, and compare with the exact range.
+\end{problem}
+\begin{solution}
+Slopes of $y^2$ on $\ival{2.98}{3.02}$ lie in $\ival{5.96}{6.04}$, and the side is within $0.02$ of $3$, so the area is within $6.04 \times 0.02 = 0.1208$ of $9$. The exact range is $\ival{8.8804}{9.1204}$, which is $0.1196$ below and $0.1204$ above.
+\end{solution}
+
+\begin{problem}
+A ball's radius is in $\ival{9.9}{10.1}$~cm. Use the derivative $4\pi r^2$ of the volume $\tfrac43\pi r^3$ to bound the error in the volume $\tfrac43\pi\cdot 1000 \approx 4188.8$~cm$^3$.
+\end{problem}
+\begin{solution}
+On $\ival{9.9}{10.1}$ the derivative is at most $4\pi(10.1)^2 = 4\pi \cdot 102.01$, so the volume is within $4\pi \cdot 102.01 \cdot 0.1 \approx 128.2$~cm$^3$ of $4188.8$. (The exact deviations are about $124.4$ below and $126.9$ above.)
+\end{solution}
+
+\begin{problem}
+A car's speedometer reads between $50$ and $60$~km/h for two hours. How far did it go?
+\end{problem}
+\begin{solution}
+Speed is the derivative of distance, so by the law of bounded change the distance is between $100$ and $120$~km.
+\end{solution}
+
+\begin{problem}
+Average-speed cameras time cars over a $10$~km stretch. A car takes $6$ minutes. The limit is $90$~km/h. Explain why the car must have been speeding at some moment, even though no one saw it.
+\end{problem}
+\begin{solution}
+Its average speed is $10$~km in $0.1$~h, or $100$~km/h. If its speed had been at most $90$~km/h throughout, the law of bounded change would give at most $9$~km in $0.1$~h. So at some moment it exceeded $90$~km/h.
+\end{solution}
+
+\begin{problem}
+A tank holds $100$~L and drains at a rate between $2$ and $3$~L/min for $10$ minutes. How much is left?
+\end{problem}
+\begin{solution}
+The change is between $-30$ and $-20$~L, so between $70$ and $80$~L remain.
+\end{solution}
+
+\begin{problem}
+Air temperature rises at between $0.5$ and $0.8$\,\textdegree C per hour for three hours from $12$\,\textdegree C. Give an interval for the final temperature.
+\end{problem}
+\begin{solution}
+The rise is in $\ival{1.5}{2.4}$, so the temperature ends in $\ival{13.5}{14.4}$\,\textdegree C.
+\end{solution}
+
+\begin{problem}
+A trail climbs and falls with grade (rise over horizontal run) between $-0.1$ and $0.15$ over $4$~km of horizontal distance. Bound the change in altitude.
+\end{problem}
+\begin{solution}
+The grade is the derivative of altitude with respect to horizontal distance, so the change is in $\ival{-0.4}{0.6}$~km, between $400$~m down and $600$~m up.
+\end{solution}
+
+\begin{problem}
+Trap $\sqrt{50}$ using the derivative of $\sqrt y$ on $\ival{49}{50}$. (Use $7.08^2 > 50$.)
+\end{problem}
+\begin{solution}
+The derivative $\tfrac{1}{2\sqrt y}$ is at most $\tfrac1{14}$ and, since $\sqrt y < 7.08$, more than $\tfrac{1}{14.16}$. So $\sqrt{50}$ lies in $\ival{7 + \tfrac1{14.16}}{7 + \tfrac1{14}} \approx \ival{7.07062}{7.07143}$. (In fact $\sqrt{50} = 7.0710678\ldots$.)
+\end{solution}
+
+\begin{problem}
+A particle's position at time $t$ is $t^2\sin(1/t)$, with position $0$ at $t = 0$. A sensor reports the average velocity over a window of time. Show that a window of length $w$ containing $t = 0$ reports an average of size at most $w$. Then explain why very short windows starting at $t = \tfrac{1}{2\pi k}$ report averages close to $-1$, however large $k$ is. What does this say about measuring velocity at and near $t = 0$?
+\end{problem}
+\begin{solution}
+If the window is $\ival{u}{v}$ with $u \le 0 \le v$ and $v - u = w$, the positions at its ends have size at most $u^2$ and $v^2$, so the change is at most $u^2 + v^2 \le w^2$ and the average is at most $w$ in size. At $t = \tfrac{1}{2\pi k}$ the derivative is $-1$, and away from $0$ the function is uniformly differentiable, so slopes over short enough windows there are close to $-1$. Windows through $t = 0$ confirm the pointwise velocity $0$ ever more closely; windows beside $t = 0$, however close, can show about $-1$ (or $+1$ near $\tfrac{1}{(2k + 1)\pi}$). The velocity at the instant does not predict the averages over short windows near it.
+\end{solution}

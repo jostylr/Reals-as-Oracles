@@ -61,38 +61,10 @@ $1.24^5 \approx 2.9316$ and $1.25^5 \approx 3.0518$, so \Yes.
 \problemgroup{Practice}
 
 \begin{problem}
-Bisection for $\sqrt2$ produced only fractions with denominators that are powers of $2$. Explain why.
-\end{problem}
-\begin{solution}
-The starting endpoints are whole numbers. The midpoint of two fractions with denominator $2^j$ has denominator dividing $2^{j+1}$, so by induction every endpoint has a power of $2$ as denominator.
-\end{solution}
-
-\begin{problem}
-Explain why bisection can never land exactly on $\sqrt2$, and why it \emph{can} land exactly on $\sqrt{\tfrac{9}{4}}$ starting from $\ival{1}{2}$.
-\end{problem}
-\begin{solution}
-$\sqrt2$ is not a fraction, so no midpoint equals it. $\sqrt{\tfrac94} = \tfrac32$, which is the first midpoint.
-\end{solution}
-
-\begin{problem}
-Bisection for $\sqrt{\tfrac{25}{9}} = \tfrac53$ starting at $\ival{1}{2}$ never stops. Why not, and what do the intervals do?
-\end{problem}
-\begin{solution}
-$\tfrac53$ does not have a power of $2$ as denominator, so no midpoint equals it. The intervals keep halving around $\tfrac53$: $\ival{\tfrac32}{2}$, $\ival{\tfrac32}{\tfrac74}$, $\ival{\tfrac{13}{8}}{\tfrac74}$, $\ival{\tfrac{13}{8}}{\tfrac{27}{16}}$, and so on, always containing $\tfrac53$ strictly inside.
-\end{solution}
-
-\begin{problem}
 The direct test answered \Yes\ for $\ival{1.41}{1.42}$ and for $\ival{1.414}{1.415}$. Without computing, what does it answer for $\ival{1.414}{1.42}$, and why?
 \end{problem}
 \begin{solution}
 \Yes. The interval contains the \Yes\ interval $\ival{1.414}{1.415}$, and anything containing a \Yes\ interval contains the root.
-\end{solution}
-
-\begin{problem}
-Explain why, for $0 < a < 1$ and $n \ge 2$, the root $\sqrt[n]{a}$ is larger than $a$.
-\end{problem}
-\begin{solution}
-$a^n < a$ when $0 < a < 1$ (multiplying by a number below $1$ makes a positive number smaller). By the direct test, $\sqrt[n]{a}$ is in $\ival{a}{1}$ since $a^n \le a \le 1^n$, and it is not $a$ because $a^n \ne a$.
 \end{solution}
 
 \begin{problem}
@@ -133,13 +105,6 @@ $20$ steps, as in Problem~\ref{p:bisect-steps}. The number of steps does not dep
 \problemgroup{Challenge}
 
 \begin{problem}
-Explain why the direct test gives answers that fit together: any two \Yes\ intervals overlap, and if $\ival{p}{q}$ is \Yes\ and $p < m < q$, then exactly one of $\ival{p}{m}$, $\ival{m}{q}$ is \Yes\ unless $m^n = a$.
-\end{problem}
-\begin{solution}
-If $\ival{p}{q}$ and $\ival{r}{s}$ are \Yes, then $p^n \le a \le s^n$ and $r^n \le a \le q^n$; hence $p \le s$ and $r \le q$ (powers keep order), so the intervals overlap. If $m^n < a$, then $\ival{m}{q}$ is \Yes\ and $\ival{p}{m}$ is \No\ (it would need $a \le m^n$). If $m^n > a$, the reverse.
-\end{solution}
-
-\begin{problem}
 In the cube root example, bisection kept the lower half four times in a row. What does a long run of ``lower'' tell you about where the root sits in the original interval?
 \end{problem}
 \begin{solution}
@@ -147,24 +112,10 @@ Each ``lower'' means the root is in the lower half. Four in a row from $\ival{\t
 \end{solution}
 
 \begin{problem}
-Show that after $k$ bisection steps for $\sqrt2$ from $\ival{1}{2}$, the endpoints $\tfrac{u}{2^k}$ satisfy $u^2 < 2 \cdot 4^k < (u+1)^2$ for the lower endpoint $\tfrac{u}{2^k}$. What is $u$ in terms of square roots of whole numbers?
-\end{problem}
-\begin{solution}
-The interval is $\ival{\tfrac{u}{2^k}}{\tfrac{u+1}{2^k}}$ with $\bigl(\tfrac{u}{2^k}\bigr)^2 < 2 < \bigl(\tfrac{u+1}{2^k}\bigr)^2$; multiply by $4^k$. So $u$ is the whole-number square root of $2 \cdot 4^k$, rounded down. For $k = 7$: $2 \cdot 4^7 = 32768$, and $181^2 = 32761 \le 32768 < 33124 = 182^2$, so $u = 181$.
-\end{solution}
-
-\begin{problem}
 \label{p:golden-bisect}Describe a bisection method for the positive solution of $x^2 = x + 1$. Run three steps from $\ival{1}{2}$.
 \end{problem}
 \begin{solution}
 Test the sign of $g(m) = m^2 - m - 1$: negative means the solution is above $m$ (since $g$ increases for $x \ge \tfrac12$). $g(1.5) = -0.25$, upper: $\ival{1.5}{2}$. $g(1.75) = 0.3125$, lower: $\ival{1.5}{1.75}$. $g(1.625) \approx 0.0156$, lower: $\ival{1.5}{1.625}$.
-\end{solution}
-
-\begin{problem}
-A machine can answer only whether an unknown positive number is strictly below a given fraction $m$. Show that this suffices for bisection from a known bracket. Can it always decide membership in the closed interval $\ival{p}{q}$ with $p<q$? What if the number is known to be irrational?
-\end{problem}
-\begin{solution}
-Keep the lower half on \Yes\ and the upper half on \No, allowing equality at the new lower end. For an irrational target two queries suffice. Require \No\ at $p$ and \Yes\ at $q$. In general suppose the target is $q>0$. After finitely many questions, a slightly larger number below every queried value greater than $q$ gives the same answers but lies outside. So no finite strategy works in all cases. For a specified algebraic root the defining equation may supply a separate equality test.
 \end{solution}
 
 \begin{problem}
@@ -179,6 +130,57 @@ Suppose each multiplication of two fractions takes time proportional to the prod
 \end{problem}
 \begin{solution}
 $u$ and $2^k$ have about $0.3k$ decimal digits. Squaring costs about $(0.3k)^2$, so step $k$ costs roughly proportional to $k^2$, and $k$ steps cost roughly proportional to $k^3$. For fixed $n$, repeated multiplication changes the constant, while the same powers of $k$ describe the growth.
+\end{solution}
+
+\problemgroup{Proofs}
+
+\begin{problem}
+Explain why, for $0 < a < 1$ and $n \ge 2$, the root $\sqrt[n]{a}$ is larger than $a$.
+\end{problem}
+\begin{solution}
+$a^n < a$ when $0 < a < 1$ (multiplying by a number below $1$ makes a positive number smaller). By the direct test, $\sqrt[n]{a}$ is in $\ival{a}{1}$ since $a^n \le a \le 1^n$, and it is not $a$ because $a^n \ne a$.
+\end{solution}
+
+\begin{problem}
+Bisection for $\sqrt2$ produced only fractions with denominators that are powers of $2$. Explain why.
+\end{problem}
+\begin{solution}
+The starting endpoints are whole numbers. The midpoint of two fractions with denominator $2^j$ has denominator dividing $2^{j+1}$, so by induction every endpoint has a power of $2$ as denominator.
+\end{solution}
+
+\begin{problem}
+Explain why bisection can never land exactly on $\sqrt2$, and why it \emph{can} land exactly on $\sqrt{\tfrac{9}{4}}$ starting from $\ival{1}{2}$.
+\end{problem}
+\begin{solution}
+$\sqrt2$ is not a fraction, so no midpoint equals it. $\sqrt{\tfrac94} = \tfrac32$, which is the first midpoint.
+\end{solution}
+
+\begin{problem}
+Bisection for $\sqrt{\tfrac{25}{9}} = \tfrac53$ starting at $\ival{1}{2}$ never stops. Why not, and what do the intervals do?
+\end{problem}
+\begin{solution}
+$\tfrac53$ does not have a power of $2$ as denominator, so no midpoint equals it. The intervals keep halving around $\tfrac53$: $\ival{\tfrac32}{2}$, $\ival{\tfrac32}{\tfrac74}$, $\ival{\tfrac{13}{8}}{\tfrac74}$, $\ival{\tfrac{13}{8}}{\tfrac{27}{16}}$, and so on, always containing $\tfrac53$ strictly inside.
+\end{solution}
+
+\begin{problem}
+Show that after $k$ bisection steps for $\sqrt2$ from $\ival{1}{2}$, the endpoints $\tfrac{u}{2^k}$ satisfy $u^2 < 2 \cdot 4^k < (u+1)^2$ for the lower endpoint $\tfrac{u}{2^k}$. What is $u$ in terms of square roots of whole numbers?
+\end{problem}
+\begin{solution}
+The interval is $\ival{\tfrac{u}{2^k}}{\tfrac{u+1}{2^k}}$ with $\bigl(\tfrac{u}{2^k}\bigr)^2 < 2 < \bigl(\tfrac{u+1}{2^k}\bigr)^2$; multiply by $4^k$. So $u$ is the whole-number square root of $2 \cdot 4^k$, rounded down. For $k = 7$: $2 \cdot 4^7 = 32768$, and $181^2 = 32761 \le 32768 < 33124 = 182^2$, so $u = 181$.
+\end{solution}
+
+\begin{problem}
+Explain why the direct test gives answers that fit together: any two \Yes\ intervals overlap, and if $\ival{p}{q}$ is \Yes\ and $p < m < q$, then exactly one of $\ival{p}{m}$, $\ival{m}{q}$ is \Yes\ unless $m^n = a$.
+\end{problem}
+\begin{solution}
+If $\ival{p}{q}$ and $\ival{r}{s}$ are \Yes, then $p^n \le a \le s^n$ and $r^n \le a \le q^n$; hence $p \le s$ and $r \le q$ (powers keep order), so the intervals overlap. If $m^n < a$, then $\ival{m}{q}$ is \Yes\ and $\ival{p}{m}$ is \No\ (it would need $a \le m^n$). If $m^n > a$, the reverse.
+\end{solution}
+
+\begin{problem}
+A machine can answer only whether an unknown positive number is strictly below a given fraction $m$. Show that this suffices for bisection from a known bracket. Can it always decide membership in the closed interval $\ival{p}{q}$ with $p<q$? What if the number is known to be irrational?
+\end{problem}
+\begin{solution}
+Keep the lower half on \Yes\ and the upper half on \No, allowing equality at the new lower end. For an irrational target two queries suffice. Require \No\ at $p$ and \Yes\ at $q$. In general suppose the target is $q>0$. After finitely many questions, a slightly larger number below every queried value greater than $q$ gives the same answers but lies outside. So no finite strategy works in all cases. For a specified algebraic root the defining equation may supply a separate equality test.
 \end{solution}
 
 \problemgroup{Applications}
