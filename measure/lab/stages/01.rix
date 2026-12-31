@@ -1,0 +1,9 @@
+## A bracket may have zero width. Order the endpoints once.
+Band(a,b) -> .Min(a,b):.Max(a,b);
+Span(i) -> i.High()-i.Low();
+Center(i) -> (i.Low()+i.High())/2;
+Reading(x,r) -> r<0 ?: .Error("Negative radius") ?_ Band(x-r,x+r);
+Garden(i,j) -> [2*(i+j),i*j];
+##? Center(Band(5,2)) => 7/2
+##? Span(Reading(3,1/10)) => 1/5
+##? Garden(2.4:2.5,1.1:1.2) => [7/1:37/5, 66/25:3/1]

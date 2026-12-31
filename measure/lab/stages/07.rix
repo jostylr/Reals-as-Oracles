@@ -1,0 +1,21 @@
+## An oracle here is a callable. A refiner has a different contract.
+RootQuestion(q,n) -> (i) -> RootInside(@q,@n,i);
+FromBox(box,i) -> (box.High()<i.Low() || box.Low()>i.High()) ?: :no ?_
+    ((i.Low()<=box.Low() && box.High()<=i.High()) ?: :yes ?_ :open);
+TestBrackets(ask,items) -> {; QueryItem = ask; items.Map(t -> @QueryItem(t)) };
+##? TestBrackets(RootQuestion(2,2),[1:2,2:3,1.41:1.42]) => [1/1, _, 1/1]
+##? FromBox(1.99:2.01,2:3) => open
+##? FromBox(2:2,2:3) => yes
+## Finite witnesses only. p must be strictly inside an accepted interval.
+PointQuestion(x) -> (i) -> (i.Low()<=@x && @x<=i.High());
+SplitCheck(ask,i,p) -> {;
+  AskAt = ask;
+  (i.Low()<p && p<i.High() && AskAt(i)) ?: _ ?_ .Error("Choose a valid split of a yes interval");
+  left := AskAt(Band(i.Low(),p)) ?: 1 ?_ 0;
+  right := AskAt(Band(p,i.High())) ?: 1 ?_ 0;
+  expected := AskAt(Band(p,p)) ?: 2 ?_ 1;
+  left+right==expected ?: :pass ?_ :violation
+};
+##? SplitCheck(PointQuestion(1/2),0:1,1/2) => pass
+##? SplitCheck(i->Span(i)>=1,0:1,1/2) => violation
+##? SplitCheck(RootQuestion(2,2),1:2,3/2) => pass

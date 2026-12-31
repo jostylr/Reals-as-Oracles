@@ -1,0 +1,9 @@
+## The negative half of the line cannot contain the positive root.
+RootInside(q,n,i) -> {;
+  (q>0 && n>=1 && (n ? :Integer)) ?: _ ?_ .Error("Positive radicand and integer degree required");
+  .Max(0,i.Low())^n <= q && q <= .Max(0,i.High())^n
+};
+Diagonal(side,i) -> RootInside(2*side^2,2,i);
+##? Diagonal(1,1.41:1.42) => 1/1
+##? Diagonal(1,(-2):(-1)) => _
+##? RootInside(4,2,2:2) => 1/1

@@ -1,0 +1,7 @@
+Instrument(i,eps) -> {= status=(Span(i)<=eps ?: :enclosed ?_ :floor), bounds=i };
+StackReading(i,n) -> ScaleBox(i,1/n);
+ChopTick(x,bits) -> (x*2^bits//1)/2^bits;
+ClockLoss(hours,bits) -> 36000*hours*(1/10-ChopTick(1/10,bits));
+##? Instrument(0.4:0.6,1/100)[:status] => floor
+##? StackReading(9:11,100) => 9/100:11/100
+##? ClockLoss(100,23) => 5625/16384

@@ -1,0 +1,31 @@
+CompareBands(i,j,eps) -> i.High()<j.Low() ?: :less ?_
+    (j.High()<i.Low() ?: :greater ?_
+      (Span(Cover(i,j))<=eps ?: :within ?_ :open));
+## Check the floor of positive readings by integer division.
+WholePart(i) -> {;
+  a := i.Low()//1; b := i.High()//1;
+  a==b ?: a ?_ :open
+};
+##? CompareBands(1:2,3:4,1/10) => less
+##? CompareBands(1:2,2:3,1/10) => open
+##? CompareBands(RootBox(2,2,12),NewtonBox(2,2,2,3),1/100) => within
+##? WholePart(RootProduct(2,2,10)) => open
+CompareAt(f,g,eps,k) -> {;
+  LeftAt = f; RightAt = g;
+  CompareBands(LeftAt(k),RightAt(k),eps)
+};
+##? CompareAt(k->RootBox(2,2,k),k->RootBox(3,2,k),1/100,8) => less
+## Use a positive margin and return open if this budget is too small.
+CompareUntil(f,g,eps,budget) -> {;
+  eps>0 ?: _ ?_ .Error("Positive margin required");
+  status := :open; used := 0;
+  {@ j=1; (j<=@budget && @status==:open); {;
+    @status ~= CompareAt(@f,@g,@eps,j);
+    @used ~= j
+  }; j+=1 };
+  [status,used]
+};
+RoundCell(i,d) -> WholePart(i*10^d+1/2);
+##? CompareUntil(k->RootBox(2,2,k),k->RootBox(2,2,k),1/100,12) => [within, 8/1]
+##? CompareUntil(k->RootBox(2,2,k),k->RootBox(2,2,k),1/100,4) => [open, 4/1]
+##? RoundCell(1.414:1.416,2) => open

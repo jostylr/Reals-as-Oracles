@@ -10,6 +10,10 @@ Build with `latexmk -pdf measure.tex` and `latexmk -pdf solutions.tex` (needs te
 
 [Review notes](REVIEW.md) cover the original course and the later calculus review. The current draft has 674 problems and twelve extended proof boxes. Chapters 15–18 develop the integral, uniform derivatives, completion and differential equations. Chapter 18 recovers the series for $e$ by Picard iteration. Appendices C and D offer fraction diagrams and longer projects.
 
+## Calculator companion
+
+[Explore the RiX and JavaScript labs](lab/README.md) for all 19 chapters and four appendices. The companion includes a graph workshop, the eight projects, a cumulative plain RiX module, separate solutions and an offline edition you can build locally.
+
 ## Checking the worked examples
 
 Run `python3 measure/check-examples.py /path/to/rix` with Python 3.9+ and Bun
