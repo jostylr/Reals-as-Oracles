@@ -1,0 +1,70 @@
+/* Typeset in local fonts. Pages also work from a project subdirectory. */
+:root{color-scheme:light;--paper:#fbfaf4;--ink:#153b35;--muted:#47645c;--accent:#9b4624;--rule:#cbd7ca;--mint:#edf2e7;--sans:system-ui,-apple-system,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.63 var(--sans)}
+header,footer,main{width:min(1140px,91%);margin:auto}
+header,footer,nav,.links,.control,.line{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px}
+header,footer,.line{justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);padding:28px 0 50px;margin-top:80px}
+footer,nav,.links,.caption,.control,button{font:550 15px/1.5 var(--sans)}
+nav a,footer a,.identity,a.panel{text-decoration:none}
+nav a[aria-current],nav a:hover,footer a:hover,.panel:hover h3{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.identity{display:flex;align-items:center;gap:11px;font:25px var(--serif);letter-spacing:-.7px}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid #d68038;outline-offset:4px}
+h1,h2,h3{font:normal 1em/1.08 var(--serif);letter-spacing:-.036em;margin:0;text-wrap:balance}
+h1{font-size:clamp(45px,5.2vw,76px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:clamp(25px,2vw,31px);line-height:1.18;letter-spacing:-.023em}
+p{margin:0 0 1.1em}
+.eyebrow,.num{font:700 12px/1.4 var(--sans);letter-spacing:.13em;color:var(--accent);text-transform:uppercase;margin:0 0 18px}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:6%;padding:72px 0 74px}
+.lead{font:clamp(21px,2vw,26px)/1.44 var(--serif);max-width:36em;margin:22px 0 28px;color:var(--muted)}
+button,.button{display:inline-block;padding:11px 18px;border:1px solid var(--ink);border-radius:6px;cursor:pointer;background:var(--ink);color:white;text-decoration:none}
+button:hover,.button:hover{background:#225c50;color:white}
+button:disabled{opacity:.55;cursor:default}
+button.light{background:none;color:var(--ink);border-color:#829c90}
+figure{margin:0;background:var(--mint);padding:clamp(18px,3vw,36px);border-radius:10px}
+figure svg{width:100%;height:auto;display:block;margin:20px 0}
+figure h2{font-size:32px}
+#step{font-variant-numeric:tabular-nums;color:var(--muted)}
+#decision{min-height:4.5em;display:block;font:18px/1.45 var(--serif);font-variant-numeric:tabular-nums}
+section{margin:40px 0}
+.sectionhead{border-top:1px solid var(--rule);padding-top:34px;margin-bottom:25px}
+.sectionhead h2{margin-bottom:22px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.panel{display:block;padding:27px 0;border-top:1px solid var(--rule)}
+.panel p{color:var(--muted);font:17px/1.53 var(--sans);margin:12px 0}
+.panel .caption{font-size:14px;color:var(--accent)}
+.panel .num{display:block;margin-bottom:10px}
+.feature{padding:38px;background:var(--ink);color:#fffdf1;border-radius:9px;margin:42px 0 66px}
+.feature .lead{color:#dbeadf;margin:18px 0}
+.feature .eyebrow{color:#f4c48f}
+.feature a:hover{color:#f4c48f}
+.article{max-width:740px;margin:62px auto}
+.article .intro{border-bottom:1px solid var(--rule);margin:28px 0;padding-bottom:29px}
+.intro .caption{margin-bottom:15px;color:var(--muted)}
+.prose{font:clamp(20px,2vw,23px)/1.6 var(--serif);overflow-wrap:anywhere}
+.prose h2{font-size:1.47em;margin:1.4em 0 .65em}
+.equation{padding:19px 21px;background:var(--mint);border-left:3px solid #5a907b;font-variant-numeric:lining-nums}
+.follow{margin:50px 0 20px}
+.bookhead{max-width:850px;padding:60px 0 18px}
+.contents{display:grid;grid-template-columns:54px 1fr max-content;gap:22px;padding:25px 0;border-top:1px solid var(--rule);align-items:baseline}
+.contents p{font-size:17px;margin:9px 0 0;color:var(--muted);max-width:50em}
+.contents a{font:600 15px var(--sans)}
+.contents .num{font-size:15px}
+summary{cursor:pointer}
+@media(max-width:800px){
+ .hero,.grid{grid-template-columns:1fr;gap:0}
+ .hero,.bookhead{padding:38px 0 12px}
+ figure{margin:36px 0 4px}
+ .feature{padding:24px}
+ .contents{grid-template-columns:36px 1fr;gap:10px}
+ .contents a{grid-column:2}
+ .article{margin:40px auto}
+ .links,.control,nav{gap:13px 16px}
+ header{padding:20px 0}
+}
+@media(max-width:420px){nav{font-size:14px;gap:12px}.identity{font-size:23px}figure h2{font-size:26px}.contents{grid-template-columns:28px 1fr}.hero h1,.bookhead h1,.article h1{font-size:40px}}
+@media print{header nav,footer,.control,.follow{display:none}.article{margin:20px auto}.contents{break-inside:avoid}}

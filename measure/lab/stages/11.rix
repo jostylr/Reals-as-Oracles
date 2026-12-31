@@ -1,0 +1,17 @@
+## [inscribed lower bound, circumscribed upper bound]. Each bound
+## also needs an upper or lower partner when taking a geometric mean.
+PolygonStep(pair,k) -> {;
+  inner := pair[1]; outer := pair[2];
+  nextOuter := 2*inner*outer/(inner+outer);
+  p := inner*nextOuter;
+  nextInner := Band(RootBox(p.Low(),2,k).Low(),RootBox(p.High(),2,k).High());
+  [nextInner,nextOuter]
+};
+PiBox(n,k) -> {;
+  pair := [3:3,RootBox(12,2,k)];
+  {@ j=1; j<=@n; {; @pair ~= PolygonStep(@pair,@k); }; j+=1 };
+  Band(pair[1].Low(),pair[2].High())
+};
+CircleArea(r,i) -> i*r^2;
+##? FromBox(PiBox(2,20),3.1:3.2) => yes
+##? CircleArea(2,3.14:3.15) => 314/25:63/5

@@ -1,0 +1,33 @@
+## Rules return enclosures on closed pieces. Supply a valid rule.
+Pieces(a,b,n) -> {;
+  (n>0 && a<b) ?: _ ?_ .Error("Use increasing ends and a positive count");
+  h := (b-a)/n; boxes := [];
+  {@ j=1; j<=@n; {; @boxes ~= @boxes.Push(Band(@a+(j-1)*@h,@a+j*@h)); }; j+=1 };
+  boxes
+};
+AreaBox(rule,a,b,n) -> {;
+  Enclose = rule;
+  Pieces(a,b,n).Map(i -> @Enclose(i)*Span(i)).Reduce((s,v)->s+v,0:0)
+};
+PeakBox(rule,a,b,n) -> {;
+  Enclose = rule;
+  images := Pieces(a,b,n).Map(i->@Enclose(i));
+  images.Reduce((i,j)->Band(.Max(i.Low(),j.Low()),.Max(i.High(),j.High())),images[1])
+};
+## Requires continuity and exact scalar signs, in either orientation.
+ZeroBox(fn,i,k) -> {;
+  EvalAt = fn; a := i.Low(); b := i.High();
+  fa := EvalAt(a); fb := EvalAt(b);
+  fa*fb>0 ?: .Error("No sign bracket") ?_ (fa==0 ?: Band(a,a) ?_ (fb==0 ?: Band(b,b) ?_
+    (k==0 ?: i ?_ {;
+       m := Center(@i); fm := @EvalAt(m);
+       next := fm*@fa<=0 ?: Band(@a,m) ?_ Band(m,@b);
+       ZeroBox(@fn,next,@k-1)
+    })))
+};
+##? AreaBox(i->i^2,0,1,4) => 7/32:15/32
+##? PeakBox(i->i-i^3,0,1,4) => 1/8:5/8
+##? ZeroBox(x->x^3+x-1,0:1,4) => 5/8:11/16
+## A derivative range confines every change from the starting value.
+ChangeFrom(value,slopes,h) -> value+ScaleBox(slopes,h);
+##? ChangeFrom(1,2:4,1/4) => 3/2:2/1

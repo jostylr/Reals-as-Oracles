@@ -1,0 +1,17 @@
+## Four corner products also work across zero.
+SumBox(i,j) -> Band(i.Low()+j.Low(),i.High()+j.High());
+ScaleBox(i,c) -> Band(i.Low()*c,i.High()*c);
+Cover(i,j) -> Band(.Min(i.Low(),j.Low()),.Max(i.High(),j.High()));
+TimesBox(i,j) -> Cover(ScaleBox(i,j.Low()),ScaleBox(i,j.High()));
+DivideBox(i,j) -> (j.Low()<=0 && j.High()>=0) ?: :domain ?_ TimesBox(i,Band(1/j.Low(),1/j.High()));
+RootProduct(q,r,k) -> TimesBox(RootBox(q,2,k),RootBox(r,2,k));
+##? TimesBox((-2):3,(-4):1) => -12/1:8/1
+##? DivideBox(0:0,(-1):1) => domain
+##? FromBox(RootProduct(2,2,8),2:3) => open
+##? DivideBox(1:2,2:4) => 1/4:1/1
+## Refiners take an integer budget and return a finite enclosing interval.
+RefineSum(f,g) -> (k) -> {; LeftAt = @f; RightAt = @g; SumBox(LeftAt(k),RightAt(k)) };
+RefineProduct(f,g) -> (k) -> {; LeftAt = @f; RightAt = @g; TimesBox(LeftAt(k),RightAt(k)) };
+ProbeAt(f,k,i) -> {; GetBox = f; FromBox(GetBox(k),i) };
+##? ProbeAt(RefineSum(k->RootBox(2,2,k),k->RootBox(3,2,k)),9,3:4) => yes
+##? ProbeAt(RefineProduct(k->RootBox(2,2,k),k->RootBox(2,2,k)),9,2:3) => open

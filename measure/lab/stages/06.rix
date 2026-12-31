@@ -1,0 +1,10 @@
+Partner(q,n,x) -> q/x^(n-1);
+Improve(q,n,x) -> ((n-1)*x+Partner(q,n,x))/n;
+NewtonBox(q,n,x,k) -> {;
+  (q>0 && x>0 && n>=2) ?: _ ?_ .Error("Check the root inputs");
+  guess := x;
+  {@ j=1; j<=@k; {; @guess ~= Improve(@q,@n,@guess); }; j+=1 };
+  Band(guess,Partner(q,n,guess))
+};
+##? NewtonBox(2,2,3/2,1) => 24/17:17/12
+##? NewtonBox(8,3,2,3) => 2/1:2/1

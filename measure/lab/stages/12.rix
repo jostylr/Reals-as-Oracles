@@ -1,0 +1,12 @@
+Growth(n) -> Band((1+1/n)^n,(1+1/n)^(n+1));
+FactLab(n) -> n<=1 ?: 1 ?_ n*FactLab(n-1);
+ExpSum(x,n) -> n==0 ?: 1 ?_ ExpSum(x,n-1)+x^n/FactLab(n);
+ExpBound(x,n) -> {;
+  (x>=0 && x<n+2) ?: _ ?_ .Error("Use a larger order or take a reciprocal");
+  s := ExpSum(x,n);
+  Band(s,s+x^(n+1)/FactLab(n+1)/(1-x/(n+2)))
+};
+Decay(x,n) -> DivideBox(1:1,ExpBound(x,n));
+##? Growth(4) => 625/256:3125/1024
+##? ExpSum(1,4) => 65/24
+##? FromBox(ExpBound(1,10),2.71828:2.71829) => yes

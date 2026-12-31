@@ -1,0 +1,17 @@
+## Factored slopes work on the diagonal. The product uses opposite ends.
+CubeSlope(x,y) -> x^2+x*y+y^2;
+ProductSlope(f,g,s,t,x,y) -> {;
+  FirstValue = f; LastValue = g; FirstSlope = s; LastSlope = t;
+  LastValue(y)*FirstSlope(x,y)+FirstValue(x)*LastSlope(x,y)
+};
+ChainSlope(g,s,t,x,y) -> {;
+  InnerValue = g; OuterSlope = s; InnerSlope = t;
+  OuterSlope(InnerValue(x),InnerValue(y))*InnerSlope(x,y)
+};
+ChangeBox(i,h) -> ScaleBox(i,h);
+## Right and left endpoint sums on the positive unit interval.
+QuarterPi(n) -> AreaBox(i->1/(1+i^2),0,1,n);
+##? CubeSlope(2,2) => 12/1
+##? ProductSlope(u->u^2,u->u,(a,b)->a+b,(a,b)->1,2,2) => 12/1
+##? ChainSlope(u->u^2,(a,b)->a+b,(a,b)->a+b,-1,1) => 0/1
+##? Span(QuarterPi(4)) => 1/8

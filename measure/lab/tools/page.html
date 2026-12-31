@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taking the Measure · Calculator companion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f0;color:#1b3833;font:17px/1.58 system-ui,sans-serif}
+aside{position:fixed;width:288px;inset:0 auto 0 0;overflow-y:auto;background:#113f39;color:#e9f4e7;padding:28px 17px}
+.brand{font:italic 25px Georgia,serif;padding:0 10px 7px}small,.tag{font:700 12px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase;color:#98602e}
+aside small{display:block;color:#b5dacc;margin:24px 10px 10px}nav a{display:grid;grid-template-columns:2em 1fr;gap:4px;font-size:14px;line-height:1.3;padding:9px 10px;text-decoration:none;color:inherit;border-radius:5px}nav a span{color:#b7daca;font-variant-numeric:tabular-nums}nav a:hover{background:#24554c}nav a[aria-current]{background:#f0dcaa;color:#14362c}nav a[aria-current] span{color:#785320}
+main{margin-left:288px}article{max-width:980px;margin:auto;padding:46px clamp(18px,4vw,68px) 100px}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.15;margin:.4em 0}h1{font-size:clamp(34px,4.3vw,62px);letter-spacing:-.035em}h2{font-size:29px;margin-top:1.2em}h3{font-size:24px}p{margin:12px 0 18px}.lead{font:22px/1.45 Georgia;color:#466158}
+section,details{border:1px solid #d6dcd0;background:#fffefa;border-radius:10px;padding:16px 21px;margin:16px 0;min-width:0}summary{cursor:pointer;color:#19594a;font-weight:650}summary+*{margin-top:18px}
+textarea,pre,code{font:15px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}code{background:#edf0e8;padding:2px 4px}textarea{width:100%;display:block;resize:vertical;color:#113b32;background:#f6f7f1;border:1px solid #bbcfc5;border-radius:5px;padding:12px}pre{margin:8px 0;white-space:pre-wrap;tab-size:2}
+button,select,.next{font:600 15px system-ui;color:#134d42;background:#fffefa;border:1px solid #aac1b5;padding:10px 15px;border-radius:6px;cursor:pointer;text-decoration:none}button:hover,.next:hover{background:#d9ecdf}.run{background:#146351;border-color:#146351;color:white}.run:hover{background:#0b483a}button:disabled{opacity:.55}button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #de923c;outline-offset:3px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.bar .tag{margin-right:auto}.note,details p{font-size:15px}output{display:block;max-height:440px;overflow:auto}output:not(:empty){border-left:3px solid #478f75;background:#eff6ed;padding:6px 12px}output.bad{color:#8c301d;background:#fff0e9;border-color:#b44124}img{display:block;max-width:100%;width:auto;height:auto;background:white;margin:auto}hr{border:0;border-top:1px solid #c9d4c9;margin:32px 0}.question{border-left:4px solid #ba8440;padding-left:18px}.next{display:block;margin-top:28px}select{display:none}
+@media(max-width:820px){aside{position:static;width:100%;padding:14px}nav{display:none}main{margin:0}article{padding:26px 15px 68px}section,details{padding:12px}select{display:block;width:100%}.brand{font-size:21px}textarea{font-size:16px}}
+
+.workbook{margin:0 auto;max-width:980px;padding:16px clamp(18px,4vw,68px) 0}
+.workbook details{padding:10px 16px;margin:0}
+.workbook summary{font-size:16px}
+#save-state{font-size:14px;color:#66512d;font-weight:500;margin-left:10px}
+.home{color:inherit;font:14px system-ui;margin:0 10px 14px;display:inline-block}
+article{padding-top:25px}
+@media(max-width:820px){.workbook{padding:12px 15px 0}.home{margin-bottom:8px}}
+</style></head>
+<body><aside><div class="brand">Taking the Measure</div><select aria-label="Lesson"></select><nav aria-label="Contents"></nav></aside>
+<main><div class="workbook"><details><summary>My work <span id="save-state" role="status"></span></summary>
+<p>Edits, notes and the last lesson stay in this browser on this site. Clearing site data or closing a private session can erase them. Keep a JSON backup to transfer or restore your work.</p>
+<div class="bar"><button id="backup">Export backup</button><button id="markdown">Export Markdown</button><button id="restore">Import backup</button>
+<input type="file" id="restore-file" accept=".json,application/json" hidden></div>
+<p>Markdown includes your changed cells and notes. RiX Notebook can run the RiX blocks. Review imported code before running it. Results and graphs can be regenerated.</p></details></div><article><noscript>Enable JavaScript in a browser to use the calculators.</noscript></article></main>
+<script id="material" type="application/json">/*DATA*/</script>
+<script id="engine" type="application/octet-stream">/*WORKER*/</script>
+<script>/*APP*/</script></body></html>

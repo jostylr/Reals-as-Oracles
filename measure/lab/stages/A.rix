@@ -1,0 +1,9 @@
+## Input slope interval must bound the whole piece, and x must lie in it.
+TangentStep(x,value,slope) -> slope==0 ?: :domain ?_ x-value/slope;
+IntervalNewton(i,x,value,slopes) -> {;
+  (x>=i.Low() && x<=i.High()) ?: _ ?_ .Error("Point outside piece");
+  (slopes.Low()<=0 && slopes.High()>=0) ?: :domain ?_ Tighten(i,x-DivideBox(Band(value,value),slopes))
+};
+##? IntervalNewton(1:2,2,2,2:4) => 1/1:3/2
+##? IntervalNewton(1:2,2,2,(-1):4) => domain
+##? TangentStep(2,-1,10) => 21/10

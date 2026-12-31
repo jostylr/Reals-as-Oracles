@@ -1,0 +1,16 @@
+## Counts share the same whole. Both denominators must be positive.
+SameUnit(a,b) -> [a[1]*b[2],b[1]*a[2],a[2]*b[2]];
+GridCount(a,b) -> [a[1]*b[1],a[2]*b[2]];
+Fits(a,b) -> {;
+  c := SameUnit(a,b);
+  c[2]==0 ?: :domain ?_ c[1]/c[2]
+};
+Bars(k,n) -> {;
+  marks := [];
+  {@ j=1; j<=@n; {; @marks ~= @marks.Push(j<=@k ?: 1 ?_ 0); }; j+=1 };
+  marks
+};
+##? SameUnit([1,3],[1,4]) => [4/1, 3/1, 12/1]
+##? GridCount([2,3],[3,4]) => [6/1, 12/1]
+##? Fits([3,4],[2,3]) => 9/8
+##? Bars(3,4) => [1/1, 1/1, 1/1, 0/1]

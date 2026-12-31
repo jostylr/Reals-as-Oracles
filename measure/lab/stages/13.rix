@@ -1,0 +1,13 @@
+## Supply a function of a positive index, starting at one.
+Partial(term,n) -> {;
+  Item = term; s := 0;
+  {@ j=1; j<=@n; {; @s += @Item(j); }; j+=1 };
+  s
+};
+Alternating(term,n) -> Band(Partial(term,n),Partial(term,n+1));
+Basel(n) -> Partial(j->1/j^2,n)+Band(1/(n+1),1/n);
+GeoSum(r,n) -> r==1 ?: n ?_ (1-r^n)/(1-r);
+PhiStep(n) -> n==0 ?: 1 ?_ 1+1/PhiStep(n-1);
+##? Basel(3) => 29/18:61/36
+##? Alternating(j->(-1)^(j+1)/j,4) => 7/12:47/60
+##? PhiStep(5) => 13/8

@@ -1,0 +1,24 @@
+## Keep both endpoints, even if the root was already an endpoint.
+HalveRoot(q,n,i) -> {;
+  m := Center(i);
+  m^n==q ?: Band(m,m) ?_ (m^n<q ?: Band(m,i.High()) ?_ Band(i.Low(),m))
+};
+RootBox(q,n,k) -> {;
+  box := Band(0,.Max(q,1));
+  RootInside(q,n,box) ?: _ ?_ .Error("No root");
+  {@ j=1; j<=@k; {; @box ~= HalveRoot(@q,@n,@box); }; j+=1 };
+  box
+};
+DecimalCell(q,n,d) -> {;
+  scale := 10^d;
+  lo := 0;
+  hi := .Max(1,(q ~!: :Rational).Numerator())*scale;
+  {@ j=1; @hi-@lo>1; {;
+    m := (@lo+@hi)//2;
+    m^@n<=@q*@scale^@n ?: (@lo ~= m) ?_ (@hi ~= m)
+  }; j+=1 };
+  (lo/scale)^n==q ?: Band(lo/scale,lo/scale) ?_ Band(lo/scale,hi/scale)
+};
+##? RootBox(2,2,5) => 11/8:23/16
+##? DecimalCell(2,2,3) => 707/500:283/200
+##? RootBox(1/8,3,3) => 1/2:1/2

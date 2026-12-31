@@ -1,0 +1,29 @@
+## Cubic x^3-2x-5. Use a true simple root for an exact decomposition.
+CubicParts(r) -> {;
+  a := 1/(3*r^2-2);
+  [a,-a,-2*a*r,r^2-2]
+};
+ResidualCost(r,m,length) -> {;
+  size := .Abs(Horner([1,0,-2,-5],r));
+  m>size ?: length*size/(m*(m-size)) ?_ :domain
+};
+## For this particular reciprocal cubic on [3,4] only.
+MidCertificate(n) -> {;
+  b := 2*n; scale := 10^10; total := 0;
+  {@ j=0; j<@n; {;
+    a := 3*@b+2*j+1;
+    @total += (@scale*@b^3)//(a^3-2*a*@b^2-5*@b^3)
+  }; j+=1 };
+  mean := total/(n*scale); err := 1/(12*n^2);
+  Band(mean-err,mean+err+1/scale)
+};
+##? ResidualCost(2.094551,16,1)<3/10^8 => 1/1
+##? Span(MidCertificate(8))==1/384+1/10^10 => 1/1
+##? FromBox(MidCertificate(4096),0.035113079:0.035113090) => yes
+## Decompose the nearby cubic with constant term adjusted by the residual.
+NearbyReciprocal(r,x) -> {;
+  c := CubicParts(r);
+  c[1]/(x-r)+(c[2]*x+c[3])/(x^2+r*x+c[4])
+};
+##? NearbyReciprocal(2,3) => 1/17
+##? NearbyReciprocal(2.094551,3)*(16-Horner([1,0,-2,-5],2.094551)) => 1/1

@@ -1,0 +1,8 @@
+## Each written fraction is [numerator,denominator], denominator positive.
+CrossGap(a,b) -> b[1]*a[2]-a[1]*b[2];
+BetweenPair(a,b) -> [a[1]+b[1],a[2]+b[2]];
+ReadPair(a) -> a[1]/a[2];
+RepeatBlock(k,d) -> k/(10^d-1);
+##? CrossGap([5,7],[3,4]) => 1/1
+##? ReadPair(BetweenPair([5,7],[3,4])) => 8/11
+##? RepeatBlock(142857,6) => 1/7

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview · Reals as Oracles</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header>
+<a class="identity" href="index.html"><svg width="44" height="31" viewBox="0 0 44 31" aria-hidden="true"><path d="M10 4H3V27H10M34 4H41V27H34M3 16H41" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="25" cy="16" r="5" fill="#ad542e"/></svg>Reals as Oracles</a>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Overview</a><a href="index.html#papers">Papers</a><a href="book.html">Book</a><a href="measure-lab.html">Measure Lab</a></nav>
+</header>
+<main>
+<div class="hero">
+<div><p class="eyebrow">Reals as Oracles</p>
+<h1>How much can an interval tell us?</h1>
+<p class="lead">A ruler puts a length between two marks. What if we took all the pairs of marks that enclose it as the number itself?</p>
+<div class="links"><a class="button" href="book.html">Explore the book</a><a href="#papers">Read the essays ↓</a></div></div>
+<figure aria-labelledby="title">
+<div class="line"><p class="eyebrow">Try a measurement</p><p class="caption" id="step">Width 1</p></div>
+<h2 id="title">Where is √2?</h2>
+<svg viewBox="0 0 440 152" role="img" aria-labelledby="scale-title scale-desc">
+<title id="scale-title">An interval enclosing the square root of two</title>
+<desc id="scale-desc">The top ruler shows the current interval on the original scale. The lower ruler magnifies that interval and marks its midpoint.</desc>
+<path d="M28 33H412 M28 22V44 M124 26V40 M220 22V44 M316 26V40 M412 22V44" stroke="#68867c" fill="none" stroke-width="2"/>
+<rect id="span" x="28" y="28" width="384" height="10" fill="#197261"/>
+<line id="pointer" x1="220" y1="20" x2="220" y2="44" stroke="#ac542f" stroke-width="3"/>
+<path d="M28 120H412 M28 106V134 M412 106V134" stroke="#175448" fill="none" stroke-width="3"/>
+<path d="M220 103V136" stroke="#ac542f" stroke-width="3"/>
+<g font-family="Georgia,serif" fill="#153b35" font-size="23">
+<text x="28" y="18" text-anchor="middle">1</text><text x="412" y="18" text-anchor="middle">2</text>
+<text id="lhs" x="23" y="94">1</text><text id="mid" x="220" y="94" text-anchor="middle" fill="#9b4624">3/2</text><text id="rhs" x="417" y="94" text-anchor="end">2</text></g>
+</svg>
+<figcaption>
+<output id="decision" aria-live="polite">The square of 3/2 is 9/4, greater than 2. Keep the left half.</output>
+<div class="control"><button id="halve">Halve it</button><button class="light" id="back" disabled>Back</button><button class="light" id="restart">Reset</button><a href="measure-lab.html#04">Lab ↗</a></div>
+</figcaption></figure>
+</div>
+<section class="sectionhead">
+<p class="eyebrow">The project</p><h2>From a ruler to spacetime</h2>
+<div class="grid"><div><p>A real number answers every question of the form “Does it lie between these fractions?” Five rules tell us which patterns of answers are possible. The book calls such a rule an oracle. The research papers call the full pattern a betweenness relation.</p></div>
+<div><p>Two questions drive the research. How much of that pattern can a program or an instrument supply? And if we replace intervals by compass sweeps, boxes or light cones, which points can we recover?</p></div></div>
+<div class="links"><a href="https://github.com/jostylr/Reals-as-Oracles/blob/main/why-betweenness.md">For teachers</a><a href="https://github.com/jostylr/Reals-as-Oracles/blob/main/why-betweenness-for-mathematicians.md">For mathematicians</a><a href="https://github.com/jostylr/Reals-as-Oracles/tree/main/lean">Formal proofs in Lean</a></div>
+</section>
+<section class="feature"><p class="eyebrow">A self-study course</p><h2>Taking the Measure of Real Numbers</h2>
+<p class="lead">Start with the fence around a garden. Learn to trap roots, compare uncertain readings and carry bounds through calculus. By Chapter 18, a pair of moving curves will give you the number <em>e</em>.</p>
+<div class="links"><a href="book.html">Chapter guide and PDFs →</a><a href="measure-lab.html">Open Measure Lab →</a><a href="measure-lab.html#G1">Graph a function →</a></div></section>
+<section id="papers">
+<p class="eyebrow">Seven papers · Seven starting points</p>
+<h2>Essays on the research</h2>
+<p class="lead">Each essay introduces a problem and links to the full paper. The first three follow numbers into computation. The last four ask what a measurement means in other spaces.</p>
+<div class="grid"><a class="panel" href="papers/betweenness-relations.html">
+<span class="num">01 · Numbers and computation</span>
+<h3>A number made of answers</h3><p>How can the distributive law hold for real numbers when the intervals used to construct them break it?</p>
+<span class="caption">Real Numbers as Betweenness Relations ↗</span></a>
+<a class="panel" href="papers/oracles.html">
+<span class="num">02 · Numbers and computation</span>
+<h3>How long should we wait for zero?</h3><p>A program can supply as many decimal places as you like and still leave a question about the very first digit unanswered.</p>
+<span class="caption">Real Numbers from Oracles ↗</span></a>
+<a class="panel" href="papers/probabilistic-oracles.html">
+<span class="num">03 · Numbers and computation</span>
+<h3>When a little noise helps the ruler</h3><p>A coarse display can reveal sub-grid information. The price is an explicit model of the noise and an honest account of failure.</p>
+<span class="caption">Probabilistic Oracles for Real Numbers ↗</span></a>
+<a class="panel" href="papers/metric.html">
+<span class="num">04 · Geometry and spacetime</span>
+<h3>A third of a unit on a ruler marked in halves</h3><p>Keep halving a ruler. No mark will ever be one third, yet compass sweeps can locate the missing point exactly.</p>
+<span class="caption">Completing Metric Spaces with Rulers and Compasses ↗</span></a>
+<a class="panel" href="papers/median-convex.html">
+<span class="num">05 · Geometry and spacetime</span>
+<h3>Three sides, three meetings, no point</h3><p>The sides of a triangle expose a choice we never had to make on the number line.</p>
+<span class="caption">Betweenness Completions in Higher Dimensions: Median Algebras and Convex Sets ↗</span></a>
+<a class="panel" href="papers/linear-structures.html">
+<span class="num">06 · Geometry and spacetime</span>
+<h3>How many origins did we remove?</h3><p>Erase one point from the rational plane. The answer you get when you put it back depends on what the geometry remembers.</p>
+<span class="caption">Completing Linear Structures by Lines and by Walls ↗</span></a>
+<a class="panel" href="papers/spacetime.html">
+<span class="num">07 · Geometry and spacetime</span>
+<h3>Rebuilding a world from before and after</h3><p>Imagine keeping the order of events and losing the clock readings. How much of spacetime could be reconstructed?</p>
+<span class="caption">From Walls to Manifolds and Spacetime ↗</span></a></div>
+</section>
+</main>
+<footer><a href="index.html">Reals as Oracles</a><a href="https://github.com/jostylr/Reals-as-Oracles">Source on GitHub ↗</a><a href="https://ratmath.com/">RatMath ↗</a></footer>
+<script src="assets/ruler.js"></script>
+</body></html>

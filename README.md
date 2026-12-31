@@ -2,6 +2,8 @@
 
 A real number can be described by which pairs of rational numbers it lies between. How much of that information can a calculation supply? What replaces an interval when we move from the number line to a plane, a metric space or spacetime?
 
+The [project site](docs/index.html) includes an interactive ruler, [an essay for each paper](docs/papers), a [chapter guide](docs/book.html) and [Measure Lab](docs/measure-lab.html). Serve `docs/` over HTTP or use the [offline reader build](measure/lab/README.md#publish-the-lab-with-the-project-site) to run the calculators locally.
+
 Two short essays introduce the construction.
 
 * [Let the ruler ask the first question](why-betweenness.md) starts with measurement and makes the case for teaching real numbers through intervals.

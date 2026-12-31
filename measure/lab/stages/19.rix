@@ -1,0 +1,40 @@
+## Here coefficients run from highest degree down.
+Horner(a,x) -> a.Reduce((s,c)->s*@x+c,0);
+Synthetic(a,x) -> {;
+  q := []; carry := a[1];
+  {@ j=2; j<=@a.Len(); {;
+    @q ~= @q.Push(@carry);
+    @carry ~= @carry*@x+@a[j]
+  }; j+=1 };
+  [q,carry]
+};
+Recenter(a,x) -> a.Len()==1 ?: a ?_ {;
+  result := Synthetic(@a,@x);
+  Recenter(result[1],@x).Push(result[2])
+};
+Variations(a) -> {;
+  previous := 0; count := 0;
+  {@ j=1; j<=@a.Len(); {;
+    v := @a[j];
+    v*@previous<0 ?: (@count+=1) ?_ _;
+    v!=0 ?: (@previous ~= v) ?_ _
+  }; j+=1 };
+  count
+};
+RootBound(a) -> {;
+  first := a[1];
+  largest := 0;
+  {@ j=2; j<=@a.Len(); {; @largest ~= .Max(@largest,.Abs(@a[j]/@first)); }; j+=1 };
+  1+largest
+};
+##? Horner([1,0,-2,-5],2) => -1/1
+##? Synthetic([1,0,-2,-5],2) => [[1/1, 2/1, 2/1], -1/1]
+##? Recenter([1,0,-2,-5],2) => [1/1, 6/1, 10/1, -1/1]
+##? Variations([1,0,-2,-5]) => 1/1
+##? RootBound([2,0,1]) => 3/2
+## Deflate only at exact roots. Sign isolation assumes a unique crossing.
+Deflate(a,x) -> {; pair := Synthetic(a,x); pair[2]==0 ?: pair[1] ?_ :remainder };
+IsolateCrossing(a,i,k) -> ZeroBox(x->Horner(@a,x),i,k);
+##? Deflate([1,-2,1],1) => [1/1, -1/1]
+##? Deflate([1,0,-2,-5],2.1) => remainder
+##? IsolateCrossing([1,0,-2,-5],2:3,4) => 33/16:17/8

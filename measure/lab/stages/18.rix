@@ -1,0 +1,49 @@
+## Inclusion checks a proposed box. Uniqueness needs additional hypotheses.
+InBox(i,j) -> j.Low()<=i.Low() && i.High()<=j.High();
+Inclusion(y,h,field,box) -> InBox(y+Band(0,h)*field,box);
+StrictStep(y,h,field,box) -> {;
+  tube := y+Band(0,h)*field;
+  (tube.Low()>box.Low() && tube.High()<box.High()) ?: y+h*field ?_ :open
+};
+EulerGrowth(n) -> n>1 ?: Band((1+1/n)^n,(1-1/n)^(-n)) ?_ :domain;
+GrowthFences(t) -> (t>=0 && t<1) ?: Band(1+t+t^2/2,1/(1-t)) ?_ :domain;
+PicardTube(t,n) -> {;
+  (t>=0 && t<=1) ?: _ ?_ .Error("Time outside unit step");
+  s := ExpSum(t,n);
+  Band(s,s+2*t^(n+1)/FactLab(n+1))
+};
+Waiting(t,a) -> .Max(0,t-a)^2;
+##? Inclusion(1:1,1/4,1:4,1:2) => 1/1
+##? StrictStep(0:0,1,0:0,(-1):0) => open
+##? EulerGrowth(4) => 625/256:256/81
+##? PicardTube(1,4) => 65/24:109/40
+##? Waiting(1,1/2) => 1/4
+## Coefficients in ascending powers. Integrate each edge and add one.
+PicardEdge(a) -> {;
+  b := [1];
+  {@ j=1; j<=@a.Len(); {; @b ~= @b.Push(@a[j]/j); }; j+=1 };
+  b
+};
+EdgeAt(a,t) -> {;
+  s := a[1];
+  {@ j=2; j<=@a.Len(); {; @s += @a[j]*@t^(j-1); }; j+=1 };
+  s
+};
+PicardIterate(t,n) -> {;
+  (t>=0 && t<=1) ?: _ ?_ .Error("Time outside unit step");
+  lo := [1]; hi := [1,2];
+  {@ j=1; j<=@n; {; @lo ~= PicardEdge(@lo); @hi ~= PicardEdge(@hi); }; j+=1 };
+  Band(EdgeAt(lo,t),EdgeAt(hi,t))
+};
+##? PicardEdge([1,2]) => [1/1, 1/1, 1/1]
+##? PicardIterate(1,4) => 65/24:109/40
+##? Span(PicardIterate(1,10)) => 1/19958400
+##? PicardIterate(0,2) => 1/1:1/1
+## Short line segment centred at (t,y) and the two parallel fences for y'=t-y.
+FieldMark(f,t,y,h) -> {;
+  Field = f; rise := h*Field(t,y);
+  [[t-h,y-rise],[t+h,y+rise]]
+};
+Funnel(t,r) -> Reading(t-1,r);
+##? FieldMark((t,y)->t-y,2,1,1/4) => [[7/4, 3/4], [9/4, 5/4]]
+##? Funnel(2,1/2) => 1/2:3/2

@@ -1,0 +1,16 @@
+## The unbounded right marker [1,0] is never divided.
+TreeBox(q,n,k) -> {;
+  left := [0,1]; right := [1,0];
+  {@ j=1; j<=@k; {;
+    m := BetweenPair(@left,@right);
+    test := m[1]^@n-@q*m[2]^@n;
+    test<=0 ?: (@left ~= m) ?_ _;
+    test>=0 ?: (@right ~= m) ?_ _
+  }; j+=1 };
+  right[2]==0 ?: :unbounded ?_ Band(ReadPair(left),ReadPair(right))
+};
+FoldCF(a,j) -> j==a.Len() ?: a[j] ?_ a[j]+1/FoldCF(a,j+1);
+##? TreeBox(2,2,11) => 41/29:99/70
+##? TreeBox(2,2,1) => unbounded
+##? TreeBox(25/9,2,4) => 5/3:5/3
+##? FoldCF([1,2,2,2],1) => 17/12
