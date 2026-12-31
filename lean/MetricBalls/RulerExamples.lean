@@ -189,6 +189,26 @@ theorem third_unique (e : L) (x : Point (line L))
     (hx : Fixed.lift (quarter_contracts h e) x = x) : x = third e :=
   Fixed.fixed_unique _ hx (third_fixed h e)
 
+/-- The successful estimates themselves are exactly the locating family.
+Three quarters of the radius witness the displacement, even without subtraction. -/
+theorem third_bounds (e : L) :
+    Fixed.Bound (line L) (fun p => k (p + e)) k = (third e).atBall := by
+  funext p r
+  apply propext
+  constructor
+  · intro b
+    exact Fixed.estimate (quarter_contracts h e) (third_fixed h e) b 0
+  · intro hp
+    obtain ⟨h₁, h₂⟩ := (third_iff e p r).mp hp
+    have swap : 4 • (3 • k r) = 3 • r := by rw [smul_comm, h.four]
+    have split : 4 • p = p + 3 • p := by rw [succ_nsmul, add_comm]
+    refine ⟨3 • k r, ?_, ?_⟩
+    · change p ≤ k (p + e) + 3 • k r ∧ k (p + e) ≤ p + 3 • k r
+      constructor <;> apply four_le <;> rw [smul_add, h.four, swap, split, add_assoc]
+      · exact add_le_add (le_refl p) h₁
+      · exact add_le_add (le_refl p) h₂
+    · exact (show 3 • k r + k r = r from (succ_nsmul (k r) 3).symm.trans (h.four r)).le
+
 end Line
 
 /-! ### Independence of the five rules, with rational rulers -/
