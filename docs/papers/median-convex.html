@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three sides, three meetings, no point · Reals as Oracles</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header>
+<a class="identity" href="../index.html"><svg width="44" height="31" viewBox="0 0 44 31" aria-hidden="true"><path d="M10 4H3V27H10M34 4H41V27H34M3 16H41" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="25" cy="16" r="5" fill="#ad542e"/></svg>Reals as Oracles</a>
+<nav aria-label="Main"><a href="../index.html">Overview</a><a href="../index.html#papers" aria-current="page">Papers</a><a href="../book.html">Book</a><a href="../measure-lab.html">Measure Lab</a></nav>
+</header>
+<main>
+<article class="article">
+<p class="eyebrow">Paper 5 of 7 · Geometry and spacetime</p>
+<h1>Three sides, three meetings, no point</h1>
+<p class="lead">The sides of a triangle expose a choice we never had to make on the number line.</p>
+<div class="intro">
+<p class="caption">Betweenness Completions in Higher Dimensions: Median Algebras and Convex Sets</p>
+<div class="links"><a class="button" href="https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/median-convex.pdf">Read the paper (PDF)</a><a href="https://github.com/jostylr/Reals-as-Oracles/blob/main/papers/median-convex.tex">Current LaTeX source ↗</a></div>
+</div>
+<div class="prose">
+<p>Draw a triangle and take its three closed sides. Choose any two. They meet at a vertex. Choose all three and the common point disappears.</p>
+<p>Try to do that with three closed intervals on a line. Take the greatest left endpoint and the least right endpoint. If those are out of order, you have already found two intervals that miss each other. Otherwise every point between them belongs to all three.</p>
+<p>What should replace an interval when we go up a dimension? The triangle suggests two quite reasonable answers.</p>
+<h2>Keep the meetings</h2>
+<p>An axis-aligned rectangular box is an interval in each coordinate. If a finite collection of boxes meets pairwise, then so do the coordinate intervals in every direction. Choose a common value for each coordinate and assemble a point.</p>
+<p>Median algebras give this idea a home beyond rectangular pictures. In this setting the paper shows how completing a product of lines agrees with taking the product of their completions.</p>
+<h2>Keep the cuts</h2>
+<p>Another choice is to admit convex polytopes and let a rational hyperplane do the cutting. Now the triangle matters. In the plane we must check triples for a common point. In dimension n the corresponding number is n + 1, by Helly’s theorem.</p>
+<p>There is a reward for the extra work. When a point falls on the cutting plane, the remaining question lives in a lower dimension. The paper turns that observation into a recursive way to locate points.</p>
+<h2>A line hidden in the plane</h2>
+<p>Consider (√2, √2). A rational line, y = x, passes through this point, although neither coordinate is rational. Rational segments on that line can enclose it. They let us make measurements confined to a single direction.</p>
+<p>The smallest rational flat through a point governs the directions available for certain derivative tests in the paper. So the choice of containers at the start has consequences all the way into calculus.</p>
+</div>
+<div class="links"><a href="../book.html#ch16">Related reading · Chapter 16</a><a href="../measure-lab.html#16">Try the lab →</a></div>
+<a class="panel follow" href="linear-structures.html"><span class="num">Next essay</span><h3>How many origins did we remove? →</h3></a>
+<a href="../index.html#papers">All seven essays</a>
+</article>
+</main>
+<footer><a href="../index.html">Reals as Oracles</a><a href="https://github.com/jostylr/Reals-as-Oracles">Source on GitHub ↗</a><a href="https://ratmath.com/">RatMath ↗</a></footer>
+
+</body></html>

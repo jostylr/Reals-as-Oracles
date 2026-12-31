@@ -58,6 +58,22 @@ bun tools/build.mjs
 node tools/offline-test.cjs
 ```
 
-Open `build/Measure-Lab.html` in a browser. Both calculators and all stages are embedded. Each Run uses a fresh worker with a 30-second budget. The construction editor includes the preceding canonical stages. Your edits stay in memory during navigation. Copy them to your own file before reloading. Only run code you trust.
+Open `build/Measure-Lab.html` in a browser. Both calculators and all stages are embedded. Each Run uses a fresh worker with a 30-second budget. The construction editor includes the preceding canonical stages. My work saves changed cells, notes and your last lesson in local storage. If storage is blocked or full, changes stay in memory and the status asks you to export. Use a JSON backup for transfer or recovery. Import validates the format and asks before replacing matching edits. Unrelated edits survive. Markdown export includes edited cells in lesson order, with prior stages supplied for constructions. RiX Notebook can execute the RiX singleton blocks. JavaScript remains available for RatCalc. Outputs are recalculated. Only run code you trust.
 
 The stage test evaluates the cumulative definitions in plain RiX. The calculator check extracts inputs and expected values from the book and compares both engines against independently parsed rational endpoints. After changing the textbook tables, regenerate the index with `bun tools/check.mjs --write`. The offline test uses Node to exercise the actual worker from the generated HTML, including each first stage check and SVG output. It does not test browser layout. Build outputs stay out of Git.
+
+## Publish the lab with the project site
+
+From this directory run the following after updating lessons, code, or the calculator workspace.
+
+```sh
+bun tools/build.mjs --site
+node tools/notebook-test.cjs
+node tools/site-test.cjs
+```
+
+The site version loads its own JavaScript and uses a same-origin calculator worker on the first run. Commit the regenerated HTML, lab script and worker together. The edition in the build directory remains a self-contained file for offline use. Browsers can isolate storage by origin, profile or local file. Export a backup before switching between editions.
+
+The other pages are ordinary HTML in the repository’s docs directory. To preview them, serve that directory over HTTP. The relative URLs work under a GitHub Pages project path. Set the publishing source to the main branch’s docs folder when ready. Paper links follow the latest PDF release, which may lag the current LaTeX on main.
+
+To make a portable reading edition after the site build, run `bun tools/reader.mjs`. Open `build/Reals-as-Oracles.html` in a regular browser. The essays, chapter guide, ruler and both calculator engines are included. PDF and repository links still require a connection.

@@ -3,8 +3,9 @@ const $=sel=>document.querySelector(sel);
 const {pages,licenses}=JSON.parse($("#material").textContent);
 const main=$("article"),nav=$("nav"),picker=$("select");
 const chapters=pages.filter(p=>p.stage);
-const workerURL=URL.createObjectURL(new Blob([Uint8Array.from(atob($("#engine").textContent),c=>c.charCodeAt(0))],{type:"text/javascript"}));
-const edits=new Map();
+const workerURL=$("#engine").dataset.worker || URL.createObjectURL(new Blob([Uint8Array.from(atob($("#engine").textContent),c=>c.charCodeAt(0))],{type:"text/javascript"}));
+/*TRANSFER*/
+const edits=notebook.edits;
 const workers=new Set();
 function add(parent,tag,text,cls){
   const el=document.createElement(tag);
@@ -31,7 +32,7 @@ function editor(parent,label,engine,initial,key,prefix="",description=""){
   input.autocapitalize="off";
   input.value=edits.get(key)??initial;
   input.rows=Math.max(3,Math.min(19,input.value.split("\n").length+Math.ceil(input.value.length/77)));
-  input.oninput=()=>edits.set(key,input.value);
+  input.oninput=()=>notebook.change(key,input.value===initial?null:input.value);
   const actions=add(section,"div","","bar");
   const run=add(actions,"button","Run","run");
   const reset=add(actions,"button","Reset");
@@ -43,7 +44,7 @@ function editor(parent,label,engine,initial,key,prefix="",description=""){
     if(worker){worker.terminate();workers.delete(worker);worker=null}
     run.textContent="Run";
   }
-  reset.onclick=()=>{stop();input.value=initial;edits.delete(key);output.replaceChildren()};
+  reset.onclick=()=>{stop();input.value=initial;notebook.change(key,null);output.replaceChildren()};
   function show({text,svg,error}){
     stop();
     output.replaceChildren();
@@ -79,7 +80,9 @@ picker.onchange=()=>location.hash=picker.value;
 function render(){
   for(const w of workers)w.terminate();
   workers.clear();main.replaceChildren();
-  const p=pages.find(x=>x.id===location.hash.slice(1))||pages[0];
+  const p=pages.find(x=>x.id===(location.hash.slice(1)||notebook.last))||pages[0];
+  notebook.visit(p.id);
+  document.title=p.heading+" · Measure Lab";
   picker.value=p.id;
   for(const a of nav.querySelectorAll("a")){
     if(a.hash==="#"+p.id){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest"})}
@@ -90,7 +93,7 @@ function render(){
   add(main,"h1",p.heading.split(" · ")[1]);
   prose(main,p.intro,"lead");
   const help=fold(main,"How to use the two calculators");
-  prose(help,"Change an entry and press Run or ⌘/Ctrl + Enter. Each run starts fresh. Your edits stay in this tab until reload. Copy work you want to keep. Only run code you trust.");
+  prose(help,"Change an entry and press Run or ⌘/Ctrl + Enter. Each run starts fresh. Open My work to export your changes and notes. Only run code you trust.");
   prose(help,"RiX reads 1/3 exactly. A colon joins interval ends. Use nonnegative integer budgets and positive piece counts. A result of 1/1 can mean true and _ can mean false. RatCalc uses JavaScript. Keep exact arithmetic inside the R tag or use methods on exact values. A plain JavaScript division rounds.");
   prose(help,"Use G1–G4 for editable plots. The graph formula in RatCalc uses ^ for powers. Ordinary JavaScript uses **. In the construction area earlier definitions are loaded for you. The last expression is the one displayed.");
   const syntax=fold(main,"RiX syntax at hand");
@@ -119,6 +122,13 @@ function render(){
   prose(main,note,"note");
   editor(main,"Your construction","rx","## Try your idea here\n",p.id+"try",prior);
   add(main,"h2","Investigate");prose(main,p.question,"question");
+  const notes=add(main,"textarea");
+  const noteKey=p.id+"notes";
+  notes.rows=4;
+  notes.setAttribute("aria-label","Notes for "+p.heading);
+  notes.placeholder="My observations, questions and results…";
+  notes.value=edits.get(noteKey)??"";
+  notes.oninput=()=>notebook.change(noteKey,notes.value||null);
   const solution=fold(main,"Check your reasoning");
   prose(solution,p.resolution);
   if(p.stage){
@@ -128,7 +138,7 @@ function render(){
   const next=pages[pages.indexOf(p)+1]||pages[0];
   add(main,"a",next.heading+"  →","next").href="#"+next.id;
   const credit=fold(main,"About this edition");
-  prose(credit,"Taking the Measure of Real Numbers · 19 chapters, 4 appendices, 4 graph experiments and 8 projects. Runs locally using RiX Playground and RatCalc with the RatMath Shelf. No connection required.");
+  prose(credit,"Taking the Measure of Real Numbers · 19 chapters, 4 appendices, 4 graph experiments and 8 projects. Calculations run in your browser using RiX Playground and RatCalc with the RatMath Shelf.");
   add(credit,"pre",licenses);
   window.scrollTo(0,0);
 }
