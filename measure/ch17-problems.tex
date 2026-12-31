@@ -82,10 +82,10 @@ $f(\tfrac12) = \tfrac23$ and $f(1) = \tfrac12$, and $f$ decreases, so the image 
 \end{solution}
 
 \begin{problem}
-For $\cos x$ on $\ival{0.5}{0.9}$: check that it maps the interval into itself, and use $|\cos x - \cos y| \le \sin(0.9)\,|x - y|$ with $\sin 0.9 < 0.784$ to trap the fixed point starting from $0.75$, given $\cos 0.75 \approx 0.73169$.
+For $\cos x$ on $\ival{0.5}{0.9}$ check that it maps the interval into itself. Trap the fixed point starting from $0.75$, given $|\cos x-\cos y|\le 0.784|x-y|$ there and $0.73168<\cos 0.75<0.73170$.
 \end{problem}
 \begin{solution}
-$\cos 0.5 \approx 0.878$ and $\cos 0.9 \approx 0.622$, both in the interval, and cosine decreases there. $a = 0.75 - 0.73169 = 0.01831$, radius $\tfrac{0.01831}{1 - 0.784} \approx 0.0848$. So the fixed point is in $\ival{0.665}{0.835}$. (It is $0.739085\ldots$.)
+Cosine decreases between the endpoint values $\cos 0.5\approx0.878$ and $\cos 0.9\approx0.622$. Take $a=0.01832$, rounding the displacement up. The radius is $0.01832/(1-0.784)<0.085$, giving $\ival{0.665}{0.835}$.
 \end{solution}
 
 \begin{problem}
@@ -133,10 +133,10 @@ $x = \tfrac y2$, $y = 1 - \tfrac x2$ gives $y = \tfrac45$, $x = \tfrac25$. $f(0,
 \end{solution}
 
 \begin{problem}
-A map only shrinks distances, $d(f(p), f(q)) < d(p, q)$, without a fixed factor $k < 1$. Show that $f(x) = x + \tfrac1x$ on $\ival{1}{\infty}$ does this yet has no fixed point.
+Suppose $d(f(p),f(q))<d(p,q)$ whenever $p\ne q$, with no fixed factor required. Show that $f(x)=x+1/x$ on $[1,\infty)$ has this property yet has no fixed point.
 \end{problem}
 \begin{solution}
-$|f(x) - f(y)| = |x - y|\bigl(1 - \tfrac{1}{xy}\bigr) < |x - y|$ for $x, y \ge 1$ (not both $1$). But $f(x) = x$ would need $\tfrac1x = 0$. The iterates grow without bound. A fixed factor $k$ is essential.
+For distinct $x,y\ge1$, $xy>1$ and $|f(x)-f(y)|=|x-y|(1-1/(xy))<|x-y|$. This ratio approaches $1$ for large inputs. A fixed point would need $1/x=0$.
 \end{solution}
 
 \begin{problem}
@@ -147,7 +147,7 @@ $f(x) - f(y) = \tfrac{x - y}{\sqrt{1+x} + \sqrt{1+y}}$, and each square root is 
 \end{solution}
 
 \begin{problem}
-Why does the theorem need a \emph{complete} space? Give a contraction of the fraction points of the line with no fraction fixed point.
+Why does the theorem need a \emph{complete} space? Give a contraction of the fraction points of $\ival12$ with no fraction fixed point.
 \end{problem}
 \begin{solution}
 The Babylonian step for $\sqrt2$ maps fractions in $\ival{1}{2}$ to fractions and contracts with $k = \tfrac12$, but its only fixed point $\sqrt2$ is not a fraction. Without the new points, the sweeps locate a gap.
@@ -156,10 +156,10 @@ The Babylonian step for $\sqrt2$ maps fractions in $\ival{1}{2}$ to fractions an
 \problemgroup{Proofs}
 
 \begin{problem}
-Show that on a line, the sweep rules say the same as the oracle rules of Chapter~7: Meeting is the statement that two \Yes\ intervals overlap.
+\label{p:sweep-line}Show that on the fraction line the five sweep rules and the oracle rules of Chapter~7 give exactly the same answer patterns. How does Closed settle a possible boundary?
 \end{problem}
 \begin{solution}
-The sweep $(p, r)$ is $\ival{p - r}{p + r}$. Two intervals $\ival{p-r}{p+r}$ and $\ival{q-s}{q+s}$ overlap exactly when $|p - q| \le r + s$, which is Meeting.
+The answers of a real number obey the sweep rules by the triangle inequality, arbitrarily fine fraction brackets and the fact that a positive gap can be detected with a smaller fraction. Conversely, Meeting says that accepted intervals overlap, since $|p-q|\le r+s$ is exactly the condition for overlap. By Shrinking choose accepted intervals of width tending to zero. They determine a Chapter~7 real $x$. Every accepted sweep meets all these intervals and therefore contains $x$. If $|q-x|\le r$, choose an accepted $(p,s)$ with $2s<\varepsilon$. Then $|q-p|+s\le r+2s<r+\varepsilon$. Consistency gives acceptance at $q$ for every larger fraction radius. Closed gives acceptance at $r$, even for radius zero.
 \end{solution}
 
 \begin{problem}
@@ -173,7 +173,7 @@ Upper: $d(x, y) \le d(x, p) + d(p, q) + d(q, y) \le r + d(p, q) + s$. Lower: the
 Prove the trip bound: if $d(p, f(p)) \le a$ and $f$ is a contraction with factor $k$, then $d(p, f^n(p)) \le \tfrac{a}{1 - k}$ for every $n$.
 \end{problem}
 \begin{solution}
-$d(f^j(p), f^{j+1}(p)) \le k^j a$ by applying the contraction $j$ times. By the triangle inequality along the trip, $d(p, f^n(p)) \le a(1 + k + \cdots + k^{n-1}) < \tfrac{a}{1-k}$.
+Step $j$ has length at most $k^j a$. Adding the first $n$ lengths gives at most $a(1-k^n)/(1-k)\le a/(1-k)$, including $k=0$ or $a=0$.
 \end{solution}
 
 \begin{problem}
@@ -184,7 +184,7 @@ If $f(z) = z$ and $f(w) = w$, then $d(z, w) \le k\, d(z, w)$, so $(1 - k)\,d(z, 
 \end{solution}
 
 \begin{problem}
-Prove that the sweeps $\bigl(f^n(p), \tfrac{k^n a}{1 - k}\bigr)$ obey Meeting with each other, so they describe a single point.
+\label{p:contraction-sweeps}Prove that the answer rule generated by the sweeps $\bigl(f^n(p),k^n a/(1-k)\bigr)$ obeys all five rules and locates one point.
 \end{problem}
 \begin{solution}
 See the full proof below.
@@ -215,7 +215,11 @@ So $x$ is a point. In a complete space it is an old point $z$, and the chapter's
 Prove that if $f$ is a contraction of the fraction points of the line with factor $k$, then it extends to a contraction of the real line with the same factor.
 \end{problem}
 \begin{solution}
-For a real $x$ with \Yes\ sweeps $(p, r)$, declare $(f(p), kr)$ to be sweeps of $f(x)$. These obey the five rules: Meeting because $d(f(p), f(q)) \le k\,d(p, q) \le k(r + s)$, and Shrinking because $kr$ shrinks with $r$. For two reals $x, y$, the distance bound passes through the sweeps, giving $d(f(x), f(y)) \le k\, d(x, y)$.
+For each accepted $(p,r)$ of $x$, take the interval centered at $f(p)$ of radius $kr$. These intervals overlap by $|f(p)-f(q)|\le k(r+s)$ and have arbitrarily small widths. Enclose their ends outward by fractions with arbitrarily small extra width if necessary. Chapter~7 gives a unique value $h(x)$ by overlap with the shrinking brackets. It belongs to every original closed interval. At fraction $x$ the radius-zero sweep gives $h(x)=f(x)$. For sweeps $(p,r)$ of $x$ and $(q,s)$ of $y$ we have
+\[
+ |h(x)-h(y)|\le kr+k|p-q|+ks\le k|x-y|+2k(r+s).
+\]
+Shrink both radii to obtain the bound. Any extension with this bound must lie in the same brackets.
 \end{solution}
 
 \problemgroup{Applications}
@@ -235,10 +239,10 @@ It multiplies differences by $1.02$, so it is not a contraction. The steady bala
 \end{solution}
 
 \begin{problem}
-A web of three pages links to each other. A ``random surfer'' model gives importance scores $x$ by $x \mapsto 0.85\,M x + 0.05\,(1,1,1)$ for a matrix $M$ that preserves total weight. Why does repeated application converge, whatever $M$ is?
+A web of three pages has a random surfer who follows links with probability $0.85$ and otherwise chooses a page uniformly. Scores are column vectors. Why does iteration of $x\mapsto0.85Mx+0.05(1,1,1)^{\mathsf T}$ converge when $M$ has nonnegative entries and every column sums to one?
 \end{problem}
 \begin{solution}
-With the city-block distance, $M$ does not increase distances, so the map contracts with $k = 0.85$. The contraction mapping theorem gives a unique steady score vector, found by iteration. This is the idea behind PageRank.
+For $v=x-y$, $\sum_i|(Mv)_i|\le\sum_j(\sum_i M_{ij})|v_j|=\sum_j|v_j|$. Thus the map is a contraction in city-block distance with factor $0.85$ on the complete space of triples. It has a unique steady score vector. This is the idea behind PageRank.
 \end{solution}
 
 \begin{problem}
@@ -263,10 +267,10 @@ Replacing letters, ``recieve'' is distance $2$ from ``receive'' (positions 4 and
 \end{solution}
 
 \begin{problem}
-Engineers solve the steady temperature in a metal plate by repeatedly replacing each grid value with the average of its neighbours. Why does the process settle?
+On a finite grid with fixed boundary temperatures, replace each interior temperature simultaneously by the average of its neighbours. Every interior point has a path to the boundary. Why does iteration settle, even if one round can preserve the largest difference?
 \end{problem}
 \begin{solution}
-With fixed boundary values, the averaging map shrinks the largest difference between two candidate solutions by a factor below $1$ over enough sweeps (with the chessboard-style maximum distance). It is a contraction, so it has one steady state and iteration approaches it.
+Let $m$ be the longest of the shortest paths to the boundary and $D$ the maximum number of neighbours. After $m$ rounds, expand an interior average backwards. Following a shortest path gives weight at least $D^{-m}$ to fixed boundary data, because a boundary value stays fixed. The remaining weights sum to at most $1-D^{-m}$. Thus the $m$-fold update contracts in maximum distance on the complete finite grid of temperatures. Its unique fixed grid stays fixed after one update too, since one update takes it to another fixed grid for the $m$-fold map. Each of the $m$ subsequences therefore converges to this same grid.
 \end{solution}
 
 \begin{problem}

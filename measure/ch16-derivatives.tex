@@ -8,7 +8,7 @@ For $f(y) = y^2$,
 \[
   f(y) - f(x) = y^2 - x^2 = (x + y)(y - x).
 \]
-The change is a slope, $x + y$, times the step $y - x$. The formula $x + y$ makes sense even when $y = x$, where it gives $2x$. In the same way,
+The change is a slope, $x+y$, times the step $y-x$. The formula makes sense even at $y=x$, where it gives $2x$. In the same way, taking positive inputs for the last two formulas,
 \[
 \begin{aligned}
   y^3 - x^3 &= (x^2 + xy + y^2)(y - x), \\
@@ -26,17 +26,21 @@ A \emph{slope function} for $f$ on an interval is a function $S(x, y)$, defined 
 
 When $y \ne x$, $S(x, y)$ has to be the ordinary slope $\tfrac{f(y) - f(x)}{y - x}$. The only freedom is on the \emph{diagonal} $y = x$, and that is where the derivative will live. A slope function is symmetric, $S(x, y) = S(y, x)$, since the slope from $x$ to $y$ is the slope from $y$ to $x$.
 
-For an interval $I$, write $\Sigma(I)$ for an interval that contains every slope $S(x, y)$ with $x$ and $y$ in $I$. We call it a \emph{slope interval} for $I$. Interval arithmetic computes one from the formula: for $y^2$ on $I = \ival{a}{b}$ with $0 \le a$, the slope $x + y$ lies in $\Sigma(I) = \ival{2a}{2b}$.
+Write $\Sigma(I)$ for any closed interval enclosing all the slopes on $I$. To construct the derivative we start with ordinary slopes between \emph{distinct} points. Once we have justified a choice on the diagonal, we include it too. For $y^2$ on $\ival ab$, the formula $x+y$ gives $\Sigma(I)=\ival{2a}{2b}$.
 
 \section{Derivatives}
 
 \begin{definition}
-$f$ is \emph{uniformly differentiable} on $\ival{c}{d}$ if its slope intervals can be made as narrow as we like by taking short pieces: for every tolerance $\varepsilon > 0$ there is a $\delta > 0$ such that, on every piece $I$ of $\ival{c}{d}$ of width less than $\delta$, all slopes between points of $I$ lie in an interval of width at most $\varepsilon$.
+On a closed interval $\ival cd$ with $c<d$, $f$ is \emph{uniformly differentiable} if for every $\varepsilon>0$ there is a $\delta>0$ such that on every piece of positive length less than $\delta$, all slopes between distinct points lie in one interval of width at most $\varepsilon$.
 \end{definition}
 
-In the language of Chapter~15, the slope function has a tight interval rule. For $y^2$ on $\ival{-5}{5}$, the slopes on a piece $\ival{a}{b}$ fill $\ival{2a}{2b}$, of width $2(b - a)$, so $\delta = \tfrac\varepsilon2$ works.
+For $y^2$ on $\ival{-5}5$, the slope bound on $\ival ab$ has width $2(b-a)$, so $\delta=\varepsilon/2$ works.
 
-Now fix a point $x$ and take pieces around it, each inside the one before, shrinking to zero width. Their slope intervals are nested and shrink, so by Chapter~7 they pin down one real number. That number is the \emph{derivative} $f'(x)$. Every slope between two points of a piece containing $x$ of width less than $\delta$ is then within $\varepsilon$ of $f'(x)$. Bridger and Stolzenberg say the same thing with formulas: $S(x, y)$ is within $\varepsilon$ of $S(x, x) = f'(x)$ whenever $|y - x| < \delta$.
+Fix $x$. Take nested pieces of positive length containing $x$, starting short enough that the slopes are bounded, and shrink them to that point. At an endpoint use one-sided pieces. Choose slope brackets whose widths tend to zero, rounding outward to fractions with vanishing extra width if needed. The brackets need only overlap. Any two share the slope between the ends of the smaller piece. By Chapter~7 they determine a real number.
+
+Could another choice give a different answer? Take one small piece from each choice. Both contain $x$, so the shortest interval covering both is at most the sum of their lengths. Once this is below $\delta$, any two secants from the two pieces differ by at most $\varepsilon$. The brackets themselves shrink, so their two answers agree. This works even when one piece approaches from the left and the other from the right.
+
+Call the answer $f'(x)$ and set $S(x,x)=f'(x)$. Every closed bracket for the ordinary slopes on a piece of positive length contains the derivative at each point of that piece. Just take smaller pieces inside it. Thus putting in the diagonal adds no width. In particular, fixing one endpoint gives the usual derivative of Chapter~14. The equation $0=S(x,x)\cdot0$ alone would have allowed any answer.
 
 \begin{example}
 For $y^3$ on a piece $\ival{x}{x + h}$ with $0 \le x$, the slopes $u^2 + uv + v^2$ lie in $\ival{3x^2}{3(x + h)^2}$, an interval of width $6xh + 3h^2$. As $h$ shrinks it closes in on $3x^2$, so the derivative of $y^3$ is $3x^2$.
@@ -45,14 +49,20 @@ For $y^3$ on a piece $\ival{x}{x + h}$ with $0 \le x$, the slopes $u^2 + uv + v^
 Two facts come almost free.
 
 \begin{fact}
-If $f$ is uniformly differentiable on $\ival{c}{d}$, then $f'$ has a tight interval rule there, and $f$ itself has bounded slopes there, so it also has a tight interval rule.
+If $f$ is uniformly differentiable on $\ival cd$, then $f'$ is uniformly continuous and $f$ has bounded slopes. Both have tight interval rules in the mathematical sense.
 \end{fact}
 
-For the first part, if $x$ and $z$ are within $\delta$ of each other, then $f'(x)$ and $f'(z)$ are both within $\varepsilon$ of the slope between $x$ and $z$, so they are within $2\varepsilon$ of each other. For the second, $f'$ is bounded by the boundedness fact of Chapter~15, and slopes on short pieces are within $\varepsilon$ of values of $f'$. So uniform derivatives are automatically continuous. (Textbooks call these \emph{continuously differentiable} functions, and on a closed interval the two notions agree.)
+On a sufficiently short piece a single slope interval traps all the derivative values, so $f'$ is uniformly continuous. To bound the slopes, cut the domain into finitely many short pieces with slope widths at most $1$. Take a common bound $M$ for the absolute values of their endpoints. Any longer change splits at the cut points and is at most $M$ times its length in size. Thus the heights of $f$ on $I$ vary by at most $M|I|$. Taking the least and greatest values gives tight mathematical bounds. On a closed bounded interval this uniform theory describes the continuously differentiable functions (we quote the converse).
+
+\begin{sidebar}{What information gives a derivative?}
+A program for shrinking slope brackets gives a program for refining $f'(x)$. Another way is to know how short a step suffices for a given slope error and to compute the two endpoint heights accurately enough. A bound on variation by itself supplies no values. If $c$ is noncomputable, the linear function $cx$ has constant slope, yet computing that slope would give us $c$.
+
+Even close graphs can have quite different slopes. The function $x/(1+n^2x^2)$ stays within $1/(2n)$ of zero, since $(n|x|-1)^2\ge0$. Its slope from zero to $x$ is $1/(1+n^2x^2)$, closing in on $1$ for every fixed $n$.
+\end{sidebar}
 
 \section{The rules of differentiation, by algebra}
 
-Each rule comes from writing the change of a combination in terms of the changes of its parts. Let $S$ and $T$ be slope functions for $f$ and $g$.
+Let $S$ and $T$ be the slopes of uniformly differentiable functions $f$ and $g$, with the diagonal chosen as above. Work on closed bounded intervals where the expressions make sense. For a reciprocal keep the values away from zero, and for an inverse keep the slopes away from zero. Each rule comes from writing the change in terms of the changes of the parts.
 
 \begin{plist}{\textbf{Sum.}}
 $\bigl(f(y) + g(y)\bigr) - \bigl(f(x) + g(x)\bigr) = \bigl(S(x, y) + T(x, y)\bigr)(y - x)$.
@@ -72,7 +82,7 @@ If $h$ undoes $f$, then $y - x = f(h(y)) - f(h(x)) = S\bigl(h(x), h(y)\bigr)\big
 
 Putting $y = x$ gives the familiar rules: $(f + g)' = f' + g'$, $(fg)' = f'g + fg'$, $(1/f)' = -f'/f^2$, $(f \circ g)' = f'(g)\,g'$ and $h' = 1/f'(h)$. For example, $\sqrt y$ undoes $y^2$, so its slope is $\tfrac{1}{\sqrt x + \sqrt y}$, which is what we found directly, and its derivative is $\tfrac{1}{2\sqrt x}$.
 
-Why are the new slope functions still tight? On a short piece $I$ around $x$, each ingredient is trapped in a narrow interval: $g(y)$ in $G(I)$, which is near $g(x)$; $S(x, y)$ in $\Sigma(I)$, which is near $f'(x)$; and so on. Interval arithmetic on narrow, bounded intervals gives narrow results (Chapter~8). This is the whole proof, once we ask for what it needs: the functions and slopes involved must be bounded, and for the reciprocal and the inverse, the quantity we divide by must stay away from zero.
+Why are the new slope functions still tight? For the inverse, if $|S|\ge m>0$, the factorization gives $|h(y)-h(x)|\le |y-x|/m$. Thus short pieces have short inverse images too. On a short piece $I$ around $x$, each ingredient is trapped in a narrow interval: $g(y)$ in $G(I)$, which is near $g(x)$; $S(x, y)$ in $\Sigma(I)$, which is near $f'(x)$; and so on. Interval arithmetic on narrow, bounded intervals gives narrow results (Chapter~8). This is the whole proof, once we ask for what it needs: the functions and slopes involved must be bounded, and for the reciprocal and the inverse, the quantity we divide by must stay away from zero.
 
 \begin{example}
 Take $f(y) = y^2$ and $g(y) = y$ on $I = \ival{1}{1.1}$. The product rule's slope $g(y)S(x, y) + f(x)T(x, y)$ lies in
@@ -102,7 +112,7 @@ This is Chapter~15's slope bounds, with the bounds now coming from the derivativ
   \item If $f' = 0$ on an interval, $f$ is constant there ($A = B = 0$).
   \item If $f' \ge 0$, $f$ never decreases. If $f' \ge A > 0$, then $f(z) - f(y) \ge A(z - y)$ for $y < z$, so $f$ increases and its inverse has slopes at most $\tfrac1A$.
   \item If $f'$ stays within $\varepsilon$ of $f'(x)$ on a piece, every slope on that piece is within $\varepsilon$ of $f'(x)$. So the tangent line at $x$ misses $f(y)$ by at most $\varepsilon|y - x|$ there.
-  \item If $|f'| \le k < 1$, then $|f(z) - f(y)| \le k|z - y|$: $f$ shrinks distances, and the contraction mapping theorem of Chapter~17 applies.
+  \item If $|f'|\le k<1$, then $|f(z)-f(y)|\le k|z-y|$. If $f$ also takes the closed interval into itself, Chapter~17 gives a unique fixed point.
 \end{itemize}
 In the other direction, the law follows from its special case ``$f' \ge 0$ means $f$ never decreases'', applied to $Bx - f(x)$ and $f(x) - Ax$. Bridger and Stolzenberg ask whether there is any simpler or essentially different proof that a function with zero derivative is constant. It is a good question to sit with.
 
@@ -122,21 +132,25 @@ The same argument with two functions gives the \emph{generalized law}: if $g' > 
 
 \section{Integrals: bounded accumulation}
 
-Turned around, the law of bounded change becomes a law about areas. As in Chapter~15, the integral $\int_a^b f$ of a function with a tight interval rule $F$ is the real number trapped by the sums $\sum F(P)\cdot(\text{width of } P)$ over the pieces $P$ of a cut of $\ival{a}{b}$. Every such sum is an interval containing the integral.
+Chapter~15 constructed $\int_a^b f$ from overlapping interval sums. The same sample heights that proved overlap give a useful estimate.
 
 \begin{fact}[Law of bounded accumulation]
 If $m \le f \le M$ on $\ival{a}{b}$, then $\int_a^b f$ lies in $\ival{m(b - a)}{M(b - a)}$.
 \end{fact}
 
-That is the coarsest cut, a single piece. Integrals also add over pieces: $\int_a^b f = \int_a^c f + \int_c^b f$, because a cut of $\ival{a}{c}$ and a cut of $\ival{c}{b}$ together make a cut of $\ival{a}{b}$.
+Every sample sum lies between these two bounds. Each interval sum contains a sample sum, and the widths can be made arbitrarily small. Thus the integral obeys the bounds, even if the rule on the whole interval gives a much wider answer. Integrals also add over pieces. Joining cuts on $\ival ac$ and $\ival cb$ gives a cut on $\ival ab$ whose sum is the sum of their two intervals. Letting both widths shrink gives $\int_a^b f=\int_a^c f+\int_c^b f$.
 
 \subsection*{The fundamental theorem as one fact read twice}
 
 Slopes bound change, and heights bound accumulation. The fundamental theorem of calculus says these are the same fact.
 
-\emph{From heights to slopes.} Let $G(x) = \int_a^x f$. Over a piece $P = \ival{u}{v}$, $G$ changes by $\int_u^v f$, which by bounded accumulation lies in $F(P)\cdot(v - u)$. So every slope of $G$ on $P$ lies in $F(P)$. When $P$ is short, $F(P)$ is narrow, because $F$ is tight. So the slope intervals of $G$ shrink to the heights of $f$: $G$ is uniformly differentiable and $G' = f$. This is Bridger and Stolzenberg's proof of the fundamental theorem, in one line.
+\emph{From heights to slopes.} Let $G(x)=\int_a^x f$. Choose any $u<v$ in a piece $P$. The ends of $F(P)$ bound all heights on $\ival uv$. By bounded accumulation,
+\[
+  \frac{G(v)-G(u)}{v-u}=\frac{1}{v-u}\int_u^v f\ \in F(P).
+\]
+Thus the height bracket of $f$ is a slope bracket of $G$. It contains $f(x)$ for every $x$ in $P$ and shrinks on short pieces. So $G$ is uniformly differentiable and $G'=f$.
 
-\emph{From slopes to heights.} If $f$ is uniformly differentiable, cut $\ival{a}{b}$ into pieces. The change $f(b) - f(a)$ is exactly the sum of slope times width over the pieces, and the slope over each piece lies in the slope interval of that piece, which is within $\varepsilon$ of the values of $f'$ there. So $f(b) - f(a)$ lies within $\varepsilon(b - a)$ of every rectangle sum for $f'$ with short pieces, and hence $f(b) - f(a) = \int_a^b f'$.
+\emph{From slopes to heights.} For a uniformly differentiable $f$, use a tight slope bracket on each piece as a height bracket for $f'$. Multiply each by the piece length and add. This interval contains the integral of $f'$ by Chapter~15. It also contains the exact change $f(b)-f(a)$ because the endpoint changes telescope. Its width tends to zero, so $f(b)-f(a)=\int_a^b f'$.
 
 \subsection*{Integration with a certificate}
 
@@ -144,7 +158,7 @@ Rectangle sums with an interval rule give an answer together with a guarantee. T
 \begin{center}
 \begin{tabular}{rlll}
 \toprule
-$n$ & $L_n$ & $U_n$ & $U_n - L_n$ \\
+$n$ & $L_n$ & $U_n$ & exact gap \\
 \midrule
 $4$ & $0.72029$ & $0.84530$ & $0.125$ \\
 $16$ & $0.76961$ & $0.80087$ & $0.03125$ \\
@@ -152,13 +166,13 @@ $64$ & $0.78148$ & $0.78930$ & $0.0078125$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-Each row is a proof that $\tfrac\pi4$ lies in its interval (rounding the decimals outward). Each piece contributes its own width $\bigl(f(a) - f(b)\bigr)\cdot(b - a)$ to the total, so a program can split only the pieces that contribute the most. That is the branch and bound idea of Chapter~15, applied to areas.
+The ends are rounded outward. The gap uses the original fractions. Each row certifies an enclosure for $\pi/4$. Each piece contributes $(f(a)-f(b))(b-a)$ to the width, so a program can split the pieces that contribute the most.
 
 Textbooks also give faster rules, such as Simpson's, with error formulas like ``at most $\tfrac{(b - a)h^4}{180}$ times the largest value of $|f''''|$''. The formula is only as good as that bound, which the reader must supply. Interval arithmetic can supply it too, by trapping $f''''$ on each piece, so that fast rules also come with certificates. This is how validated integration software works.
 
 \section{Exploration: \texorpdfstring{$x^2\sin(1/x)$}{x squared sin(1/x)}}
 
-Uniform derivatives leave something out. The standard example is
+Imagine recording a particle's position. One instrument always measures average velocity over a time window containing zero. A second can put a much shorter window just beside zero. If the first instrument's readings settle down, must the second agree? Try this position at time $x$:
 \[
   f(x) = x^2 \sin\frac1x \quad (x \ne 0), \qquad f(0) = 0.
 \]
@@ -176,7 +190,14 @@ Its graph wiggles faster and faster as it approaches $0$, squeezed between the p
   \node[mamber,font=\small,right] at (0.26,0.0676) {$x^2$};
   \node[mamber,font=\small,right] at (0.26,-0.0676) {$-x^2$};
 \end{tikzpicture}
-\caption{$x^2\sin(1/x)$ between the parabolas $\pm x^2$.}
+\par\smallskip
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[->,mgray] (-3.5,0)--(3.6,0) node[right] {$x$};
+  \draw (0,-.09)--(0,.09) node[below=5pt] {$0$};
+  \draw[mteal,very thick,|-|] (-2.4,.32)--(1.1,.32) node[midway,above] {through zero};
+  \draw[mamber,very thick,|-|] (1.65,.32)--(2.2,.32) node[midway,above] {beside zero};
+\end{tikzpicture}
+\caption{Position between the parabolas $\pm x^2$ and two ways to place a time window.}
 \end{figure}
 
 \subsection*{At the point: a perfectly good derivative}
@@ -189,7 +210,7 @@ Away from $0$ the rules of this chapter apply (with sine's derivative being cosi
 \[
   f'(x) = 2x\sin\frac1x - \cos\frac1x \qquad (x \ne 0).
 \]
-At $x = \tfrac{1}{2\pi k}$ this is $-1$, and at $x = \tfrac{1}{(2k + 1)\pi}$ it is $+1$. Every piece containing $0$, however short, contains such points, and slopes on tiny pieces around them are close to $-1$ and to $+1$. So the slope interval of every piece containing $0$ is at least about $2$ wide. (Slopes between a point left of $0$ and a point right of $0$ are small: they are at most the width of the piece. The large slopes come from pairs of nearby points on the same side.) It never shrinks, and $f$ is not uniformly differentiable on any interval containing $0$. On any interval that avoids $0$, it is.
+At $x = \tfrac{1}{2\pi k}$ this is $-1$, and at $x = \tfrac{1}{(2k + 1)\pi}$ it is $+1$. Every positive-length piece containing $0$, however short, contains such points, and slopes on tiny pieces around them are close to $-1$ and to $+1$. So the slope interval of every piece containing $0$ is at least $2$ wide. (Slopes between a point left of $0$ and a point right of $0$ are small: they are at most the width of the piece. The large slopes come from pairs of nearby points on the same side.) It never shrinks, and $f$ is not uniformly differentiable on any interval containing $0$. On each closed bounded interval a positive distance from $0$, it is.
 
 \subsection*{Is that a problem?}
 
@@ -198,15 +219,15 @@ It depends on the question. Two different questions hide behind the word ``deriv
   \item \emph{Which line through the point fits the graph best?} At $0$ the answer is the axis, with error at most $y^2$. The pointwise derivative answers this, and $0$ is the right answer.
   \item \emph{How do values at nearby points compare?} Near $0$ the slopes between nearby points range over about $\ival{-1}{1}$, and no shrinking of the piece improves that. The slope intervals answer this honestly. The pointwise $0$ says nothing about it.
 \end{enumerate}
-The uniform theory answers only the second question, which is the one every theorem above uses. It does not hide the trouble: near $0$ the slope intervals simply refuse to shrink, which tells us exactly where and how badly the function misbehaves. For most purposes we treat $0$ as a special point, as we treat the corner of $|x|$, and use the uniform theory on each side.
+Uniform control answers both questions wherever it holds. Pointwise control alone can leave the second one open. On $\ival a1$ with $a>0$ we can use the uniform theory, but as $a$ shrinks toward zero we lose the ability to use a single step size for the whole side.
 
 \subsection*{What goes wrong when it is swept under the rug}
 
 Reading the pointwise derivative as if it answered the second question leads to real mistakes.
 \begin{itemize}
   \item \emph{A positive derivative at a point does not mean increasing near it.} Let $g(x) = x + 2x^2\sin(1/x)$ with $g(0) = 0$. Then $g'(0) = 1$, yet $g'(x) = 1 + 4x\sin(1/x) - 2\cos(1/x)$ equals $-1$ at every $x = \tfrac{1}{2\pi k}$. So $g$ decreases on tiny intervals as close to $0$ as we like, and is not one-to-one on any interval around $0$. The usual inverse function theorem needs a continuous derivative for exactly this reason. With a uniform derivative, $f'(x_0) > 0$ does mean $f' > 0$ on a whole piece around $x_0$, and the law of bounded change makes $f$ increase there.
-  \item \emph{The derivative cannot be computed from approximations.} Use $p(x) = x^2\sin(\pi/x)$, $p(0) = 0$, with $p'(x) = 2x\sin(\pi/x) - \pi\cos(\pi/x)$ for $x \ne 0$ and $p'(0) = 0$. Feed it the Goldbach number $g$ of Chapter~9. If Goldbach's conjecture holds, $g = 0$ and $p'(g) = 0$. If not, $g = 2^{-n}$ for an even $n$, so $\sin(2^n\pi) = 0$ and $\cos(2^n\pi) = 1$, and $p'(g) = -\pi$. Knowing $p'(g)$ to within $1$ would settle Goldbach's conjecture. Yet $p(g) = 0$ in both cases, and $p$ has a tight interval rule. A uniform derivative has a tight interval rule, so it can always be computed from the oracle of $x$.
-  \item \emph{The fundamental theorem can fail.} Vito Volterra built in 1881 a function whose derivative exists at every point and is bounded but is so badly discontinuous that the rectangle sums of Chapter~15 for $\int_a^b f'$ never settle. So $f(b) - f(a) = \int_a^b f'$ fails for that integral. (We quote this; the construction is beyond the book.) For uniform derivatives the fundamental theorem always holds.
+  \item \emph{Computing a value can be easier than computing a slope.} Put $p(x)=x^2\sin(\pi/x)$ for $x\ne0$ and $p(0)=0$. At zero $p'=0$, and elsewhere $p'(x)=2x\sin(\pi/x)-\pi\cos(\pi/x)$. For the Goldbach number $g$ of Chapter~9, $p(g)=0$ either way. But $p'(g)$ is $0$ if the conjecture holds and $-\pi$ if $g=2^{-n}$ for an even $n$. Computing the slope to within $1$ from refinements would settle the conjecture. Problem~\ref{p:shifted-derivative} gives a general impossibility proof, even with exact interval answers for a carefully chosen input.
+  \item \emph{The integral of a derivative may be undefined.} Volterra constructed a function differentiable everywhere whose bounded derivative has no Riemann integral. The lower and upper sums never close together. The right side of $f(b)-f(a)=\int_a^b f'$ then has no value in this theory. We quote this example.
 \end{itemize}
 
 \subsection*{What the pointwise view lets us ask}

@@ -1,15 +1,15 @@
 \chapter{Differential Equations with Intervals}
 
-A differential equation gives the slope of an unknown function at each point: $y' = f(t, y)$. Population, cooling, falling, interest and orbits all lead to such equations. Most of them cannot be solved by a formula, so in practice they are solved by computers, and the computer's answer comes with no guarantee. Intervals change that. This chapter shows three interval ideas, each a direct use of the slope and area facts of Chapters~15 and~16: \emph{fences}, which trap a solution between two curves; \emph{inclusion}, which proves that a solution exists and traps it in one check; and \emph{stepping}, which carries an enclosure forward in time. Together they are the basis of what is called validated or rigorous ODE solving.
+A differential equation gives the slope of an unknown function at each point, $y'=f(t,y)$. Think of a cooling cup of coffee. How warm could it still be after five minutes? We will use \emph{fences} to compare curves, \emph{inclusion} to find room for a solution and \emph{stepping} to carry bounds forward. At the end we will recover the number $e$ of Chapter~12 by solving a growth problem from scratch.
 
 \section{Slope fields}
 
-A \emph{solution} of $y' = f(t, y)$ is a uniformly differentiable function $y(t)$ whose derivative at each time is $f(t, y(t))$. We always assume $f$ has a tight interval rule $F$ in both variables: given intervals $T$ for the time and $Y$ for the value, $F(T, Y)$ contains every $f(t, y)$ with $t$ in $T$ and $y$ in $Y$.
+On a closed time interval a \emph{solution} is a uniformly differentiable function $y$ satisfying $y'(t)=f(t,y(t))$. We use a tight interval rule $F$ on the rectangles under consideration. The interval $F(T,Y)$ contains every $f(t,y)$ for $t$ in $T$ and $y$ in $Y$, and its width goes uniformly to zero as both input widths go to zero. Chapter~15's rounding convention applies.
 
 Two running examples:
 \begin{itemize}
-  \item $y' = y$ with $y(0) = 1$. The solution is $e^t$ (Chapter~12).
-  \item $y' = t - y$. Every solution has the form $y = t - 1 + Ce^{-t}$, for a constant $C$ fixed by the starting value.
+  \item $y'=y$ with $y(0)=1$. Call its solution $E(t)$ for now. How can we recognize it as the exponential?
+  \item $y'=t-y$. The line $y=t-1$ follows the field exactly. What happens if we start above it?
 \end{itemize}
 Draw a short segment with slope $f(t, y)$ at many points $(t, y)$. A solution is a curve that follows the segments everywhere.
 
@@ -43,18 +43,20 @@ If $\ell$ is a lower fence, $u$ an upper fence, and $\ell(0) < y(0) < u(0)$, the
 Suppose the solution reaches the lower fence, and let $t_*$ be the first time it does. Just before $t_*$, $y - \ell$ is positive, and at $t_*$ it is $0$, so the derivative of $y - \ell$ at $t_*$ cannot be positive. But $y'(t_*) = f(t_*, y(t_*)) = f(t_*, \ell(t_*)) > \ell'(t_*)$, so it is positive. The upper fence is the same.
 \end{proof}
 
-Fences are the law of bounded change for differential equations: we never solve the equation, we only compare slopes. When $f$ has bounded slopes in $y$ (see Section~3), the fact also holds with $\le$ in place of $<$ throughout. Section~5 shows what can go wrong without that condition.
+Often the slopes of $f$ in $y$ are bounded in size by some $L$. This means $|f(t,v)-f(t,w)|\le L|v-w|$, a \emph{Lipschitz bound}. If this holds throughout a neighborhood of the strip between the fences, we can use weak inequalities throughout, including at the start.
+
+To see why, work first on a short step of length $h$ with $2Lh<1$. Move the upper fence up and the lower fence down by $b(s)=\varepsilon(1+s/h)$, where $s$ is time since the step began. The field changes by at most $2L\varepsilon$, while the fence slopes change by $\varepsilon/h>2L\varepsilon$ in the favorable directions. So the new fences are strict for every sufficiently small $\varepsilon>0$. Let $\varepsilon$ shrink to zero and repeat on the next step.
 
 \begin{example}
-For $y' = y$, the curve $\ell(t) = 1 + t + \tfrac{t^2}{2}$ has $\ell' = 1 + t \le \ell$, so it is a lower fence. The curve $u(t) = \tfrac{1}{1 - t}$ for $t < 1$ has $u' = \tfrac{1}{(1 - t)^2} \ge u$, so it is an upper fence. Both start at $1$, so
+For $y'=y$ take $\ell=1+t+t^2/2$ and $u=1/(1-t)$ for $0\le t<1$. Then $\ell'=1+t\le\ell$ and $u'=1/(1-t)^2\ge u$. Both start at $1$ and $L=1$. Hence any solution starting there satisfies
 \[
-  1 + t + \tfrac{t^2}{2} \le e^t \le \tfrac{1}{1 - t} \qquad (0 \le t < 1).
+   1+t+t^2/2\le E(t)\le 1/(1-t).
 \]
-At $t = \tfrac12$ this traps $e^{1/2}$ in $\ival{1.625}{2}$. (In fact $e^{1/2} = 1.6487\ldots$.)
+At $t=1/2$ this gives $\ival{1.625}2$. We still owe a proof that there is such a solution.
 \end{example}
 
 \begin{example}
-For $y' = t - y$, the line $\ell = t - 1 - c$ has slope $1$, while $f(t, \ell) = 1 + c > 1$, so it is a lower fence for every $c > 0$. The line $t - 1 + c$ is an upper fence. A solution that starts between them stays between them. The two fences form a \emph{funnel} that narrows to the line $t - 1$ as $c$ shrinks, and every solution is caught in every funnel eventually. In fact the gap $d$ between two solutions satisfies $d' = -d$, so it shrinks by the factor $e^{-1}$ each unit of time. The map that takes a starting value to the value one unit later is a contraction in the sense of Chapter~17. Stable systems are the ones whose funnels narrow.
+For $y'=t-y$, the line $\ell=t-1-c$ has slope $1$ while the field gives $1+c$ there, so it is a lower fence for $c>0$. Similarly $u=t-1+c$ is an upper fence. A solution starting between these lines stays in this \emph{funnel}. Why should an outside solution ever enter? Its signed gap $d=y-(t-1)$ satisfies $d'=-d$. While $d\ge c$, it decreases at rate at least $c$. While $d\le-c$, it increases at rate at least $c$. Bounded change therefore guarantees entry in finite time for a solution continuing long enough. Each funnel has constant width, yet the solution eventually enters every narrower one.
 \end{example}
 
 \section{Existence by inclusion}
@@ -63,19 +65,45 @@ Integrating both sides of $y' = f(t, y)$ turns the equation into
 \[
   y(t) = y_0 + \int_0^t f(s, y(s))\,ds,
 \]
-by the fundamental theorem in both directions (Chapter~16). The right side is a recipe for turning one function into another. Call it the \emph{Picard map} $P$: given a function $z$, $P(z)(t) = y_0 + \int_0^t f(s, z(s))\,ds$. A solution is a function that $P$ leaves unchanged.
+by Chapter~16. The \emph{Picard map} takes a continuous trial curve $z$ to a new curve
+\[
+  P(z)(t)=y_0+\int_0^t f(s,z(s))\,ds .
+\]
+A solution with the given initial value is exactly a fixed point. Continuity on a closed bounded interval gives uniform continuity, so the integrand has the mathematical bounds needed for this integral.
+
+\subsection*{How far apart are two curves?}
+
+Use the largest vertical separation $d(z,w)=\max_{0\le t\le h}|z(t)-w(t)|$. A compass sweep of radius $r$ around $z$ now means a whole tube. A curve $w$ is in it if every reading is within $r$ of the corresponding reading of $z$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1cm]
+  \fill[mteal!12] (0,0.85) parabola (4,2.13) -- (4,1.13) parabola[bend at end] (0,-.15) -- cycle;
+  \foreach \b in {-.15,.85} \draw[mteal,dashed] (0,\b) parabola (4,{\b+1.28});
+  \draw[mtealdark,thick] (0,.35) parabola (4,1.63) node[right] {$z$};
+  \draw[mamber,thick,domain=0:4,samples=45] plot (\x,{.35+.08*\x*\x+.35*sin(90*\x)}) node[below right] {$w$};
+  \draw[<->] (2,.67)--(2,1.17) node[midway,right] {$r$};
+  \draw[mgray,->] (0,-.36)--(4.55,-.36) node[right] {$t$};
+  \node[below] at (0,-.36) {$0$}; \node[below] at (4,-.36) {$h$};
+\end{tikzpicture}
+\end{center}
+
+For a closed interval $Y$, the continuous curves on $\ival0h$ with values in $Y$ form a complete space in this distance. We quote this fact. A uniform limit stays continuous and its values stay in the closed interval.
 
 \begin{fact}[Inclusion]
-Let $Y$ be an interval containing $y_0$. If
+Let $h>0$ and let $Y$ be a closed interval containing $y_0$. Suppose
 \[
-  y_0 + \ival{0}{h}\cdot F(\ival0h, Y) \text{ lies inside } Y,
+  y_0+\ival0h\cdot F(\ival0h,Y)\ \subseteq\ Y .
 \]
-then $P$ takes functions with values in $Y$ to functions with values in $Y$. If moreover the slopes of $f$ in $y$ on $Y$ are at most $L$ in size and $Lh < 1$, then $y' = f(t, y)$ has exactly one solution on $\ival0h$ with $y(0) = y_0$, and it stays in $Y$.
+Then $P$ sends continuous curves with values in $Y$ to continuous curves with values in $Y$. If the slopes of $f$ in $y$ have absolute value at most $L$ on the rectangle and $Lh<1$, there is exactly one solution \emph{staying in $Y$} on $\ival0h$ with $y(0)=y_0$.
 \end{fact}
 
-The first part is bounded accumulation: if $z$ stays in $Y$, the integrand stays in $F(\ival0h, Y)$, so the integral up to time $t \le h$ lies in $t\cdot F(\ival0h, Y)$. For the second part, two functions $z$ and $w$ with values in $Y$ that differ by at most $d$ give integrands that differ by at most $Ld$, so $P(z)$ and $P(w)$ differ by at most $Lhd$. With the largest difference as the distance between functions, $P$ is a contraction with factor $Lh < 1$, and the contraction mapping theorem of Chapter~17 gives one fixed point. (Applying that theorem needs the fact that functions with this distance form a complete space, which we quote. Without the slope bound, a solution still exists, by a theorem of Giuseppe Peano, but it may not be unique.)
+If $z$ stays in $Y$, bounded accumulation puts the integral up to time $t$ in $t\cdot F(\ival0h,Y)$. This gives the first assertion. Curves at distance $d$ give integrands differing by at most $Ld$. Thus $d(Pz,Pw)\le Lhd$. Chapter~17 gives the unique fixed point in this space.
 
-One inclusion check proves that a solution exists, and traps it, without ever finding it. This idea goes back to Ramon Moore, who founded interval analysis in the 1960s.
+\begin{sidebar}{Could another solution leave the box?}
+Take $y'=2\sqrt{\max(y,0)}$, $y(0)=0$ and $Y=\ival{-1}0$. On this box the field is zero. Inclusion passes and $L=0$. The only solution staying inside is zero. Yet $y=t^2$ is also a solution for $t\ge0$. It leaves immediately. The field has unbounded slopes just above the box.
+
+If the slope bound holds on a slightly larger interval of values, any other solution must agree with the one constructed here. Starting at any time of agreement, continuity keeps both in the larger interval for a short step. The same difference estimate forces agreement on that step. A last time of agreement before the end is therefore impossible.
+\end{sidebar}
 
 \begin{example}
 For $y' = y^2$ with $y(0) = 1$, try $Y = \ival12$. Then $F(\ival0h, Y) = \ival14$ and $1 + \ival0h\cdot\ival14 = \ival{1}{1 + 4h}$, which lies inside $\ival12$ when $h \le \tfrac14$. The slopes of $y^2$ in $y$ on $\ival12$ are $y + z \le 4$, and $4h < 1$ for $h < \tfrac14$. So a unique solution exists for a while and stays between $1$ and $2$. (It is $\tfrac{1}{1 - t}$, which is $\tfrac43$ at $t = \tfrac14$.)
@@ -83,7 +111,7 @@ For $y' = y^2$ with $y(0) = 1$, try $Y = \ival12$. Then $F(\ival0h, Y) = \ival14
 
 \subsection*{Picard's tubes}
 
-Applying $P$ again and again to a function that stays in $Y$ gives \emph{tubes} that close in on the solution. For $y' = y$ on $\ival{0}{\tfrac12}$, the interval $Y = \ival12$ passes the inclusion check, since $1 + \ival{0}{\tfrac12}\cdot\ival12 = \ival12$. Start from the tube $\ival12$ at every time and apply $P$:
+For $y'=y$, $y(0)=1$ on $\ival0{1/2}$, the interval $Y=\ival12$ passes inclusion and $Lh=1/2$. Since the field has slope $1$ everywhere, the solution is unique. To enclose it, start with the constant tube $\ival12$. Here $P$ preserves the order of curves, so we can integrate the two edges separately. Every new tube contains the fixed curve.
 \[
   \ival12,\quad 1 + t\ival12,\quad 1 + t + \tfrac{t^2}{2}\ival12,\quad 1 + t + \tfrac{t^2}{2} + \tfrac{t^3}{6}\ival12,\ \ldots
 \]
@@ -91,7 +119,7 @@ Each tube contains the solution. At $t = \tfrac12$ they are:
 \begin{center}
 \begin{tabular}{rll}
 \toprule
-step & tube at $t = \tfrac12$ & width \\
+step & tube at $t=1/2$ & width (approx.) \\
 \midrule
 $0$ & $\ival{1}{2}$ & $1$ \\
 $1$ & $\ival{1.5}{2}$ & $0.5$ \\
@@ -101,24 +129,30 @@ $4$ & $\ival{1.648437}{1.651042}$ & $0.002604$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-The widths shrink at least by the factor $Lh = \tfrac12$ each time, as the contraction argument promises, and in fact faster. The tubes are the Taylor polynomials of Chapter~12 with an interval remainder.
+Before rounding the width at time $t$ after $n$ rounds is $t^n/n!$. The displayed endpoints are rounded outward. This rapid shrinkage comes from integrating the two edges exactly. A loose enclosure for a general field can waste some or all of the improvement.
 
 \section{Stepping forward}
 
-An inclusion check works only for a short time. To go further, step. Suppose we know an interval $Y_n$ that contains $y(t_n)$. Find a box $B$ that passes the inclusion check starting from all of $Y_n$: $Y_n + \ival0h\cdot F(\ival{t_n}{t_n + h}, B)$ lies inside $B$. Then the solution stays in $B$ for the whole step, and by bounded accumulation
+Suppose $Y_n$ contains $y(t_n)$. Choose a closed box $B$ and a step $h>0$ such that
+\[
+   Y_n+\ival0h\cdot F(\ival{t_n}{t_n+h},B)\subseteq B .
+\]
+Require a slope bound $L$ in the state variable on a slightly larger interval than $B$ throughout the step, with $Lh<1$. For each starting value in $Y_n$, inclusion gives a solution in $B$ and the extra room ensures every solution from that value agrees with it. Bounded accumulation now gives
 \[
   y(t_n + h) \text{ lies in } Y_{n+1} = Y_n + h\cdot F(\ival{t_n}{t_n + h}, B).
 \]
 
+There is a second useful test for confinement alone. If the inclusion interval lies \emph{strictly inside} $B$, a first contact with its boundary would put the solution strictly inside by the same integral estimate up to that time. Thus every existing solution stays inside. This argument by itself supplies neither existence nor uniqueness.
+
 \begin{example}
-For $y' = y$ with $Y_n = \ival{a}{b}$, $a > 0$, the box $B = \ival{a}{\tfrac{b}{1 - h}}$ passes: $\ival{a}{b} + \ival0h\cdot B$ has upper end $b + \tfrac{hb}{1 - h} = \tfrac{b}{1 - h}$. So $Y_{n+1} = \ival{a(1 + h)}{\tfrac{b}{1 - h}}$. Starting from $\ival11$ and taking $n$ steps of size $h = \tfrac1n$ traps $e$:
+For $y' = y$ with $Y_n = \ival{a}{b}$, $a > 0$ and $0<h<1$, the box $B = \ival{a}{\tfrac{b}{1 - h}}$ passes: $\ival{a}{b} + \ival0h\cdot B$ has upper end $b + \tfrac{hb}{1 - h} = \tfrac{b}{1 - h}$. So $Y_{n+1} = \ival{a(1 + h)}{\tfrac{b}{1 - h}}$. Starting from $\ival11$ and taking $n\ge2$ steps of size $h = \tfrac1n$ traps $E(1)$ between the following bounds.
 \[
-  \Bigl(1 + \tfrac1n\Bigr)^n \le e \le \Bigl(1 - \tfrac1n\Bigr)^{-n}.
+  \Bigl(1 + \tfrac1n\Bigr)^n \le E(1) \le \Bigl(1 - \tfrac1n\Bigr)^{-n}.
 \]
 \begin{center}
 \begin{tabular}{rlll}
 \toprule
-$n$ & lower & upper & width \\
+$n$ & lower & upper & width (approx.) \\
 \midrule
 $4$ & $2.44140$ & $3.16050$ & $0.719$ \\
 $10$ & $2.59374$ & $2.86798$ & $0.274$ \\
@@ -127,31 +161,60 @@ $1000$ & $2.71692$ & $2.71965$ & $0.00272$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-The lower end is the ordinary step-by-step method of Euler, and the upper end is the same method run in the other direction. Together they give a certificate.
+The lower end is forward Euler. The upper is backward Euler, which uses the slope at the new time. Widths use the powers before outward rounding. Look again at Chapter~12. Our lower bound is $L_n$ and the upper is $(1+1/(n-1))^n=U_{n-1}$. Both close in on the same number. We have proved $E(1)=e$ without differentiating an exponential.
 \end{example}
 
 The width here shrinks only like $\tfrac1n$, and that is slow. Practical validated solvers use tubes of higher degree, as in Picard's tubes above, and get far better accuracy for the same work. They also have to fight the \emph{wrapping effect}: an interval in two or more dimensions is a box, and a rotating flow turns a box into a tilted shape that must be wrapped in a larger box at each step. Rudolf Lohner found ways to control it in the 1980s.
 
-Over long times, widths grow. If nearby solutions separate like $e^{Lt}$, the enclosure must grow at least that fast. This is the same lesson as the projects of Appendix~D, and intervals deliver it honestly: they show how long a computed answer can be trusted.
+An expanding flow can amplify uncertainty in the starting values. Even in a stable system a poor choice of boxes can make bounds grow. We need to tell these effects apart.
 
 \section{When enclosures refuse to shrink}
 
 \subsection*{Blow-up}
 
-The solution $\tfrac{1}{1 - t}$ of $y' = y^2$, $y(0) = 1$, becomes infinite at $t = 1$. An inclusion check starting from the value $v$ with box $\ival{v}{2v}$ needs $v + h(2v)^2 \le 2v$, that is, $h \le \tfrac{1}{4v}$. Even if each step landed on the exact value $v = \tfrac{1}{1 - t}$, the allowed step $\tfrac{1 - t}{4}$ shrinks with the distance to $1$, so the times reached satisfy $1 - t_k = \bigl(\tfrac34\bigr)^k$ and never get to $1$. The method cannot be fooled into reporting a value past the blow-up. A floating-point solver, by contrast, will cheerfully report enormous numbers on the far side.
+For $y'=y^2$, $y(0)=1$, the solution $1/(1-t)$ becomes unbounded at $t=1$. Starting at the exact value $v=1/(1-t)$, the box $\ival v{2v}$ passes inclusion if $v+h(2v)^2\le2v$, or $h\le(1-t)/4$. Even using the largest passing step at every exact restart gives $1-t_k=(3/4)^k$. Shorter steps leave at least that much time. This calculation concerns inclusion alone. At the largest step the simple contraction estimate gives $Lh=1$. No finite box can contain this solution through $t=1$.
 
 \subsection*{Many solutions}
 
-The equation $y' = 2\sqrt{|y|}$ with $y(0) = 0$ has the solution $y = 0$, and also $y = t^2$, and also ``$0$ until time $c$, then $(t - c)^2$'' for every $c > 0$. Water draining from a tank, run backward in time, behaves like this (Problem~\ref{p:torricelli}). The inclusion check with $Y = \ival{0}{c}$ needs $0 + \ival0h\cdot 2\sqrt{c} \subseteq \ival0c$, that is, $c \ge 4h^2$. So the best enclosure from it is $\ival{0}{4h^2}$, which contains all the solutions, and no amount of work will shrink it to one curve, because there is no one curve. The slope of $2\sqrt y$ between $0$ and $y$ is $\tfrac{2}{\sqrt y}$, which is unbounded near $0$, so the contraction part of the inclusion fact does not apply.
+For $y'=2\sqrt{|y|}$, $y(0)=0$, the curve may wait at zero until any time $a\ge0$ and then follow $(t-a)^2$. It may also stay at zero forever. See the draining tank in Problem~\ref{p:torricelli}.
 
-This is the differential-equation version of $x^2\sin(1/x)$ in Chapter~16. The pointwise question ``is there a solution?'' has the answer yes, many. The interval method reports the honest answer to the question that matters for prediction: from these data, the future is not determined, and here is how far apart the possibilities are.
+Try the box $\ival0c$. Inclusion asks for $2h\sqrt c\le c$. Before dividing by $\sqrt c$, look at what we would lose.
+\begin{itemize}
+\item $\ival00$ passes. It contains the stationary solution.
+\item For $c>0$ the test requires $c\ge4h^2$. The smallest positive box passing this test is $\ival0{4h^2}$.
+\item The exact range at time $h$ is $\ival0{h^2}$. The waiting times fill it, and Problem~\ref{p:waiting} shows there are no other solutions.
+\end{itemize}
+The first $h^2$ of width is unavoidable if we want every possible future. The extra $3h^2$ comes from using the same box at every time. The difference is something we can measure.
 
 \begin{sidebar}{The Lorenz attractor}
 In 1961 the meteorologist Edward Lorenz restarted a weather simulation from a printout, typing $0.506$ for a number the computer held as $0.506127$. Before long the two runs had nothing in common. His simplified system of three equations, published in 1963, has solutions that wind forever around a butterfly-shaped set, never repeating. For decades no one could prove that this \emph{strange attractor} really exists, rather than being an artefact of rounding; it was the fourteenth problem on Stephen Smale's 1998 list for the new century. In 2002 Warwick Tucker settled it with a computer-assisted proof: validated interval integration of the equations, combined with careful analysis near the origin, where the solver could not go. Every number in his computation was an interval.
 \end{sidebar}
 
+\section{Rediscovering \texorpdfstring{$e$}{e} by Picard iteration}
+
+Can we get Chapter~12's fast series from the same growth problem? On the whole unit interval let
+\[
+   Pz(t)=1+\int_0^t z(s)\,ds .
+\]
+This time $Lh=1$. Before shortening the step, try applying the map twice. If two curves differ by at most $d$, their images at time $t$ differ by at most $td$. Integrate this sharper bound once more. The second images differ by at most $t^2d/2$, hence by at most $d/2$ everywhere.
+
+So $P^2$ contracts on the complete space of continuous real curves on $\ival01$. Its unique fixed point $E$ is fixed by $P$ too, since $P^2(PE)=P(P^2E)=PE$. The fundamental theorem now gives $E'=E$ and $E(0)=1$.
+
+\begin{tryit}
+Draw the tube from $1$ to $1+2t$. Integrate both edges and add $1$. Does the new tube fit inside the old one? What becomes of the gap $2t$?
+\end{tryit}
+
+The new edges are $1+t$ and $1+t+t^2$. Since $t^2\le t$, the tube maps into itself. It is closed in maximum distance, so iterating $P^2$ inside it gives the same fixed point. Each further tube contains $E$ because integration preserves order. The lower edge gains one term each time and the gap is integrated each time. After $n$ rounds,
+\[
+ S_n(t)\le E(t)\le S_n(t)+\frac{2t^{n+1}}{(n+1)!},
+ \qquad S_n(t)=\sum_{j=0}^n\frac{t^j}{j!}.
+\]
+At $t=1$ four rounds give $\ival{65/24}{109/40}$. Ten rounds leave a width of just $\tfrac{2}{11!}$. Every step used fractions.
+
+For fraction $t$ in $\ival01$ the sums are exactly those of Chapter~12 for $e^t$. The two continuous functions agree there on a dense set, so they agree throughout $\ival01$. Repeating unit steps and using the reciprocal for negative times extends the result (Problem~\ref{p:exp-extension}).
+
 \begin{keyidea}
-Fences compare slopes and trap a solution without solving anything. An inclusion check proves that a solution exists and traps it in one step, and Picard's map makes the trap shrink by contraction. Stepping carries the trap forward with a certificate. Where the traps refuse to shrink, as at a blow-up or a point of many solutions, the equation itself is the reason.
+A dollar earning compound interest, a series of reciprocal factorials and a curve whose slope equals its height have led us to the same number. The width of the last tube tells us how much of the starting uncertainty survives each integration.
 \end{keyidea}
 
 \teachingit
@@ -160,13 +223,14 @@ Begin with slope fields drawn by hand on grid paper for $y' = t - y$; students f
 
 \inratmath
 
-The first two lines are the lower and upper ends of the stepping enclosure for $e$ with $n = 4$. The third is Picard's fourth tube at $t = \tfrac12$. The last two are the inclusion check for $y' = y^2$ with $Y = \ival12$ and $h = \tfrac14$, and the inclusion check for $y' = y$ with $h = \tfrac12$.
+The first two lines give the stepping bounds at $n=4$. The third uses the constant tube at $t=1/2$. The next two test inclusion. The last line integrates the sloping tube through four rounds at $t=1$.
 \begin{rix}
 1.25\textasciicircum{}4 & 625/256 \\
 (4/3)\textasciicircum{}4 & 256/81 \\
 1 + 1/2 + 1/8 + 1/48 + (1/384)*(1:2) & 211/128:317/192 \\
 1 + (0:0.25)*(1:2)\textasciicircum{}2 & 1:2 \\
-1 + (0:0.5)*(1:2) & 1:2
+1 + (0:0.5)*(1:2) & 1:2 \\
+65/24 + (0:2)/120 & 65/24:109/40
 \end{rix}
 
 \input{ch18-problems}

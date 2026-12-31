@@ -61,6 +61,55 @@ def tables():
     print("7 compound interest and 7 series rows checked.")
 
 
+def calculus():
+    # The maxima are printed as truncated decimal prefixes.
+    maxima = re.findall(r"(?m)^\$(\d+)\$ & \$(0\.\d+)\\ldots\$ & \$(0\.\d+)\\ldots\$",
+                        read("ch15-calculus"))
+    assert [int(n) for n, _, _ in maxima] == [16, 64]
+    for count, lo, hi in maxima:
+        n = int(count)
+        best = max(Q(i,n) - Q(i,n)**3 for i in range(n+1))
+        for printed, exact in [(lo, best), (hi, best+Q(1,n))]:
+            assert Q(printed) <= exact < Q(printed)+Q(1,10**len(printed.split(".")[1]))
+    for n, lo, hi, gap in rows("ch16-derivatives", 4, [4, 16, 64]):
+        lower = sum(Q(n, n*n+i*i) for i in range(1,n+1))
+        assert Q(gap) == Q(1,2*n)
+        assert Q(lo) <= lower < lower+Q(gap) <= Q(hi)
+    for n, lo, hi, width in rows("ch18-odes", 4, [4, 10, 100, 1000]):
+        a, b = Q(n+1,n)**n, Q(n,n-1)**n
+        assert Q(lo) <= a < b <= Q(hi)
+        rounded(b-a, width)
+
+    # Integrate the two polynomial edges term by term, with constant term 1.
+    def step(coeffs):
+        return [Q(1)] + [c/j for j,c in enumerate(coeffs, 1)]
+
+    def evaluate(coeffs, t):
+        return sum(c*t**j for j,c in enumerate(coeffs))
+
+    source = read("ch18-odes")
+    tubes = re.findall(r"(?m)^\$(\d+)\$ & \$\\ival\{([\d.]+)\}\{([\d.]+)\}\$ & \$([\d.]+)\$", source)
+    assert [int(n) for n, *_ in tubes] == list(range(5))
+    a, b = [Q(1)], [Q(2)]
+    for n, lo, hi, gap in tubes:
+        left, right = evaluate(a, Q(1,2)), evaluate(b, Q(1,2))
+        assert Q(lo) <= left < right <= Q(hi)
+        rounded(right-left, gap)
+        a, b = step(a), step(b)
+
+    a, b = [Q(1)], [Q(1), Q(2)]
+    for n in range(11):
+        assert a == [Q(1,factorial(j)) for j in range(n+1)]
+        assert b == a + [Q(2,factorial(n+1))]
+        if n == 4:
+            lo, hi = evaluate(a, 1), evaluate(b, 1)
+            assert rf"\ival{{{lo}}}{{{hi}}}" in source
+        if n in (8, 9):
+            assert (evaluate(b,1)-evaluate(a,1) < Q(1,10**6)) == (n == 9)
+        a, b = step(a), step(b)
+    print("Extrema, rectangle sums, Euler bounds and both Picard tubes checked.")
+
+
 def cases():
     candidates = [(isqrt(2*q*q), q) for q in range(1,101)]
     a = max(Q(p,q) for p,q in candidates)
@@ -111,5 +160,6 @@ if __name__ == "__main__":
         raise RuntimeError("Run without -O so the checks are enabled")
     structure()
     tables()
+    calculus()
     cases()
     integral()

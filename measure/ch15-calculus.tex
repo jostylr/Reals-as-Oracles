@@ -1,22 +1,34 @@
 \chapter{Calculus Proofs with Intervals}
 
-Calculus courses state a handful of theorems that everything else rests on: a continuous function that changes sign has a root, a continuous function on a closed interval has a largest value, a function whose slopes are small changes little, and the area under a curve is the limit of sums of rectangles. The usual proofs appeal to the completeness of the real numbers in a way that can feel like a trick. With intervals, each of these proofs is a procedure you can run. This chapter goes through them in that style. The arguments are sketches; the solutions manual has fuller versions.
+How can a calculation prove a statement about a whole curve? We will trap a root, the height of a hill and the area of a region. Watch what each calculation gives us. Knowing a hill's height to ten places may still leave us wondering which of two peaks to climb.
 
 \section{Functions with interval rules}
 
-Throughout this chapter a function comes with an \emph{interval rule}: given an interval $I$ with fraction endpoints, we can compute an interval $F(I)$ that contains every value $f(y)$ for $y$ in $I$. Interval arithmetic (Chapter~8) gives such a rule for any formula built from $+$, $-$, $\times$ and $\div$. For $f(y) = y - y^3$ on $I = \ival{a}{b}$ with $0 \le a \le b$,
+For a closed interval $I$ inside our domain, an \emph{interval rule} supplies a closed interval $F(I)$ containing every $f(y)$ for $y$ in $I$. It may give us extra room. Chapter~8 gives rules for sums, differences and products. For division the denominator interval must miss zero. Sometimes we need to split a piece before that test passes. For $f(y)=y-y^3$ on $I=\ival ab$ with $0\le a\le b$,
 \[
   F(I) = \ival{a - b^3}{b - a^3},
 \]
 since $y$ is at least $a$ and at most $b$, and $y^3$ is at least $a^3$ and at most $b^3$.
 
 \begin{definition}
-An interval rule is \emph{tight} on an interval $\ival{c}{d}$ if the width of $F(I)$ goes to zero with the width of $I$: for every positive tolerance $\varepsilon$ there is a $\delta$ such that every $I$ inside $\ival{c}{d}$ of width less than $\delta$ has $F(I)$ of width less than $\varepsilon$.
+An interval rule is \emph{tight} on $\ival cd$ if for every tolerance $\varepsilon>0$ there is a $\delta>0$ such that every piece $I$ inside $\ival cd$ of width less than $\delta$ has $F(I)$ of width less than $\varepsilon$.
 \end{definition}
 
-A tight interval rule is the computational form of continuity from Chapter~14, with the same $\delta$ working all along $\ival{c}{d}$ (what textbooks call \emph{uniform} continuity). For polynomials on a bounded interval, the rule from interval arithmetic is tight: for $y - y^3$ on $\ival01$, the width of $F(I)$ is $(b - a) + (b^3 - a^3) \le 4(b - a)$, so $\delta = \tfrac\varepsilon4$ works.
+The same $\delta$ works everywhere. In particular, the function is uniformly continuous. For $y-y^3$ on $\ival01$, the width above is $(b-a)+(b^3-a^3)\le4(b-a)$, so $\delta=\varepsilon/4$ works.
 
-The value $f(x)$ at a real number $x$ is then itself a real number: its intervals are the $F(I)$ for \Yes\ intervals $I$ of $x$. They all overlap, since any two \Yes\ intervals of $x$ share a point, and they shrink to zero width, so by Chapter~7 they define a real number.
+\begin{sidebar}{What can the calculator return?}
+In a proof, endpoints can be real numbers. Tightness forces $F(\ival22)$ for the square root to be the singleton at $\sqrt2$. What should we ask a calculator using fractions to print?
+
+Give it a fraction interval $I$ and a positive allowance $\eta$ for rounding. Ask for a fraction bracket $F(I,\eta)$ containing all the values, of width at most
+\[
+   \omega(\text{width of }I)+\eta ,
+\]
+where $\omega$ is a nondecreasing bound tending to zero at zero, with $\omega(0)=0$. For square roots of nonnegative inputs use $\omega(s)=\sqrt s$, since $\sqrt{a+s}\le\sqrt a+\sqrt s$. Bracket each endpoint root to within an interval of width $\eta/2$ and take the outside ends. Even at a singleton we now have a job the calculator can finish.
+\end{sidebar}
+
+For a real input $x$ in a domain with fraction endpoints, take shrinking \Yes\ brackets inside the domain and let the rounding allowance shrink too. Two output brackets overlap because the input brackets share a fraction and both outputs contain its value. Their widths tend to zero. By Chapter~7 these answers determine $f(x)$, even if we started with values only at fractions. We can stop as soon as the printed width is small enough. A proof of uniform continuity alone supplies no program for the values (Chapter~14).
+
+We will write $F(I)$ in proofs. In calculations we use outward bounds and count the rounding allowance in the width. As usual a shrinking family determines exact answers by overlap, even when a particular boundary test cannot be settled by waiting.
 
 \section{The intermediate value theorem}
 
@@ -26,7 +38,7 @@ If $f$ has a tight interval rule on $\ival{a}{b}$, $f(a) < 0$ and $f(b) > 0$, th
 
 \noindent\emph{The procedure.} Bisect, keeping a half on which the sign changes. Take the midpoint $m$. If $f(m) \le 0$, keep $\ival{m}{b}$; otherwise keep $\ival{a}{m}$. Each kept interval $I_n$ has $f \le 0$ at its left end and $f \ge 0$ at its right end, and its width is $\tfrac{b - a}{2^n}$.
 
-\noindent\emph{Why it works.} The intervals $I_n$ are nested and shrink, so they define a real number $c$. Each $F(I_n)$ contains a value $\le 0$ and a value $\ge 0$, so it contains $0$. These intervals are the intervals of the real number $f(c)$, and all of them contain $0$. A real number whose intervals all contain $0$ is $0$ (Chapter~9). \qed
+\noindent\emph{Why it works.} The kept intervals $I_n$ are nested and shrink, so they locate a real number $c$. Each $F(I_n)$ contains both endpoint values and hence $0$. It also contains $f(c)$. Their widths tend to zero, so $f(c)=0$. \qed
 
 For $f(x) = x^3 + x - 1$ on $\ival01$: $f(0) = -1$, $f(1) = 1$. The midpoints give
 \begin{center}
@@ -41,19 +53,23 @@ $\ival{0.625}{0.75}$ & $0.6875$ & $0.012451\ldots$ & left \\
 \bottomrule
 \end{tabular}
 \end{center}
-so the root is in $\ival{0.625}{0.6875}$. This is Chapter~4's bisection, now for any function with a tight interval rule.
+so a root is in $\ival{0.625}{0.6875}$. Here every sign test is exact fraction arithmetic.
 
 \begin{sidebar}{Where is the catch?}
-The procedure needs the exact sign of $f(m)$. For a polynomial with fraction coefficients at a fraction $m$, that is exact arithmetic. If $f(m)$ is only known through intervals, and $f(m)$ happens to be $0$ or extremely close to it, the sign may never be settled, just as in Chapter~9. A partial cure is to test two points, one third and two thirds of the way across, narrowing both value intervals in turn, and to continue with whichever shows a clear sign first; the kept interval then shrinks by a factor of at most $\tfrac23$ at each step. This can still stall, but only if $f$ is exactly $0$ at both test points. What always works is the \emph{approximate} theorem: for any tolerance $\varepsilon > 0$, a finite search finds a fraction $x$ with $f(x)$ in $\ival{-\varepsilon}{\varepsilon}$. The exact theorem says a root exists; the approximate one says how to get as close to it as you like in value.
+The proof needs a decision between $f(m)\le0$ and $f(m)>0$. With refinement alone, every nonzero sign eventually shows itself, however small the value. At zero we may wait forever. Try two test points, one third and two thirds of the way across, narrowing both value brackets in turn. Either clear sign lets us keep a piece at most two thirds as long. Both tests can stall only if both values vanish.
+
+With fraction endpoints and a computable enclosure rule we can always find a fraction $x$ with $|f(x)|<\varepsilon$. At each midpoint compute a bracket of width less than $\varepsilon/2$. Return the midpoint if the bracket lies strictly inside $\ival{-\varepsilon}{\varepsilon}$. Otherwise the bracket misses zero, so use its sign and continue. If this went on forever the pieces would shrink around a root. Eventually $|f(m)|<\varepsilon/2$, forcing the whole bracket inside the target. This controls the error in \emph{value}. How far away the nearest root lies is another question.
 \end{sidebar}
 
 \section{Bounds and largest values}
 
 \begin{fact}[Boundedness]
-If $f$ has a tight interval rule on $\ival{a}{b}$, then $f$ is bounded there, and its largest value can be trapped in intervals as narrow as we like.
+If $f$ has a tight interval rule on $\ival{a}{b}$, then $f$ is bounded there and attains its largest value. The rule traps that value in intervals as narrow as we like.
 \end{fact}
 
-\noindent\emph{The procedure.} Cut $\ival{a}{b}$ into $n$ equal pieces and apply the interval rule to each. The largest upper end of the $F(\text{piece})$ is an upper bound for every value of $f$. The largest value of $f$ at the cut points is a lower bound for the largest value. As $n$ grows, the pieces narrow, the $F(\text{piece})$ narrow, and the two bounds come together.
+\noindent\emph{Finding the height.} Cut $\ival ab$ into equal pieces. Take the largest lower end and the largest upper end of their output brackets. The first is no greater than some actual height, and the second bounds all heights. Their difference is at most the width of the bracket giving the largest upper end. These bounds therefore close in on the least upper bound $M$ of Chapter~14. Exact values at cut points can improve the lower bound.
+
+\noindent\emph{Is that height reached?} Bisect and keep a closed half with least upper bound $M$. There is one, since the larger of the two least upper bounds is the bound for the whole. Repeat. The halves locate a point $c$. Each closed output interval contains $f(c)$ and also $M$, since its upper end bounds the half and its lower end is below or equal to every height there. Their widths go to zero. Thus $f(c)=M$. Comparing the two suprema in this proof may require an exact decision.
 
 For $f(y) = y - y^3$ on $\ival01$:
 \begin{center}
@@ -67,9 +83,9 @@ $64$ & $0.38489\ldots$ & $0.40052\ldots$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-So the largest value is in $\ival{0.38489}{0.40053}$. (Calculus gives $\tfrac{2}{3\sqrt3} \approx 0.384900$, at $y = \tfrac{1}{\sqrt3}$.)
+The dots show truncated decimals. Rounding the final endpoints outward, the largest value is in $\ival{0.38489}{0.40053}$. (Calculus gives $\tfrac{2}{3\sqrt3} \approx 0.384900$, at $y = \tfrac{1}{\sqrt3}$.)
 
-There is no need to split every piece again. A piece whose upper end is below the best value found so far cannot hold the maximum, so we discard it and split only the others. This \emph{branch and bound} method is how computers find guaranteed largest values in practice. Locating \emph{where} the largest value occurs can be harder: if two humps have nearly equal heights, no finite amount of work may tell which is taller.
+When an upper end falls below a height already found, discard that piece and split the others. This is \emph{branch and bound}. Two peaks of equal height can survive every round. We can learn the height without choosing a winner.
 
 \section{Small slopes, small changes}
 
@@ -89,11 +105,11 @@ That is just the slope between $a$ and $b$ themselves. The fact becomes useful w
 $\sqrt{101} - \sqrt{100}$ is in $\ival{\tfrac{1}{2\sqrt{101}}}{\tfrac1{20}}$, so $\sqrt{101}$ is at most $10.05$. Feeding that back in: the slope between $100$ and $101$ is exactly $\tfrac{1}{\sqrt{101} + 10}$, which is more than $\tfrac{1}{20.05} = \tfrac{20}{401}$. So $\sqrt{101}$ is in $\ival{10 + \tfrac{20}{401}}{10.05} \approx \ival{10.049875}{10.05}$. (In fact $\sqrt{101} = 10.0498756\ldots$.)
 \end{example}
 
-The calculus version is the \emph{mean value theorem}: if $f'$ lies in $\ival{m}{M}$ on $\ival{a}{b}$, then so does the slope between $a$ and $b$. In particular a function whose slopes are all $0$ is constant, and a function whose slopes are all positive is increasing. With intervals these are not deep facts about the real numbers; they are the observation that changes add up.
+What if we know bounds only on the derivative? We still have to get from slopes at individual points to changes over whole pieces. Chapter~16 proves this step for uniform derivatives.
 
 \section{Derivatives as shrinking slope intervals}
 
-For $f(y) = y^2$, the slope between $y$ and $z$ is $\tfrac{z^2 - y^2}{z - y} = y + z$. On a short interval $\ival{x - h}{x + h}$ every slope lies in $\ival{2x - 2h}{2x + 2h}$. As $h$ shrinks, these slope intervals shrink around $2x$. That is the derivative: the real number whose intervals are the slope ranges on shrinking intervals around $x$. For $y^3$, the slope is $y^2 + yz + z^2$, which on short intervals around $x$ is trapped near $3x^2$.
+For $f(y)=y^2$, the slope between distinct points $y,z$ is $y+z$. If both points are in $\ival{x-h}{x+h}$, every such slope lies in $\ival{2x-2h}{2x+2h}$. These intervals close in on $2x$. For $y^3$ the same calculation gives $y^2+yz+z^2$, close to $3x^2$. This test lets \emph{both} points move. In Chapter~14 one point stayed fixed. Chapter~16 shows when the difference matters.
 
 Chapter~16 builds the rules of differentiation on this view. It also explains why the derivative controls Newton's method (Appendix~A): on a short interval, $f$ is trapped between two lines through a point, with slopes at the ends of the slope interval.
 
@@ -115,24 +131,42 @@ $100$ & $0.32835$ & $0.33835$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-Every $L_n$ is below every $U_m$ (both are compared with the sums for $nm$ pieces), so the intervals $\ival{L_n}{U_n}$ overlap and shrink: they define a real number, the area, and the table shows it is $\tfrac13$.
+Every $L_n$ is below every $U_m$ (compare both with the sums for $nm$ pieces). The intervals overlap and shrink, so they define a real number. The table suggests $\tfrac13$. We will prove it below.
 
 \begin{fact}[Area of an increasing function]
 If $f$ increases on $\ival{a}{b}$, the lower and upper rectangle sums with $n$ equal pieces differ by $\tfrac{b - a}{n}\bigl(f(b) - f(a)\bigr)$. So they always trap a single number, the area.
 \end{fact}
 
-For a function with a tight interval rule that goes up and down, use $F(\text{piece})$ for the height range of each piece: the lower and upper sums still trap the area, and the gap shrinks because each $F(\text{piece})$ does.
+\subsection*{What if two people make different cuts?}
 
-\section{The fundamental theorem, by intervals}
+Take a function with a tight interval rule. For a partition $D$ of $\ival ab$ into pieces $P$, let $|P|$ denote length. Compute the interval sum
+\[
+   R(D)=\sum_{P\in D}|P|\,F(P).
+\]
+For a graph below the axis its contribution is negative. We call the total \emph{signed area}.
 
-Let $A(x)$ be the area under $y^2$ from $0$ to $x$. Over a short step from $x$ to $x + h$, the extra area is a thin strip whose height is between $x^2$ and $(x + h)^2$, so
+Two students cut the same stretch at different places. Put all their marks on one ruler. In each little piece choose one sample point and multiply its height by the length of that piece. Add. Grouping these terms by the first student's cuts puts the sum inside the first answer, since every sample respects the bounds on its original piece. Regrouping the very same terms puts it inside the second answer. The answers overlap, even if the students used different valid rules.
+
+This is the trick of Chapter~8 again. There we used the same fraction on both sides of an identity. Here we use the same samples for two partitions. We never had to assume that the rule gives a smaller bracket on a smaller piece.
+
+When each height bracket has width at most $\varepsilon$, the sum has width at most $\varepsilon(b-a)$. Take successively finer equal cuts, letting the rounding allowance tend to zero. With fraction endpoints and computed fraction brackets we have exactly Chapter~7's construction. A proposed interval is \Yes\ when it overlaps every sum in this shrinking family. The resulting number is the \emph{integral} $\int_a^b f$. Every other valid sum contains it, since it meets arbitrarily narrow brackets around it. For real endpoints the same argument works with real bounds, which we can enclose by fractions as closely as we wish.
+
+\section{Finding the area under a square-law graph}
+
+Let $A(x)$ be the area under $y^2$ from $0$ to $x$. For $x\ge0$ and $h>0$ the extra strip has heights between $x^2$ and $(x+h)^2$, so
 \[
   x^2 h \;\le\; A(x + h) - A(x) \;\le\; (x + h)^2 h .
 \]
-Dividing by $h$, the slopes of $A$ near $x$ are trapped in $\ival{x^2}{(x+h)^2}$, which shrinks to $x^2$. So the derivative of the area function is the height of the curve. That is the fundamental theorem of calculus, and the argument works for any function with a tight interval rule: the strip's height is trapped by $F$ applied to the step. It also shows how to find areas: $\tfrac{x^3}{3}$ has slopes trapped in the same way (its slope between $x$ and $x+h$ is $\tfrac{x^2 + x(x+h) + (x+h)^2}{3}$, also in $\ival{x^2}{(x+h)^2}$), so $A(x)$ and $\tfrac{x^3}{3}$ change by amounts that differ by at most a shrinking fraction of each step; adding up the steps from $0$ to $x$ shows they differ by nothing. So $A(1) = \tfrac13$.
+Now try $B(x)=x^3/3$. Its slope over that step is the average of $x^2$, $x(x+h)$ and $(x+h)^2$, so its change fits between the same bounds. How much could the two changes differ? At most $h((x+h)^2-x^2)$.
+
+Cut $\ival0x$ into $n$ equal steps of length $h=x/n$. Adding these possible errors, all the intermediate squares cancel. Since $A(0)=B(0)=0$,
+\[
+   |A(x)-B(x)|\le h(x^2-0^2)=x^3/n .
+\]
+This works for every $n$, so $A(x)=x^3/3$. In particular the area in the table is exactly $1/3$. Chapter~16 turns this comparison into the fundamental theorem of calculus.
 
 \begin{keyidea}
-The great theorems of calculus are statements about trapping. Sign changes trap roots, finite covers trap largest values, slope intervals trap changes, and rectangles trap areas. Each proof is a procedure that produces the intervals.
+The same bounds can do two jobs. They can prove that a number exists and tell us how closely we have trapped it. Finding a point that realizes a particular value may require more information.
 \end{keyidea}
 
 \teachingit

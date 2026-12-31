@@ -8,7 +8,7 @@ A self-study course on real numbers for high school through early college, built
 
 Build with `latexmk -pdf measure.tex` and `latexmk -pdf solutions.tex` (needs texlive-latex-extra and texlive-fonts-extra).
 
-[Review notes](REVIEW.md) give the chapter-by-chapter findings of the content review of the first fifteen chapters (the polynomial chapter, then Chapter 15, is now Chapter 19). Chapters 15 (calculus proofs with intervals), 16 (slopes, derivatives and integrals), 17 (rulers, compasses and distances) and 18 (differential equations), Appendix C (fractions in pictures) and Appendix D (projects) were added later and have not had that review. The current draft has 597 problems and eleven extended proof boxes. The explorations at the ends of Chapters 14 and 19 connect exact intervals to compatibility, correlated coordinates, area by strips and crossings, and Sturm's rule.
+[Review notes](REVIEW.md) cover the original course and the later calculus review. The current draft has 674 problems and twelve extended proof boxes. Chapters 15–18 develop the integral, uniform derivatives, completion and differential equations. Chapter 18 recovers the series for $e$ by Picard iteration. Appendices C and D offer fraction diagrams and longer projects.
 
 ## Checking the worked examples
 
@@ -23,4 +23,4 @@ It skips unsupported notation and does not judge prose or proofs.
 
 Run `python3 measure/check-book.py` to compare chapter order and titles, check for a nonempty
 solution after each problem, and test selected answers with exact fractions. These include the
-screen ratio, compound interest, exponential tails, series bounds, a loan rounding cell, polynomial evaluations and the Appendix B integral. These checks complement reading the explanations and exercise solutions.
+screen ratio, compound interest, exponential tails, series bounds, a loan rounding cell, polynomial evaluations, the calculus and ODE tables, the Picard bounds and the Appendix B integral. These checks complement reading the explanations and exercise solutions.

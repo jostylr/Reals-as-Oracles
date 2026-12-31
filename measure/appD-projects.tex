@@ -25,8 +25,8 @@ This example is due to Jean-Michel Muller.
 \begin{enumerate}
   \item Start at $x_0 = 0.1$ and iterate $60$ times in floating point. Then start at $0.1 + 10^{-15}$. When do the two runs disagree in the first decimal?
   \item Iterate with exact fractions for as long as you can. Count the digits in the denominator. (It roughly doubles each step: about $700$ digits at step $10$, about $730{,}000$ at step $20$.) Why is exact arithmetic hopeless here over the long run?
-  \item Iterate an interval of width $2 \times 10^{-15}$ around $0.1$, computing the exact range of $4x(1-x)$ on each interval (watch for the top of the hump at $\tfrac12$). Record the width every $10$ steps. (It passes $10^{-9}$ around step $20$ and covers half of $\ival01$ by about step $49$.)
-  \item Write up the trade-off: exact arithmetic is correct but its cost explodes; floating point is cheap but silently wrong after about $50$ steps; intervals are cheap and tell you when to stop believing the numbers. Compare with weather forecasts, which lose skill after about ten days for the same reason.
+  \item Start with an interval of width $2\times10^{-15}$ around $0.1$. Find the range of $4x(1-x)$ using the two endpoint values and also $1$ if the interval contains $1/2$. Round the lower end down and the upper end up to $50$ decimal places after every step. Use integers in units of $10^{-50}$ or exact fractions for each step before rounding. Record the width every ten steps. It passes $10^{-9}$ around step 20 and covers more than half of $\ival01$ by step 49.
+  \item Repeat with $20$ decimal places. How much of the uncertainty comes from the starting interval, and how much from rounding? Compare the cost of controlling denominator sizes with the cost of the exact run. When can you still certify a decimal digit?
 \end{enumerate}
 
 \section*{Project 3. A sum that stops growing}
@@ -34,8 +34,8 @@ This example is due to Jean-Michel Muller.
 \emph{Chapters 10 and 13.} The harmonic sum $1 + \tfrac12 + \tfrac13 + \cdots$ grows without bound.
 \begin{enumerate}
   \item Add it in single-precision floating point (about $7$ digits), as many older graphics programs and phone sensors do. Find the first $n$ at which adding $\tfrac1n$ no longer changes the total. (It is $n = 2{,}097{,}152$, with the total stuck at about $15.40$, although the true sum of that many terms is about $15.13$.)
-  \item Explain why: when $\tfrac1n$ is less than half the gap between neighbouring single-precision numbers near $15$, it rounds away.
-  \item Add the first two million terms with interval arithmetic, rounding the lower end down and the upper end up. Compare the interval with the bound $\ln n + 0.5772 + \tfrac{1}{2n}$.
+  \item Explain what happens when $\tfrac1n$ is less than half the gap between neighbouring single-precision numbers near $15$. At the first stall check the tie rule, which chooses the neighbour with even last binary digit.
+  \item Add the first two million terms with interval arithmetic, rounding the lower end down and the upper end up. Compare with the estimate $\ln n+0.5772+\tfrac{1}{2n}$. How much uncertainty does the rounded constant introduce?
   \item Add in reverse order, from smallest to largest, in single precision. Explain why this is much more accurate.
 \end{enumerate}
 
@@ -56,7 +56,7 @@ This example is due to Jean-Michel Muller.
 \begin{enumerate}
   \item With a fixed yearly rate of $6\%$ ($0.5\%$ a month), compute the payment exactly with the geometric sum of Chapter~13, and then month by month, rounding each balance to the cent as banks do. How far apart are the exact and rounded final balances?
   \item Now suppose the rate is only known to be in $\ival{5.5\%}{6.5\%}$. Find the interval of payments, and the interval of total interest paid.
-  \item Suppose the rate resets every five years to anything in $\ival{4\%}{8\%}$. Track an interval for the balance through all six periods. Which period's uncertainty matters most?
+  \item Suppose the yearly rate resets at the start of each five-year period to anything in $\ival{4\%}{8\%}$. At each reset recompute the fixed monthly payment to pay off the current balance over the remaining term at that rate. Ignore cent rounding here. Track the range of balances and total payments. Keep each period's rate and the payment it determines together. What should the last balance be? Vary just one period at a time with all other rates at $6\%$. Which period affects total interest most?
   \item Write a one-page note for a home buyer explaining the range of total costs, with your intervals.
 \end{enumerate}
 
@@ -87,9 +87,9 @@ This example is due to Jean-Michel Muller.
 
 \emph{Chapters 4--9.} Write, in RiX or another language, a small library of oracles.
 \begin{enumerate}
-  \item An oracle for $\sqrt[n]{a}$ by the direct test; one by bisection; one by mediants; one by Newton with partners. Each takes an interval and answers \Yes\ or \No.
-  \item A checker that tests the five rules of Chapter~7 on many random intervals. Run it on your oracles and on the fake oracles of Chapter~7. Does it catch every fake?
-  \item Arithmetic: given oracles for $x$ and $y$, build oracles for $x + y$ and $xy$ (Chapter~8). Test that $\sqrt2 \cdot \sqrt2$ answers like the oracle for $2$ on every interval you try that does not have $2$ as an endpoint, and explain what happens when it does.
+  \item For a positive fraction $a$ and positive integer $n$, implement an exact oracle for $\sqrt[n]{a}$ by the direct test. Write three refinement procedures using bisection, mediants and Newton with partners. Give each a work limit. On an interval query return \Yes, \No, or \emph{still unresolved at this precision}. Try a query with the root on its boundary.
+  \item Test the five rules of Chapter~7 on many random intervals using the exact oracle and the fake oracles. Does every fake admit a finite witness to cheating? How should a checker treat an unresolved answer?
+  \item Given refiners for $x$ and $y$, build refiners for $x+y$ and $xy$ (Chapter~8). Compare your answers for $\sqrt2\cdot\sqrt2$ with the exact oracle for $2$. What happens when $2$ is an endpoint? Explain how the identity proved in Chapter~8 gives extra information there.
   \item Comparisons with a margin (Chapter~9): write \texttt{compare(x, y, eps)} returning ``less'', ``greater'' or ``within eps''. Measure how the work grows as \texttt{eps} shrinks.
 \end{enumerate}
 RiX's own \texttt{oracle} plugin implements several of these ideas; once your version works, compare the two.
