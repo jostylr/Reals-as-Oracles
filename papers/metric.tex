@@ -47,7 +47,7 @@
 \normalem
 \maketitle
 \begin{abstract}
-Put rulers end to end and record which points a compass sweep reaches. What answers could we give for one more point? At a fixed resolution we distinguish the sweeps that must reach the point from those that might. With arbitrarily small, pairwise meeting measurements the two families coincide after closure. Five rules characterize the resulting points, and the zero ruler recognizes the old ones. We complete the space before assigning numbers to lengths and show that choosing a unit before or after completion gives the same metric space. We study changes of centers and rulers, compactness and the role of choice, compare the construction with Richman's locations and Vickers' formal balls, and apply it to extensions of functions and the contraction mapping theorem.
+Put rulers end to end and record which points a compass sweep reaches. What answers could we give for one more point? At a fixed resolution we distinguish the sweeps that must reach the point from those that might. With arbitrarily small, pairwise meeting measurements the two families coincide after closure. Five rules characterize the resulting points, and the zero ruler recognizes the old ones. We complete the space without choosing a sequence of approximations or assigning numbers to lengths. We characterize the ruler systems admitting a dense additive order embedding into the nonnegative reals and show that choosing a unit before or after completion gives the same metric space. We study changes of centers and rulers, compactness and the role of choice, compare the construction with Richman's locations and Vickers' formal balls, and apply it to extensions of functions and the contraction mapping theorem.
 \end{abstract}
 
 \section{Introduction}
@@ -55,6 +55,8 @@ Put rulers end to end and record which points a compass sweep reaches. What answ
 Plant one end of a ruler at $p$ and swing it around. Include everything swept out, right up to and including the far end. For each ruler $r$ we have a set $S(p,r)$ of points. If I can reach $q$ from $p$ and then $z$ from $q$, putting the two rulers end to end should give me enough reach to get from $p$ to $z$ (Figure~\ref{fig:sweeps}). I need never have a ruler exactly as long as the separation of $p$ and $z$.
 
 We take as familiar the comparison of lengths, the placement of rulers end to end, and the sweeping of a compass. We make the idealization that these operations can be repeated as often as desired. We make one further idealization. Whenever one ruler is shorter than another, there is a positive ruler sufficiently short that adding it to the shorter ruler still leaves it shorter than the longer one. We do not suppose that every conceivable length is available to us, nor even that we can divide a given ruler into two equal parts. We shall see how much of the usual mathematical structure of measurement follows from these assumptions.
+
+Why record sweeps instead of assigning a ruler to each pair of points? Rational rulers can tell us which sweeps reach across the diagonal of a unit square even though none has the length of the diagonal.
 
 Now suppose that I would like to put in one more point $x$. I have to say, for every $p$ and $r$, whether the sweep from $p$ reaches $x$. By symmetry I have then said which old points the sweep from $x$ reaches. There is very little left to specify. There is, however, quite a bit to check.
 
@@ -149,7 +151,7 @@ Concatenation works in one direction. On a two-point space a long ruler may reac
   \filldraw[region] (1.2,.5) circle[radius=1.3];
   \draw[edge,densely dashed] (-41:2.8) arc[start angle=-41,end angle=42,radius=2.8];
   \draw[trip] (0,0) -- node[above,sloped,black]{$r$} (1.2,.5) -- node[above,sloped,black]{$s$} (2.2,.2);
-  \draw[test] (0,0) to[bend right=30] node[pos=.33,below,black]{$r+s$} (2.2,.2);
+  \draw[test] (0,0) to[bend right=30] node[pos=.5,below,black,fill=white,inner sep=1pt]{$r+s$} (2.2,.2);
   \old{(0,0)}\old{(1.2,.5)}\old{(2.2,.2)}
   \node[left] at (0,0) {$p$}; \node[below] at (1.2,.46) {$q$}; \node[above] at (2.2,.22) {$z$};
   \node[below] at (.7,-1.85) {(b) two rulers end to end};
@@ -328,9 +330,9 @@ Finally, if $\ball p r$ meets $\ball c h$, we can get from $p$ to $c$ with $r+h$
 \begin{tikzpicture}
  % c=0, h=.5, p at distance 2.2, r=1.9 (meets: 2.2<=2.4); r+2h=2.9>=2.7 encloses
  \begin{scope}
-  \clip (-3.2,-1.75) rectangle (1.1,1.75);
+  \clip (-5.2,-2.05) rectangle (1.1,2.05);
   \filldraw[region] (-2.2,0) circle[radius=1.9];
-  \draw[edge,densely dashed] (-2.2,0) circle[radius=2.9];
+  \draw[edge,densely dashed] ([shift={(-43:2.9)}]-2.2,0) arc[start angle=-43,end angle=43,radius=2.9];
  \end{scope}
  \filldraw[newpt,line width=.8pt,fill=newpt,fill opacity=.15] (0,0) circle[radius=.5];
  \draw[trip] (-2.2,0) -- node[above,sloped,black]{$r$} ([shift={(14:1.9)}]-2.2,0);
@@ -855,23 +857,25 @@ Every old point is isolated in both spaces. Each adds only zero. The two zeros o
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
- % first placement, 16cm per unit up to .5
+ % first placement, 21cm per unit up to .5
  \node[left] at (-.4,1.5) {first};
- \draw[black!45] (0,1.5) -- (8.6,1.5);
- \foreach \n in {1,...,9} {\fill[sweep] ({16/(2*\n)},1.5) circle[radius=2pt];
-   \draw[newpt,line width=.9pt] ({16/(2*\n+1)-.07},1.43) rectangle ++(.14,.14);}
- \foreach \n in {1,2,3} {\node[above,sweep] at ({16/(2*\n)},1.58) {$a_\n$}; \node[above,newpt] at ({16/(2*\n+1)},1.58) {$b_\n$};}
+ \draw[black!45] (0,1.5) -- (10.9,1.5);
+ \foreach \n in {1,...,5} {\fill[sweep] ({21/(2*\n)},1.5) circle[radius=2pt];
+   \draw[newpt,line width=.9pt] ({21/(2*\n+1)-.07},1.43) rectangle ++(.14,.14);}
+ \foreach \n in {1,2,3} {\node[above,sweep] at ({21/(2*\n)},1.58) {$a_\n$}; \node[above,newpt] at ({21/(2*\n+1)},1.58) {$b_\n$};}
+ \node at (.85,1.5) {$\cdots$};
  \new{(0,1.5)}
- % second placement, 2cm per unit
+ % second placement, 2.6cm per unit
  \node[left] at (-.4,0) {second};
- \draw[black!45] (0,0) -- (8.6,0);
- \foreach \n in {1,...,9} \fill[sweep] ({2/(2*\n)},0) circle[radius=2pt];
- \foreach \n in {1,2,3} {\draw[newpt,line width=.9pt] ({2*(\n+1)-.07},-.07) rectangle ++(.14,.14); \node[above,newpt] at ({2*(\n+1)},.08) {$b_\n$};}
- \node[above,sweep] at (1,.08) {$a_1$};
- \node[newpt] at (8.95,0) {$\cdots$};
+ \draw[black!45] (0,0) -- (10.9,0);
+ \foreach \n in {1,2,3} \fill[sweep] ({2.6/(2*\n)},0) circle[radius=2pt];
+ \foreach \n in {1,2,3} {\draw[newpt,line width=.9pt] ({2.6*(\n+1)-.07},-.07) rectangle ++(.14,.14); \node[above,newpt] at ({2.6*(\n+1)},.08) {$b_\n$};}
+ \node[above,sweep] at (1.3,.08) {$a_1$};
+ \node[newpt] at (11.25,0) {$\cdots$};
+ \node[scale=.43] at (.215,0) {$\cdots$};
  \new{(0,0)}
 \end{tikzpicture}
-\caption{The two placements, drawn to different scales. The open dot is the point each completion adds. In both the $a_n$ (dots) crowd toward it. The $b_n$ (squares) do so only in the first.}\label{fig:overlap}
+\caption{The first few terms of the two placements, drawn to different scales. The open dot is the point each completion adds. In both the $a_n$ (dots) crowd toward it. The $b_n$ (squares) do so only in the first.}\label{fig:overlap}
 \end{figure}
 
 \subsection{When overlap suffices}\label{sec:overlap}
@@ -1125,13 +1129,13 @@ Use dyadic rationals for the points and nonnegative dyadic rationals for the rul
  \filldraw[region] (C) circle[radius=.405];
  \filldraw[region] (D) circle[radius=.182];
  \draw[ruler] (0,0) -- node[left,black]{$r$} (-110:2);
- \draw[trip] (0,0) -- node[above,sloped,black]{$a$} (B);
+ \draw[trip] (0,0) -- node[pos=.45,below,sloped,black]{$a$} (B);
  \draw[ruler] (B) -- ([shift={(-60:.9)}]B); \node[right] at (1.75,-1.35) {$\kappa(r)$}; \draw[black!55] (1.75,-1.3) -- ([shift={(-60:.5)}]B);
  \old{(0,0)}\old{(B)}\old{(C)}
  \node[left] at (0,0) {$p$}; \node[right] at (1.95,.95) {$f(p)$}; \draw[black!55] (1.95,.92) -- ([shift={(15:.08)}]B);
  \node[below] at (0,-2.2) {(a) a successful estimate};
  % (b) the map (p+1)/4
- \begin{scope}[shift={(6.4,-.9)},x=3.6cm]
+ \begin{scope}[shift={(6.45,-.9)},x=4.5cm]
   \draw[black!55] (-.55,0) -- (1.05,0);
   \foreach \v/\l in {0/0,1/1} {\draw[black!55] (\v,-.08)--(\v,.08); \node[below] at (\v,-.1) {$\l$};}
   \draw[newpt,densely dashed,line width=.9pt] (1/3,-.12) -- (1/3,2.3);
@@ -1156,6 +1160,8 @@ With all nonnegative real rulers and $\kappa(r)=kr$, $0\le k<1$, put $m_p=d(p,f(
 For $k=0$ the map is constant and the family contains the zero ball about its value.
 
 \section{Covering and Queries}\label{sec:covering}
+
+For the covering and oracle arguments we use all nonnegative real radii, as permitted by Theorem~\ref{thm:square}. We return to restricted rulers when we consider a shortest positive ruler.
 
 In \Dref{}, the Separation property says that a point strictly inside an $x$-interval splits it into two intervals, of which exactly one is an $x$-interval unless the point is the root. Applied to the midpoint, it trades an $x$-interval for one of half the length, so Shrinking follows from Separation there. In a general space Shrinking provides a shorter estimate for a positive radius but gives no indication of where to look for it. What restores the search is covering a ball by finitely many smaller ones.
 
@@ -1192,6 +1198,8 @@ An \textbf{oracle} for a locating family $x$ is a procedure $R$ that takes a bal
     \item if $R(\ball{c}{r}, \delta)$ returns $1$, then $\ball{c}{r + \delta}$ is an $x$-ball.
     \item if $R(\ball{c}{r}, \delta)$ returns $0$, then $\ball{c}{r}$ is not an $x$-ball.
 \end{itemize}
+The oracle is additional information giving us access to the point. We do not assume we can compute it from an arbitrary description of the locating family.
+
 At least one answer is always allowed by Consistency. When $r < \rad(c) \leq r + \delta$ both answers are allowed, and this is where the oracle is spared an undecidable question. For example, to bound $\rad(c)$ to within $2\delta$, ask successively about radii $0,\delta,\delta+\delta,\ldots$ at tolerance $\delta$. A Yes must eventually occur, by Reach and Consistency. At the first Yes, say at $r$, the upper bound is $r+\delta$ and the preceding No gives the lower bound $r-\delta$ (use zero if the first question succeeds). Conversely, given bounds on $\rad(c)$ of width less than $\delta$, answer Yes if the upper bound is at most $r+\delta$. Otherwise the lower bound exceeds $r$ and No is safe. For an effective test we can use rational radii, tolerances and bounds.
 
 \begin{proposition}\label{prop:search}
@@ -1311,6 +1319,8 @@ On the rational line with rational rulers, $\ball p r$ amounts to the interval $
 
 The \href{https://github.com/jostylr/Reals-as-Oracles}{accompanying Lean development} has two routes through the construction. One starts with a metric. The other takes rulers and sweeps as given. It checks the proof of Generation given here and a second one that works with all the balls at once, without the forced family. It also checks the completed sweeps and their uniqueness, completeness and change of base. Calibration and the agreement of the two routes are checked as well. The arguments with tail balls, uniformly continuous maps and contractions can all be carried out before calibration. The formalization separately checks that calibration turns the ruler contraction rule into the usual metric inequality.
 
+The file \textnormal{MetricBalls.RulerExamples} also checks the equality of families in the conclusion for any ruler line with an additive quartering operation.
+
 A separate check in \textnormal{MetricBalls.ChoiceAudit} examines the dependencies of selected results, including the two proofs of Generation, Lemma~\ref{lem:excess} and the ruler proof of Theorem~\ref{thm:contraction}. It permits propositional extensionality and quotient soundness and excludes \textnormal{Classical.choice}. The hypotheses matter. For example, the proof with listed covers takes excluded middle explicitly and uses the formulation of compactness by cluster points of filters. In the tree argument the branch is given by its graph, so the proof never has to extract a succession of representatives.
 
 This check concerns particular proofs in Lean. It does not establish the independence results about choice in Appendix~\ref{sec:choice}. Conversely a dependency on choice may come from a library implementation. In an earlier proof of Generation it came from rearranging four summands. Two ordinary addition laws sufficed to remove it.
@@ -1319,11 +1329,21 @@ This check concerns particular proofs in Lean. It does not establish the indepen
 
 Return to the problem of marking off a third of a unit with dyadic rulers. In Section~\ref{sec:fine} we laid down copies of each ruler and stopped just before three copies of the resulting length would overshoot the unit. In Section~\ref{sec:contraction} we moved a mark $p$ to $(p+1)/4$ and recorded how far it moved. Why should these quite different measurements give the very same point?
 
-We can check this with the rulers themselves. Work on the nonnegative dyadic line and let $x$ be the family obtained by the first experiment. Its test for $\ball p r$ was
+We can check this with the rulers themselves. The map preserves the nonnegative dyadic line, so we can work there in both experiments. Let $x$ be the family obtained by the first experiment. Its test for $\ball p r$ was
 \[
                 3p\le 1+3r,\qquad 1\le 3p+3r .
 \]
 Add three units to each side of both inequalities and take a quarter. We obtain exactly the test for $\ball{(p+1)/4}{r/4}$. Thus $x$ accepts the contracted image of every one of its balls. Those images form a fine family, so Generation makes $x$ a fixed point. Uniqueness identifies it with the point of the second experiment.
+
+In fact the two experiments agree ball by ball. Every successful estimate belongs to $x$ by Theorem~\ref{thm:contraction} with $n=0$. Conversely, suppose $\ball p r\in x$. Set aside one quarter of $r$ for the contracted ruler. Are the other three quarters enough to get from $p$ to $f(p)$? Add $p$ to both sides of each inequality above and take a quarter. This gives
+\[
+       p\le f(p)+3(r/4),\qquad f(p)\le p+3(r/4).
+\]
+Thus $a=3(r/4)$ witnesses success since $a+r/4=r$. We have proved
+\[
+                  \mathcal F_f=x .
+\]
+The successful estimates already form the entire locating family. This argument works for any unit on a ruler line admitting exact quarters.
 
 Neither experiment required a ruler a third of a unit long. Arbitrarily short rulers let us narrow the estimates. Closed settled the answers at the boundaries we could ask about. Once we admit the mark as a center, the zero ruler identifies it. Calibration tells us that its distance from zero is $1/3$. We knew the two marks coincided before we gave that distance a number.
 
