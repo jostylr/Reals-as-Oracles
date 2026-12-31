@@ -127,16 +127,16 @@ The slope is $\tfrac{x^2 + x(x+h) + (x+h)^2}{3}$, the average of three numbers e
 Use the intermediate value theorem to show that $\cos y = y$ has a solution in $\ival01$, given $\cos 0 = 1$ and $\cos 1 \approx 0.5403$.
 \end{problem}
 \begin{solution}
-$f(y) = \cos y - y$ has $f(0) = 1 > 0$ and $f(1) \approx -0.46 < 0$, and cosine has a tight interval rule, since its slopes lie between $-1$ and $1$. So $f$ has a root in $\ival01$.
+$f(y)=\cos y-y$ has opposite signs at the ends. The bound $|\cos y-\cos z|\le |y-z|$ gives a bound of twice the input width for the variation of $f$. Apply the theorem to $-f$.
 \end{solution}
 
 \problemgroup{Challenge}
 
 \begin{problem}
-On $\ival{-1}{1}$, compare $f(y) = y - \tfrac13$ with $f(y) = y + g$, where $g$ is the Goldbach number of Chapter~9. Both have tight interval rules and $f(-1) < 0 < f(1)$. For which does bisection run without trouble?
+Compare $y-\tfrac13$ and $y+g$ on $\ival{-1}{1}$, with $g$ the Goldbach number of Chapter~9. Can we follow the stated midpoint rule using refinements alone? Can we keep a half even without deciding equality? How would you find a fraction with residual smaller than $\varepsilon$?
 \end{problem}
 \begin{solution}
-For $y - \tfrac13$, every midpoint is a fraction with a power of two as denominator, never $\tfrac13$, so every sign is decided by exact arithmetic. For $y + g$, the first midpoint is $0$ and $f(0) = g$. Deciding whether $g \le 0$ means settling Goldbach's conjecture, so the plain procedure stalls at its first step. The approximate theorem still works: $f(0)$ is within any $\varepsilon$ of $0$ after a finite check.
+For $y-\tfrac13$ all midpoint tests are exact. For $y+g$, the first test $g\le0$ would settle Goldbach's conjecture. Yet $g\ge0$ is known, so the left half keeps a root even in a tie. For a small residual, check even numbers through $N$ with $2^{-N}<\varepsilon$. If a first counterexample appears, use $y=-g$ exactly. Otherwise $y=0$ works. For the first function take $y=\tfrac13$.
 \end{solution}
 
 \begin{problem}
@@ -157,7 +157,7 @@ Splitting each of the $n$ pieces into $m$ pieces can only raise the lower sum, s
 Let $f(y) = 1 - y^2(y - 1)^2 + \varepsilon y$ on $\ival{-\tfrac12}{\tfrac32}$, where $\varepsilon$ is a tiny number whose sign we do not know. Explain why the largest value can be trapped but its location may not be.
 \end{problem}
 \begin{solution}
-Without the $\varepsilon y$ term there are two humps, at $0$ and $1$, both of height $1$. If $\varepsilon > 0$ the hump near $1$ is taller; if $\varepsilon < 0$, the one near $0$; and for $\varepsilon = 0$ they tie. The \emph{value} of the maximum changes by at most about $|\varepsilon|$, so branch and bound traps it as usual. Its \emph{location} jumps from near $0$ to near $1$ as $\varepsilon$ changes sign, so if the sign of $\varepsilon$ is undecidable (take $\varepsilon = g$ or $-g$ for the Goldbach number), so is the location.
+Write $f_\varepsilon$ for the function. Its height changes from the unperturbed maximum by at most $3|\varepsilon|/2$. Reflection gives $f_\varepsilon(1-y)-f_\varepsilon(y)=\varepsilon(1-2y)$. For positive $\varepsilon$ a maximizer must be on the right, and for negative $\varepsilon$ on the left. For $|\varepsilon|<1/100$ none lies in $\ival{1/4}{3/4}$, since there $y^2(1-y)^2\ge9/256$ while $f_\varepsilon(0)=1$. At zero both peaks win. Brackets still allowing both signs cannot pick a side reliably. Knowing in advance that $\varepsilon\ge0$ would let us favor the right even in a tie.
 \end{solution}
 
 \begin{problem}
@@ -173,7 +173,7 @@ With $n$ pieces of width $\tfrac2n$, $U_n = \tfrac2n \sum_{k=1}^{n} \tfrac{4k^2}
 Show that the real number $f(x)$ is well defined: if $f$ has a tight interval rule and $x$ is a real number in its domain, the intervals $F(I)$ for \Yes\ intervals $I$ of $x$ all overlap and become arbitrarily narrow.
 \end{problem}
 \begin{solution}
-Two \Yes\ intervals $I$ and $J$ of $x$ overlap (Chapter~7); at a common point $y$, $f(y)$ lies in both $F(I)$ and $F(J)$. Since $x$ has \Yes\ intervals of every positive width and the rule is tight, the $F(I)$ get as narrow as we like.
+For fraction inputs, two input brackets share a fraction and hence their output brackets share its value. Use shrinking input brackets and shrinking rounding allowances as in Chapter~15. The widths tend to zero. Any other such family overlaps this one term by term across the two families, so it determines the same value. If $f$ is already given at all real inputs, each bracket contains $f(x)$ directly.
 \end{solution}
 
 \begin{problem}
@@ -224,10 +224,10 @@ Let $D(x) = A(x) - \tfrac{x^3}{3}$. Over a step from $t$ to $t + h$ both $A$ and
 \end{solution}
 
 \begin{problem}
-Prove that if slopes of $f$ on $\ival{x - h}{x + h}$ lie in intervals that shrink to a single real number $d$ as $h \to 0$, then the slope intervals determine $d$ as a real number in the sense of Chapter~7.
+Take nested pieces of positive length shrinking around $x$. On each, enclose all slopes between distinct points in a fraction bracket. Suppose the bracket widths tend to zero. Why do these brackets determine a number even if they are not nested? Give an example where nesting fails.
 \end{problem}
 \begin{solution}
-For $h' < h$ the slope interval on the smaller interval lies inside the one for the larger, since its slopes are among the larger set. So the slope intervals are nested; they shrink to zero width by assumption, and nested intervals that shrink define a real number.
+Two brackets share the slope between the ends of the smaller piece. Pairwise overlap and shrinking suffice by Chapter~7. For the zero function on $\ival{-1/n}{1/n}$, alternate $\ival{-1/n}0$ and $\ival0{1/n}$. Each contains the only slope, zero, yet consecutive brackets are incomparable.
 \end{solution}
 
 \problemgroup{Applications}
@@ -257,7 +257,7 @@ $T(t) - 21.7$ is negative at 6 am and positive at noon; by the intermediate valu
 A hiker climbs a mountain from 8 am to 4 pm one day and descends by the same path from 8 am to 4 pm the next. Show some spot on the path is passed at the same time of day on both days.
 \end{problem}
 \begin{solution}
-Let $f(t)$ be the height on day one minus the height on day two at time $t$. At 8 am it is negative (bottom minus top), at 4 pm positive. It crosses zero, and since heights match along one path, positions match.
+Measure position by distance along the trail from the bottom, using the same trail coordinates both days. Subtract day two's position from day one's at each time. The difference is continuous, negative at 8 am and positive at 4 pm, so it vanishes somewhere. Equal elevations alone could describe two different bends in the trail.
 \end{solution}
 
 \begin{problem}
@@ -296,8 +296,8 @@ The curve rises then falls, and between measurements it could do anything. A bou
 \end{solution}
 
 \begin{problem}
-Banks compute daily interest on a balance that changes during the day. Explain using rectangle sums why the bank's ``average daily balance'' method traps the continuous-time interest.
+A bank samples the balance at the end of each day. How can daily minima and maxima bound both the resulting interest and continuous-time interest at the same constant positive rate? Does the sampled amount alone give a bound?
 \end{problem}
 \begin{solution}
-Interest is the area under the balance curve times the rate. Taking each day's lowest and highest balance gives lower and upper rectangle sums; the bank's end-of-day balance is one of the heights in each day's range, so its sum lies between them.
+The daily minima and maxima give lower and upper sums for both calculations after multiplying by the rate per day. The closing balance alone can overestimate a rising balance or underestimate a falling one.
 \end{solution}

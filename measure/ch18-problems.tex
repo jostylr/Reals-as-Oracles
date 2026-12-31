@@ -41,7 +41,7 @@ $y(t) = \int_0^t (s + y(s))\,ds$.
 Take one interval step of size $h = 0.1$ for $y' = y$ from $Y_0 = \ival11$. Compare with $e^{0.1}$.
 \end{problem}
 \begin{solution}
-$Y_1 = \ival{1.1}{\tfrac{1}{0.9}} \approx \ival{1.1}{1.1111}$, and $e^{0.1} = 1.10517\ldots$ lies inside.
+$Y_1=\ival{1.1}{10/9}\subseteq\ival{1.1}{1.1112}$, containing $e^{0.1}=1.10517\ldots$.
 \end{solution}
 
 \begin{problem}
@@ -71,7 +71,7 @@ $\ell = 1 + t$ has $\ell' = 1 \le 1 + t = f(t, \ell)$ for $t \ge 0$, so it is a 
 Show that $2 - c$ and $2 + c$ form a funnel for $y' = -2y + 4$ for every $c > 0$. What do all solutions approach?
 \end{problem}
 \begin{solution}
-At $y = 2 - c$, $f = -2(2 - c) + 4 = 2c > 0$, the slope of the constant line; so it is a lower fence. At $y = 2 + c$, $f = -2c < 0$, an upper fence. Solutions are trapped in narrower and narrower funnels around $2$, and approach $2$.
+The field gives $2c$ at the lower line and $-2c$ at the upper. To see why solutions enter narrower funnels, multiply $y-2$ by $e^{2t}$. Its derivative is zero, so $y-2=(y(0)-2)e^{-2t}$ tends to zero.
 \end{solution}
 
 \begin{problem}
@@ -126,10 +126,10 @@ $1 - t_{k+1} = (1 - t_k) - \tfrac{1 - t_k}{4} = \tfrac34(1 - t_k)$, and $t_0 = 0
 \end{solution}
 
 \begin{problem}
-Describe all solutions of $y' = 2\sqrt{|y|}$ with $y(0) = 0$ for $t \ge 0$, and check that they all lie in the inclusion enclosure $\ival{0}{4h^2}$ on $\ival0h$.
+\label{p:waiting}Describe all solutions of $y'=2\sqrt{|y|}$ with $y(0)=0$ for $t\ge0$. Which values at time $h$ occur? Compare with the inclusion test, remembering $c=0$.
 \end{problem}
 \begin{solution}
-Solutions never decrease, since $y' \ge 0$, so they stay at least $0$. Where $y > 0$, $(\sqrt y)' = \tfrac{y'}{2\sqrt y} = 1$, so $\sqrt y$ grows at rate $1$. So each solution is $0$ until some time $c \ge 0$ (possibly forever) and $(t - c)^2$ afterwards. On $\ival0h$ these are at most $h^2 \le 4h^2$.
+Since $y'\ge0$, solutions never decrease. Either $y$ stays zero or its zero times form a closed initial interval ending at some $a\ge0$. Thereafter $(\sqrt y)'=1$, so $\sqrt{y(t)}=t-a$ by continuity at $a$. The two pieces join with derivative zero. For any $v$ in $\ival0{h^2}$ take $a=h-\sqrt v$ to obtain $y(h)=v$. These are all possibilities. The test $2h\sqrt c\le c$ accepts $c=0$ or $c\ge4h^2$. Only the latter boxes cover all these curves for $h>0$.
 \end{solution}
 
 \begin{problem}
@@ -143,7 +143,7 @@ The ratio of the ends is $\bigl(\tfrac{1}{(1 + 1/n)(1 - 1/n)}\bigr)^n = \bigl(1 
 For $y' = t - y$, show that the gap $d = y - z$ between two solutions satisfies $d' = -d$, and that the map from a starting value to the value at time $1$ shrinks distances by the factor $e^{-1}$.
 \end{problem}
 \begin{solution}
-$d' = (t - y) - (t - z) = -d$, so $d(t) = d(0)e^{-t}$ (Chapter~12, or from the formula $t - 1 + Ce^{-t}$, where $d = (C_1 - C_2)e^{-t}$). At $t = 1$ the gap is $e^{-1}$ times the starting gap.
+$d' = (t - y) - (t - z) = -d$, so $d(t) = d(0)e^{-t}$ (multiply by $e^t$ and use Problem~\ref{p:exp-extension}). At $t = 1$ the gap is $e^{-1}$ times the starting gap.
 \end{solution}
 
 \problemgroup{Proofs}
@@ -152,7 +152,7 @@ $d' = (t - y) - (t - z) = -d$, so $d(t) = d(0)e^{-t}$ (Chapter~12, or from the f
 Prove the fences fact in detail, including why there is a first time at which the solution reaches the lower fence.
 \end{problem}
 \begin{solution}
-Let $g = y - \ell$, which is uniformly differentiable and positive at $0$. If $g$ is ever $0$ or less, the set of such times has a greatest lower bound $t_*$, found by bisection as in Chapter~15. Since $g$ is continuous and positive before $t_*$, $g(t_*) = 0$, and $t_* > 0$. The slopes of $g$ between $t$ and $t_*$, for $t$ just before $t_*$, are $\tfrac{0 - g(t)}{t_* - t} < 0$, so $g'(t_*) \le 0$. But $g'(t_*) = f(t_*, \ell(t_*)) - \ell'(t_*) > 0$. This contradiction shows that $g$ stays positive.
+Let $g=y-\ell$. Suppose $g(T)\le0$ for some $T>0$. Take the greatest lower bound $t_*$ of the times in $\ival0T$ with $g\le0$ (Chapter~14). Continuity gives $t_*>0$ since $g(0)>0$, and $g(t_*)=0$ since such times come arbitrarily close and earlier times have $g>0$. The slopes ending at $t_*$ from the left are negative, so $g'(t_*)\le0$. Yet $g'(t_*)=f(t_*,\ell(t_*))-\ell'(t_*)>0$, a contradiction. Apply the same reasoning to $u-y$ for the upper fence.
 \end{solution}
 
 \begin{problem}
@@ -163,14 +163,14 @@ If $y$ solves the equation, then $y(t) - y(0) = \int_0^t y'$ by the fundamental 
 \end{solution}
 
 \begin{problem}
-Prove the first part of the inclusion fact: if $y_0 + \ival0h\cdot F(\ival0h, Y)$ lies in $Y$ and $z$ has values in $Y$, then so does $P(z)$ on $\ival0h$.
+Prove that if $y_0+\ival0h\cdot F(\ival0h,Y)\subseteq Y$, then $P$ maps continuous curves on $\ival0h$ with values in $Y$ into that same space.
 \end{problem}
 \begin{solution}
-For $s$ in $\ival0h$, $f(s, z(s))$ lies in $F(\ival0h, Y)$. By bounded accumulation, $\int_0^t f(s, z(s))\,ds$ lies in $t\cdot F(\ival0h, Y)$, which is inside $\ival0h\cdot F(\ival0h, Y)$. Adding $y_0$ gives a value in $Y$.
+The integrand is continuous, so its integral is continuous by Chapter~16. For $0\le t\le h$, bounded accumulation puts the integral in $t\cdot F(\ival0h,Y)\subseteq\ival0h\cdot F(\ival0h,Y)$. Adding $y_0$ puts the result in $Y$.
 \end{solution}
 
 \begin{problem}
-Suppose $|f(s, y) - f(s, w)| \le L|y - w|$ for $y, w$ in $Y$. Show that if $z$ and $w$ have values in $Y$ and differ by at most $d$ on $\ival0h$, then $P(z)$ and $P(w)$ differ by at most $Lhd$ there.
+Suppose $|f(s, y) - f(s, w)| \le L|y - w|$ for $y, w$ in $Y$. Show that if continuous curves $z$ and $w$ have values in $Y$ and differ by at most $d$ on $\ival0h$, then $P(z)$ and $P(w)$ differ by at most $Lhd$ there.
 \end{problem}
 \begin{solution}
 $P(z)(t) - P(w)(t) = \int_0^t \bigl(f(s, z(s)) - f(s, w(s))\bigr)\,ds$. The integrand is at most $Ld$ in size, so by bounded accumulation the integral is at most $Ltd \le Lhd$ in size.
@@ -184,10 +184,10 @@ Both are fixed by $P$. If they differ by at most $d$, they differ by at most $Lh
 \end{solution}
 
 \begin{problem}
-Show that the stepping rule is correct: if $y(t_n)$ lies in $Y_n$ and $Y_n + \ival0h\cdot F(\ival{t_n}{t_n + h}, B)$ lies in $B$, then $y(t_n + h)$ lies in $Y_n + h\cdot F(\ival{t_n}{t_n + h}, B)$.
+Suppose $y(t_n)\in Y_n$ and $Y_n+\ival0h\cdot F(\ival{t_n}{t_n+h},B)\subseteq B$. Assume a slope bound $L$ in $y$ throughout the step on a slightly larger state interval containing $B$ in its interior, with $Lh<1$. Prove the stepping rule. Why do we ask for the extra room?
 \end{problem}
 \begin{solution}
-By the inclusion fact, starting from $y(t_n)$, which lies in $Y_n$ and hence in $B$, the solution stays in $B$ during the step (here we use the slope bound, so that the solution found by inclusion is the solution). Then $y(t_n + h) = y(t_n) + \int_{t_n}^{t_n + h} f(s, y(s))\,ds$, and the integrand lies in $F(\ival{t_n}{t_n + h}, B)$. By bounded accumulation the integral lies in $h\cdot F(\ival{t_n}{t_n + h}, B)$.
+For each starting value in $Y_n$, inclusion gives a solution $z$ in $B$. Any other solution from that value agrees for as long as both stay in the larger interval, by the estimate of Problem~18.25 on each initial segment. A first contact with its boundary would force equality there with $z$, which stays strictly inside it. Thus every solution stays in $B$. Bounded accumulation over the whole step now puts $y(t_n+h)$ in $Y_n+h\cdot F(\ival{t_n}{t_n+h},B)$. Without extra room, $y'=2\sqrt{\max(y,0)}$ starting at zero passes inclusion on $\ival{-1}0$ with $L=0$, yet $t^2$ escapes.
 \end{solution}
 
 \problemgroup{Applications}
@@ -210,19 +210,19 @@ $\ell = 20 + 70(1 - 0.1t)$ has $\ell' = -7$, and $f(t, \ell) = -0.1\cdot 70(1 - 
 A population follows the logistic equation $y' = y(1 - y)$ in suitable units. Show that the lines $1 - c$ and $1 + c$ form a funnel for $0 < c < 1$.
 \end{problem}
 \begin{solution}
-At $y = 1 - c$, $f = (1 - c)c > 0$, so the constant line is a lower fence. At $y = 1 + c$, $f = -(1 + c)c < 0$, an upper fence. Populations near $1$ are trapped ever closer to $1$, the carrying capacity.
+At $1-c$ the field gives $(1-c)c>0$ and at $1+c$ it gives $-(1+c)c<0$. Hence the constant lines are fences. For any narrower funnel with $0<b<c$, a solution in the original strip below $1-b$ rises at rate at least $(1-c)b$, while one above $1+b$ falls at rate at least $b$. It must enter the narrower strip if continued long enough.
 \end{solution}
 
 \begin{problem}
 A falling object with air resistance has $v' = 9.8 - 0.0049v^2$ (metres and seconds). Find the speed at which $v' = 0$ and show it is the neck of a funnel.
 \end{problem}
 \begin{solution}
-$v^2 = \tfrac{9.8}{0.0049} = 2000$, so $v = \sqrt{2000} \approx 44.7$~m/s. Below it $v' > 0$ and above it $v' < 0$, so the lines $\sqrt{2000} \pm c$ are lower and upper fences, and every falling speed approaches $44.7$~m/s.
+For a nonnegative speed, $v^2=2000$ gives $v_*=\sqrt{2000}\approx44.7$~m/s. For $0<c<v_*$ the field is positive at $v_*-c$ and negative at $v_*+c$. Outside that funnel its size is bounded below by the smaller of the two boundary magnitudes, and it points inward. Thus continuing solutions approach $v_*$.
 \end{solution}
 
 \begin{problem}
 \label{p:torricelli}
-Water drains from a tank by Torricelli's law, $h' = -0.1\sqrt h$, with depth $h$ in metres and $t$ in minutes, starting at $h(0) = 4$. Check that $\sqrt h = 2 - 0.05t$ until the tank is empty, and find when it empties. If you find the tank empty at $t = 50$, can you tell when it emptied?
+Water drains by Torricelli's law, $h'=-0.1\sqrt h$, with depth in metres and time in minutes. Starting at $h(0)=4$, check that $\sqrt h=2-0.05t$ until the tank is empty and find the emptying time. Now forget the initial depth. Knowing only that the tank is empty at minute 50, can you tell when it emptied?
 \end{problem}
 \begin{solution}
 $(\sqrt h)' = \tfrac{h'}{2\sqrt h} = -0.05$, so $\sqrt h = 2 - 0.05t$, which reaches $0$ at $t = 40$. An empty tank satisfies the equation forever, and a tank that emptied at any earlier time looks the same at $t = 50$. Run backward from $h = 0$, the equation has many solutions, like $y' = 2\sqrt{|y|}$: the slopes of $\sqrt h$ are unbounded near $0$.
@@ -239,7 +239,7 @@ Each step multiplies the lower end by $1.05$ and the upper end by $\tfrac{1}{0.9
 A drug is cleared by $y' = -ky$ with $k$ in $\ival{0.20}{0.25}$ per hour. Starting with $100$~mg, how much remains after $4$ hours?
 \end{problem}
 \begin{solution}
-$y = 100e^{-4k}$ lies in $\ival{100e^{-1}}{100e^{-0.8}} \approx \ival{36.8}{44.9}$~mg.
+Since $e^{-4k}$ decreases in $k$, the amount lies in $\ival{100e^{-1}}{100e^{-0.8}}\subseteq\ival{36.7}{45.0}$~mg, rounding outward.
 \end{solution}
 
 \begin{problem}
@@ -254,4 +254,24 @@ Lorenz restarted a simulation with $0.506$ in place of $0.506127$. In a system w
 \end{problem}
 \begin{solution}
 We need $0.000127e^t \approx 1$, so $t \approx \ln(7874) \approx 9$ days. However small the starting error, it costs only a few more days of forecast to wipe out; each factor of $10$ in accuracy buys about $\ln 10 \approx 2.3$ days. Interval forecasts make that limit visible.
+\end{solution}
+
+\problemgroup{Further exploration}
+
+\begin{problem}
+For $Pz(t)=1+\int_0^t z(s)\,ds$ on $\ival01$, start with the edges $1$ and $1+2t$. Prove the formula for the tube after $n$ rounds. How many rounds first give width less than $10^{-6}$ at $t=1$?
+\end{problem}
+\begin{solution}
+Initially $S_0=1$ and the gap is $2t$. Integrating $t^j/j!$ gives $t^{j+1}/(j+1)!$. Adding $1$ therefore takes $S_n$ to $S_{n+1}$, while subtracting the two images integrates their gap. Induction gives width $2t^{n+1}/(n+1)!$. At $t=1$, $9!=362880<2000000<3628800=10!$, so the first success is $n=9$.
+\end{solution}
+
+\begin{problem}\label{p:exp-extension}
+We have $E'=E$, $E(0)=1$ and $E(t)=e^t$ on $\ival01$. Starting at height $a$, which curve solves the same growth equation on a unit step? Use successive steps to prove $(e^t)'=e^t$ everywhere, including negative times. Deduce the general solution of $y'=t-y$.
+\end{problem}
+\begin{solution}
+On a step with elapsed time $s$ use $aE(s)$. Its slope equals its height, and uniqueness follows by the two-iteration estimate of the chapter, which cancels $a$ in differences. At integer $m\ge0$ the height starting from $1$ is $e^m$. On the next step it is $e^m E(s)=e^{m+s}$ by the power law (first on fractions and then by continuity). The one-sided derivatives at a join agree with the common height. For $t<0$ the reciprocal and chain rules give
+\[
+  \frac{d}{dt}\frac1{E(-t)}=\frac{E'(-t)}{E(-t)^2}=\frac1{E(-t)}.
+\]
+This is $e^t$ and its derivative joins at zero as well. Finally $(e^t(y-t+1))'=e^t(y-t+1+y'-1)=0$, so $y=t-1+Ce^{-t}$. Substitution checks every $C$.
 \end{solution}

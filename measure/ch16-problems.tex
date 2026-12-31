@@ -185,10 +185,10 @@ Let $I_n$ be the nested pieces around $x$ that define $f'(x)$. Since $P$ has wid
 \end{solution}
 
 \begin{problem}
-Show that a uniform derivative has a tight interval rule: if $|x - z| < \delta$, then $|f'(x) - f'(z)| \le 2\varepsilon$.
+Prove that the derivative of a uniformly differentiable function is uniformly continuous. Can the same slope bracket enclose both $f'(x)$ and $f'(z)$ when $|x-z|<\delta$?
 \end{problem}
 \begin{solution}
-The piece between $x$ and $z$ has width less than $\delta$ and contains both. By Problem~\ref{p:deriv-within}, the slope between $x$ and $z$ is within $\varepsilon$ of $f'(x)$ and of $f'(z)$. So they are within $2\varepsilon$ of each other.
+If $x\ne z$, use the piece with those endpoints. Its closed slope bracket of width at most $\varepsilon$ contains both derivatives by taking smaller pieces at the two ends. Hence $|f'(x)-f'(z)|\le\varepsilon$. Equality of the inputs is immediate. Start with half the desired tolerance to get a strict bound.
 \end{solution}
 
 \begin{problem}
@@ -229,7 +229,7 @@ The function $(L + \varepsilon)g - f$ has derivative $(L + \varepsilon)g' - f' \
 Prove that if $f$ has a tight interval rule on $\ival{a}{b}$, then $G(x) = \int_a^x f$ is uniformly differentiable with $G' = f$.
 \end{problem}
 \begin{solution}
-For $u < v$ in $\ival{a}{b}$, $G(v) - G(u) = \int_u^v f$, which by bounded accumulation lies in $F(\ival{u}{v})\cdot(v - u)$. So every slope of $G$ on a piece $P$ lies in $F(P)$. Given $\varepsilon$, tightness gives $\delta$ with $F(P)$ of width at most $\varepsilon$ when $P$ has width less than $\delta$. So the slope intervals of $G$ shrink, and since $f(x)$ lies in $F(P)$ for every piece $P$ containing $x$, they shrink to $f(x)$.
+Fix a piece $P$. The endpoints of $F(P)$ bound the integrand on every subinterval $\ival uv$ of $P$. For $u<v$, bounded accumulation traps $(G(v)-G(u))/(v-u)$ in $F(P)$. Thus all secants lie there. These brackets shrink uniformly and contain $f(x)$ whenever $x$ is in $P$, giving $G'=f$.
 \end{solution}
 
 \problemgroup{Applications}
@@ -295,4 +295,15 @@ A particle's position at time $t$ is $t^2\sin(1/t)$, with position $0$ at $t = 0
 \end{problem}
 \begin{solution}
 If the window is $\ival{u}{v}$ with $u \le 0 \le v$ and $v - u = w$, the positions at its ends have size at most $u^2$ and $v^2$, so the change is at most $u^2 + v^2 \le w^2$ and the average is at most $w$ in size. At $t = \tfrac{1}{2\pi k}$ the derivative is $-1$, and away from $0$ the function is uniformly differentiable, so slopes over short enough windows there are close to $-1$. Windows through $t = 0$ confirm the pointwise velocity $0$ ever more closely; windows beside $t = 0$, however close, can show about $-1$ (or $+1$ near $\tfrac{1}{(2k + 1)\pi}$). The velocity at the instant does not predict the averages over short windows near it.
+\end{solution}
+
+\problemgroup{Further exploration}
+
+\begin{problem}\label{p:shifted-derivative}
+Let $p(u)=u^2\sin(\pi/u)$ off zero, $p(0)=0$, and put $q(x)=p(x-\sqrt2)$. As in Problem~\ref{p:halt-oracles}, set $g_e=2^{-t}$ if program $e$ first halts at step $t\ge1$, and $g_e=0$ otherwise. Explain how to provide exact oracles for the inputs $x_e=\sqrt2+g_e$ and show that no one algorithm can approximate $q'(x_e)$ to within $1$ from these oracles for every $e$. Why shift by $\sqrt2$?
+\end{problem}
+\begin{solution}
+After $N$ steps we have either found $g_e$ or trapped it in $\ival0{2^{-N}}$. Combining this with bisection for $\sqrt2$ refines $x_e$. Each $x_e$ is irrational, so it misses both fraction endpoints of any query. Refinement eventually settles that query, giving an exact oracle uniformly in $e$.
+
+The slope of $p$ from zero to $u$ is at most $|u|$ in size, so $p'(0)=0$. At $u=2^{-t}$ we have $\sin(2^t\pi)=0$ and $\cos(2^t\pi)=1$, giving $p'(u)=-\pi$. Thus $q(x_e)=0$ in both cases, but a derivative estimate within $1$ is below $-3/2$ exactly when the program halts. This would decide halting. Without the shift, an exact oracle for $g_e$ could settle halting with the single question $\ival00$. We could not supply those oracles by one algorithm.
 \end{solution}

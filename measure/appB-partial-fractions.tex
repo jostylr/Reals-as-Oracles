@@ -69,7 +69,7 @@ Put $f=1/p$ for the original cubic on $\ival34$. Since $p\ge16$, $|p'|\le46$ and
  |f''|=\left|\frac{2(p')^2}{p^3}-\frac{p''}{p^2}\right|
  \le\frac{2\cdot46^2}{16^3}+\frac{24}{16^2}<2 .
 \]
-In a strip of width $h$ with midpoint $m$, Taylor's theorem bounds the error in replacing $f(x)$ by its tangent at $m$ by $(x-m)^2$. The slope term integrates to zero by symmetry. The error in the rectangle $hf(m)$ is thus at most $h^3/12$, by integrating that square. With $n$ equal strips the total error is at most $1/(12n^2)$.
+In a strip of width $h$ with midpoint $m$, bounded change applied to $f'$ gives $|f'(s)-f'(m)|\le2|s-m|$. Integrate on the stretch between $m$ and $x$. By Chapter~16 the error $|f(x)-f(m)-f'(m)(x-m)|$ is at most the area of a triangle of base $|x-m|$ and height $2|x-m|$, namely $(x-m)^2$. The slope term integrates to zero by symmetry. The error in the rectangle $hf(m)$ is thus at most $h^3/12$, by integrating that square. With $n$ equal strips the total error is at most $1/(12n^2)$.
 
 Here is the whole numerical check, using only integer arithmetic. Take $n=4096$, $b=2n$ and $a_j=3b+2j+1$, so the midpoint of strip $j$ is $a_j/b$. Round each height down to ten decimal places by integer division and add the resulting integers:
 \[

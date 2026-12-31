@@ -26,7 +26,7 @@ Each title opens the LaTeX source. The PDF links download the papers from the [l
 
 ## Book
 
-[Taking the Measure of Real Numbers](measure/README.md) is a self-study course for high school through early college. The [book](measure/measure.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure.pdf)) and [solutions manual](measure/solutions.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure-solutions.pdf)) share 520 exercises. The [chapter review](measure/REVIEW.md) describes the revisions and numerical checks.
+[Taking the Measure of Real Numbers](measure/README.md) is a self-study course for high school through early college. The [book](measure/measure.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure.pdf)) and [solutions manual](measure/solutions.tex) ([PDF](https://github.com/jostylr/Reals-as-Oracles/releases/latest/download/taking-the-measure-solutions.pdf)) share 674 exercises. Chapters 15–18 build calculus from interval bounds and recover the series for $e$ by Picard iteration. The [chapter review](measure/REVIEW.md) describes the revisions and numerical checks.
 
 ## Where the terms are defined
 

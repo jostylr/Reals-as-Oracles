@@ -8,15 +8,15 @@ The ideas follow the paper \emph{Completing Metric Spaces with Rulers and Compas
 
 The interval $\ival{1.4}{1.5}$ can be described as ``within $0.05$ of $1.45$''. In general, $\ival{a}{b}$ with $a \le b$ is the set of numbers within $\tfrac{b - a}{2}$ of the midpoint $\tfrac{a + b}{2}$. Put one end of a ruler of length $r$ at the mark $p$ and swing it both ways along the line: it sweeps out $\ival{p - r}{p + r}$. So the question ``is $x$ in $\ival{a}{b}$?'' is the same as ``does the sweep of radius $r$ from $p$ reach $x$?'', with $p$ the midpoint and $r$ the radius.
 
-In the plane, the same swing traces a disk: all points within $r$ of $p$. We take as the old points those with fraction coordinates, such as $(\tfrac12, \tfrac13)$, and as rulers the positive fractions. The distance between old points is given by Pythagoras, so ``is $q$ within $r$ of $p$?'' means $(q_1 - p_1)^2 + (q_2 - p_2)^2 \le r^2$, a comparison of fractions.
+In the plane the swing sweeps out a disk. Our old points have fraction coordinates, such as $(\tfrac12,\tfrac13)$, and our rulers have nonnegative fraction lengths. Radius zero gives just the center. By Pythagoras, testing whether $q$ is within $r$ of $p$ asks whether $(q_1-p_1)^2+(q_2-p_2)^2\le r^2$, a comparison of fractions.
 
 \section{Locating a new point}
 
-Draw an equilateral triangle on the base from $(0,0)$ to $(1,0)$. Its top corner is $T = (\tfrac12, \tfrac{\sqrt3}{2})$, which has no fraction coordinates. Yet we can answer every sweep question about it. Is $T$ within $r$ of $p = (p_1, p_2)$? That asks whether
+Draw an equilateral triangle on the base from $(0,0)$ to $(1,0)$. Its top corner is $T = (\tfrac12, \tfrac{\sqrt3}{2})$, whose second coordinate is irrational. Yet we can answer every sweep question about it. Is $T$ within $r$ of $p = (p_1, p_2)$? That asks whether
 \[
   \bigl(p_1 - \tfrac12\bigr)^2 + \bigl(p_2 - \tfrac{\sqrt3}{2}\bigr)^2 \le r^2 ,
 \]
-and since $\sqrt3$ is a real number we can trap, the question can be settled (when it is not right on the edge, with a margin as in Chapter~9). For example, $T$ is within $0.01$ of $(0.5, 0.866)$, since $\tfrac{\sqrt3}2$ is in $\ival{0.8660}{0.8661}$; it is not within $0.1$ of $(0.5, 0.7)$.
+and expanding gives $(p_1-\tfrac12)^2+p_2^2+\tfrac34-p_2\sqrt3\le r^2$. When $p_2=0$ this is a fraction comparison, including ties. Otherwise refine $\sqrt3$ until the sign is clear. Equality would make $\sqrt3$ rational. For instance, $T$ is within $0.01$ of $(0.5,0.866)$ since $\sqrt3/2$ is in $\ival{0.8660}{0.8661}$, and it is outside the sweep of radius $0.1$ about $(0.5,0.7)$.
 
 \begin{center}
 \begin{tikzpicture}[scale=3.2]
@@ -34,7 +34,7 @@ and since $\sqrt3$ is a real number we can trap, the question can be settled (wh
 \end{center}
 \noindent Solid dots are old points; the open dot is $T$. Two sweeps that reach $T$ (solid and dashed circles around it) and one that does not.
 
-A list of answers like this is what we take a point to be. Whatever the answers, they must obey some rules. These are the rules of Chapter~7, restated for sweeps; we write ``the sweep $(p, r)$ reaches $x$'' and call it a \Yes\ sweep.
+A list of answers like this is what we take a point to be. Whatever the answers, they must obey some rules. Here is a version of Chapter~7 for sweeps. We write ``the sweep $(p, r)$ reaches $x$'' and call it a \Yes\ sweep.
 \begin{enumerate}
   \item \textbf{Existence.} Some sweep reaches $x$.
   \item \textbf{Consistency.} If $(p, r)$ reaches $x$ and $q$ is within $t$ of $p$, then the bigger sweep $(q, r + t)$ also reaches $x$. (Go from $q$ to $p$, then on to $x$.)
@@ -42,13 +42,13 @@ A list of answers like this is what we take a point to be. Whatever the answers,
   \item \textbf{Shrinking.} There are \Yes\ sweeps with radius as small as we like.
   \item \textbf{Closed.} If $(p, s)$ reaches $x$ for every $s$ larger than $r$, then $(p, r)$ reaches $x$.
 \end{enumerate}
-Consistency and Meeting are the rules about trips: putting two rulers end to end gives enough reach for the whole trip. Shrinking is the rule that makes $x$ a \emph{point} and not a blur. Closed is a tidiness rule that settles the edge cases.
+Consistency and Meeting are the rules about trips. Shrinking makes $x$ a \emph{point}. Closed settles the edge cases. The rules describe the same points on the line as Chapter~7, though the tests look different.
 
 \begin{sidebar}{Why Shrinking matters}
 Take just two old points, $p$ and $q$, one unit apart, and nothing else. We could propose a point $x$ by declaring that $x$ is within $\tfrac12$ of each (and so within any larger radius). These answers obey Existence, Consistency, Meeting and Closed. They describe a ``midpoint''. But we could equally declare $x$ to be within $1$ of each and get a third corner of an equilateral triangle. With only two old points, the trip rules cannot tell these apart, and neither proposal can be refined. Shrinking rules both out: we only accept points that old points come arbitrarily close to. This changes the question from adding new points to \emph{filling gaps}, which is what the real numbers did for the fractions.
 \end{sidebar}
 
-On a line, these five rules say exactly what the oracle rules of Chapter~7 say, with sweeps in place of intervals. In the plane with fraction points, every point of the ordinary plane gives such a list of answers, and every list obeying the rules comes from exactly one point of the ordinary plane: its coordinates are the real numbers trapped by the projections of the sweeps.
+On the line Meeting says that the corresponding intervals overlap. Shrinking supplies arbitrarily narrow brackets. Problem~\ref{p:sweep-line} shows how Closed recovers every answer. In the plane each coordinate is trapped by projecting the disks onto its axis. The projections overlap and shrink, giving a pair of real numbers. The centers of arbitrarily small accepted disks therefore approach that pair. Meeting puts the pair inside every accepted disk, and Consistency followed by Closed accepts every disk containing it.
 
 \section{Distances become real numbers}
 
@@ -56,7 +56,7 @@ Once two points are located, their distance is trapped. If $(p, r)$ reaches $x$ 
 \[
   d(x, y) \text{ is in } \ival{d(p,q) - r - s}{d(p,q) + r + s} .
 \]
-Shrinking makes these intervals as narrow as we like, so $d(x, y)$ is a real number in the sense of Chapter~7. For the old points themselves, $d(p, q) = \sqrt{(q_1-p_1)^2 + (q_2 - p_2)^2}$ is already a square root of a fraction, trapped by Chapters~3--6.
+If $d(p,q)$ is itself given by brackets, use the lower and upper ends in the corresponding bounds. For the plane $d(p,q)=\sqrt{(q_1-p_1)^2+(q_2-p_2)^2}$. Shrinking the sweeps and the distance brackets gives arbitrarily narrow fraction intervals. In what follows we also use real radii. A sweep with such a radius reaches a point if every larger fraction radius from the same center does.
 
 For example, the distance from the corner $T$ to the old point $(2, 0)$ is $\sqrt{(\tfrac32)^2 + \tfrac34} = \sqrt3$. Using the sweep $((0.5, 0.866), 0.0001)$, which reaches $T$, the distance is within $0.0001$ of $\sqrt{1.5^2 + 0.866^2} = \sqrt{2.999956}$, so in $\ival{1.73193}{1.73214}$, and indeed $\sqrt3 \approx 1.73205$.
 
@@ -81,7 +81,7 @@ In each, the five rules fill in the gaps of a starting set of points, exactly as
 A point is the list of compass sweeps that reach it. The rules that make a real number from intervals make a point from sweeps, in any space where distance makes sense.
 \end{keyidea}
 
-The paper goes one step further: the rulers need not be numbers at all. All we use is that rulers can be compared and laid end to end, and that there are arbitrarily short ones. Numbers for lengths can be assigned afterwards, as in Chapter~1, where measuring came before naming real numbers.
+The paper goes one step further. With suitable rules, including the Archimedean requirement that enough copies of any positive ruler can exceed any given ruler, we can start with rulers before assigning numbers to their lengths.
 
 \section{The contraction mapping theorem}
 
@@ -91,15 +91,27 @@ Lay a small map of your town on a table in the town. Then exactly one point of t
 A map $f$ from a space to itself is a \emph{contraction} with factor $k$, where $0 \le k < 1$, if $d(f(p), f(q)) \le k\, d(p, q)$ for all points $p$ and $q$.
 \end{definition}
 
+Try the Babylonian step $x\mapsto(x+2/x)/2$ on just the fractions in $\ival12$. It stays there and shrinks distances by at least a factor of two (see below), but a fixed point would have to be $\sqrt2$. The sweeps locate a gap.
+
+A space is \emph{complete} when every location satisfying the five sweep rules is already represented by a point in the space. In the real line, the plane and closed real intervals the gaps are filled. We may now center sweeps at any point of the space.
+
 \begin{fact}[Contraction mapping theorem]
-A contraction $f$ of the plane (or of any complete metric space) has exactly one fixed point $z$, where $f(z) = z$. If $f$ moves a point $p$ by at most $a$, so $d(p, f(p)) \le a$, then the sweep $\bigl(p, \tfrac{a}{1-k}\bigr)$ reaches $z$, and so does the sweep $\bigl(f^n(p), \tfrac{k^n a}{1-k}\bigr)$ after $n$ steps.
+A contraction $f$ of a nonempty complete metric space has exactly one fixed point $z$. If $d(p,f(p))\le a$, the sweep centered at $p$ of radius $a/(1-k)$ reaches $z$. After $n$ steps the sweep centered at $f^n(p)$ of radius $k^n a/(1-k)$ reaches it too.
 \end{fact}
 
 \noindent\emph{Why.} Start at $p$ and keep applying $f$. The first step has length at most $a$; the next at most $ka$, since $f$ shrinks the distance from $p$ to $f(p)$; then $k^2 a$, and so on. The whole trip, however long, is at most the geometric sum of Chapter~13:
 \[
   a + ka + k^2 a + \cdots = \frac{a}{1 - k} .
 \]
-So every later point $f^n(p)$ is within $\tfrac{a}{1-k}$ of $p$, and starting the same argument at $f^n(p)$ shows every later point is within $\tfrac{k^n a}{1-k}$ of $f^n(p)$. These sweeps shrink and each reaches all the later points, so they obey the five rules and locate a point $z$. Since $f$ shrinks distances, a sweep $(q, r)$ that reaches $z$ is carried to a sweep $(f(q), kr)$ that reaches $f(z)$. So the sweep $\bigl(f^{n+1}(p), \tfrac{k^{n+1}a}{1-k}\bigr)$ reaches both $z$ and $f(z)$, and by Meeting $d(z, f(z))$ is at most twice its radius. That holds for every $n$, so $d(z, f(z)) = 0$ and $f(z) = z$. And there is only one fixed point: if $f(z) = z$ and $f(w) = w$, then $d(z, w) = d(f(z), f(w)) \le k\, d(z, w)$, which forces $d(z, w) = 0$. \qed
+Write $p_n=f^n(p)$ and $r_n=k^n a/(1-k)$. Adding the steps from $p_n$ to $p_m$ for $m\ge n$ gives $d(p_n,p_m)\le r_n-r_m$. The sweeps nest and shrink. If a radius is zero the iteration has already stopped.
+
+How do we answer a question about \emph{another} sweep? Accept $(q,r)$ if for every positive allowance $\varepsilon$ some $n$ satisfies
+\[
+ d(q,p_n)+r_n\le r+\varepsilon .
+\]
+Even the smallest enlargement then reaches a whole later sweep by the triangle inequality. These answers obey the five rules (Problem~\ref{p:contraction-sweeps}). Completeness gives a point $z$ with those answers.
+
+Since $d(z,p_n)\le r_n$, we have $d(f(z),p_{n+1})\le kr_n=r_{n+1}$. Thus both $z$ and $f(z)$ lie within $r_{n+1}$ of $p_{n+1}$. Their distance is at most $2r_{n+1}$ for every $n$, hence zero. If $w$ is also fixed, $d(z,w)\le k\,d(z,w)$ forces $z=w$. \qed
 
 \subsection*{Example: the golden ratio again}
 
@@ -147,7 +159,7 @@ The Babylonian step $f(x) = \tfrac12\bigl(x + \tfrac2x\bigr)$ of Chapter~6 takes
 
 The map-on-the-table picture is worth acting out with a printed map of the school. Then have students iterate $1 + \tfrac1x$ and $\cos x$ on calculators (in radians, press cos over and over). Ask why the cosine iterates settle down. The contraction factor is the answer; drawing the sweeps as intervals around each iterate shows the guarantee shrinking along with the numbers.
 
-For the plane, the square-root argument of Chapter~3 has a counterpart: the corner of the equilateral triangle has no fraction coordinates, yet every sweep question about it has an answer. Students can check a few sweeps with the $\sqrt3$ oracle before seeing the five rules.
+For the plane, the square-root argument of Chapter~3 has a counterpart: the corner of the equilateral triangle has an irrational coordinate, yet every sweep question about it has an answer. Students can check a few sweeps with the $\sqrt3$ oracle before seeing the five rules.
 
 \inratmath
 
